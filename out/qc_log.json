@@ -1,12 +1,12 @@
 {
-  "trials_raw": 4506,
+  "trials_raw": 4504,
   "excluded_non_oncology_rule": 219,
-  "trials_kept": 4287,
-  "site_rows_kept": 59048,
+  "trials_kept": 4285,
+  "site_rows_kept": 59314,
   "route": {
-    "oral": 1719,
-    "non_oral": 2095,
-    "indeterminate": 473
+    "non_oral": 2090,
+    "oral": 1721,
+    "indeterminate": 474
   },
   "excludes_55plus": 254,
   "nci_treating_centers": 68,

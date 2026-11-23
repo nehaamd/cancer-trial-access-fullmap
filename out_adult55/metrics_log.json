@@ -1,24 +1,24 @@
 {
   "age_filter": "trials with maximum age < 55 excluded (n=254)",
-  "site_rows": 55275,
+  "site_rows": 55528,
   "site_assignment": {
-    "zip": 52671,
-    "zip3": 1837,
+    "zip": 52909,
+    "zip3": 1848,
     "zip_pop": 293,
-    "city_over_zip3": 189,
+    "city_over_zip3": 192,
     "city_gazetteer": 109,
     "virtual_site": 109,
     "zip_typo_corrected": 37,
-    "zip_state_corrected": 16,
+    "zip_state_corrected": 17,
     "facility_listing": 8,
     "unassigned": 6
   },
   "zip_city_review": {
     "ZIP kept, city corrected": 45,
     "city kept, ZIP corrected": 37,
-    "undecided, flagged on the pages": 33
+    "undecided, flagged on the pages": 34
   },
-  "distinct_trials": 4033,
+  "distinct_trials": 4031,
   "counties": 3143,
   "counties_with_any_trial": 826,
   "broad_menu_counties": 84,
@@ -33,8 +33,8 @@
     "wmean_dist_to_broad_menu_mi": 81.4,
     "wmean_dist_to_limited_menu_mi": 22.9,
     "wmean_dist_to_nci_mi": 77.8,
-    "wmean_trials_within_60mi": 368.0,
-    "wmean_oral_trials_within_60mi": 169.0,
+    "wmean_trials_within_60mi": 369.0,
+    "wmean_oral_trials_within_60mi": 170.0,
     "wmean_oral_indeterminate_within_60mi": 44.0,
     "pct_pop55_beyond_60mi_of_broad_menu": 36.9,
     "pct_pop55_beyond_60mi_of_limited_menu": 12.5,

@@ -49,16 +49,16 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 48,318,"Northwest Georgia Oncology Centers, a Service of Wellstar Cobb Hospital",0,Carrollton,GA,30117,Carroll,13045,24744,32234,807,0,2,zip,0.7,33.581851,-85.132439,registry_stand_in
 49,319,"Northwest Georgia Oncology Northwest Georgia Oncology Centers, PCCenters, PC,157 Clinic Avenue",0,Carrollton,GA,30117,Carroll,13045,24744,32234,807,0,1,zip,0.7,33.581851,-85.132439,registry_stand_in
 50,320,"West Georgia Infusion Center, a Service of Tanner Medical Center Villa Rica",0,Carrollton,GA,30117,Carroll,13045,24744,32234,807,0,2,zip,0.7,33.581851,-85.132439,registry_stand_in
-51,443,Minot,1,Minot,ND,58701,Ward,38101,23892,23892,22,0,2,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
-52,444,Trinity Cancer Care Center,0,Minot,ND,58701,Ward,38101,23892,23892,22,0,11,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
-53,445,Trinity Health - Trinity CancerCare Center,0,Minot,ND,58701,Ward,38101,23892,23892,22,0,1,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
+51,442,Minot,1,Minot,ND,58701,Ward,38101,23892,23892,22,0,2,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
+52,443,Trinity Cancer Care Center,0,Minot,ND,58701,Ward,38101,23892,23892,22,0,11,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
+53,444,Trinity Health - Trinity CancerCare Center,0,Minot,ND,58701,Ward,38101,23892,23892,22,0,1,city_large_zip,0.3,48.236125,-101.277533,registry_stand_in
 54,234,Harbin Clinic Medical Oncology and Clinical Research,0,Rome,GA,30165,Floyd,13115,23827,45738,544,0,4,city_large_zip,0.3,34.266133,-85.186052,registry_stand_in
 55,496,GenesisCare USA - Key West,0,Key West,FL,33040,Monroe,12087,20723,20723,18,0,5,zip,7.5,24.54461,-81.921737,registry_stand_in
 56,503,Regional West Medical Center Cancer Center,0,Scottsbluff,NE,69361,Sioux,31165,19620,19620,18,0,8,city_large_zip,0.7,41.868088,-103.662035,registry_stand_in
-57,242,Faith Regional Health Services Carson Cancer Center,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,7,zip,0.3,42.019825,-97.442556,registry_stand_in
-58,243,Faith Regional Medical Offices West,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,1,zip,0.3,42.019825,-97.442556,registry_stand_in
-59,244,Meridian Clinical Research Norfolk,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,2,zip,0.3,42.019825,-97.442556,registry_stand_in
-60,245,Norfolk,1,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,2,zip,0.3,42.019825,-97.442556,registry_stand_in
+57,240,Faith Regional Health Services Carson Cancer Center,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,7,zip,0.3,42.019825,-97.442556,registry_stand_in
+58,241,Faith Regional Medical Offices West,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,1,zip,0.3,42.019825,-97.442556,registry_stand_in
+59,242,Meridian Clinical Research Norfolk,0,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,2,zip,0.3,42.019825,-97.442556,registry_stand_in
+60,243,Norfolk,1,Norfolk,NE,68701,Madison,31119,19567,44791,41,0,2,zip,0.3,42.019825,-97.442556,registry_stand_in
 61,150,SCRI - Nashville,0,Nashville,TN,37023,Stewart,47161,18885,81827,159,0,1,zip,0.8,36.592456,-87.782744,registry_stand_in
 62,258,Unity Health- Searcy Medical Center,0,Searcy,AR,72143,White,05145,18592,39175,195,0,1,zip,0.3,35.226714,-91.736844,registry_stand_in
 63,259,Unity Health-White County Medical Center,0,Searcy,AR,72143,White,05145,18592,39175,195,0,1,zip,0.3,35.226714,-91.736844,registry_stand_in
@@ -82,7 +82,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 81,268,Rheumatology and Pulmonary Clinic,0,Beckley,WV,25801,Raleigh,54081,12331,37765,114,0,1,zip,1.2,37.840601,-81.270723,registry_stand_in
 82,260,West Virginia School of Osteopathic Medicine,0,Lewisburg,WV,24901,Greenbrier,54025,12295,38798,66,0,1,zip,0.4,37.853926,-80.484563,registry_stand_in
 83,545,Oncology Hematology West P.C. dba Nebraska Cancer Specialists,0,Omaha,NE,68310,Gage,31067,12044,16770,114,0,2,zip,0.2,40.249821,-96.74949,registry_stand_in
-84,467,St. Jude Children's Research Hospital,0,Memphis,TN,38015,Tipton,47167,11762,22177,356,0,1,zip,0.5,35.559364,-89.824229,registry_stand_in
+84,465,St. Jude Children's Research Hospital,0,Memphis,TN,38015,Tipton,47167,11762,22177,356,0,1,zip,0.5,35.559364,-89.824229,registry_stand_in
 85,321,JCHC McCreery Cancer Center,0,Fairfield,IA,52556,Jefferson,19101,11685,32217,61,0,2,zip,1.5,41.024219,-91.927519,registry_stand_in
 86,57,Cancer Center of Middle Georgia,0,Dublin,GA,31021,Laurens,13175,11194,174770,186,0,2,city_large_zip,0.1,32.535471,-82.928807,registry_stand_in
 87,591,Freeport Memorial Hospital/Leonard C Ferguson Cancer Center,0,Freeport,IL,61032,Stephenson,17177,11163,13639,211,0,4,zip,0.2,42.318865,-89.636977,registry_stand_in
@@ -126,7 +126,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 125,262,Commonwealth Hematology,0,Danville,KY,40422,Boyle,21021,3822,38563,310,0,1,zip,0.2,37.644519,-84.806497,registry_stand_in
 126,710,University of North Carolina at Chapel Hill,0,Chapel Hill,NC,27551,Warren,37185,3802,6001,195,0,1,zip,0.2,36.432843,-78.05017,registry_stand_in
 127,364,Southwestern Vermont Medical Center,0,Bennington,VT,05201,Bennington,50003,3791,28517,359,0,4,zip,0.9,42.869216,-73.128532,registry_stand_in
-128,446,Cheshire Medical Center,0,Keene,NH,03431,Cheshire,33005,3791,23824,329,0,1,zip,0.4,42.969069,-72.301965,registry_stand_in
+128,445,Cheshire Medical Center,0,Keene,NH,03431,Cheshire,33005,3791,23824,329,0,1,zip,0.4,42.969069,-72.301965,registry_stand_in
 129,450,Baystate Franklin Medical Center,0,Greenfield,MA,01301,Franklin,25011,3791,23313,372,0,1,zip,0.7,42.626761,-72.60153,registry_stand_in
 130,751,Piedmont Medical Group Research of Rocky Mount,0,Rocky Mount,NC,27804,Nash,37127,3756,4773,376,0,1,zip,0.8,35.989164,-77.842711,registry_stand_in
 131,752,UNC Nash Cancer Center,0,Rocky Mount,NC,27804,Nash,37127,3756,4773,376,0,1,zip,0.8,35.989164,-77.842711,registry_stand_in
@@ -136,8 +136,8 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 135,656,"Northwest Georgia Oncology Centers, a Service of WellStar Cobb Hospital",0,Hiram,GA,30141,Paulding,13223,3489,8707,1392,0,1,zip,0.3,33.860444,-84.769846,registry_stand_in
 136,657,WellStar Paulding Hospital,0,Hiram,GA,30141,Paulding,13223,3489,8707,1392,0,1,zip,0.3,33.860444,-84.769846,registry_stand_in
 137,563,Riverside Shore Cancer Center,0,Onancock,VA,23417,Accomack,51001,3409,15269,37,0,4,zip,1.9,37.732134,-75.761995,registry_stand_in
-138,601,SUN-131-03 Investigational Site,1,Exmore,VA,23350,Northampton,51131,3409,12765,181,0,1,zip,1.4,37.512705,-75.862593,registry_stand_in
-139,401,Lallie Kemp Regional Medical Center,0,Independence,LA,70443,Tangipahoa,22105,3254,25809,339,2,1,zip,0.9,30.630554,-90.542882,registry_stand_in
+138,611,SUN-131-03 Investigational Site,1,Exmore,VA,23350,Northampton,51131,3409,12765,181,0,1,zip,1.4,37.512705,-75.862593,registry_stand_in
+139,384,Lallie Kemp Regional Medical Center,0,Independence,LA,70443,Tangipahoa,22105,3254,27026,339,2,1,zip,0.9,30.630554,-90.542882,registry_stand_in
 140,595,Newman Regional Health,0,Emporia,KS,66801,Lyon,20111,3203,13190,73,0,2,zip,0.1,38.411743,-96.223507,registry_stand_in
 141,486,Endo Clinical Trial,0,Suffolk,VA,23434,Suffolk,51800,3139,21283,519,2,2,zip,0.3,36.703003,-76.592105,registry_stand_in
 142,487,Sentara Obici Hospital,0,Suffolk,VA,23434,Suffolk,51800,3139,21283,519,2,1,zip,0.3,36.703003,-76.592105,registry_stand_in
@@ -159,7 +159,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 158,517,Cancer Center of Kansas - Fort Scott,0,Fort Scott,KS,66701,Bourbon,20011,2501,19217,56,0,15,zip,2.3,37.829814,-94.758937,registry_stand_in
 159,740,Marshall Hospital,0,Placerville,CA,95667,El Dorado,06017,2190,5310,559,15,1,zip,0.1,38.733395,-120.791347,registry_stand_in
 160,111,Northwest Florida Clinical Research Group,0,Gulf Breeze,FL,32561,Escambia,12033,2159,111573,196,12,2,zip,1.9,30.340667,-87.116593,registry_stand_in
-161,813,Johnston Hematology and Oncology of Clayton,0,Clayton,NC,27570,Warren,37185,2123,3140,336,0,1,zip,0.2,36.438631,-78.236608,registry_stand_in
+161,812,Johnston Hematology and Oncology of Clayton,0,Clayton,NC,27570,Warren,37185,2123,3140,336,0,1,zip,0.2,36.438631,-78.236608,registry_stand_in
 162,537,Arnot Ogden Medical Center/Falck Cancer Center,0,Elmira,NY,14905,Chemung,36015,1991,17188,187,0,26,zip,0.5,42.087725,-76.843282,registry_stand_in
 163,325,Medical University of South Carolina,0,Charleston,SC,29435,Colleton,45029,1910,31992,251,0,1,zip,1.1,32.953108,-80.466101,registry_stand_in
 164,547,MUSC Hollings Cancer Center,0,Charleston,SC,29485,Dorchester,45035,1910,16587,226,0,1,zip,0.5,32.933189,-80.207197,registry_stand_in
@@ -174,16 +174,16 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 173,765,Site reference,1,Morehead City,NC,28557,Carteret,37031,1673,4306,110,0,1,zip,0.9,34.737849,-76.750308,registry_stand_in
 174,766,Unified Women's Clinical Research - Morehead City,0,Morehead City,NC,28557,Carteret,37031,1673,4306,110,0,1,zip,0.9,34.737849,-76.750308,registry_stand_in
 175,514,Neurology Care Clinic,0,Waxahachie,TX,75165,Ellis,48139,1502,19442,1546,1,1,city_large_zip,0.1,32.40248,-96.844493,registry_stand_in
-176,872,Grace Research LLC,0,Bossier City,LA,71111,Bossier,22015,1495,1495,166,0,1,zip,1.0,32.574458,-93.696292,registry_stand_in
-177,836,Genesis Medical Center - East Campus,0,Davenport,IA,52803,Scott,19163,1488,2534,195,16,11,zip,0.8,41.538947,-90.555977,registry_stand_in
-178,837,MercyOne Genesis Davenport Medical Center,0,Davenport,IA,52803,Scott,19163,1488,2534,195,16,11,zip,0.8,41.538947,-90.555977,registry_stand_in
+176,871,Grace Research LLC,0,Bossier City,LA,71111,Bossier,22015,1495,1495,166,0,1,zip,1.0,32.574458,-93.696292,registry_stand_in
+177,835,Genesis Medical Center - East Campus,0,Davenport,IA,52803,Scott,19163,1488,2534,195,16,11,zip,0.8,41.538947,-90.555977,registry_stand_in
+178,836,MercyOne Genesis Davenport Medical Center,0,Davenport,IA,52803,Scott,19163,1488,2534,195,16,11,zip,0.8,41.538947,-90.555977,registry_stand_in
 179,64,Florida State University,0,Tallahassee,FL,32306,Leon,12073,1357,157451,157,6,1,zip,0.2,30.442319,-84.294482,registry_stand_in
-180,970,Mosaic Life Care,0,Saint Joseph,MO,65406,Crawford,29055,963,963,345,0,1,city,0.8,39.75946,-94.821143,registry_stand_in
+180,969,Mosaic Life Care,0,Saint Joseph,MO,65406,Crawford,29055,963,963,345,0,1,city,0.8,39.75946,-94.821143,registry_stand_in
 181,532,DCOL Center for Clinical Research,0,Longview,TX,75605,Gregg,48183,904,17739,164,11,1,zip,1.5,32.585123,-94.710328,registry_stand_in
 182,533,Duplicate_Diagnostic Clinic of Longview,0,Longview,TX,75605,Gregg,48183,904,17739,164,11,1,zip,1.5,32.585123,-94.710328,registry_stand_in
 183,534,Longview,1,Longview,TX,75605,Gregg,48183,904,17739,164,11,3,zip,1.5,32.585123,-94.710328,registry_stand_in
 184,626,Galderma Investigational Site,1,Lehigh Acres,FL,33936,Hendry,12051,806,10836,332,0,1,zip,6.2,26.618028,-81.559247,registry_stand_in
-185,870,Cancer And Blood Spclsts of AZ,0,Casa Grande,AZ,85122,Pinal,04021,784,1538,789,5,1,zip,0.5,32.916724,-111.747972,registry_stand_in
+185,869,Cancer And Blood Spclsts of AZ,0,Casa Grande,AZ,85122,Pinal,04021,784,1538,789,5,1,zip,0.5,32.916724,-111.747972,registry_stand_in
 186,634,Rutland Regional Medical Center,0,Rutland,VT,05701,Rutland,50021,446,10135,125,0,1,zip,1.5,43.624582,-72.910192,registry_stand_in
 187,2,"Austin Institute for Clinical Research, Inc.",0,Pflugerville,TX,78550,Cameron,48061,0,288343,338,9,2,zip,3.8,26.255724,-97.6635,registry_stand_in
 188,3,Valley Cancer Associates,0,Harlingen,TX,78550,Cameron,48061,0,288343,338,9,4,zip,3.8,26.255724,-97.6635,registry_stand_in
@@ -199,20 +199,20 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 198,13,Endo Clinical Trial,0,McAllen,TX,78501,Hidalgo,48215,0,271642,318,17,2,zip,0.2,26.215817,-98.239572,registry_stand_in
 199,14,Wellmont Medical Associates-Bristol,0,Bristol,VA,24201,Bristol,51520,0,269348,197,3,9,zip,0.2,36.610828,-82.169407,registry_stand_in
 200,15,Texas Oncology - McAllen,0,McAllen,TX,78053,Atascosa,48013,0,268935,315,0,1,city,0.4,26.224966,-98.246083,registry_stand_in
-201,16,Holston Medical Group,0,Bristol,TN,37620,Sullivan,47163,0,266006,195,4,1,city_large_zip,0.2,36.558549,-82.217001,registry_stand_in
-202,17,Wellmont Bristol Regional Medical Center,0,Bristol,TN,37620,Sullivan,47163,0,266006,195,4,4,city_large_zip,0.2,36.558549,-82.217001,registry_stand_in
-203,18,BRCR Global Texas,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
-204,19,DHR Research,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
-205,20,Doctors Hospital at Renaissance,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
+201,16,BRCR Global Texas,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
+202,17,DHR Research,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
+203,18,Doctors Hospital at Renaissance,0,Edinburg,TX,78539,Hidalgo,48215,0,265261,309,17,1,zip,0.9,26.280689,-98.183295,registry_stand_in
+204,19,Holston Medical Group,0,Bristol,TN,37620,Sullivan,47163,0,264621,195,4,1,city_large_zip,0.2,36.558549,-82.217001,registry_stand_in
+205,20,Wellmont Bristol Regional Medical Center,0,Bristol,TN,37620,Sullivan,47163,0,264621,195,4,4,city_large_zip,0.2,36.558549,-82.217001,registry_stand_in
 206,21,GSK Investigational Site,1,Kingsport,TN,37660,Sullivan,47163,0,258662,208,4,1,zip,0.4,36.52686,-82.571968,registry_stand_in
 207,22,Holston Valley Hospital and Medical Center,0,Kingsport,TN,37660,Sullivan,47163,0,258662,208,4,1,zip,0.4,36.52686,-82.571968,registry_stand_in
 208,23,Regional Cancer Center at Indian Path Community Hospital,0,Kingsport,TN,37660,Sullivan,47163,0,258662,208,4,5,zip,0.4,36.52686,-82.571968,registry_stand_in
 209,24,Urology Associates of Kingsport,0,Kingsport,TN,37660,Sullivan,47163,0,258662,208,4,1,zip,0.4,36.52686,-82.571968,registry_stand_in
 210,25,Wellmont Cancer Institute,0,Kingsport,TN,37660,Sullivan,47163,0,258662,208,4,2,zip,0.4,36.52686,-82.571968,registry_stand_in
 211,26,Central Recruiting Site,1,McAllen,TX,78504,Hidalgo,48215,0,252041,293,17,1,zip,1.2,26.277591,-98.237279,registry_stand_in
-212,27,Wellmont Cancer Institute,0,Johnson City,TN,37601,Washington,47179,0,250780,204,3,1,zip,0.8,36.33825,-82.318084,registry_stand_in
-213,28,Ballad Health,0,Johnson City,TN,37604,Washington,47179,0,249266,212,3,1,zip,0.2,36.299242,-82.383044,registry_stand_in
-214,29,Wellmont Medical Associates Oncology and Hematology-Johnson City,0,Johnson City,TN,37604,Washington,47179,0,249266,212,3,12,zip,0.2,36.299242,-82.383044,registry_stand_in
+212,27,Wellmont Cancer Institute,0,Johnson City,TN,37601,Washington,47179,0,249395,204,3,1,zip,0.8,36.33825,-82.318084,registry_stand_in
+213,28,Ballad Health,0,Johnson City,TN,37604,Washington,47179,0,247881,212,3,1,zip,0.2,36.299242,-82.383044,registry_stand_in
+214,29,Wellmont Medical Associates Oncology and Hematology-Johnson City,0,Johnson City,TN,37604,Washington,47179,0,247881,212,3,12,zip,0.2,36.299242,-82.383044,registry_stand_in
 215,30,MUSC Hollings Cancer Center,0,Charleston,SC,29020,Kershaw,45055,0,246059,317,0,1,zip,1.7,34.313938,-80.573806,registry_stand_in
 216,31,SUN-131-03 Investigational Site,1,Mission,TX,78572,Hidalgo,48215,0,244458,285,17,1,zip,1.1,26.201484,-98.357159,registry_stand_in
 217,32,University of South Carolina,0,Columbia,SC,29205,Richland,45079,0,226174,332,3,1,zip,0.1,33.990015,-80.99663,registry_stand_in
@@ -270,7 +270,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 269,103,Providence Medford Medical Center,0,Medford,OR,97504,Jackson,41029,0,120573,76,10,1,zip,2.8,42.328207,-122.797427,registry_stand_in
 270,104,Cookeville Regional Medical Center,0,Cookeville,TN,38501,Putnam,47141,0,117016,106,3,10,zip,1.2,36.226045,-85.533285,registry_stand_in
 271,105,Panama City,1,Panama City,FL,32405,Bay,12005,0,116949,96,1,2,zip,0.3,30.199378,-85.668605,registry_stand_in
-272,106,Unified Womens Clin Research,0,Panama City,FL,32045,St. Johns,12109,0,115248,94,3,1,city,0.4,30.166271,-85.670191,registry_stand_in
+272,106,Unified Womens Clin Research,0,Panama City,FL,32045,St. Johns,12109,0,115248,94,4,1,city,0.4,30.166271,-85.670191,registry_stand_in
 273,107,877,1,Pensacola,FL,32503,Escambia,12033,0,114212,238,12,2,zip,0.0,30.459667,-87.213643,registry_stand_in
 274,110,Cardiology Consultants,0,Pensacola,FL,32501,Escambia,12033,0,112201,233,12,1,zip,0.2,30.428781,-87.222515,registry_stand_in
 275,116,Arizona Oncology Associates,0,Prescott Valley,AZ,86301,Yavapai,04025,0,106766,64,1,2,zip,0.3,34.598081,-112.420156,registry_stand_in
@@ -336,10 +336,10 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 335,208,Singing River Hospital,0,Pascagoula,MS,39581,Jackson,28059,0,53855,283,0,12,zip,0.1,30.350539,-88.493571,registry_stand_in
 336,209,928-H,1,Lebanon,TN,37090,Wilson,47189,0,52723,460,7,1,city_large_zip,1.1,36.199381,-86.344634,registry_stand_in
 337,210,Sarah Cannon and HCA Research Institute,0,Lebanon,TN,37090,Wilson,47189,0,52723,460,7,1,city_large_zip,1.1,36.199381,-86.344634,registry_stand_in
-338,213,Louisiana Heart Center,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,19,1,zip,0.5,30.262007,-89.794167,registry_stand_in
-339,214,Ochsner Hematology Oncology North Shore - Slidell (East Region,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,19,2,zip,0.5,30.262007,-89.794167,registry_stand_in
-340,215,Saint Tammany Hospital Service District #2 / Slidell Memorial Hospital,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,19,1,zip,0.5,30.262007,-89.794167,registry_stand_in
-341,216,Slidell,1,Slidell,LA,70458,St. Tammany,22103,0,50636,552,19,1,zip,0.5,30.262007,-89.794167,registry_stand_in
+338,213,Louisiana Heart Center,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,18,1,zip,0.5,30.262007,-89.794167,registry_stand_in
+339,214,Ochsner Hematology Oncology North Shore - Slidell (East Region,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,18,2,zip,0.5,30.262007,-89.794167,registry_stand_in
+340,215,Saint Tammany Hospital Service District #2 / Slidell Memorial Hospital,0,Slidell,LA,70458,St. Tammany,22103,0,50636,552,18,1,zip,0.5,30.262007,-89.794167,registry_stand_in
+341,216,Slidell,1,Slidell,LA,70458,St. Tammany,22103,0,50636,552,18,1,zip,0.5,30.262007,-89.794167,registry_stand_in
 342,217,Scotland Health Care System,0,Laurinburg,NC,28352,Scotland,37165,0,50115,294,0,3,zip,0.2,34.768395,-79.453559,registry_stand_in
 343,218,Site reference,1,Hamlet,NC,28345,Richmond,37153,0,49760,286,0,1,zip,0.3,34.870288,-79.66564,registry_stand_in
 344,219,Central Washington Health Services Association d/b/a Confluence Health,0,Wenatchee,WA,98801,Chelan,53007,0,47769,37,3,2,zip,1.0,47.431512,-120.345038,registry_stand_in
@@ -356,14 +356,14 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 355,232,"Institute of Clinical Research - Tennessee, LLC",0,Murfreesboro,TN,37130,Rutherford,47149,0,45759,444,7,1,zip,1.4,35.881689,-86.318747,registry_stand_in
 356,233,International Clinical Research - Tennessee LLC,0,Murfreesboro,TN,37130,Rutherford,47149,0,45759,444,7,1,zip,1.4,35.881689,-86.318747,registry_stand_in
 357,235,Southeast Regional Cancer Center,0,Lumberton,NC,28359,Robeson,37155,0,45565,264,0,1,zip,0.2,34.58685,-79.054744,registry_stand_in
-358,236,Cancer Care of Western North Carolina,0,Asheville,NC,28801,Buncombe,37021,0,45413,305,12,2,zip,0.0,35.594539,-82.557972,registry_stand_in
-359,237,Mission Hospital_ Cancer Care of Western North Carolina,0,Asheville,NC,28801,Buncombe,37021,0,45413,305,12,1,zip,0.0,35.594539,-82.557972,registry_stand_in
-360,238,785,1,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
-361,239,MorphoSys Research Site,1,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
-362,240,Research-0,0,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
-363,241,TxO - Denison Cancer Center,0,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
-364,246,554D,1,Wichita Falls,TX,76310,Archer,48009,0,44134,101,0,1,city_large_zip,0.2,33.906654,-98.525848,registry_stand_in
-365,247,Texas Oncology - West Texas,0,Wichita Falls,TX,76310,Archer,48009,0,44134,101,0,6,city_large_zip,0.2,33.906654,-98.525848,registry_stand_in
+358,236,785,1,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
+359,237,MorphoSys Research Site,1,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
+360,238,Research-0,0,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
+361,239,TxO - Denison Cancer Center,0,Denison,TX,75020,Grayson,48181,0,45291,294,12,1,zip,1.3,33.772722,-96.606962,registry_stand_in
+362,244,554D,1,Wichita Falls,TX,76310,Archer,48009,0,44134,101,0,1,city_large_zip,0.2,33.906654,-98.525848,registry_stand_in
+363,245,Texas Oncology - West Texas,0,Wichita Falls,TX,76310,Archer,48009,0,44134,101,0,6,city_large_zip,0.2,33.906654,-98.525848,registry_stand_in
+364,246,Cancer Care of Western North Carolina,0,Asheville,NC,28801,Buncombe,37021,0,44028,305,12,2,zip,0.0,35.594539,-82.557972,registry_stand_in
+365,247,Mission Hospital_ Cancer Care of Western North Carolina,0,Asheville,NC,28801,Buncombe,37021,0,44028,305,12,1,zip,0.0,35.594539,-82.557972,registry_stand_in
 366,250,890,1,Sherman,TX,75090,Grayson,48181,0,42558,450,12,1,zip,0.9,33.604131,-96.550405,registry_stand_in
 367,251,Texas Cancer Center - Sherman,0,Sherman,TX,75090,Grayson,48181,0,42558,450,12,1,zip,0.9,33.604131,-96.550405,registry_stand_in
 368,252,137M,1,Hendersonville,TN,37075,Sumner,47165,0,41446,494,4,1,zip,0.3,36.339969,-86.607922,registry_stand_in
@@ -391,10 +391,10 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 390,282,"Oncova Clinical Research, Inc.",0,Saint Cloud,FL,34769,Osceola,12097,0,36609,766,15,3,zip,0.2,28.243666,-81.294191,registry_stand_in
 391,283,Orlando Health Cancer Institute,0,Kissimmee,FL,34744,Osceola,12097,0,36609,817,15,1,zip,0.3,28.295842,-81.348621,registry_stand_in
 392,284,Saint Cloud,1,Saint Cloud,FL,34769,Osceola,12097,0,36609,766,15,2,zip,0.2,28.243666,-81.294191,registry_stand_in
-393,285,Processa Clinical Site,1,Santa Fe,NM,87505,Santa Fe,35049,0,36089,117,15,1,zip,2.7,35.619797,-105.866983,registry_stand_in
-394,286,Quantum Santa Fe,0,Santa Fe,NM,87505,Santa Fe,35049,0,36089,117,15,4,zip,2.7,35.619797,-105.866983,registry_stand_in
-395,287,Research-0,0,Sante Fe,NM,87505,Santa Fe,35049,0,36089,117,15,1,zip,2.7,35.619797,-105.866983,registry_stand_in
-396,288,CARTI Conway,0,Conway,AR,72034,Faulkner,05045,0,35470,232,1,1,zip,1.0,35.053787,-92.47871,registry_stand_in
+393,285,Processa Clinical Site,1,Santa Fe,NM,87505,Santa Fe,35049,0,36089,117,13,1,zip,2.7,35.619797,-105.866983,registry_stand_in
+394,286,Quantum Santa Fe,0,Santa Fe,NM,87505,Santa Fe,35049,0,36089,117,13,4,zip,2.7,35.619797,-105.866983,registry_stand_in
+395,287,Research-0,0,Sante Fe,NM,87505,Santa Fe,35049,0,36089,117,13,1,zip,2.7,35.619797,-105.866983,registry_stand_in
+396,288,CARTI Conway,0,Conway,AR,72034,Faulkner,05045,0,35470,232,2,1,zip,1.0,35.053787,-92.47871,registry_stand_in
 397,289,Covenant Medical Center,0,Waterloo,IA,50702,Black Hawk,19013,0,35231,152,3,2,zip,0.0,42.461502,-92.313745,registry_stand_in
 398,290,MercyOne Waterloo Cancer Center,0,Waterloo,IA,50702,Black Hawk,19013,0,35231,152,3,8,zip,0.0,42.461502,-92.313745,registry_stand_in
 399,291,137A,1,Dickson,TN,37055,Dickson,47043,0,34425,421,3,1,city_large_zip,0.1,36.06332,-87.368842,registry_stand_in
@@ -417,32 +417,32 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 416,310,Southeastern Regional Medical Center,0,Lumberton,NC,28358,Robeson,37155,0,33316,268,0,3,city_large_zip,0.4,34.630608,-79.018601,registry_stand_in
 417,311,UNC Health Southeastern,0,Lumberton,NC,28358,Robeson,37155,0,33316,268,0,1,city_large_zip,0.4,34.630608,-79.018601,registry_stand_in
 418,326,Mount Nittany Medical Center,0,State College,PA,16803,Centre,42027,0,31847,163,0,2,zip,0.0,40.808517,-77.894436,registry_stand_in
-419,327,GSK Investigational Site,1,Asheville,NC,28816,Buncombe,37021,0,31575,324,12,1,city,0.1,35.570972,-82.552725,registry_stand_in
-420,328,Orange Regional Medical Center,0,Middletown,NY,10940,Orange,36071,0,31511,618,2,1,zip,1.7,41.446544,-74.478741,registry_stand_in
-421,329,Circuit Clinical,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,1,zip,1.6,41.490413,-74.345272,registry_stand_in
-422,330,Circuit Clinical /Crystal Run Healthcare LLP,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,1,zip,1.6,41.490413,-74.345272,registry_stand_in
-423,331,Crystal Run Healthcare,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,2,zip,1.6,41.490413,-74.345272,registry_stand_in
-424,332,Western Maryland Regional Medical Center,0,Cumberland,MD,21502,Allegany,24001,0,30951,112,13,7,zip,0.4,39.641477,-78.756088,registry_stand_in
-425,333,Cape Fear Arthritis Care,0,Leland,NC,28451,Brunswick,37019,0,30524,179,2,2,city_large_zip,0.6,34.213736,-78.043181,registry_stand_in
-426,334,Cape Fear Cancer Specialists-Leland,0,Leland,NC,28451,Brunswick,37019,0,30524,179,2,1,city_large_zip,0.6,34.213736,-78.043181,registry_stand_in
-427,335,Cape Fear Cancer Specialists,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
-428,336,Carolina Arthritis Associates,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,2,zip,0.1,34.291985,-77.972365,registry_stand_in
-429,337,Carolina Arthritis Associates - Cliniverse Research (Network,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
-430,338,Endo,0,Wilmington,NC,28412,New Hanover,37129,0,30524,159,7,1,zip,1.4,34.136589,-77.920579,registry_stand_in
-431,339,Galderma Investigational Site,1,Wilmington,NC,28405,New Hanover,37129,0,30524,192,7,1,zip,0.1,34.264179,-77.868315,registry_stand_in
-432,340,GSK Investigational Site,1,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
-433,341,New Hanover Regional Medical Center/Zimmer Cancer Center,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
-434,342,Wilmington Dermatology Center,0,Wilmington,NC,28405,New Hanover,37129,0,30524,192,7,1,zip,0.1,34.264179,-77.868315,registry_stand_in
-435,343,Site US10025,1,Newburgh,NY,12550,Orange,36071,0,30480,1433,2,1,zip,0.3,41.539574,-74.057223,registry_stand_in
-436,344,Family Focus Eye Care - Lake City,0,Lake City,FL,32025,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-437,345,"Florida Cancer Center, Lake Mary",0,Lake City,FL,32025,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-438,346,Investigator,0,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-439,347,Lake City,1,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-440,348,"Lake City Cancer Center, LLC",0,Lake City,FL,32024,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-441,349,"Multi-Speciality Research Associates, Inc.",0,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
-442,350,Hope Women's Cancer Centers,0,Asheville,NC,28806,Buncombe,37021,0,30303,290,12,1,zip,0.2,35.569645,-82.616787,registry_stand_in
-443,351,Investigative Site,1,Asheville,NC,28806,Buncombe,37021,0,30303,290,12,1,zip,0.2,35.569645,-82.616787,registry_stand_in
-444,352,Saint Peter's Community Hospital,0,Helena,MT,59601,Lewis and Clark,30049,0,30225,21,11,53,city_large_zip,0.1,46.596556,-112.021765,registry_stand_in
+419,327,Orange Regional Medical Center,0,Middletown,NY,10940,Orange,36071,0,31511,618,2,1,zip,1.7,41.446544,-74.478741,registry_stand_in
+420,328,Circuit Clinical,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,1,zip,1.6,41.490413,-74.345272,registry_stand_in
+421,329,Circuit Clinical /Crystal Run Healthcare LLP,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,1,zip,1.6,41.490413,-74.345272,registry_stand_in
+422,330,Crystal Run Healthcare,0,Middletown,NY,10941,Orange,36071,0,30965,871,2,2,zip,1.6,41.490413,-74.345272,registry_stand_in
+423,331,Western Maryland Regional Medical Center,0,Cumberland,MD,21502,Allegany,24001,0,30951,112,13,7,zip,0.4,39.641477,-78.756088,registry_stand_in
+424,332,Cape Fear Arthritis Care,0,Leland,NC,28451,Brunswick,37019,0,30524,179,2,2,city_large_zip,0.6,34.213736,-78.043181,registry_stand_in
+425,333,Cape Fear Cancer Specialists-Leland,0,Leland,NC,28451,Brunswick,37019,0,30524,179,2,1,city_large_zip,0.6,34.213736,-78.043181,registry_stand_in
+426,334,Cape Fear Cancer Specialists,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
+427,335,Carolina Arthritis Associates,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,2,zip,0.1,34.291985,-77.972365,registry_stand_in
+428,336,Carolina Arthritis Associates - Cliniverse Research (Network,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
+429,337,Endo,0,Wilmington,NC,28412,New Hanover,37129,0,30524,159,7,1,zip,1.4,34.136589,-77.920579,registry_stand_in
+430,338,Galderma Investigational Site,1,Wilmington,NC,28405,New Hanover,37129,0,30524,192,7,1,zip,0.1,34.264179,-77.868315,registry_stand_in
+431,339,GSK Investigational Site,1,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
+432,340,New Hanover Regional Medical Center/Zimmer Cancer Center,0,Wilmington,NC,28401,New Hanover,37129,0,30524,202,7,1,zip,0.1,34.291985,-77.972365,registry_stand_in
+433,341,Wilmington Dermatology Center,0,Wilmington,NC,28405,New Hanover,37129,0,30524,192,7,1,zip,0.1,34.264179,-77.868315,registry_stand_in
+434,342,Site US10025,1,Newburgh,NY,12550,Orange,36071,0,30480,1433,2,1,zip,0.3,41.539574,-74.057223,registry_stand_in
+435,343,Family Focus Eye Care - Lake City,0,Lake City,FL,32025,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+436,344,"Florida Cancer Center, Lake Mary",0,Lake City,FL,32025,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+437,345,Investigator,0,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+438,346,Lake City,1,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+439,347,"Lake City Cancer Center, LLC",0,Lake City,FL,32024,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+440,348,"Multi-Speciality Research Associates, Inc.",0,Lake City,FL,32055,Columbia,12023,0,30429,192,1,1,city_large_zip,0.0,30.188638,-82.642246,registry_stand_in
+441,349,Hope Women's Cancer Centers,0,Asheville,NC,28806,Buncombe,37021,0,30303,290,12,1,zip,0.2,35.569645,-82.616787,registry_stand_in
+442,350,Investigative Site,1,Asheville,NC,28806,Buncombe,37021,0,30303,290,12,1,zip,0.2,35.569645,-82.616787,registry_stand_in
+443,351,Saint Peter's Community Hospital,0,Helena,MT,59601,Lewis and Clark,30049,0,30225,21,11,53,city_large_zip,0.1,46.596556,-112.021765,registry_stand_in
+444,352,GSK Investigational Site,1,Asheville,NC,28816,Buncombe,37021,0,30190,324,12,1,city,0.1,35.570972,-82.552725,registry_stand_in
 445,353,Prisma Health Cancer Institute - Laurens,0,Clinton,SC,29325,Laurens,45059,0,30014,428,0,26,zip,0.6,34.468182,-81.845225,registry_stand_in
 446,354,569 - A,0,Mooresville,IN,46158,Morgan,18109,0,29923,560,4,1,zip,0.1,39.579356,-86.373602,registry_stand_in
 447,355,Franciscan St. Francis Health - Mooresville,0,Mooresville,IN,46158,Morgan,18109,0,29923,560,4,1,zip,0.1,39.579356,-86.373602,registry_stand_in
@@ -471,23 +471,23 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 470,381,Helios Clinical,0,Lakeland,FL,33812,Polk,12105,0,27770,922,18,1,zip,0.6,27.971442,-81.894476,registry_stand_in
 471,382,The Oncology Institute of Hope and Innovation,0,Lakeland,FL,33812,Polk,12105,0,27770,922,18,2,zip,0.6,27.971442,-81.894476,registry_stand_in
 472,383,TOI Florida,0,Lakeland,FL,33812,Polk,12105,0,27770,922,18,1,zip,0.6,27.971442,-81.894476,registry_stand_in
-473,384,Caceres Specialized Gynecology,0,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,1,zip,0.1,28.306299,-81.426933,registry_stand_in
-474,385,Florida Hospital Cancer Institute - Kissimmee,0,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,1,zip,0.1,28.306299,-81.426933,registry_stand_in
-475,386,Kissimmee,1,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,2,zip,0.1,28.306299,-81.426933,registry_stand_in
-476,387,Premier Medical Group of the Hudson Valley,0,Poughkeepsie,NY,12603,Dutchess,36027,0,26812,707,8,5,zip,0.5,41.675868,-73.864484,registry_stand_in
-477,388,Community Howard Regional Health,0,Kokomo,IN,46904,Grant,18053,0,26801,498,0,15,city,0.9,40.464011,-86.127349,registry_stand_in
-478,389,Community Howard Oncology Center,0,Kokomo,IN,46902,Howard,18067,0,26801,556,1,1,zip,0.8,40.437275,-86.094553,registry_stand_in
-479,390,150,1,Lafayette,IN,47904,Tippecanoe,18157,0,26664,268,3,1,zip,0.5,40.438641,-86.875329,registry_stand_in
-480,391,Hardin Memorial Hospital,0,Elizabethtown,KY,42701,Hardin,21093,0,26372,430,10,4,zip,0.3,37.703239,-85.839548,registry_stand_in
-481,392,125,1,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
-482,393,Baylor Scott & White Neurology - McKinney,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
-483,394,Texas Institute of Cardiology,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
-484,395,Texas Oncology-McKinney,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,10,zip,0.3,33.245816,-96.63072,registry_stand_in
-485,396,"Woodlands Medical Specialists, PA",0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
-486,397,Arthritis Center of North Georgia,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
-487,398,Northeast Georgia Medical Center; Oncology Research Dept-5C,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
-488,399,Ra0098 127,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
-489,400,The Longstreet Clinic - Gainesville,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
+473,385,Caceres Specialized Gynecology,0,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,1,zip,0.1,28.306299,-81.426933,registry_stand_in
+474,386,Florida Hospital Cancer Institute - Kissimmee,0,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,1,zip,0.1,28.306299,-81.426933,registry_stand_in
+475,387,Kissimmee,1,Kissimmee,FL,34741,Osceola,12097,0,26932,809,15,2,zip,0.1,28.306299,-81.426933,registry_stand_in
+476,388,Premier Medical Group of the Hudson Valley,0,Poughkeepsie,NY,12603,Dutchess,36027,0,26812,707,8,5,zip,0.5,41.675868,-73.864484,registry_stand_in
+477,389,Community Howard Regional Health,0,Kokomo,IN,46904,Grant,18053,0,26801,498,0,15,city,0.9,40.464011,-86.127349,registry_stand_in
+478,390,Community Howard Oncology Center,0,Kokomo,IN,46902,Howard,18067,0,26801,556,1,1,zip,0.8,40.437275,-86.094553,registry_stand_in
+479,391,150,1,Lafayette,IN,47904,Tippecanoe,18157,0,26664,268,3,1,zip,0.5,40.438641,-86.875329,registry_stand_in
+480,392,Hardin Memorial Hospital,0,Elizabethtown,KY,42701,Hardin,21093,0,26372,430,10,4,zip,0.3,37.703239,-85.839548,registry_stand_in
+481,393,125,1,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
+482,394,Baylor Scott & White Neurology - McKinney,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
+483,395,Texas Institute of Cardiology,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
+484,396,Texas Oncology-McKinney,0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,10,zip,0.3,33.245816,-96.63072,registry_stand_in
+485,397,"Woodlands Medical Specialists, PA",0,McKinney,TX,75071,Collin,48085,0,26098,1443,9,1,zip,0.3,33.245816,-96.63072,registry_stand_in
+486,398,Arthritis Center of North Georgia,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
+487,399,Northeast Georgia Medical Center; Oncology Research Dept-5C,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
+488,400,Ra0098 127,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
+489,401,The Longstreet Clinic - Gainesville,0,Gainesville,GA,30501,Hall,13139,0,25962,1117,7,1,zip,0.1,34.319037,-83.814399,registry_stand_in
 490,402,Logan Regional Hospital Satellite,0,Logan,UT,84341,Cache,49005,0,25463,123,3,1,zip,1.1,41.770678,-111.812392,registry_stand_in
 491,403,Logan Regional Medical Center,0,Logan,UT,84341,Cache,49005,0,25463,123,3,1,zip,1.1,41.770678,-111.812392,registry_stand_in
 492,404,942-B,1,Chanute,KS,66720,Neosho,20133,0,25156,52,4,2,zip,1.2,37.648326,-95.457198,registry_stand_in
@@ -519,10 +519,10 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 518,439,Investigation,0,Hot Springs,AR,71913,Garland,05051,0,23994,165,12,1,city_large_zip,0.5,34.489442,-93.050254,registry_stand_in
 519,440,Investigative SIte,1,Hot Springs,AR,71913,Garland,05051,0,23994,165,12,1,city_large_zip,0.5,34.489442,-93.050254,registry_stand_in
 520,441,Mercy Cancer Center-Hot Springs,0,Hot Springs,AR,71913,Garland,05051,0,23994,165,12,1,city_large_zip,0.5,34.489442,-93.050254,registry_stand_in
-521,442,HIckory Dermatology Research Center,0,Hickory,NC,28602,Catawba,37035,0,23928,602,2,1,zip,0.1,35.673522,-81.382627,registry_stand_in
-522,447,Endo,0,Altoona,PA,16602,Blair,42013,0,23776,199,11,1,zip,0.2,40.484994,-78.397114,registry_stand_in
-523,448,Altoona Arthritis & Osteoporosis Center,0,Duncansville,PA,16635,Blair,42013,0,23651,196,11,1,zip,2.1,40.407743,-78.477386,registry_stand_in
-524,449,Altoona Center For Clinical Research,0,Duncansville,PA,16635,Blair,42013,0,23651,196,11,1,zip,2.1,40.407743,-78.477386,registry_stand_in
+521,446,Endo,0,Altoona,PA,16602,Blair,42013,0,23776,199,11,1,zip,0.2,40.484994,-78.397114,registry_stand_in
+522,447,Altoona Arthritis & Osteoporosis Center,0,Duncansville,PA,16635,Blair,42013,0,23651,196,11,1,zip,2.1,40.407743,-78.477386,registry_stand_in
+523,448,Altoona Center For Clinical Research,0,Duncansville,PA,16635,Blair,42013,0,23651,196,11,1,zip,2.1,40.407743,-78.477386,registry_stand_in
+524,449,"Clinical Trials Management, LLC",0,Mandeville,LA,70448,St. Tammany,22103,0,23351,525,18,1,zip,0.6,30.36218,-90.039451,registry_stand_in
 525,451,942-E,1,Independence,KS,67301,Montgomery,20125,0,23131,54,4,2,zip,0.5,37.20823,-95.756081,registry_stand_in
 526,452,Cancer Center at Mercy - W. Laurel,0,Independence,KS,67301,Montgomery,20125,0,23131,54,4,1,zip,0.5,37.20823,-95.756081,registry_stand_in
 527,454,Aclaris Investigational Site,1,Lynchburg,VA,24501,Campbell,51031,0,23045,170,0,3,zip,0.9,37.359852,-79.141541,registry_stand_in
@@ -532,28 +532,28 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 531,458,Galderma Investigational Site,1,Lynchburg,VA,24501,Campbell,51031,0,23045,170,0,1,zip,0.9,37.359852,-79.141541,registry_stand_in
 532,459,Lynchburg Hematology-Oncology Clinic,0,Lynchburg,VA,24501,Campbell,51031,0,23045,170,0,2,zip,0.9,37.359852,-79.141541,registry_stand_in
 533,460,"The Education & Research Foundation, Inc.",0,Lynchburg,VA,24501,Campbell,51031,0,23045,170,0,3,zip,0.9,37.359852,-79.141541,registry_stand_in
-534,461,Asheville Cardiology Associates,0,Asheville,NC,28803,Buncombe,37021,0,22702,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
-535,462,Asheville Hematology-Oncology Associates,0,Asheville,NC,28803,Buncombe,37021,0,22702,351,12,2,zip,0.3,35.531703,-82.523021,registry_stand_in
-536,463,Novant Health Cancer Institute - Elizabeth,0,Charlotte,NC,28803,Buncombe,37021,0,22702,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
-537,464,Sarah Cannon- Messino Cancer Center,0,Asheville,NC,28803,Buncombe,37021,0,22702,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
-538,465,SUN-131-03 Investigational Site,1,Asheville,NC,28803,Buncombe,37021,0,22702,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
-539,466,Tenesse Oncology - PLLC,0,Cleveland,TN,37311,Bradley,47011,0,22553,258,3,1,zip,2.1,35.104016,-84.920828,registry_stand_in
-540,468,GSK Investigational Site,1,Mount Airy,NC,27030,Surry,37171,0,22167,351,7,1,zip,0.5,36.489814,-80.629214,registry_stand_in
-541,469,Wake Forest University at Mount Airy,0,Mount Airy,NC,27030,Surry,37171,0,22167,351,7,3,zip,0.5,36.489814,-80.629214,registry_stand_in
-542,470,"Clinical Trials Management, LLC",0,Mandeville,LA,70448,St. Tammany,22103,0,22134,525,19,1,zip,0.6,30.36218,-90.039451,registry_stand_in
-543,471,Saint Claire Regional Medical Center,0,Morehead,KY,40351,Rowan,21205,0,21796,146,1,2,zip,0.9,38.204266,-83.428079,registry_stand_in
-544,472,CARTI Cancer Center Pine Bluff,0,Pine Bluff,AR,71603,Jefferson,05069,0,21789,188,1,1,city_large_zip,0.6,34.211591,-92.017555,registry_stand_in
-545,473,840-29 - Ashland-Bellefonte Cancer Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,1,zip,0.2,38.47752,-82.650548,registry_stand_in
-546,474,Ashland Bellefonte Cancer Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,4,zip,0.2,38.47752,-82.650548,registry_stand_in
-547,475,Research Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,1,zip,0.2,38.47752,-82.650548,registry_stand_in
-548,476,Mary Bird Perkins Cancer Center - Houma,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,4,zip,0.3,29.578671,-90.805402,registry_stand_in
-549,477,Mary Bird Perkins Cancer Center/Terrebonne General Medical Center,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,2,zip,0.3,29.578671,-90.805402,registry_stand_in
-550,478,Oncology Center of The South Incorporated,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,15,zip,0.3,29.578671,-90.805402,registry_stand_in
-551,479,Louisiana Heart Center,0,Hammond,LA,70403,Tangipahoa,22105,0,21550,585,2,1,zip,0.3,30.485555,-90.487688,registry_stand_in
-552,480,XCancer / Pontchartrain Cancer Center,0,Hammond,LA,70403,Tangipahoa,22105,0,21550,585,2,1,zip,0.3,30.485555,-90.487688,registry_stand_in
-553,481,Atlanta Cancer Care - Cumming,0,Cumming,GA,30041,Forsyth,13117,0,21373,1439,1,4,zip,1.6,34.196222,-84.096676,registry_stand_in
-554,482,Georgia Cancer Specialists - Cumming,0,Cumming,GA,30041,Forsyth,13117,0,21373,1439,1,1,zip,1.6,34.196222,-84.096676,registry_stand_in
-555,483,855-E,1,Alabaster,AL,35007,Shelby,01117,0,21367,354,1,1,zip,0.4,33.221352,-86.787652,registry_stand_in
+534,461,Louisiana Heart Center,0,Hammond,LA,70403,Tangipahoa,22105,0,22767,585,2,1,zip,0.3,30.485555,-90.487688,registry_stand_in
+535,462,XCancer / Pontchartrain Cancer Center,0,Hammond,LA,70403,Tangipahoa,22105,0,22767,585,2,1,zip,0.3,30.485555,-90.487688,registry_stand_in
+536,463,Tenesse Oncology - PLLC,0,Cleveland,TN,37311,Bradley,47011,0,22553,258,3,1,zip,2.1,35.104016,-84.920828,registry_stand_in
+537,464,HIckory Dermatology Research Center,0,Hickory,NC,28602,Catawba,37035,0,22543,602,2,1,zip,0.1,35.673522,-81.382627,registry_stand_in
+538,466,GSK Investigational Site,1,Mount Airy,NC,27030,Surry,37171,0,22167,351,7,1,zip,0.5,36.489814,-80.629214,registry_stand_in
+539,467,Wake Forest University at Mount Airy,0,Mount Airy,NC,27030,Surry,37171,0,22167,351,7,3,zip,0.5,36.489814,-80.629214,registry_stand_in
+540,468,Saint Claire Regional Medical Center,0,Morehead,KY,40351,Rowan,21205,0,21796,146,1,2,zip,0.9,38.204266,-83.428079,registry_stand_in
+541,469,CARTI Cancer Center Pine Bluff,0,Pine Bluff,AR,71603,Jefferson,05069,0,21789,188,1,1,city_large_zip,0.6,34.211591,-92.017555,registry_stand_in
+542,470,840-29 - Ashland-Bellefonte Cancer Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,1,zip,0.2,38.47752,-82.650548,registry_stand_in
+543,471,Ashland Bellefonte Cancer Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,4,zip,0.2,38.47752,-82.650548,registry_stand_in
+544,472,Research Center,0,Ashland,KY,41101,Boyd,21019,0,21694,198,1,1,zip,0.2,38.47752,-82.650548,registry_stand_in
+545,473,Mary Bird Perkins Cancer Center - Houma,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,4,zip,0.3,29.578671,-90.805402,registry_stand_in
+546,474,Mary Bird Perkins Cancer Center/Terrebonne General Medical Center,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,2,zip,0.3,29.578671,-90.805402,registry_stand_in
+547,475,Oncology Center of The South Incorporated,0,Houma,LA,70360,Terrebonne,22109,0,21633,278,1,15,zip,0.3,29.578671,-90.805402,registry_stand_in
+548,476,Atlanta Cancer Care - Cumming,0,Cumming,GA,30041,Forsyth,13117,0,21373,1439,1,4,zip,1.6,34.196222,-84.096676,registry_stand_in
+549,477,Georgia Cancer Specialists - Cumming,0,Cumming,GA,30041,Forsyth,13117,0,21373,1439,1,1,zip,1.6,34.196222,-84.096676,registry_stand_in
+550,478,855-E,1,Alabaster,AL,35007,Shelby,01117,0,21367,354,1,1,zip,0.4,33.221352,-86.787652,registry_stand_in
+551,479,Asheville Cardiology Associates,0,Asheville,NC,28803,Buncombe,37021,0,21317,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
+552,480,Asheville Hematology-Oncology Associates,0,Asheville,NC,28803,Buncombe,37021,0,21317,351,12,2,zip,0.3,35.531703,-82.523021,registry_stand_in
+553,481,Novant Health Cancer Institute - Elizabeth,0,Charlotte,NC,28803,Buncombe,37021,0,21317,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
+554,482,Sarah Cannon- Messino Cancer Center,0,Asheville,NC,28803,Buncombe,37021,0,21317,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
+555,483,SUN-131-03 Investigational Site,1,Asheville,NC,28803,Buncombe,37021,0,21317,351,12,1,zip,0.3,35.531703,-82.523021,registry_stand_in
 556,484,942-J,1,Parsons,KS,67357,Labette,20099,0,21289,85,4,2,zip,0.3,37.338103,-95.253064,registry_stand_in
 557,485,Labette Health,0,Parsons,KS,67357,Labette,20099,0,21289,85,4,1,zip,0.3,37.338103,-95.253064,registry_stand_in
 558,489,GCS/Canton,0,Canton,GA,30114,Cherokee,13057,0,21180,1334,1,1,zip,1.9,34.243544,-84.535815,registry_stand_in
@@ -561,22 +561,22 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 560,491,North Georgia Urology Center,0,Dalton,GA,30720,Whitfield,13313,0,21180,341,3,1,zip,0.2,34.733645,-85.000824,registry_stand_in
 561,492,University Physicians at Oneida,0,Oneida,NY,13421,Madison,36053,0,21095,338,1,1,zip,1.1,43.061915,-75.660092,registry_stand_in
 562,493,Cleveland Clinic Florida,0,Port Saint Lucie,FL,34987,St. Lucie,12111,0,21042,445,10,1,city_large_zip,1.4,27.280554,-80.388261,registry_stand_in
-563,494,Quincy Medical Group,0,Quincy,IL,62301,Adams,17001,0,20871,71,4,7,zip,0.3,39.931155,-91.388714,registry_stand_in
-564,495,Quincy Medical Group; Canc Ctr at Blessing Hosp,0,Quincy,IL,62301,Adams,17001,0,20871,71,4,1,zip,0.3,39.931155,-91.388714,registry_stand_in
+563,494,Quincy Medical Group,0,Quincy,IL,62301,Adams,17001,0,20871,71,3,7,zip,0.3,39.931155,-91.388714,registry_stand_in
+564,495,Quincy Medical Group; Canc Ctr at Blessing Hosp,0,Quincy,IL,62301,Adams,17001,0,20871,71,3,1,zip,0.3,39.931155,-91.388714,registry_stand_in
 565,497,Coffeyville Regional Medical Center,0,Coffeyville,KS,67337,Montgomery,20125,0,20289,87,4,22,city_large_zip,0.1,37.032717,-95.65158,registry_stand_in
 566,498,890,1,Waco,TX,76712,McLennan,48309,0,19900,145,11,1,zip,0.8,31.526506,-97.260888,registry_stand_in
 567,499,"Baylor, Scott, & White Medical Center",0,Waco,TX,76712,McLennan,48309,0,19900,145,11,1,zip,0.8,31.526506,-97.260888,registry_stand_in
 568,500,GSK Investigational Site,1,Waco,TX,76712,McLennan,48309,0,19900,145,11,1,zip,0.8,31.526506,-97.260888,registry_stand_in
 569,501,Harrison HealthPartners Hematology and Oncology-Bremerton,0,Bremerton,WA,98310,Kitsap,53035,0,19878,429,18,29,zip,0.4,47.589689,-122.617462,registry_stand_in
 570,502,HHP Hematology & Oncology Bremerton,0,Bremerton,WA,98310,Kitsap,53035,0,19878,429,18,1,zip,0.4,47.589689,-122.617462,registry_stand_in
-571,504,976-H,1,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-572,505,Arrivent Investigative Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-573,506,Clinical Trial Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-574,507,Community Cancer Trials of Utah - South Ogden,0,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-575,508,GSK Investigational Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-576,509,MorphoSys Research Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-577,510,Ogden Regional Medical Center,0,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
-578,511,Utah Cancer Specialists,0,Ogden,UT,84405,Weber,49057,0,19543,449,11,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+571,504,976-H,1,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+572,505,Arrivent Investigative Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+573,506,Clinical Trial Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+574,507,Community Cancer Trials of Utah - South Ogden,0,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+575,508,GSK Investigational Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+576,509,MorphoSys Research Site,1,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+577,510,Ogden Regional Medical Center,0,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
+578,511,Utah Cancer Specialists,0,Ogden,UT,84405,Weber,49057,0,19543,449,12,1,zip,0.3,41.149885,-111.956861,registry_stand_in
 579,512,123,1,Johnson City,NY,13790,Broome,36007,0,19485,189,1,1,zip,3.2,42.165361,-76.001942,registry_stand_in
 580,513,Broome Oncology,0,Johnson City,NY,13790,Broome,36007,0,19485,189,1,8,zip,3.2,42.165361,-76.001942,registry_stand_in
 581,515,Atlanta Cancer Care - Stockbridge,0,Stockbridge,GA,30281,Henry,13151,0,19229,1437,3,1,zip,0.9,33.556897,-84.195159,registry_stand_in
@@ -593,21 +593,21 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 592,531,Central Maine Medical Center,0,Lewiston,ME,04240,Androscoggin,23001,0,17763,230,0,5,zip,0.9,44.089513,-70.172095,registry_stand_in
 593,535,Montgomery Cancer Center,0,Mount Sterling,KY,40353,Montgomery,21173,0,17699,273,12,1,zip,0.2,38.065465,-83.948822,registry_stand_in
 594,536,Georgia Cancer Specialists - Canton,0,Canton,GA,30115,Cherokee,13057,0,17500,1323,1,1,zip,1.8,34.215519,-84.402426,registry_stand_in
-595,538,013,1,Ogden,UT,84403,Weber,49057,0,16941,373,11,1,zip,1.8,41.214976,-111.889608,registry_stand_in
-596,539,McKay-Dee Hospital Satellite,0,Ogden,UT,84403,Weber,49057,0,16941,373,11,1,zip,1.8,41.214976,-111.889608,registry_stand_in
-597,540,Northern Utah Associates,0,Ogden,UT,84403,Weber,49057,0,16941,373,11,3,zip,1.8,41.214976,-111.889608,registry_stand_in
+595,538,013,1,Ogden,UT,84403,Weber,49057,0,16941,373,12,1,zip,1.8,41.214976,-111.889608,registry_stand_in
+596,539,McKay-Dee Hospital Satellite,0,Ogden,UT,84403,Weber,49057,0,16941,373,12,1,zip,1.8,41.214976,-111.889608,registry_stand_in
+597,540,Northern Utah Associates,0,Ogden,UT,84403,Weber,49057,0,16941,373,12,3,zip,1.8,41.214976,-111.889608,registry_stand_in
 598,541,878,1,Longview,TX,75601,Gregg,48183,0,16835,201,11,1,zip,0.4,32.508595,-94.724189,registry_stand_in
 599,542,878-B,1,Longview,TX,75601,Gregg,48183,0,16835,201,11,1,zip,0.4,32.508595,-94.724189,registry_stand_in
 600,543,890-B,1,Longview,TX,75601,Gregg,48183,0,16835,201,11,1,zip,0.4,32.508595,-94.724189,registry_stand_in
 601,544,GSK Investigational Site,1,Longview,TX,75601,Gregg,48183,0,16835,201,11,1,zip,0.4,32.508595,-94.724189,registry_stand_in
-602,546,VA Central California Fresno Medical Center,0,Fresno,CA,93073,Ventura,06111,0,16735,354,9,1,city,0.5,36.782684,-119.793359,registry_stand_in
+602,546,VA Central California Fresno Medical Center,0,Fresno,CA,93073,Ventura,06111,0,16735,354,10,1,city,0.5,36.782684,-119.793359,registry_stand_in
 603,555,942-K,1,Pratt,KS,67124,Pratt,20151,0,16293,23,5,2,city_large_zip,1.5,37.698576,-98.765936,registry_stand_in
 604,556,Pratt Regional Medical Center,0,Pratt,KS,67124,Pratt,20151,0,16293,23,5,1,city_large_zip,1.5,37.698576,-98.765936,registry_stand_in
 605,557,"Saratoga Clinical Research, LLC",0,Saratoga Springs,NY,12866,Saratoga,36091,0,15801,363,5,1,zip,0.3,43.073715,-73.740236,registry_stand_in
 606,558,976-D,1,Layton,UT,84041,Davis,49011,0,15647,487,11,1,zip,0.2,41.069929,-111.981255,registry_stand_in
-607,559,Clinical Trial Site,1,Winchester,VA,22601,Winchester,51840,0,15563,501,13,1,zip,0.1,39.174203,-78.174289,registry_stand_in
-608,560,Selma Medical Associates,0,Winchester,VA,22601,Winchester,51840,0,15563,501,13,1,zip,0.1,39.174203,-78.174289,registry_stand_in
-609,561,Valley Health / Winchester Medical Center,0,Winchester,VA,22601,Winchester,51840,0,15563,501,13,1,zip,0.1,39.174203,-78.174289,registry_stand_in
+607,559,Clinical Trial Site,1,Winchester,VA,22601,Winchester,51840,0,15563,501,12,1,zip,0.1,39.174203,-78.174289,registry_stand_in
+608,560,Selma Medical Associates,0,Winchester,VA,22601,Winchester,51840,0,15563,501,12,1,zip,0.1,39.174203,-78.174289,registry_stand_in
+609,561,Valley Health / Winchester Medical Center,0,Winchester,VA,22601,Winchester,51840,0,15563,501,12,1,zip,0.1,39.174203,-78.174289,registry_stand_in
 610,564,942-M,1,Wellington,KS,67152,Sumner,20191,0,15261,183,4,2,zip,0.3,37.263003,-97.411479,registry_stand_in
 611,565,Heartland Cancer Center,0,Great Bend,KS,67530,Barton,20009,0,14985,28,15,1,zip,0.6,38.352915,-98.798117,registry_stand_in
 612,566,Saint Rose Ambulatory and Surgery Center,0,Great Bend,KS,67530,Barton,20009,0,14985,28,15,3,zip,0.6,38.352915,-98.798117,registry_stand_in
@@ -634,22 +634,22 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 633,589,Cheyenne Regional Medical Center Cheyenne Regional Med Ctr (3,0,Cheyenne,WY,82001,Laramie,56021,0,13758,122,18,1,zip,0.4,41.100082,-104.924884,registry_stand_in
 634,590,Revive Clinical Research,0,Sterling,MI,48659,Arenac,26011,0,13660,155,0,1,zip,1.4,44.065548,-84.050783,registry_stand_in
 635,592,Big Horn Basin Cancer Center,0,Cody,WY,82414,Park,56029,0,13330,8,17,7,city_large_zip,0.2,44.521242,-109.057469,registry_stand_in
-636,593,Arkansas Pediatric Clinic,0,Bryant,AR,72022,Saline,05125,0,13304,257,1,1,zip,0.1,34.606423,-92.493912,registry_stand_in
-637,594,CARTI Cancer Center Saline County,0,Bryant,AR,72022,Saline,05125,0,13304,257,1,1,zip,0.1,34.606423,-92.493912,registry_stand_in
-638,602,124,1,Denton,TX,76201,Denton,48121,0,12741,1590,18,1,zip,0.6,33.220974,-97.146038,registry_stand_in
-639,603,Atlanta Cancer Care - Conyers,0,Conyers,GA,30094,Rockdale,13247,0,12101,1469,0,2,zip,0.6,33.612505,-84.051523,registry_stand_in
-640,604,Salinas Memorial,0,Salinas,CA,93901,Monterey,06053,0,12046,299,7,1,zip,0.7,36.647856,-121.630305,registry_stand_in
-641,605,Neurology Rare Disease Center,0,Denton,TX,76208,Denton,48121,0,11937,1559,18,1,zip,2.0,33.208706,-97.05541,registry_stand_in
-642,606,994-A,1,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
-643,607,"Clinical Trials Management, LLC - Covington",0,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,5,zip,0.3,30.462717,-90.140504,registry_stand_in
-644,608,Covington,1,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,5,zip,0.3,30.462717,-90.140504,registry_stand_in
-645,609,GSK Investigational Site,1,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,4,zip,0.3,30.462717,-90.140504,registry_stand_in
-646,610,Mary Bird Cancer Center/Saint Tammany Parish,0,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,2,zip,0.3,30.462717,-90.140504,registry_stand_in
-647,611,MorphoSys Research Site,1,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
-648,612,North Shore Hematology Oncology Associates Inc,0,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
-649,613,Research Center,0,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
-650,614,Site reference,1,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
-651,615,Women's Cancer Care/Mary Bird Perkins Cancer Center,0,Covington,LA,70433,St. Tammany,22103,0,11775,568,19,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+636,593,Arkansas Pediatric Clinic,0,Bryant,AR,72022,Saline,05125,0,13304,257,2,1,zip,0.1,34.606423,-92.493912,registry_stand_in
+637,594,CARTI Cancer Center Saline County,0,Bryant,AR,72022,Saline,05125,0,13304,257,2,1,zip,0.1,34.606423,-92.493912,registry_stand_in
+638,601,994-A,1,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+639,602,"Clinical Trials Management, LLC - Covington",0,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,5,zip,0.3,30.462717,-90.140504,registry_stand_in
+640,603,Covington,1,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,5,zip,0.3,30.462717,-90.140504,registry_stand_in
+641,604,GSK Investigational Site,1,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,4,zip,0.3,30.462717,-90.140504,registry_stand_in
+642,605,Mary Bird Cancer Center/Saint Tammany Parish,0,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,2,zip,0.3,30.462717,-90.140504,registry_stand_in
+643,606,MorphoSys Research Site,1,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+644,607,North Shore Hematology Oncology Associates Inc,0,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+645,608,Research Center,0,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+646,609,Site reference,1,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+647,610,Women's Cancer Care/Mary Bird Perkins Cancer Center,0,Covington,LA,70433,St. Tammany,22103,0,12992,568,18,1,zip,0.3,30.462717,-90.140504,registry_stand_in
+648,612,124,1,Denton,TX,76201,Denton,48121,0,12741,1590,17,1,zip,0.6,33.220974,-97.146038,registry_stand_in
+649,613,Atlanta Cancer Care - Conyers,0,Conyers,GA,30094,Rockdale,13247,0,12101,1469,0,2,zip,0.6,33.612505,-84.051523,registry_stand_in
+650,614,Salinas Memorial,0,Salinas,CA,93901,Monterey,06053,0,12046,299,7,1,zip,0.7,36.647856,-121.630305,registry_stand_in
+651,615,Neurology Rare Disease Center,0,Denton,TX,76208,Denton,48121,0,11937,1559,17,1,zip,2.0,33.208706,-97.05541,registry_stand_in
 652,616,Nash UNC Health Care - Danny Talbott Cancer Center,0,Rocky Mount,NC,28704,Buncombe,37021,0,11719,374,12,1,zip,0.3,35.461429,-82.570815,registry_stand_in
 653,617,Peninsula Regional Medical Center,0,Salisbury,MD,21801,Wicomico,24045,0,11533,167,3,2,zip,1.1,38.349417,-75.67847,registry_stand_in
 654,618,Community Hospital of Monterey Peninsula,0,Monterey,CA,93940,Monterey,06053,0,11487,205,7,2,zip,0.6,36.562305,-121.805507,registry_stand_in
@@ -668,7 +668,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 667,635,Arthritis and Osteoperosis Associates of New Mexico,0,Las Cruces,NM,88011,Doña Ana,35013,0,10100,208,6,1,city_large_zip,0.4,32.326444,-106.789695,registry_stand_in
 668,636,"Exordia Medical Research, Inc",0,Fall River,MA,02723,Bristol,25005,0,10070,1276,2,1,zip,0.1,41.692208,-71.132132,registry_stand_in
 669,637,Orlando Health Inc.,0,Orlando,FL,33806,Polk,12105,0,10052,755,18,1,city,0.8,28.40865,-81.254805,registry_stand_in
-670,638,Iredell Memorial Hospital,0,Statesville,NC,28677,Iredell,37097,0,9958,836,13,1,zip,1.6,35.738099,-80.926089,registry_stand_in
+670,638,Iredell Memorial Hospital,0,Statesville,NC,28677,Iredell,37097,0,9958,836,14,1,zip,1.6,35.738099,-80.926089,registry_stand_in
 671,639,942-F,1,Kingman,KS,67068,Kingman,20095,0,9951,166,4,2,zip,0.4,37.621851,-98.119542,registry_stand_in
 672,640,Kingman Community Hospital,0,Kingman,KS,67068,Kingman,20095,0,9951,166,4,1,zip,0.4,37.621851,-98.119542,registry_stand_in
 673,641,Indiana University School of Medicine,0,Indianapolis,IN,46131,Johnson,18081,0,9824,550,6,1,zip,0.5,39.473489,-86.043592,registry_stand_in
@@ -702,7 +702,7 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 701,672,Jefferson City Medical Group - 1145,0,Jefferson City,MO,65109,Cole,29051,0,8063,118,3,1,zip,0.5,38.573482,-92.276821,registry_stand_in
 702,673,MU Health Care Goldschmidt Cancer Center,0,Jefferson City,MO,65109,Cole,29051,0,8063,118,3,85,zip,0.5,38.573482,-92.276821,registry_stand_in
 703,674,Site reference,1,Jefferson City,MO,65109,Cole,29051,0,8063,118,3,1,zip,0.5,38.573482,-92.276821,registry_stand_in
-704,675,CaroMont Health - Lincoln Cancer Center,0,Lincolnton,NC,28092,Lincoln,37109,0,7956,810,5,1,zip,0.6,35.483239,-81.253054,registry_stand_in
+704,675,CaroMont Health - Lincoln Cancer Center,0,Lincolnton,NC,28092,Lincoln,37109,0,7956,810,6,1,zip,0.6,35.483239,-81.253054,registry_stand_in
 705,676,Site reference,1,Indiana,PA,15701,Indiana,42063,0,7853,615,18,1,zip,0.3,40.629099,-79.150059,registry_stand_in
 706,677,Delta Oncology Associates,0,Portsmouth,VA,23704,Portsmouth,51740,0,7741,508,3,1,zip,0.0,36.826697,-76.312032,registry_stand_in
 707,678,954 - B,0,Topsham,ME,04086,Sagadahoc,23023,0,7575,232,11,1,zip,0.1,43.964977,-69.955624,registry_stand_in
@@ -814,475 +814,474 @@ rank_zero,rank_lt20,name,name_is_placeholder,city,state,zip,county_name,county_f
 813,807,Onco Hemato Asso of SW Virginia,0,Roanoke,VA,24014,Roanoke,51161,0,3485,206,0,2,zip,0.2,37.22286,-79.915191,registry_stand_in
 814,808,Research-0,0,Roanake,VA,24014,Roanoke,51161,0,3485,206,0,1,zip,0.2,37.22286,-79.915191,registry_stand_in
 815,809,Coastal Neurology,0,Port Royal,SC,29935,Beaufort,45013,0,3481,172,14,2,zip,0.1,32.382648,-80.695597,registry_stand_in
-816,810,Wake Forest University at Elkin,0,Elkin,NC,28521,Duplin,37061,0,3367,209,1,3,zip,2.4,34.817902,-77.736618,registry_stand_in
-817,811,"Community Health Network, Inc.",0,Indianapolis,IN,46184,Johnson,18081,0,3197,559,6,1,zip,1.0,39.558123,-86.066946,registry_stand_in
-818,812,"Gabrail Cancer Center, LLC",0,Dover,OH,44622,Tuscarawas,39157,0,3157,452,0,1,zip,1.0,40.551338,-81.483514,registry_stand_in
-819,814,Wake Forest Compenhensive Cancer Center,0,Winston-Salem,NC,27357,Rockingham,37157,0,3138,488,7,1,zip,0.9,36.2666,-79.970625,registry_stand_in
-820,815,Vista Oncology (Shelton office,0,Shelton,WA,98584,Mason,53045,0,2990,301,3,1,zip,0.6,47.239729,-123.151915,registry_stand_in
-821,816,Aclaris Investigational Site,1,New Albany,IN,47150,Floyd,18043,0,2977,450,6,2,zip,0.4,38.283804,-85.847721,registry_stand_in
-822,817,Cancer Care Center,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
-823,818,DS Research,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
-824,819,Floyd Memorial Cancer Center of Indiana,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
-825,820,"Gastroenterology Health Partners, PLLC",0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
-826,821,926-D,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
-827,822,926d,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
-828,823,Brain Matters Research,0,Stuart,FL,34994,Martin,12085,0,2868,499,5,2,zip,0.1,27.199535,-80.255952,registry_stand_in
-829,824,Brain Matters Research (Kane Center,0,Stuart,FL,34997,Martin,12085,0,2868,555,5,1,zip,0.5,27.050481,-80.271203,registry_stand_in
-830,825,Clinical Trial Site,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
-831,826,Martin Health System Center,0,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
-832,827,Stuart,1,Stuart,FL,34996,Martin,12085,0,2868,457,5,1,zip,1.3,27.188173,-80.1878,registry_stand_in
-833,828,Treasure Coast Research,0,Stuart,FL,34996,Martin,12085,0,2868,457,5,1,zip,1.3,27.188173,-80.1878,registry_stand_in
-834,829,Bay City,1,Bay City,MI,48706,Bay,26017,0,2851,325,11,2,zip,0.4,43.603805,-83.955411,registry_stand_in
-835,830,"Great Lakes Research Group,Inc",0,Bay City,MI,48706,Bay,26017,0,2851,325,11,1,zip,0.4,43.603805,-83.955411,registry_stand_in
-836,831,Site reference,1,Bay City,MI,48706,Bay,26017,0,2851,325,11,1,zip,0.4,43.603805,-83.955411,registry_stand_in
-837,832,Austin Institute of Clinical Research - Dripping Springs,0,Dripping Springs,TX,78620,Hays,48209,0,2760,520,1,1,city_large_zip,0.3,30.195936,-98.093701,registry_stand_in
-838,833,Bon Secours Health Center at Harbour View,0,Suffolk,VA,23435,Suffolk,51800,0,2755,504,2,14,zip,1.0,36.848602,-76.472899,registry_stand_in
-839,834,Suffolk Multispecialty Research LLC,0,Suffolk,VA,23435,Suffolk,51800,0,2755,504,2,1,zip,1.0,36.848602,-76.472899,registry_stand_in
-840,835,Texas Oncology - Carrollton,0,Carrollton,TX,75010,Denton,48121,0,2753,1656,18,3,zip,2.1,33.039081,-96.872596,registry_stand_in
-841,838,LincolnHealth - Miles Campus and Hospital,0,Damariscotta,ME,04543,Lincoln,23015,0,2455,162,4,1,zip,1.4,44.022351,-69.490756,registry_stand_in
-842,839,Wilmot Cancer Center at Batavia,0,Batavia,NY,14020,Genesee,36037,0,2436,645,0,1,zip,0.1,42.99619,-78.213412,registry_stand_in
-843,840,Steward Medical Group,0,Easton,MA,02356,Bristol,25005,0,2369,1588,2,1,zip,1.7,42.060539,-71.119671,registry_stand_in
-844,841,922-H,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,2,zip,1.5,26.978179,-82.050437,registry_stand_in
-845,842,922H,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
-846,843,Central Recruiting Site,1,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
-847,844,Charlotte Heart Group Research Center,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
-848,845,Clinical Trial Site,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
-849,846,Investigator- US0010110,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,2,zip,0.3,26.986134,-82.097042,registry_stand_in
-850,847,Medsol Clinical Research Center Inc,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,5,zip,0.3,26.986134,-82.097042,registry_stand_in
-851,848,Momenta Investigational Site,1,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
-852,849,"Sarah Cannon Research Institute at Florida Cancer Center, South",0,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
-853,850,014-029,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,1,zip,0.7,41.558788,-85.87665,registry_stand_in
-854,851,122,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,1,zip,0.7,41.558788,-85.87665,registry_stand_in
-855,852,943,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,1,zip,0.7,41.558788,-85.87665,registry_stand_in
-856,853,Goshen Health,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,3,zip,0.7,41.558788,-85.87665,registry_stand_in
-857,854,Indian Univ Health Goshen Center forCancer,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,1,zip,0.7,41.558788,-85.87665,registry_stand_in
-858,855,Indiana University Health Goshen Center for Cancer Care,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,8,1,zip,0.7,41.558788,-85.87665,registry_stand_in
-859,856,"The South Bend Clinic,LLC",0,South Bend,IN,46617,St. Joseph,18141,0,2079,378,2,1,zip,0.1,41.684553,-86.234758,registry_stand_in
-860,857,Dayton Physicians LLC-Wilson,0,Sidney,OH,45365,Shelby,39149,0,1997,443,0,12,zip,0.1,40.28258,-84.155811,registry_stand_in
-861,858,Jewish Hospital Medical Center South,0,Shepherdsville,KY,40165,Bullitt,21029,0,1872,449,0,78,zip,0.4,37.992776,-85.695936,registry_stand_in
-862,859,Houston Medical Imaging,0,Pearland,TX,77581,Brazoria,48039,0,1869,1536,7,1,zip,0.4,29.561597,-95.279759,registry_stand_in
-863,860,Pearland,1,Pearland,TX,77584,Brazoria,48039,0,1869,1530,7,2,zip,2.2,29.545041,-95.350692,registry_stand_in
-864,861,"Advances in Health, Inc.",0,Pearland,TX,77854,Brazos,48041,0,1869,1526,1,1,city,2.3,29.555732,-95.323012,registry_stand_in
-865,862,Essentia Health - Ely Clinic,0,Ely,MN,55731,Lake,27075,0,1805,19,0,24,city_large_zip,0.2,47.905603,-91.850729,registry_stand_in
-866,863,Fairview Northland Medical Center,0,Princeton,MN,55731,Lake,27075,0,1805,13,0,1,zip,4.8,47.996882,-91.753982,registry_stand_in
-867,864,GenesisCare USA - Lakewood Ranch,0,Lakewood Rch,FL,34202,Manatee,12081,0,1658,734,8,8,zip,2.0,27.402531,-82.394394,registry_stand_in
-868,865,GSK Investigational Site,1,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
-869,866,Hematology Oncology,0,Stuart,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
-870,867,Hematology Oncology Associates of the Treasure Cost,0,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
-871,868,Mural Oncology Investigational Site,1,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
-872,869,Port St. Lucie,0,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
-873,871,AC Clinical Research,0,Tiffin,OH,44883,Seneca,39147,0,1514,414,1,1,zip,0.2,41.124173,-83.173639,registry_stand_in
-874,873,Dartmouth Cancer Center - Nashua,0,Nashua,NH,03063,Hillsborough,33011,0,1397,1343,16,15,zip,0.4,42.7821,-71.518366,registry_stand_in
-875,874,Elliot Hospital,0,Manchester,NH,03103,Hillsborough,33011,0,1397,1193,16,11,zip,0.1,42.956116,-71.442385,registry_stand_in
-876,875,Saint Joseph Hospital,0,Nashua,NH,03060,Hillsborough,33011,0,1397,1400,16,2,zip,0.4,42.741087,-71.458266,registry_stand_in
-877,876,NH Oncology (Concord,0,Concord,NH,03301,Merrimack,33013,0,1397,530,12,1,zip,0.4,43.238596,-71.556261,registry_stand_in
-878,877,"Klein and Associates, M.D., P.A.",0,Hagerstown,MD,21740,Washington,24043,0,1382,571,0,3,zip,0.3,39.631905,-77.743908,registry_stand_in
-879,878,Meritus Center for Clinical Research,0,Hagerstown,MD,21742,Washington,24043,0,1382,463,0,1,zip,0.6,39.678219,-77.65272,registry_stand_in
-880,879,Meritus John Marsh Cancer Center,0,Hagerstown,MD,21742,Washington,24043,0,1382,463,0,1,zip,0.6,39.678219,-77.65272,registry_stand_in
-881,880,Unified Women's Clinical Research - Hagerstown,0,Hagerstown,MD,21740,Washington,24043,0,1382,571,0,1,zip,0.3,39.631905,-77.743908,registry_stand_in
-882,881,WVUH-East City Hospital,0,Martinsburg,WV,25401,Berkeley,54003,0,1382,470,8,1,zip,0.1,39.457168,-77.972428,registry_stand_in
-883,882,Coastal Cancer Treatment Center - Bath,0,Bath,ME,04530,Sagadahoc,23023,0,1373,209,11,1,zip,0.3,43.887982,-69.826723,registry_stand_in
-884,883,597,1,Fredericksburg,VA,24408,Augusta,51015,0,1327,1221,5,2,city,0.2,38.299272,-77.486658,registry_stand_in
-885,884,Hematology Oncology Associates of Fredericksburg,0,Fredericksburg,VA,24408,Augusta,51015,0,1327,1221,5,1,city,0.2,38.299272,-77.486658,registry_stand_in
-886,885,Mary Washington Hospital,0,Fredericksburg,VA,22401,Fredericksburg,51630,0,1327,1221,0,1,zip,0.2,38.299272,-77.486658,registry_stand_in
-887,886,"HCA Research Institute, LLC",0,Brentwood,TN,37027,Williamson,47187,0,1315,472,10,1,zip,0.5,35.999288,-86.785062,registry_stand_in
-888,887,"MaxWell Clinic, PLC",0,Brentwood,TN,37027,Williamson,47187,0,1315,472,10,1,zip,0.5,35.999288,-86.785062,registry_stand_in
-889,888,Wheeling Hospital,0,Wheeling,WV,26003,Ohio,54069,0,1306,502,12,1,zip,1.4,40.069192,-80.650635,registry_stand_in
-890,889,929n,1,Lecanto,FL,34461,Citrus,12017,0,1297,432,1,1,zip,1.6,28.813818,-82.483064,registry_stand_in
-891,890,Clinical Trial Site,1,Lecanto,FL,34461,Citrus,12017,0,1297,432,1,1,zip,1.6,28.813818,-82.483064,registry_stand_in
-892,891,Nature Coast Clinical Research LLC,0,Crystal River,FL,34429,Citrus,12017,0,1297,249,1,1,zip,2.4,28.867281,-82.662032,registry_stand_in
-893,892,929h,1,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,1,zip,2.5,28.482826,-82.552854,registry_stand_in
-894,893,Advanced Cancer Treatment Center,0,Brooksville,FL,34613,Hernando,12053,0,1297,660,1,1,zip,1.1,28.558922,-82.542335,registry_stand_in
-895,894,ASCLEPES Research Center(ARC,0,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
-896,895,Asclepes Research Centers - Weeki Wachee,0,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
-897,896,Clinical Trial Site,1,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,1,zip,2.5,28.482826,-82.552854,registry_stand_in
-898,897,Florida Cancer Specialists,0,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,4,zip,2.5,28.482826,-82.552854,registry_stand_in
-899,898,Rexahn Site,1,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
-900,899,079,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-901,900,538,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,2,zip,1.4,29.154472,-82.211485,registry_stand_in
-902,901,929p,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-903,902,Clinical Trial Site,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-904,903,Florida Cancer Affiliates- (Ocala Oncology - Main,0,Ocala,FL,34473,Marion,12083,0,1297,373,18,1,zip,2.3,28.99763,-82.18778,registry_stand_in
-905,904,Florida Cancer Specialists - NORTH - SCRI - PPDS,0,Ocala,FL,34471,Marion,12083,0,1297,332,18,1,zip,0.3,29.161789,-82.126817,registry_stand_in
-906,905,GSK Investigational Site,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-907,906,Ocala Oncology Center (JIT,0,Oscala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-908,907,Ocala Oncology Center PL - 1102,0,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-909,908,"Ocala Research Institute, Inc",0,Ocala,FL,34471,Marion,12083,0,1297,332,18,2,zip,0.3,29.161789,-82.126817,registry_stand_in
-910,909,Vantage Health,0,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
-911,910,ACW,0,The Villages,FL,32162,Sumter,12119,0,1297,515,1,1,zip,2.3,28.922305,-81.999287,registry_stand_in
-912,911,Advanced Urology Institute 1,0,Oxford,FL,34484,Sumter,12119,0,1297,519,1,1,zip,1.0,28.945019,-82.097528,registry_stand_in
-913,912,Florida Cancer Specialists (Administration and Drug Shipment,0,The Villages,FL,32163,Sumter,12119,0,1297,724,1,1,zip,1.0,28.836798,-81.959093,registry_stand_in
-914,913,Crossroads Clinical Research Inc,0,Mooresville,NC,28117,Iredell,37097,0,1290,855,13,1,zip,1.7,35.574965,-80.894155,registry_stand_in
-915,914,Lake Norman Hematology Oncology Specialists-Mooresville,0,Mooresville,NC,28117,Iredell,37097,0,1290,855,13,2,zip,1.7,35.574965,-80.894155,registry_stand_in
-916,915,Wake Forest University School of Medicine,0,Winston-Salem,NC,27013,Rowan,37159,0,1290,745,10,1,zip,1.1,35.750492,-80.700075,registry_stand_in
-917,916,Frontier Clinical Research-Smithfield,0,Smithfield,PA,15478,Fayette,42051,0,1268,552,13,1,zip,0.9,39.787462,-79.804657,registry_stand_in
-918,917,Site reference,1,Smithfield,PA,15478,Fayette,42051,0,1268,552,13,1,zip,0.9,39.787462,-79.804657,registry_stand_in
-919,918,Carolina Urologic Research Center,0,Myrtle Beach,SC,29272,Richland,45079,0,1246,150,3,1,city,0.5,33.71039,-78.886024,registry_stand_in
-920,919,Genesis Cancer Center - Silvis,0,Silvis,IL,61282,Rock Island,17161,0,1194,189,9,10,zip,0.3,41.496716,-90.411691,registry_stand_in
-921,920,MercyOne Genesis Silvis Cancer Center,0,Silvis,IL,61282,Rock Island,17161,0,1194,189,9,10,zip,0.3,41.496716,-90.411691,registry_stand_in
-922,921,"Constantinou, Costas L MD (UIA Investigator",0,Bettendorf,IA,52722,Scott,19163,0,1194,178,16,1,zip,1.8,41.570155,-90.470122,registry_stand_in
-923,922,562-B,1,Fleming Island,FL,32003,Clay,12019,0,1192,397,3,2,zip,0.3,30.095584,-81.710162,registry_stand_in
-924,923,Clinical Trial Site,1,Fleming Island,FL,32003,Clay,12019,0,1192,397,3,1,zip,0.3,30.095584,-81.710162,registry_stand_in
-925,924,George E Platt MD,1,Green Cove Springs,FL,32043,Clay,12019,0,1192,423,3,1,city_large_zip,0.2,29.985312,-81.680979,registry_stand_in
-926,925,GSK Investigational Site,1,Tallahassee,FL,32003,Clay,12019,0,1192,397,3,1,zip,0.3,30.095584,-81.710162,registry_stand_in
-927,926,929k,1,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
-928,927,Clinical Trial Site,1,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
-929,928,SCRI FCS North- Tavares,0,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
-930,929,Aclaris Investigational Site,1,Ocala,FL,34470,Marion,12083,0,1192,323,18,2,zip,0.0,29.201008,-82.082072,registry_stand_in
-931,930,Renstar Medical Research,0,Ocala,FL,34470,Marion,12083,0,1192,323,18,1,zip,0.0,29.201008,-82.082072,registry_stand_in
-932,931,562-A,1,Saint Augustine,FL,32086,St. Johns,12109,0,1192,444,3,1,zip,0.5,29.740948,-81.30016,registry_stand_in
-933,932,"Florida Center for Dermatology, P.A.",0,Saint Augustine,FL,32080,St. Johns,12109,0,1192,427,3,2,zip,0.2,29.816985,-81.265123,registry_stand_in
-934,933,Virginia Cancer Institute,0,Petersburg,VA,23805,Prince George,51149,0,1182,388,0,1,zip,2.0,37.132177,-77.39424,registry_stand_in
-935,934,"Virginia Cancer Institute,210 Medical Park Boulevard",0,Petersburg,VA,23805,Prince George,51149,0,1182,388,0,1,zip,2.0,37.132177,-77.39424,registry_stand_in
-936,935,Atlanta Gynecology Research Institute,0,Suwanee,GA,30024,Gwinnett,13135,0,1180,1510,9,2,zip,0.7,34.063485,-84.0911,registry_stand_in
-937,936,Duplicate_Atlanta Gynecology Research Institute,0,Suwanee,GA,30024,Gwinnett,13135,0,1180,1510,9,1,zip,0.7,34.063485,-84.0911,registry_stand_in
-938,937,Endo Clinical Trial,0,Lawrenceville,GA,30043,Gwinnett,13135,0,1180,1484,9,2,zip,0.9,34.010038,-84.005043,registry_stand_in
-939,938,Gwinnett Medical Center,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,3,zip,0.3,33.949702,-83.993451,registry_stand_in
-940,939,NHCI Suburban Hematology-oncology Associates - lawrenceville,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,1,zip,0.3,33.949702,-83.993451,registry_stand_in
-941,940,NSC Research,0,Johns Creek,GA,30024,Gwinnett,13135,0,1180,1510,9,1,zip,0.7,34.063485,-84.0911,registry_stand_in
-942,941,Suburban Hematology-Oncology Associates,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,1,zip,0.3,33.949702,-83.993451,registry_stand_in
-943,942,Community Clinical Research Center,0,Anderson,IN,46013,Madison,18095,0,1166,598,1,1,zip,0.2,40.051228,-85.685737,registry_stand_in
-944,943,Saint Vincent Anderson Regional Hospital/Cancer Center,0,Anderson,IN,46016,Madison,18095,0,1166,589,1,1,zip,0.3,40.097821,-85.681485,registry_stand_in
-945,944,Memorial Regional Cancer Center Day Road,0,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,13,zip,2.0,41.693491,-86.146569,registry_stand_in
-946,945,"Michiana Hematology Oncology, PC",0,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,1,zip,2.0,41.693491,-86.146569,registry_stand_in
-947,946,Mishawaka,1,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,1,zip,2.0,41.693491,-86.146569,registry_stand_in
-948,947,Community Health Center,0,Coldwater,MI,49036,Branch,26023,0,1164,277,0,1,city_large_zip,0.4,41.94601,-84.999302,registry_stand_in
-949,948,144,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
-950,949,Cancer Center IDS Pharmacy,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
-951,950,Clinical Trial Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
-952,951,Dren Investigational Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
-953,952,Exelixis,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,3,zip,0.8,38.006972,-78.59506,registry_stand_in
-954,953,GSK Investigational Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,4,zip,0.8,38.006972,-78.59506,registry_stand_in
-955,954,Investigative Site US076,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
-956,955,Mg0011 164,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
-957,956,Research Facility,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
-958,957,University of Virginia Cancer Center,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,24,zip,0.8,38.006972,-78.59506,registry_stand_in
-959,958,University of Virginia (UVA) Health - Developmental Pediatrics Clinic,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
-960,959,The University of North Carolina,0,Chapel Hill,NC,27572,Person,37145,0,1108,522,0,1,zip,3.2,36.255106,-78.877494,registry_stand_in
-961,960,Essentia Health - Saint Joseph's Pequot Lakes Clinic,0,Pequot Lakes,MN,56472,Cass,27021,0,1073,45,10,10,zip,1.5,46.582338,-94.340826,registry_stand_in
-962,961,"Garneau, Stewart C MD (UIA Investigator",0,Moline,IL,61265,Rock Island,17161,0,1046,186,9,1,zip,0.4,41.480697,-90.487167,registry_stand_in
-963,962,"Spector, David MD (UIA Investigator",0,Moline,IL,61265,Rock Island,17161,0,1046,186,9,1,zip,0.4,41.480697,-90.487167,registry_stand_in
-964,963,Genesis Cancer Care Institute,0,Davenport,IA,52804,Scott,19163,0,1046,200,16,10,zip,0.3,41.532477,-90.681245,registry_stand_in
-965,964,MercyOne Genesis Davenport Cancer Center,0,Davenport,IA,52804,Scott,19163,0,1046,200,16,10,zip,0.3,41.532477,-90.681245,registry_stand_in
-966,965,Presence Saint Mary's Hospital,0,Kankakee,IL,60901,Kankakee,17091,0,1029,1184,0,8,zip,0.3,41.109438,-87.902817,registry_stand_in
-967,966,Regional Medical Oncology Center,0,Wilson,NC,27895,Northampton,37131,0,1017,503,0,1,city,0.2,35.731488,-77.93075,registry_stand_in
-968,967,Exelixis,0,Wilson,NC,27893,Wilson,37195,0,1017,469,14,1,zip,1.0,35.693766,-77.904137,registry_stand_in
-969,968,Southeastern Medical Oncology Center-Wilson,0,Wilson,NC,27893,Wilson,37195,0,1017,469,14,2,zip,1.0,35.693766,-77.904137,registry_stand_in
-970,969,Bluffton,1,Bluffton,SC,29910,Beaufort,45013,0,1016,180,14,4,zip,1.2,32.217824,-80.894994,registry_stand_in
-971,971,781,1,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
-972,972,Arrivent Investigative Site,1,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
-973,973,Beacon Health,0,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
-974,974,Beacon Health (JIT,0,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
-975,975,Site US10047,1,Gastonia,NC,28053,Gaston,37071,0,859,851,16,1,city,0.2,35.248796,-81.186436,registry_stand_in
-976,976,"White River Junction VA Medical Center, White River Junction, VT",0,White River Junction,VT,05001,Windsor,50027,0,743,126,3,1,zip,0.7,43.683726,-72.376002,registry_stand_in
-977,977,Atrium Health Stanly/LCI-Albemarle,0,Albemarle,NC,28002,Gaston,37071,0,690,728,16,25,city,0.5,35.358132,-80.191206,registry_stand_in
-978,978,120E,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-979,979,922-F,1,Naples,FL,34102,Collier,12021,0,641,333,3,2,zip,0.4,26.137498,-81.799105,registry_stand_in
-980,980,922-G,1,Naples,FL,34102,Collier,12021,0,641,333,3,2,zip,0.4,26.137498,-81.799105,registry_stand_in
-981,981,922F,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-982,982,922G,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-983,983,"Advanced Research for Health Improvement, LLC (ARHI",0,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-984,984,Aqualane Clinical Research,0,Naples,FL,34105,Collier,12021,0,641,338,3,3,zip,1.8,26.190046,-81.764777,registry_stand_in
-985,985,Clinical Trial Site,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-986,986,GI Pros,0,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
-987,987,SCRI FCS South- Naples/Goodlette,0,Naples,FL,34119,Collier,12021,0,641,349,3,1,zip,1.5,26.263933,-81.717462,registry_stand_in
-988,988,Investigative Site US064,1,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
-989,989,Onc & Hem Assoc SW Virginia,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
-990,990,"Oncology & Hematology Associates of Southwest Virginia, Inc. D.B.A Blue Ridge Cancer Care",0,Salem,VA,24153,Roanoke,51161,0,638,203,0,2,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
-991,991,Research,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
-992,992,Salem VA Medical Center,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
-993,993,Women's Cancer Care Associates,0,Albany,NY,12008,Schenectady,36093,0,605,388,3,1,zip,0.9,42.853488,-73.906535,registry_stand_in
-994,994,Adult and Pediatric Urology P.C. Satellite,0,Council Bluffs,IA,51501,Pottawattamie,19155,0,499,336,8,1,zip,0.3,41.227277,-95.878439,registry_stand_in
-995,995,Jennie Edmundson Memorial Hospital,0,Council Bluffs,IA,51502,Pottawattamie,19155,0,499,328,8,3,city,0.1,41.235987,-95.853163,registry_stand_in
-996,996,Arrivent Investigative Site,1,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
-997,997,"Brown, Pearson, Guepet Gynecology",0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,2,zip,0.5,30.480713,-87.861307,registry_stand_in
-998,998,MorphoSys Research Site,1,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
-999,999,NeoTX - 10307,0,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
-1000,1000,"Southern Cancer Center, 29653 Anchor Cross Blvd",0,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
-1001,1001,Southern Women's Specialists PC,0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,1,zip,0.5,30.480713,-87.861307,registry_stand_in
-1002,1002,Urology Associates,0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,1,zip,0.5,30.480713,-87.861307,registry_stand_in
-1003,1003,University of Alabama,0,Birmingham,AL,35924,DeKalb,01049,0,0,431,0,1,city,0.3,33.527174,-86.797036,registry_stand_in
-1004,1004,Kaiser Permanente Riverside Medical Center,0,Riverside,CA,95505,Humboldt,06023,0,0,2695,1,1,city,0.3,33.938143,-117.393168,registry_stand_in
-1005,1005,Dignity Health Dominican Oncology and Hematology,0,Santa Cruz,CA,95065,Santa Cruz,06087,0,0,913,17,1,zip,1.9,37.032242,-121.984402,registry_stand_in
-1006,1006,Alta California Medical Group,0,Simi Valley,CA,93065,Ventura,06111,0,0,2326,9,1,zip,1.4,34.262388,-118.772219,registry_stand_in
-1007,1007,Clinical Trial Site,1,Santa Monica,CA,91361,Ventura,06111,0,0,2328,9,1,zip,1.6,34.137283,-118.882044,registry_stand_in
-1008,1008,Clinical Trials Research Institute,0,Thousand Oaks,CA,91320,Ventura,06111,0,0,2088,9,1,zip,1.2,34.173377,-118.947977,registry_stand_in
-1009,1009,"Dr. Manoj Khatore, MD, FACC (Cardiology Practice",0,Oxnard,CA,93036,Ventura,06111,0,0,1175,9,1,zip,0.4,34.248141,-119.153454,registry_stand_in
-1010,1010,FOMAT Medical Research,0,Oxnard,CA,93030,Ventura,06111,0,0,1315,9,2,zip,0.1,34.205097,-119.17532,registry_stand_in
-1011,1011,GSK Investigational Site,1,Ventura,CA,93003,Ventura,06111,0,0,924,9,2,zip,0.9,34.283668,-119.223196,registry_stand_in
-1012,1012,Los Robles Hospital & Medical Center,0,Thousand Oaks,CA,91360,Ventura,06111,0,0,2234,9,1,zip,1.3,34.213305,-118.874135,registry_stand_in
-1013,1013,Medvin Clinical Research 2,0,Thousand Oaks,CA,91360,Ventura,06111,0,0,2234,9,1,zip,1.3,34.213305,-118.874135,registry_stand_in
-1014,1014,ProgenaBiome,0,Ventura,CA,93003,Ventura,06111,0,0,924,9,1,zip,0.9,34.283668,-119.223196,registry_stand_in
-1015,1015,Cancer Care at CommonSpirit St. Anthony North Hospital,0,Westminster,CO,80023,Broomfield,08014,0,0,928,16,1,zip,0.6,39.975844,-105.009381,registry_stand_in
-1016,1016,UCHealth-Southern Colorado,0,Colorado Springs,CO,80863,Teller,08119,0,0,184,0,1,zip,1.1,39.032718,-105.054396,registry_stand_in
-1017,1017,"CCD Research, PLLC",0,Cromwell,CT,06416,Middlesex,09007,0,0,955,0,1,zip,0.4,41.616609,-72.66156,registry_stand_in
-1018,1018,Middlesex Hospital,0,Middletown,CT,06457,Middlesex,09007,0,0,956,0,15,zip,0.3,41.544209,-72.657501,registry_stand_in
-1019,1019,Coastal Family Medicine - Orange Park,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,2,zip,0.2,30.167711,-81.739816,registry_stand_in
-1020,1020,HCA Florida First Coast Neurology- Orange Park,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
-1021,1021,Park Avenue Dermatology,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,2,zip,0.2,30.167711,-81.739816,registry_stand_in
-1022,1022,Park Avenue Dermatology Administration Annex,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
-1023,1023,Park Avenue Dermatology Administrative Annex,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
-1024,1024,929m,1,Lady Lake,FL,32159,Lake,12069,0,0,609,18,1,zip,1.4,28.918072,-81.897655,registry_stand_in
-1025,1025,Arrivent Investigative Site,1,The Villages,FL,32159,Lake,12069,0,0,609,18,1,zip,1.4,28.918072,-81.897655,registry_stand_in
-1026,1026,Clermont,1,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
-1027,1027,Florida Cancer Specialist,0,Leesburg,FL,34748,Lake,12069,0,0,816,18,2,zip,0.2,28.773001,-81.882622,registry_stand_in
-1028,1028,Ra0098 131,0,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
-1029,1029,Sandoz Investigational Site,1,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
-1030,1030,South Lake Pain Institute,0,Clermont,FL,34711,Lake,12069,0,0,843,18,3,zip,1.4,28.52078,-81.753851,registry_stand_in
-1031,1031,922-D,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,2,zip,1.5,27.454365,-82.383383,registry_stand_in
-1032,1032,922D,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,1,zip,1.5,27.454365,-82.383383,registry_stand_in
-1033,1033,Clinical Study Site,1,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
-1034,1034,Clinical Trial Site,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,1,zip,1.5,27.454365,-82.383383,registry_stand_in
-1035,1035,Comprehensive Hematology Oncology - Bradenton Clinic,0,Bradenton,FL,34210,Manatee,12081,0,0,808,8,1,zip,1.7,27.437548,-82.630178,registry_stand_in
-1036,1036,Galderma Investigational Site,1,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
-1037,1037,Manatee Medical Research,0,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
-1038,1038,Sarah Cannon Research Institute at Florida Cancer Specialists,0,Sarasota,FL,34203,Manatee,12081,0,0,864,8,1,zip,0.4,27.440337,-82.509384,registry_stand_in
-1039,1039,SCRI Florida Cancer Specialists South,0,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
-1040,1040,Site reference,1,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
-1041,1041,Site US10072,1,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
-1042,1042,896-A,1,Celebration,FL,34747,Osceola,12097,0,0,803,15,1,zip,1.0,28.308991,-81.591266,registry_stand_in
-1043,1043,ArriVent Investigative Site,1,Celebration,FL,34747,Osceola,12097,0,0,803,15,1,zip,1.0,28.308991,-81.591266,registry_stand_in
-1044,1044,Moffitt-Advent Health Clinical Research Unit,0,Celebration,FL,34747,Osceola,12097,0,0,803,15,3,zip,1.0,28.308991,-81.591266,registry_stand_in
-1045,1045,Center for Rare Neurological Diseases,0,Norcross,GA,30093,Gwinnett,13135,0,0,1556,9,1,zip,1.1,33.908911,-84.17924,registry_stand_in
-1046,1046,"Gwinnett Clinical Research Center, Inc.",0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,2,zip,0.0,33.861019,-84.017993,registry_stand_in
-1047,1047,Gwinnett Hospital System Center for Cancer Care,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
-1048,1048,Journey Medical Research Institute - Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,1,zip,0.0,33.861019,-84.017993,registry_stand_in
-1049,1049,Kaiser Permanente-Gwinnett Medical Center,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
-1050,1050,NHCI Suburban Hematology-oncology Associates - Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
-1051,1051,Norcross,1,Norcross,GA,30093,Gwinnett,13135,0,0,1556,9,5,zip,1.1,33.908911,-84.17924,registry_stand_in
-1052,1052,Site reference,1,Norcross,GA,30092,Gwinnett,13135,0,0,1543,9,1,zip,0.6,33.972386,-84.231986,registry_stand_in
-1053,1053,Suburban Hematology-Oncology Associates - Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
-1054,1054,Suburban Hematology Oncology Associates - Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,13,zip,0.0,33.861019,-84.017993,registry_stand_in
-1055,1055,The Center for Cancer Care-Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
-1056,1056,The Center for Cancer Care-Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,1,zip,0.0,33.861019,-84.017993,registry_stand_in
-1057,1057,941,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1058,1058,967,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1059,1059,Exelixis,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1060,1060,Investigator Site - Athens,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1061,1061,"Northeast Georgia Cancer Care, LLC",0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1062,1062,Research-0,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1063,1063,University Cancer and Blood Cent,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1064,1064,University Cancer and Blood Center LLC,0,Athens,GA,30607,Jackson,13157,0,0,769,0,39,zip,0.9,34.017305,-83.447551,registry_stand_in
-1065,1065,"University Cancer & Blood Center, 3320 Old Jefferson Rd",0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
-1066,1066,Clark Memorial Hospital Radiology,0,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
-1067,1067,Jeffersonville,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
-1068,1068,Site US10007,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
-1069,1069,Site US10009,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
-1070,1070,Site US10045,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
-1071,1071,Franciscan Saint Anthony Health-Michigan City,0,Michigan City,IN,46360,LaPorte,18091,0,0,1174,1,8,zip,0.1,41.689234,-86.86512,registry_stand_in
-1072,1072,LaPorte County Institute for Clinical Research,0,Michigan City,IN,46360,LaPorte,18091,0,0,1174,1,1,zip,0.1,41.689234,-86.86512,registry_stand_in
-1073,1073,Northern Indiana Cancer Research Consortium,0,Westville,IN,46391,LaPorte,18091,0,0,1278,1,1,zip,0.7,41.554106,-86.918985,registry_stand_in
-1074,1074,University of Kansas Hospital,0,Kansas City,KS,66016,Atchison,20005,0,0,302,0,1,zip,0.6,39.467255,-95.222694,registry_stand_in
-1075,1075,Veteran Administration Eastern Kansas Healthcare,0,Leavenworth,KS,66048,Leavenworth,20103,0,0,651,0,4,city_large_zip,0.4,39.322717,-94.925013,registry_stand_in
-1076,1076,Norton Cancer Institute,0,Louisville,KY,40127,Breckinridge,21027,0,0,463,0,1,city,0.1,38.224728,-85.740614,registry_stand_in
-1077,1077,Saint Elizabeth Healthcare Fort Thomas,0,Fort Thomas,KY,41075,Campbell,21037,0,0,733,0,8,zip,0.3,39.082436,-84.457113,registry_stand_in
-1078,1078,"Norton Cancer Institute, St. Matthews Campus",0,Shelbyville,KY,40065,Shelby,21211,0,0,546,0,2,zip,0.1,38.212858,-85.208553,registry_stand_in
-1079,1079,827,1,Biddeford,ME,04005,York,23031,0,0,291,17,1,zip,0.3,43.492102,-70.486566,registry_stand_in
-1080,1080,954 - A,0,Kennebunk,ME,04043,York,23031,0,0,316,17,1,zip,0.1,43.395947,-70.570221,registry_stand_in
-1081,1081,Maine Center for Cancer Medicine-Kennebunk,0,Kennebunk,ME,04043,York,23031,0,0,316,17,3,zip,0.1,43.395947,-70.570221,registry_stand_in
-1082,1082,Maine Health Cancer Care,0,Biddeford,ME,04046,York,23031,0,0,282,17,1,zip,1.6,43.429822,-70.474142,registry_stand_in
-1083,1083,Maine Health CC of York County - Sanford,0,Sanford,ME,04073,York,23031,0,0,363,17,1,zip,0.2,43.411936,-70.737326,registry_stand_in
-1084,1084,Maine Health/SMHCancer Care and Blood Disorders - Sanford,0,Sanford,ME,04073,York,23031,0,0,363,17,1,zip,0.2,43.411936,-70.737326,registry_stand_in
-1085,1085,MaineHealth Maine Medical Center - Biddeford,0,Biddeford,ME,04005,York,23031,0,0,291,17,28,zip,0.3,43.492102,-70.486566,registry_stand_in
-1086,1086,MaineHealth/SMHC Cancer Care and Blood Disorders-Biddeford,0,Biddeford,ME,04005,York,23031,0,0,291,17,17,zip,0.3,43.492102,-70.486566,registry_stand_in
-1087,1087,Southern Maine Health Care,0,Biddeford,ME,04005,York,23031,0,0,291,17,2,zip,0.3,43.492102,-70.486566,registry_stand_in
-1088,1088,University of Maryland Radiation Oncology Center at Union Hospital,0,Elkton,MD,21921,Cecil,24015,0,0,1943,9,1,zip,0.2,39.627145,-75.859891,registry_stand_in
-1089,1089,856,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1090,1090,Arrivent Investigative Site,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1091,1091,Capital Women's Care - Frederi,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1092,1092,FMH James M Stockman Cancer Institute (JIT,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1093,1093,Frederick Health Hospital,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,2,zip,2.3,39.479251,-77.443194,registry_stand_in
-1094,1094,Frederick Memorial Healthcare System,0,Frederick,MD,21701,Frederick,24021,0,0,1859,16,1,zip,0.7,39.443584,-77.332891,registry_stand_in
-1095,1095,Frederick Memorial Hospital,0,Frederick,MD,21701,Frederick,24021,0,0,1859,16,9,zip,0.7,39.443584,-77.332891,registry_stand_in
-1096,1096,Maryland Oncology Hematology,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1097,1097,Site reference,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
-1098,1098,University of Maryland Medical System - University of Maryland Medical Center,0,Baltimore,MD,21021,Harford,24025,0,0,2027,18,1,city,0.0,39.300032,-76.610476,registry_stand_in
-1099,1099,Womens Health Center,0,Glen Burnie,MD,21063,Harford,24025,0,0,2014,18,1,city,0.1,39.156271,-76.606996,registry_stand_in
-1100,1100,Munson Medical Center,0,Traverse City,MI,49684,Leelanau,26089,0,0,78,0,143,zip,0.9,44.762372,-85.685156,registry_stand_in
-1101,1101,Munson Medical Center Cowell Family Cancer Center,0,Traverse City,MI,49684,Leelanau,26089,0,0,78,0,1,zip,0.9,44.762372,-85.685156,registry_stand_in
-1102,1102,Hickman Cancer Center,0,Adrian,MI,49221,Lenawee,26091,0,0,671,1,49,zip,0.1,41.902354,-84.064698,registry_stand_in
-1103,1103,Monroe Cancer Center,0,Monroe,MI,48162,Monroe,26115,0,0,1475,1,11,zip,1.7,41.960425,-83.429323,registry_stand_in
-1104,1104,St. Joseph Mercy Hospital Cancer Care Center,0,Ypsilanti,MI,48179,Monroe,26115,0,0,1570,1,1,zip,1.3,42.035095,-83.255444,registry_stand_in
-1105,1105,Toledo Clinic Cancer Centers-Monroe,0,Monroe,MI,48162,Monroe,26115,0,0,1475,1,47,zip,1.7,41.960425,-83.429323,registry_stand_in
-1106,1106,McLaren Cancer Institute-Owosso,0,Owosso,MI,48867,Shiawassee,26155,0,0,546,0,6,zip,0.6,43.005586,-84.187626,registry_stand_in
-1107,1107,Ascension Saint Joseph Hospital,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,22,city,0.2,44.267154,-83.522985,registry_stand_in
-1108,1108,MyMichigan Medical Center Tawas,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,87,city,0.2,44.267154,-83.522985,registry_stand_in
-1109,1109,Saint Joseph Health System-Tawas City,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,1,city,0.2,44.267154,-83.522985,registry_stand_in
-1110,1110,Monticello Cancer Center (MMCORC,0,Monticello,MN,55362,Wright,27171,0,0,791,18,1,zip,1.3,45.300334,-93.847481,registry_stand_in
-1111,1111,Forrest General Hospital / Cancer Center,0,Hattiesburg,MS,39404,Jones,28067,0,0,125,0,8,city,0.0,31.307305,-89.317434,registry_stand_in
-1112,1112,Central Recruiting Site,1,Fenton,MO,63026,Jefferson,29099,0,0,691,1,1,zip,0.1,38.50272,-90.458936,registry_stand_in
-1113,1113,SSM Health Cancer Care - St. Clare,0,Fenton,MO,63026,Jefferson,29099,0,0,691,1,2,zip,0.1,38.50272,-90.458936,registry_stand_in
-1114,1114,University Of Nebraska Medical Center,0,Omaha,NE,69198,Lincoln,31111,0,0,361,0,2,city,0.0,41.262705,-96.053475,registry_stand_in
-1115,1115,Portsmouth Regional Hospital,0,Portsmouth,NH,03802,Carroll,33003,0,0,1000,0,2,city,0.1,43.060594,-70.780349,registry_stand_in
-1116,1116,Catholic Medical Center,0,Manchester,NH,03102,Hillsborough,33011,0,0,1059,16,2,zip,0.5,43.011907,-71.491063,registry_stand_in
-1117,1117,Norris Cotton Cancer Center-Manchester,0,Manchester,NH,03102,Hillsborough,33011,0,0,1059,16,6,zip,0.5,43.011907,-71.491063,registry_stand_in
-1118,1118,New Hampshire Oncology Hematology PA-Hooksett,0,Hooksett,NH,03106,Merrimack,33013,0,0,974,12,3,zip,0.6,43.081242,-71.446616,registry_stand_in
-1119,1119,"Activmed Practices & Research, Inc",0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
-1120,1120,ActivMed Research - Borthwick,0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
-1121,1121,Galderma Investigational Site,1,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
-1122,1122,Portsmouth Regional Hospital,0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
-1123,1123,Wentworth-Douglass Hospital,0,Dover,NH,03820,Strafford,33017,0,0,676,0,7,zip,0.1,43.18636,-70.883623,registry_stand_in
-1124,1124,Cooper University Hospital/Sheridan Pavilion,0,Marlton,NJ,08053,Burlington,34005,0,0,2039,9,1,zip,1.1,39.856677,-74.90081,registry_stand_in
-1125,1125,Deborah Heart and Lung Center,0,Browns Mills,NJ,08015,Burlington,34005,0,0,1857,9,1,zip,0.6,39.931536,-74.54372,registry_stand_in
-1126,1126,Delaware Valley Urology,0,Mount Laurel,NJ,08054,Burlington,34005,0,0,2254,9,1,zip,1.1,39.948992,-74.900247,registry_stand_in
-1127,1127,New Jersey Urology,0,Mount Laurel,NJ,08054,Burlington,34005,0,0,2254,9,1,zip,1.1,39.948992,-74.900247,registry_stand_in
-1128,1128,Virtua Memorial,0,Mount Holly,NJ,08060,Burlington,34005,0,0,2286,9,17,zip,1.9,40.010005,-74.792207,registry_stand_in
-1129,1129,Care Access - Clifton,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,2,zip,0.2,40.869405,-74.173062,registry_stand_in
-1130,1130,New Jersey Urology - Clifton,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,1,zip,0.2,40.869405,-74.173062,registry_stand_in
-1131,1131,New Jersey Urology Saddle Brook,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,1,zip,0.2,40.869405,-74.173062,registry_stand_in
-1132,1132,The Valley Hospital Inc.,0,Ridgewood,NJ,07540,Passaic,34031,0,0,4667,5,1,city,1.1,40.981591,-74.113506,registry_stand_in
-1133,1133,Valley Medical Group - Wayne Multispecialty Practice,0,Wayne,NJ,07470,Passaic,34031,0,0,4536,5,8,zip,1.0,40.945855,-74.245077,registry_stand_in
-1134,1134,Umdnj Njms,0,Newark,NJ,07840,Warren,34041,0,0,3234,2,1,zip,0.3,40.860045,-74.831795,registry_stand_in
-1135,1135,GSK Investigational Site,1,Rio Rancho,NM,87124,Sandoval,35043,0,0,232,14,1,zip,6.3,35.26992,-106.795643,registry_stand_in
-1136,1136,Great Lakes Physician PC d/b/a Western New York Urology Associates,0,Sanborn,NY,14132,Niagara,36063,0,0,381,0,1,zip,0.3,43.147873,-78.878565,registry_stand_in
-1137,1137,Hematology Oncology Center at Nyack Hospital,0,Nyack,NY,10960,Rockland,36087,0,0,4686,4,1,zip,0.1,41.088841,-73.926471,registry_stand_in
-1138,1138,Nyack Hospital,0,Nyack,NY,10960,Rockland,36087,0,0,4686,4,5,zip,0.1,41.088841,-73.926471,registry_stand_in
-1139,1139,GSK Investigational Site,1,Clifton Park,NY,12065,Saratoga,36091,0,0,393,5,1,zip,0.6,42.852284,-73.785597,registry_stand_in
-1140,1140,Comprehensive Cancer Center of Wake Forest*,0,Winston-Salem,NC,27215,Alamance,37001,0,0,639,6,1,zip,0.4,36.019137,-79.5137,registry_stand_in
-1141,1141,Cone Heath Cancer Center at Mebane,0,Mebane,NC,27302,Alamance,37001,0,0,717,6,17,city_large_zip,0.8,36.081679,-79.276742,registry_stand_in
-1142,1142,LABORATORY CORPORATION OF AMERICA HOLDINGS (Data or Specimen Analysis Only,0,Burlington,NC,27215,Alamance,37001,0,0,639,6,1,zip,0.4,36.019137,-79.5137,registry_stand_in
-1143,1143,Research Center,0,Chapel Hill,NC,27517,Chatham,37037,0,0,628,0,1,zip,2.8,35.842663,-79.032015,registry_stand_in
-1144,1144,University of North Carolina,0,Chapel Hill,NC,27517,Chatham,37037,0,0,628,0,1,zip,2.8,35.842663,-79.032015,registry_stand_in
-1145,1145,Wake Forest University at Lexington,0,Lexington,NC,27292,Davidson,37057,0,0,685,7,3,city_large_zip,0.7,35.79718,-80.274285,registry_stand_in
-1146,1146,Kenansville Medical Center,0,Kenansville,NC,28349,Duplin,37061,0,0,242,1,1,zip,0.6,34.981159,-77.927059,registry_stand_in
-1147,1147,Vidant Oncology-Kenansville,0,Kenansville,NC,28349,Duplin,37061,0,0,242,1,6,zip,0.6,34.981159,-77.927059,registry_stand_in
-1148,1148,Gaston Hematology and Oncology Associates,0,Gastonia,NC,28054,Gaston,37071,0,0,855,16,3,zip,0.0,35.261363,-81.15015,registry_stand_in
-1149,1149,Gaston Hematology and Oncology Associates-Belmont,0,Belmont,NC,28012,Gaston,37071,0,0,799,16,2,zip,0.4,35.211504,-81.037865,registry_stand_in
-1150,1150,Duke University Medical Center,0,Butner,NC,27509,Granville,37077,0,0,512,0,1,zip,0.9,36.131468,-78.773709,registry_stand_in
-1151,1151,University of North Carolina at Chapel Hill Lineberger Comprehensive Cancer Center,0,Chapel Hill,NC,27509,Granville,37077,0,0,512,0,1,zip,0.9,36.131468,-78.773709,registry_stand_in
-1152,1152,Alliance Urology,0,Greensboro,NC,27403,Guilford,37081,0,0,577,17,1,zip,0.8,36.064078,-79.825417,registry_stand_in
-1153,1153,"AmDerma Pharmaceuticals, LLC",0,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1154,1154,Cone Health Cancer Center at Alamance Regional,0,Greensboro,NC,27403,Guilford,37081,0,0,577,17,1,zip,0.8,36.064078,-79.825417,registry_stand_in
-1155,1155,Dermatology Consulting Services,0,High Point,NC,27262,Guilford,37081,0,0,535,17,2,zip,0.5,35.96313,-80.041667,registry_stand_in
-1156,1156,Greensboro,1,Greensboro,NC,27403,Guilford,37081,0,0,577,17,1,zip,0.8,36.064078,-79.825417,registry_stand_in
-1157,1157,High Point Medical Center,0,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1158,1158,High Point Regional Hospital,0,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1159,1159,"Medication Management, LLC",0,Greensboro,NC,27408,Guilford,37081,0,0,585,17,3,zip,0.4,36.103667,-79.813712,registry_stand_in
-1160,1160,Moses H Cone Memorial Hospital,0,Greensboro,NC,27401,Guilford,37081,0,0,600,17,2,zip,0.1,36.070822,-79.767692,registry_stand_in
-1161,1161,"Pinewest Ob-Gyn, Inc.",0,High Point,NC,27262,Guilford,37081,0,0,535,17,2,zip,0.5,35.96313,-80.041667,registry_stand_in
-1162,1162,Site reference,1,Greensboro,NC,27408,Guilford,37081,0,0,585,17,1,zip,0.4,36.103667,-79.813712,registry_stand_in
-1163,1163,Site US10031,1,Greensboro,NC,27403,Guilford,37081,0,0,577,17,1,zip,0.8,36.064078,-79.825417,registry_stand_in
-1164,1164,SUN-131-03 Investigational Site,1,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1165,1165,UNC Regional Physicians Hematology and Oncolgoy,0,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1166,1166,Unified Women's Clinical Research-Greensboro,0,Greensboro,NC,27408,Guilford,37081,0,0,585,17,3,zip,0.4,36.103667,-79.813712,registry_stand_in
-1167,1167,Wake Forest Baptist Health - High Point Medical Center,0,High Point,NC,27262,Guilford,37081,0,0,535,17,1,zip,0.5,35.96313,-80.041667,registry_stand_in
-1168,1168,Wake Forest Baptist Medical Center,0,High Point,NC,27265,Guilford,37081,0,0,532,17,2,zip,0.1,36.009229,-80.032388,registry_stand_in
-1169,1169,Hendersonville Hematology and Oncology at Pardee,0,Hendersonville,NC,28791,Henderson,37089,0,0,429,16,2,zip,0.1,35.356985,-82.506995,registry_stand_in
-1170,1170,Park Ridge Health,0,Hendersonville,NC,28792,Henderson,37089,0,0,447,16,1,city_large_zip,0.2,35.323353,-82.45584,registry_stand_in
-1171,1171,Park Ridge Hospital Breast Health Center,0,Hendersonville,NC,28792,Henderson,37089,0,0,447,16,1,city_large_zip,0.2,35.323353,-82.45584,registry_stand_in
-1172,1172,Duke University,0,Durham,NC,27371,Montgomery,37123,0,0,392,0,1,zip,1.5,35.40575,-79.948344,registry_stand_in
-1173,1173,University of North Carolina at Chapel Hill,0,Chapel Hill,NC,27899,Northampton,37131,0,0,655,0,1,city,0.7,35.928328,-79.041375,registry_stand_in
-1174,1174,Carolina Oncology Associates PA,0,Salisbury,NC,28144,Rowan,37159,0,0,813,10,1,zip,1.8,35.715746,-80.458946,registry_stand_in
-1175,1175,PMG Research of Salisbury,0,Salisbury,NC,28144,Rowan,37159,0,0,813,10,1,zip,1.8,35.715746,-80.458946,registry_stand_in
-1176,1176,Maria Parham Healthcare Association,0,Henderson,NC,27536,Vance,37181,0,0,478,0,1,zip,0.1,36.325908,-78.406772,registry_stand_in
-1177,1177,Maria Parham Hospital,0,Henderson,NC,27536,Vance,37181,0,0,478,0,4,zip,0.1,36.325908,-78.406772,registry_stand_in
-1178,1178,Heart House Research Foundation,0,Springfield,OH,45504,Clark,39023,0,0,826,12,1,zip,0.2,39.94697,-83.864897,registry_stand_in
-1179,1179,893-C,1,Cincinnati,OH,45245,Clermont,39025,0,0,716,10,1,zip,0.3,39.059884,-84.280417,registry_stand_in
-1180,1180,Sarah Cannon Research Institute at Tennessee Oncology,0,Cincinnati,OH,45245,Clermont,39025,0,0,716,10,1,zip,0.3,39.059884,-84.280417,registry_stand_in
-1181,1181,Ireland Cancer Center at Firelands Regional Medical Center,0,Sandusky,OH,44870,Erie,39043,0,0,570,9,2,zip,0.4,41.41952,-82.713212,registry_stand_in
-1182,1182,North Ohio Heart Center-Sandusky,0,Sandusky,OH,44870,Erie,39043,0,0,570,9,1,zip,0.4,41.41952,-82.713212,registry_stand_in
-1183,1183,Mercy Cancer Center,0,Elyria,OH,44024,Geauga,39055,0,0,1005,10,1,zip,0.4,41.578209,-81.19126,registry_stand_in
-1184,1184,SCC at UH Geauga Medical Center,0,Chardon,OH,44024,Geauga,39055,0,0,1005,10,1,zip,0.4,41.578209,-81.19126,registry_stand_in
-1185,1185,Clinical Inquest Center Ltd,0,Beavercreek,OH,45432,Greene,39057,0,0,789,9,3,zip,0.3,39.739828,-84.086034,registry_stand_in
-1186,1186,Naval Medical Research Unit,0,Dayton,OH,45433,Greene,39057,0,0,718,9,1,zip,0.9,39.822834,-84.048504,registry_stand_in
-1187,1187,Wright-Patterson Medical Center,0,Wright-Patterson Air Force Base,OH,45433,Greene,39057,0,0,718,9,16,zip,0.9,39.822834,-84.048504,registry_stand_in
-1188,1188,Wright State Physicians,0,Fairborn,OH,45324,Greene,39057,0,0,742,9,1,zip,0.1,39.820725,-84.00029,registry_stand_in
-1189,1189,University of Cincinnati (UC) - Cancer Institute,0,Cincinnati,OH,45627,Scioto,39145,0,0,790,11,1,city,0.6,39.140183,-84.505829,registry_stand_in
-1190,1190,Cleveland Clinic,0,Cleveland,OH,44333,Summit,39153,0,0,1083,19,1,zip,0.4,41.164952,-81.633826,registry_stand_in
-1191,1191,Research-0,0,Akron,OH,44305,Summit,39153,0,0,1125,19,1,zip,1.0,41.076637,-81.462675,registry_stand_in
-1192,1192,University Hospitals Seidman Cancer Center and Case Western Reserve University,0,Cleveland,OH,44087,Summit,39153,0,0,1114,19,1,zip,0.2,41.317111,-81.443521,registry_stand_in
-1193,1193,Wooster Specialty and Surgery Center,0,Wooster,OH,44691,Wayne,39169,0,0,795,9,1,zip,0.4,40.806029,-81.977588,registry_stand_in
-1194,1194,OHSU Knight Cancer Institute,0,Portland,OR,97120,Tillamook,41057,0,0,658,0,1,city,0.5,45.536951,-122.649971,registry_stand_in
-1195,1195,Arrivent Investigative Site,1,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1196,1196,Gettysburg Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,11,zip,0.2,39.826258,-77.227606,registry_stand_in
-1197,1197,Gettysburg/Hanover Cancer Centers,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1198,1198,Gettysburg-PCSRI,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1199,1199,Pennsylvania Cancer Specialists & Research Institute,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,3,zip,0.2,39.826258,-77.227606,registry_stand_in
-1200,1200,Pennsylvania Cancer Specialists & Research Institute (Formerly Gettysburg Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1201,1201,Regeneron Research Site,1,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1202,1202,Research Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1203,1203,Sargon Research - Pennsylvania Cancer Specialists and Research Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1204,1204,WellSpan Health Adams Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,2,zip,0.2,39.826258,-77.227606,registry_stand_in
-1205,1205,Wellspan Medical Oncology,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
-1206,1206,UPMC Hillman Cancer Center-Beaver,0,Beaver,PA,15009,Beaver,42007,0,0,919,17,2,zip,0.1,40.697912,-80.365277,registry_stand_in
-1207,1207,"Magee-Womens Hospital of UPMC,3 St. Francis Way",0,Cranberry Township,PA,16066,Butler,42019,0,0,918,11,1,zip,0.1,40.709967,-80.105642,registry_stand_in
-1208,1208,783,1,Media,PA,19063,Delaware,42045,0,0,1998,17,1,zip,0.0,39.922229,-75.414058,registry_stand_in
-1209,1209,Aclaris Invesgational Site,1,Broomall,PA,19008,Delaware,42045,0,0,2042,17,1,zip,0.1,39.974219,-75.361244,registry_stand_in
-1210,1210,Aclaris Investigational Site,1,Broomall,PA,19008,Delaware,42045,0,0,2042,17,2,zip,0.1,39.974219,-75.361244,registry_stand_in
-1211,1211,"Associates in Hematology and Oncology, PC",0,Upland,PA,19013,Delaware,42045,0,0,1948,17,1,zip,0.1,39.845414,-75.374817,registry_stand_in
-1212,1212,Consultants In Med Onco And Hema,0,Drexel Hill,PA,19026,Delaware,42045,0,0,2001,17,1,zip,0.8,39.950354,-75.304047,registry_stand_in
-1213,1213,Crozer-Chester Medical Center,0,Upland,PA,19013,Delaware,42045,0,0,1948,17,3,zip,0.1,39.845414,-75.374817,registry_stand_in
-1214,1214,Crozer-Keystone Regional Cancer Center at Broomall,0,Broomall,PA,19008,Delaware,42045,0,0,2042,17,19,zip,0.1,39.974219,-75.361244,registry_stand_in
-1215,1215,Crozer Regional Cancer Center at Brinton Lake,0,Glen Mills,PA,19342,Delaware,42045,0,0,1937,17,15,zip,0.8,39.907638,-75.500025,registry_stand_in
-1216,1216,Delaware County Memorial Hospital,0,Drexel Hill,PA,19026,Delaware,42045,0,0,2001,17,10,zip,0.8,39.950354,-75.304047,registry_stand_in
-1217,1217,Philadelphia CyberKnife,0,Philadelphia,PA,19083,Delaware,42045,0,0,2047,17,2,zip,0.4,39.977153,-75.311947,registry_stand_in
-1218,1218,Research-0,0,Broomall,PA,19008,Delaware,42045,0,0,2042,17,1,zip,0.1,39.974219,-75.361244,registry_stand_in
-1219,1219,Medical Center Clinic-New Castle Office,0,New Castle,PA,16105,Lawrence,42073,0,0,732,16,1,zip,0.9,41.05404,-80.339414,registry_stand_in
-1220,1220,UPMC Jameson,0,New Castle,PA,16105,Lawrence,42073,0,0,732,16,1,zip,0.9,41.05404,-80.339414,registry_stand_in
-1221,1221,WellSpan Health Sechler Family Cancer Center,0,Lebanon,PA,17042,Lebanon,42075,0,0,738,18,1,zip,0.2,40.296378,-76.421124,registry_stand_in
-1222,1222,Oncology Hematology Associates,0,Greenville,PA,16125,Mercer,42085,0,0,461,18,5,zip,0.3,41.406506,-80.369729,registry_stand_in
-1223,1223,UPMC Hillman Cancer Center,0,Pittsburgh,PA,16148,Mercer,42085,0,0,489,18,1,zip,0.6,41.228478,-80.417623,registry_stand_in
-1224,1224,UPMC Hillman Cancer Center in Greenville/UPMC Horizon,0,Greenville,PA,16125,Mercer,42085,0,0,461,18,12,zip,0.3,41.406506,-80.369729,registry_stand_in
-1225,1225,Allegheny Health,0,Pittsburgh,PA,15524,Somerset,42111,0,0,870,0,1,city,0.2,40.439936,-79.975676,registry_stand_in
-1226,1226,Omega Medical Research,0,Warwick,RI,02886,Kent,44003,0,0,1335,3,2,zip,0.0,41.701615,-71.455217,registry_stand_in
-1227,1227,"Omega Medical Research, 400 Bald Hill Road, Warwick, RI 02886",0,Warwick,RI,02886,Kent,44003,0,0,1335,3,1,zip,0.0,41.701615,-71.455217,registry_stand_in
-1228,1228,Site US10014,1,Warwick,RI,02886,Kent,44003,0,0,1335,3,1,zip,0.0,41.701615,-71.455217,registry_stand_in
-1229,1229,Newport Hospital,0,Newport,RI,02840,Newport,44005,0,0,663,0,1,zip,0.6,41.476681,-71.319627,registry_stand_in
-1230,1230,Aclaris Investigational Site,1,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
-1231,1231,Anderson Dermatology,0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
-1232,1232,"Palmetto Clinical Trial Services, LLC",0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
-1233,1233,SCOR AnMed Health Cancer Center,0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
-1234,1234,Piedmont Research Partners,0,Fort Mill,SC,29707,Lancaster,45057,0,0,710,2,1,zip,0.3,34.987552,-80.858188,registry_stand_in
-1235,1235,MGC Hematology Oncology-Union,0,Union,SC,29379,Union,45087,0,0,494,13,15,zip,0.2,34.687626,-81.601568,registry_stand_in
-1236,1236,GC2202,1,Rockville,SC,29732,York,45091,0,0,731,11,1,zip,0.4,34.970716,-81.081364,registry_stand_in
-1237,1237,Avera Cancer Institute,0,Sioux Falls,SD,57108,Lincoln,46083,0,0,80,0,3,zip,0.3,43.477461,-96.704757,registry_stand_in
-1238,1238,Mary Crowley Cancer Research,0,Dallas,TX,75521,Cass,48067,0,0,1690,0,1,city,0.3,32.793333,-96.766513,registry_stand_in
-1239,1239,Mg0014 50574,0,Flower Mound,TX,75028,Denton,48121,0,0,1644,18,1,zip,3.4,33.032998,-97.064618,registry_stand_in
-1240,1240,976-C,1,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
-1241,1241,Alpine Research Organization,0,Farmington,UT,84025,Davis,49011,0,0,525,11,1,zip,0.2,40.975812,-111.899335,registry_stand_in
-1242,1242,Endo,0,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
-1243,1243,"University of Utah, Farmington Health Center",0,Farmington,UT,84025,Davis,49011,0,0,525,11,2,zip,0.2,40.975812,-111.899335,registry_stand_in
-1244,1244,Utah Cancer Specialists,0,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
-1245,1245,Sentara Martha Jefferson Hospital,0,Charlottesville,VA,22911,Albemarle,51003,0,0,181,4,3,zip,0.9,38.097005,-78.410147,registry_stand_in
-1246,1246,814-A,1,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
-1247,1247,814 - B,0,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
-1248,1248,814-D,1,Arlington,VA,22201,Arlington,51013,0,0,2094,10,1,zip,0.2,38.886804,-77.094992,registry_stand_in
-1249,1249,Investigative Site,1,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
-1250,1250,NeoTX - 10311,0,Fairfax,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
-1251,1251,Carilion Clinic Gynecological Oncology,0,Roanoke,VA,24106,Giles,51071,0,0,212,0,1,city,0.4,37.278458,-79.958174,registry_stand_in
-1252,1252,814-C,1,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
-1253,1253,814 - D,0,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
-1254,1254,Virginia Cancer Care Specialist,0,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
-1255,1255,BRCC/Oncology & Hematology Associates of SW Virginia,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
-1256,1256,Exelixis,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
-1257,1257,"Oncology Associates of Southwest Virginia, Inc.",0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
-1258,1258,Oncology & Hematology Associates of SW Virginia,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
-1259,1259,Potomac Urology Satellite,0,Woodbridge,VA,22191,Prince William,51153,0,0,1578,12,1,zip,0.8,38.622914,-77.262938,registry_stand_in
-1260,1260,Vascular Institute of Virginia,0,Woodbridge,VA,22193,Prince William,51153,0,0,1513,12,1,zip,1.8,38.644065,-77.350545,registry_stand_in
-1261,1261,Arrivent Investigative Site,1,Fredericksburg,VA,22408,Spotsylvania,51177,0,0,834,15,1,zip,0.9,38.211478,-77.452502,registry_stand_in
-1262,1262,814-A,1,Alexandria,VA,22304,Alexandria,51510,0,0,2060,9,1,zip,0.1,38.813204,-77.112268,registry_stand_in
-1263,1263,Inova Schar Cancer Institute - Alexandria,0,Alexandria,VA,22311,Alexandria,51510,0,0,2076,9,1,zip,0.6,38.833991,-77.125511,registry_stand_in
-1264,1264,"Virginia Cancer Specialists, PC",0,Alexandria,VA,22304,Alexandria,51510,0,0,2060,9,3,zip,0.1,38.813204,-77.112268,registry_stand_in
-1265,1265,SUN-131-03 Investigational Site,1,Falls Church,VA,22046,Falls Church,51610,0,0,2087,0,1,zip,0.1,38.886334,-77.180975,registry_stand_in
-1266,1266,Sentara Cancer Institute at Sentara CarePlex Hospital,0,Hampton,VA,23666,Hampton,51650,0,0,509,6,4,zip,0.2,37.057009,-76.408083,registry_stand_in
-1267,1267,Velocity Clinical Hampton,0,Hampton,VA,23666,Hampton,51650,0,0,509,6,1,zip,0.2,37.057009,-76.408083,registry_stand_in
-1268,1268,882,1,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
-1269,1269,"Health Research of Hampton Roads, Inc.",0,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
-1270,1270,Newport News,1,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
-1271,1271,Chesapeake Regional Surgery Center - Virginia Beach,0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
-1272,1272,Group For Women - Tidewater Clinical Research Inc.,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1273,1273,MorphoSys Research Site,1,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1274,1274,Sentara Princess Anne Hospital,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1275,1275,Sentara Virginia Beach General Hospital,0,Virginia Beach,VA,23454,Virginia Beach,51810,0,0,477,12,2,zip,0.5,36.864599,-76.055124,registry_stand_in
-1276,1276,Site US10015,1,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
-1277,1277,Site US10040,1,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
-1278,1278,SUN-131-03 Investigational Site,1,Norfolk,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1279,1279,Tidewater Clinical Research,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1280,1280,"Urology of Virginia, PLCC",0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,4,zip,0.1,36.836242,-76.145948,registry_stand_in
-1281,1281,Urology of Virginia (UVA) - Virginia Beach (Devine-Tidewater Urology,0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
-1282,1282,Virginia Beach,1,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
-1283,1283,University of Washington,0,Seattle,WA,98915,Yakima,53077,0,0,887,15,1,city,0.4,47.619335,-122.351538,registry_stand_in
-1284,1284,West Virginia University Hospitals Inc,0,Morgantown,WV,26056,Hancock,54029,0,0,801,0,2,zip,1.2,40.516958,-80.570164,registry_stand_in
-1285,1285,"Green Bay Oncology, Ltd./Door County Memorial Hospital",0,Sturgeon Bay,WI,54135,Menominee,55078,0,0,154,0,1,zip,1.1,44.907717,-88.626589,registry_stand_in
-1286,1286,SSM Health Dean Medical Group - Janesville,0,Janesville,WI,53546,Rock,55105,0,0,555,10,2,zip,0.8,42.652244,-88.948166,registry_stand_in
-1287,1287,ThedaCare Cancer Care - Berlin,0,Berlin,WI,54923,Waushara,55137,0,0,186,0,12,zip,0.5,43.99772,-88.9668,registry_stand_in
+816,810,"Community Health Network, Inc.",0,Indianapolis,IN,46184,Johnson,18081,0,3197,559,6,1,zip,1.0,39.558123,-86.066946,registry_stand_in
+817,811,"Gabrail Cancer Center, LLC",0,Dover,OH,44622,Tuscarawas,39157,0,3157,452,0,1,zip,1.0,40.551338,-81.483514,registry_stand_in
+818,813,Wake Forest Compenhensive Cancer Center,0,Winston-Salem,NC,27357,Rockingham,37157,0,3138,488,7,1,zip,0.9,36.2666,-79.970625,registry_stand_in
+819,814,Vista Oncology (Shelton office,0,Shelton,WA,98584,Mason,53045,0,2990,301,3,1,zip,0.6,47.239729,-123.151915,registry_stand_in
+820,815,Aclaris Investigational Site,1,New Albany,IN,47150,Floyd,18043,0,2977,450,6,2,zip,0.4,38.283804,-85.847721,registry_stand_in
+821,816,Cancer Care Center,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
+822,817,DS Research,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
+823,818,Floyd Memorial Cancer Center of Indiana,0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
+824,819,"Gastroenterology Health Partners, PLLC",0,New Albany,IN,47150,Floyd,18043,0,2977,450,6,1,zip,0.4,38.283804,-85.847721,registry_stand_in
+825,820,926-D,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
+826,821,926d,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
+827,822,Brain Matters Research,0,Stuart,FL,34994,Martin,12085,0,2868,499,5,2,zip,0.1,27.199535,-80.255952,registry_stand_in
+828,823,Brain Matters Research (Kane Center,0,Stuart,FL,34997,Martin,12085,0,2868,555,5,1,zip,0.5,27.050481,-80.271203,registry_stand_in
+829,824,Clinical Trial Site,1,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
+830,825,Martin Health System Center,0,Stuart,FL,34994,Martin,12085,0,2868,499,5,1,zip,0.1,27.199535,-80.255952,registry_stand_in
+831,826,Stuart,1,Stuart,FL,34996,Martin,12085,0,2868,457,5,1,zip,1.3,27.188173,-80.1878,registry_stand_in
+832,827,Treasure Coast Research,0,Stuart,FL,34996,Martin,12085,0,2868,457,5,1,zip,1.3,27.188173,-80.1878,registry_stand_in
+833,828,Bay City,1,Bay City,MI,48706,Bay,26017,0,2851,325,11,2,zip,0.4,43.603805,-83.955411,registry_stand_in
+834,829,"Great Lakes Research Group,Inc",0,Bay City,MI,48706,Bay,26017,0,2851,325,11,1,zip,0.4,43.603805,-83.955411,registry_stand_in
+835,830,Site reference,1,Bay City,MI,48706,Bay,26017,0,2851,325,11,1,zip,0.4,43.603805,-83.955411,registry_stand_in
+836,831,Austin Institute of Clinical Research - Dripping Springs,0,Dripping Springs,TX,78620,Hays,48209,0,2760,520,1,1,city_large_zip,0.3,30.195936,-98.093701,registry_stand_in
+837,832,Bon Secours Health Center at Harbour View,0,Suffolk,VA,23435,Suffolk,51800,0,2755,504,2,14,zip,1.0,36.848602,-76.472899,registry_stand_in
+838,833,Suffolk Multispecialty Research LLC,0,Suffolk,VA,23435,Suffolk,51800,0,2755,504,2,1,zip,1.0,36.848602,-76.472899,registry_stand_in
+839,834,Texas Oncology - Carrollton,0,Carrollton,TX,75010,Denton,48121,0,2753,1656,17,3,zip,2.1,33.039081,-96.872596,registry_stand_in
+840,837,LincolnHealth - Miles Campus and Hospital,0,Damariscotta,ME,04543,Lincoln,23015,0,2455,162,4,1,zip,1.4,44.022351,-69.490756,registry_stand_in
+841,838,Wilmot Cancer Center at Batavia,0,Batavia,NY,14020,Genesee,36037,0,2436,645,0,1,zip,0.1,42.99619,-78.213412,registry_stand_in
+842,839,Steward Medical Group,0,Easton,MA,02356,Bristol,25005,0,2369,1588,2,1,zip,1.7,42.060539,-71.119671,registry_stand_in
+843,840,922-H,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,2,zip,1.5,26.978179,-82.050437,registry_stand_in
+844,841,922H,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
+845,842,Central Recruiting Site,1,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
+846,843,Charlotte Heart Group Research Center,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
+847,844,Clinical Trial Site,1,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
+848,845,Investigator- US0010110,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,2,zip,0.3,26.986134,-82.097042,registry_stand_in
+849,846,Medsol Clinical Research Center Inc,0,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,5,zip,0.3,26.986134,-82.097042,registry_stand_in
+850,847,Momenta Investigational Site,1,Port Charlotte,FL,33952,Charlotte,12015,0,2284,505,5,1,zip,0.3,26.986134,-82.097042,registry_stand_in
+851,848,"Sarah Cannon Research Institute at Florida Cancer Center, South",0,Port Charlotte,FL,33980,Charlotte,12015,0,2284,472,5,1,zip,1.5,26.978179,-82.050437,registry_stand_in
+852,849,014-029,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,1,zip,0.7,41.558788,-85.87665,registry_stand_in
+853,850,122,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,1,zip,0.7,41.558788,-85.87665,registry_stand_in
+854,851,943,1,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,1,zip,0.7,41.558788,-85.87665,registry_stand_in
+855,852,Goshen Health,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,3,zip,0.7,41.558788,-85.87665,registry_stand_in
+856,853,Indian Univ Health Goshen Center forCancer,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,1,zip,0.7,41.558788,-85.87665,registry_stand_in
+857,854,Indiana University Health Goshen Center for Cancer Care,0,Goshen,IN,46526,Elkhart,18039,0,2079,331,9,1,zip,0.7,41.558788,-85.87665,registry_stand_in
+858,855,"The South Bend Clinic,LLC",0,South Bend,IN,46617,St. Joseph,18141,0,2079,378,2,1,zip,0.1,41.684553,-86.234758,registry_stand_in
+859,856,Dayton Physicians LLC-Wilson,0,Sidney,OH,45365,Shelby,39149,0,1997,443,0,12,zip,0.1,40.28258,-84.155811,registry_stand_in
+860,857,Jewish Hospital Medical Center South,0,Shepherdsville,KY,40165,Bullitt,21029,0,1872,449,0,78,zip,0.4,37.992776,-85.695936,registry_stand_in
+861,858,Houston Medical Imaging,0,Pearland,TX,77581,Brazoria,48039,0,1869,1536,7,1,zip,0.4,29.561597,-95.279759,registry_stand_in
+862,859,Pearland,1,Pearland,TX,77584,Brazoria,48039,0,1869,1530,7,2,zip,2.2,29.545041,-95.350692,registry_stand_in
+863,860,"Advances in Health, Inc.",0,Pearland,TX,77854,Brazos,48041,0,1869,1526,1,1,city,2.3,29.555732,-95.323012,registry_stand_in
+864,861,Essentia Health - Ely Clinic,0,Ely,MN,55731,Lake,27075,0,1805,19,0,24,city_large_zip,0.2,47.905603,-91.850729,registry_stand_in
+865,862,Fairview Northland Medical Center,0,Princeton,MN,55731,Lake,27075,0,1805,13,0,1,zip,4.8,47.996882,-91.753982,registry_stand_in
+866,863,GenesisCare USA - Lakewood Ranch,0,Lakewood Rch,FL,34202,Manatee,12081,0,1658,734,8,8,zip,2.0,27.402531,-82.394394,registry_stand_in
+867,864,GSK Investigational Site,1,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
+868,865,Hematology Oncology,0,Stuart,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
+869,866,Hematology Oncology Associates of the Treasure Cost,0,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
+870,867,Mural Oncology Investigational Site,1,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
+871,868,Port St. Lucie,0,Port Saint Lucie,FL,34952,St. Lucie,12111,0,1613,455,10,1,zip,0.3,27.297204,-80.29801,registry_stand_in
+872,870,AC Clinical Research,0,Tiffin,OH,44883,Seneca,39147,0,1514,414,1,1,zip,0.2,41.124173,-83.173639,registry_stand_in
+873,872,Dartmouth Cancer Center - Nashua,0,Nashua,NH,03063,Hillsborough,33011,0,1397,1343,16,15,zip,0.4,42.7821,-71.518366,registry_stand_in
+874,873,Elliot Hospital,0,Manchester,NH,03103,Hillsborough,33011,0,1397,1193,16,11,zip,0.1,42.956116,-71.442385,registry_stand_in
+875,874,Saint Joseph Hospital,0,Nashua,NH,03060,Hillsborough,33011,0,1397,1400,16,2,zip,0.4,42.741087,-71.458266,registry_stand_in
+876,875,NH Oncology (Concord,0,Concord,NH,03301,Merrimack,33013,0,1397,530,12,1,zip,0.4,43.238596,-71.556261,registry_stand_in
+877,876,"Klein and Associates, M.D., P.A.",0,Hagerstown,MD,21740,Washington,24043,0,1382,571,0,3,zip,0.3,39.631905,-77.743908,registry_stand_in
+878,877,Meritus Center for Clinical Research,0,Hagerstown,MD,21742,Washington,24043,0,1382,463,0,1,zip,0.6,39.678219,-77.65272,registry_stand_in
+879,878,Meritus John Marsh Cancer Center,0,Hagerstown,MD,21742,Washington,24043,0,1382,463,0,1,zip,0.6,39.678219,-77.65272,registry_stand_in
+880,879,Unified Women's Clinical Research - Hagerstown,0,Hagerstown,MD,21740,Washington,24043,0,1382,571,0,1,zip,0.3,39.631905,-77.743908,registry_stand_in
+881,880,WVUH-East City Hospital,0,Martinsburg,WV,25401,Berkeley,54003,0,1382,470,8,1,zip,0.1,39.457168,-77.972428,registry_stand_in
+882,881,Coastal Cancer Treatment Center - Bath,0,Bath,ME,04530,Sagadahoc,23023,0,1373,209,11,1,zip,0.3,43.887982,-69.826723,registry_stand_in
+883,882,597,1,Fredericksburg,VA,24408,Augusta,51015,0,1327,1221,5,2,city,0.2,38.299272,-77.486658,registry_stand_in
+884,883,Hematology Oncology Associates of Fredericksburg,0,Fredericksburg,VA,24408,Augusta,51015,0,1327,1221,5,1,city,0.2,38.299272,-77.486658,registry_stand_in
+885,884,Mary Washington Hospital,0,Fredericksburg,VA,22401,Fredericksburg,51630,0,1327,1221,0,1,zip,0.2,38.299272,-77.486658,registry_stand_in
+886,885,"HCA Research Institute, LLC",0,Brentwood,TN,37027,Williamson,47187,0,1315,472,10,1,zip,0.5,35.999288,-86.785062,registry_stand_in
+887,886,"MaxWell Clinic, PLC",0,Brentwood,TN,37027,Williamson,47187,0,1315,472,10,1,zip,0.5,35.999288,-86.785062,registry_stand_in
+888,887,Wheeling Hospital,0,Wheeling,WV,26003,Ohio,54069,0,1306,502,12,1,zip,1.4,40.069192,-80.650635,registry_stand_in
+889,888,929n,1,Lecanto,FL,34461,Citrus,12017,0,1297,432,1,1,zip,1.6,28.813818,-82.483064,registry_stand_in
+890,889,Clinical Trial Site,1,Lecanto,FL,34461,Citrus,12017,0,1297,432,1,1,zip,1.6,28.813818,-82.483064,registry_stand_in
+891,890,Nature Coast Clinical Research LLC,0,Crystal River,FL,34429,Citrus,12017,0,1297,249,1,1,zip,2.4,28.867281,-82.662032,registry_stand_in
+892,891,929h,1,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,1,zip,2.5,28.482826,-82.552854,registry_stand_in
+893,892,Advanced Cancer Treatment Center,0,Brooksville,FL,34613,Hernando,12053,0,1297,660,1,1,zip,1.1,28.558922,-82.542335,registry_stand_in
+894,893,ASCLEPES Research Center(ARC,0,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
+895,894,Asclepes Research Centers - Weeki Wachee,0,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
+896,895,Clinical Trial Site,1,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,1,zip,2.5,28.482826,-82.552854,registry_stand_in
+897,896,Florida Cancer Specialists,0,Spring Hill,FL,34608,Hernando,12053,0,1297,722,1,4,zip,2.5,28.482826,-82.552854,registry_stand_in
+898,897,Rexahn Site,1,Weeki Wachee,FL,34607,Hernando,12053,0,1297,553,1,1,zip,3.8,28.594975,-82.615947,registry_stand_in
+899,898,079,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+900,899,538,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,2,zip,1.4,29.154472,-82.211485,registry_stand_in
+901,900,929p,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+902,901,Clinical Trial Site,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+903,902,Florida Cancer Affiliates- (Ocala Oncology - Main,0,Ocala,FL,34473,Marion,12083,0,1297,373,18,1,zip,2.3,28.99763,-82.18778,registry_stand_in
+904,903,Florida Cancer Specialists - NORTH - SCRI - PPDS,0,Ocala,FL,34471,Marion,12083,0,1297,332,18,1,zip,0.3,29.161789,-82.126817,registry_stand_in
+905,904,GSK Investigational Site,1,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+906,905,Ocala Oncology Center (JIT,0,Oscala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+907,906,Ocala Oncology Center PL - 1102,0,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+908,907,"Ocala Research Institute, Inc",0,Ocala,FL,34471,Marion,12083,0,1297,332,18,2,zip,0.3,29.161789,-82.126817,registry_stand_in
+909,908,Vantage Health,0,Ocala,FL,34474,Marion,12083,0,1297,321,18,1,zip,1.4,29.154472,-82.211485,registry_stand_in
+910,909,ACW,0,The Villages,FL,32162,Sumter,12119,0,1297,515,1,1,zip,2.3,28.922305,-81.999287,registry_stand_in
+911,910,Advanced Urology Institute 1,0,Oxford,FL,34484,Sumter,12119,0,1297,519,1,1,zip,1.0,28.945019,-82.097528,registry_stand_in
+912,911,Florida Cancer Specialists (Administration and Drug Shipment,0,The Villages,FL,32163,Sumter,12119,0,1297,724,1,1,zip,1.0,28.836798,-81.959093,registry_stand_in
+913,912,Crossroads Clinical Research Inc,0,Mooresville,NC,28117,Iredell,37097,0,1290,855,14,1,zip,1.7,35.574965,-80.894155,registry_stand_in
+914,913,Lake Norman Hematology Oncology Specialists-Mooresville,0,Mooresville,NC,28117,Iredell,37097,0,1290,855,14,2,zip,1.7,35.574965,-80.894155,registry_stand_in
+915,914,Wake Forest University School of Medicine,0,Winston-Salem,NC,27013,Rowan,37159,0,1290,745,10,1,zip,1.1,35.750492,-80.700075,registry_stand_in
+916,915,Frontier Clinical Research-Smithfield,0,Smithfield,PA,15478,Fayette,42051,0,1268,552,13,1,zip,0.9,39.787462,-79.804657,registry_stand_in
+917,916,Site reference,1,Smithfield,PA,15478,Fayette,42051,0,1268,552,13,1,zip,0.9,39.787462,-79.804657,registry_stand_in
+918,917,Carolina Urologic Research Center,0,Myrtle Beach,SC,29272,Richland,45079,0,1246,150,3,1,city,0.5,33.71039,-78.886024,registry_stand_in
+919,918,Genesis Cancer Center - Silvis,0,Silvis,IL,61282,Rock Island,17161,0,1194,189,9,10,zip,0.3,41.496716,-90.411691,registry_stand_in
+920,919,MercyOne Genesis Silvis Cancer Center,0,Silvis,IL,61282,Rock Island,17161,0,1194,189,9,10,zip,0.3,41.496716,-90.411691,registry_stand_in
+921,920,"Constantinou, Costas L MD (UIA Investigator",0,Bettendorf,IA,52722,Scott,19163,0,1194,178,16,1,zip,1.8,41.570155,-90.470122,registry_stand_in
+922,921,562-B,1,Fleming Island,FL,32003,Clay,12019,0,1192,397,3,2,zip,0.3,30.095584,-81.710162,registry_stand_in
+923,922,Clinical Trial Site,1,Fleming Island,FL,32003,Clay,12019,0,1192,397,3,1,zip,0.3,30.095584,-81.710162,registry_stand_in
+924,923,George E Platt MD,1,Green Cove Springs,FL,32043,Clay,12019,0,1192,423,3,1,city_large_zip,0.2,29.985312,-81.680979,registry_stand_in
+925,924,GSK Investigational Site,1,Tallahassee,FL,32003,Clay,12019,0,1192,397,3,1,zip,0.3,30.095584,-81.710162,registry_stand_in
+926,925,929k,1,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
+927,926,Clinical Trial Site,1,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
+928,927,SCRI FCS North- Tavares,0,Tavares,FL,32778,Lake,12069,0,1192,765,18,1,zip,1.1,28.773431,-81.73023,registry_stand_in
+929,928,Aclaris Investigational Site,1,Ocala,FL,34470,Marion,12083,0,1192,323,18,2,zip,0.0,29.201008,-82.082072,registry_stand_in
+930,929,Renstar Medical Research,0,Ocala,FL,34470,Marion,12083,0,1192,323,18,1,zip,0.0,29.201008,-82.082072,registry_stand_in
+931,930,562-A,1,Saint Augustine,FL,32086,St. Johns,12109,0,1192,444,4,1,zip,0.5,29.740948,-81.30016,registry_stand_in
+932,931,"Florida Center for Dermatology, P.A.",0,Saint Augustine,FL,32080,St. Johns,12109,0,1192,427,4,2,zip,0.2,29.816985,-81.265123,registry_stand_in
+933,932,Virginia Cancer Institute,0,Petersburg,VA,23805,Prince George,51149,0,1182,388,0,1,zip,2.0,37.132177,-77.39424,registry_stand_in
+934,933,"Virginia Cancer Institute,210 Medical Park Boulevard",0,Petersburg,VA,23805,Prince George,51149,0,1182,388,0,1,zip,2.0,37.132177,-77.39424,registry_stand_in
+935,934,Atlanta Gynecology Research Institute,0,Suwanee,GA,30024,Gwinnett,13135,0,1180,1510,9,2,zip,0.7,34.063485,-84.0911,registry_stand_in
+936,935,Duplicate_Atlanta Gynecology Research Institute,0,Suwanee,GA,30024,Gwinnett,13135,0,1180,1510,9,1,zip,0.7,34.063485,-84.0911,registry_stand_in
+937,936,Endo Clinical Trial,0,Lawrenceville,GA,30043,Gwinnett,13135,0,1180,1484,9,2,zip,0.9,34.010038,-84.005043,registry_stand_in
+938,937,Gwinnett Medical Center,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,3,zip,0.3,33.949702,-83.993451,registry_stand_in
+939,938,NHCI Suburban Hematology-oncology Associates - lawrenceville,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,1,zip,0.3,33.949702,-83.993451,registry_stand_in
+940,939,NSC Research,0,Johns Creek,GA,30024,Gwinnett,13135,0,1180,1510,9,1,zip,0.7,34.063485,-84.0911,registry_stand_in
+941,940,Suburban Hematology-Oncology Associates,0,Lawrenceville,GA,30046,Gwinnett,13135,0,1180,1520,9,1,zip,0.3,33.949702,-83.993451,registry_stand_in
+942,941,Community Clinical Research Center,0,Anderson,IN,46013,Madison,18095,0,1166,598,1,1,zip,0.2,40.051228,-85.685737,registry_stand_in
+943,942,Saint Vincent Anderson Regional Hospital/Cancer Center,0,Anderson,IN,46016,Madison,18095,0,1166,589,1,1,zip,0.3,40.097821,-85.681485,registry_stand_in
+944,943,Memorial Regional Cancer Center Day Road,0,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,13,zip,2.0,41.693491,-86.146569,registry_stand_in
+945,944,"Michiana Hematology Oncology, PC",0,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,1,zip,2.0,41.693491,-86.146569,registry_stand_in
+946,945,Mishawaka,1,Mishawaka,IN,46545,St. Joseph,18141,0,1164,347,2,1,zip,2.0,41.693491,-86.146569,registry_stand_in
+947,946,Community Health Center,0,Coldwater,MI,49036,Branch,26023,0,1164,277,0,1,city_large_zip,0.4,41.94601,-84.999302,registry_stand_in
+948,947,144,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
+949,948,Cancer Center IDS Pharmacy,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
+950,949,Clinical Trial Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
+951,950,Dren Investigational Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
+952,951,Exelixis,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,3,zip,0.8,38.006972,-78.59506,registry_stand_in
+953,952,GSK Investigational Site,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,4,zip,0.8,38.006972,-78.59506,registry_stand_in
+954,953,Investigative Site US076,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
+955,954,Mg0011 164,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
+956,955,Research Facility,1,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,1,zip,0.8,38.006972,-78.59506,registry_stand_in
+957,956,University of Virginia Cancer Center,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,24,zip,0.8,38.006972,-78.59506,registry_stand_in
+958,957,University of Virginia (UVA) Health - Developmental Pediatrics Clinic,0,Charlottesville,VA,22903,Albemarle,51003,0,1132,171,4,2,zip,0.8,38.006972,-78.59506,registry_stand_in
+959,958,The University of North Carolina,0,Chapel Hill,NC,27572,Person,37145,0,1108,522,0,1,zip,3.2,36.255106,-78.877494,registry_stand_in
+960,959,Essentia Health - Saint Joseph's Pequot Lakes Clinic,0,Pequot Lakes,MN,56472,Cass,27021,0,1073,45,10,10,zip,1.5,46.582338,-94.340826,registry_stand_in
+961,960,"Garneau, Stewart C MD (UIA Investigator",0,Moline,IL,61265,Rock Island,17161,0,1046,186,9,1,zip,0.4,41.480697,-90.487167,registry_stand_in
+962,961,"Spector, David MD (UIA Investigator",0,Moline,IL,61265,Rock Island,17161,0,1046,186,9,1,zip,0.4,41.480697,-90.487167,registry_stand_in
+963,962,Genesis Cancer Care Institute,0,Davenport,IA,52804,Scott,19163,0,1046,200,16,10,zip,0.3,41.532477,-90.681245,registry_stand_in
+964,963,MercyOne Genesis Davenport Cancer Center,0,Davenport,IA,52804,Scott,19163,0,1046,200,16,10,zip,0.3,41.532477,-90.681245,registry_stand_in
+965,964,Presence Saint Mary's Hospital,0,Kankakee,IL,60901,Kankakee,17091,0,1029,1184,0,8,zip,0.3,41.109438,-87.902817,registry_stand_in
+966,965,Regional Medical Oncology Center,0,Wilson,NC,27895,Northampton,37131,0,1017,503,0,1,city,0.2,35.731488,-77.93075,registry_stand_in
+967,966,Exelixis,0,Wilson,NC,27893,Wilson,37195,0,1017,469,14,1,zip,1.0,35.693766,-77.904137,registry_stand_in
+968,967,Southeastern Medical Oncology Center-Wilson,0,Wilson,NC,27893,Wilson,37195,0,1017,469,14,2,zip,1.0,35.693766,-77.904137,registry_stand_in
+969,968,Bluffton,1,Bluffton,SC,29910,Beaufort,45013,0,1016,180,14,4,zip,1.2,32.217824,-80.894994,registry_stand_in
+970,970,781,1,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
+971,971,Arrivent Investigative Site,1,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
+972,972,Beacon Health,0,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
+973,973,Beacon Health (JIT,0,South Bend,IN,46601,St. Joseph,18141,0,915,381,2,1,zip,0.1,41.670274,-86.252661,registry_stand_in
+974,974,Site US10047,1,Gastonia,NC,28053,Gaston,37071,0,859,851,17,1,city,0.2,35.248796,-81.186436,registry_stand_in
+975,975,"White River Junction VA Medical Center, White River Junction, VT",0,White River Junction,VT,05001,Windsor,50027,0,743,126,3,1,zip,0.7,43.683726,-72.376002,registry_stand_in
+976,976,Atrium Health Stanly/LCI-Albemarle,0,Albemarle,NC,28002,Gaston,37071,0,690,728,17,25,city,0.5,35.358132,-80.191206,registry_stand_in
+977,977,120E,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+978,978,922-F,1,Naples,FL,34102,Collier,12021,0,641,333,3,2,zip,0.4,26.137498,-81.799105,registry_stand_in
+979,979,922-G,1,Naples,FL,34102,Collier,12021,0,641,333,3,2,zip,0.4,26.137498,-81.799105,registry_stand_in
+980,980,922F,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+981,981,922G,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+982,982,"Advanced Research for Health Improvement, LLC (ARHI",0,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+983,983,Aqualane Clinical Research,0,Naples,FL,34105,Collier,12021,0,641,338,3,3,zip,1.8,26.190046,-81.764777,registry_stand_in
+984,984,Clinical Trial Site,1,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+985,985,GI Pros,0,Naples,FL,34102,Collier,12021,0,641,333,3,1,zip,0.4,26.137498,-81.799105,registry_stand_in
+986,986,SCRI FCS South- Naples/Goodlette,0,Naples,FL,34119,Collier,12021,0,641,349,3,1,zip,1.5,26.263933,-81.717462,registry_stand_in
+987,987,Investigative Site US064,1,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
+988,988,Onc & Hem Assoc SW Virginia,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
+989,989,"Oncology & Hematology Associates of Southwest Virginia, Inc. D.B.A Blue Ridge Cancer Care",0,Salem,VA,24153,Roanoke,51161,0,638,203,0,2,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
+990,990,Research,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
+991,991,Salem VA Medical Center,0,Salem,VA,24153,Roanoke,51161,0,638,203,0,1,city_large_zip,0.1,37.285333,-80.055241,registry_stand_in
+992,992,Women's Cancer Care Associates,0,Albany,NY,12008,Schenectady,36093,0,605,388,3,1,zip,0.9,42.853488,-73.906535,registry_stand_in
+993,993,Adult and Pediatric Urology P.C. Satellite,0,Council Bluffs,IA,51501,Pottawattamie,19155,0,499,336,8,1,zip,0.3,41.227277,-95.878439,registry_stand_in
+994,994,Jennie Edmundson Memorial Hospital,0,Council Bluffs,IA,51502,Pottawattamie,19155,0,499,328,8,3,city,0.1,41.235987,-95.853163,registry_stand_in
+995,995,Arrivent Investigative Site,1,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
+996,996,"Brown, Pearson, Guepet Gynecology",0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,2,zip,0.5,30.480713,-87.861307,registry_stand_in
+997,997,MorphoSys Research Site,1,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
+998,998,NeoTX - 10307,0,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
+999,999,"Southern Cancer Center, 29653 Anchor Cross Blvd",0,Daphne,AL,36526,Baldwin,01003,0,0,285,16,1,zip,1.0,30.611145,-87.864746,registry_stand_in
+1000,1000,Southern Women's Specialists PC,0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,1,zip,0.5,30.480713,-87.861307,registry_stand_in
+1001,1001,Urology Associates,0,Fairhope,AL,36532,Baldwin,01003,0,0,272,16,1,zip,0.5,30.480713,-87.861307,registry_stand_in
+1002,1002,University of Alabama,0,Birmingham,AL,35924,DeKalb,01049,0,0,431,0,1,city,0.3,33.527174,-86.797036,registry_stand_in
+1003,1003,Kaiser Permanente Riverside Medical Center,0,Riverside,CA,95505,Humboldt,06023,0,0,2695,1,1,city,0.3,33.938143,-117.393168,registry_stand_in
+1004,1004,Dignity Health Dominican Oncology and Hematology,0,Santa Cruz,CA,95065,Santa Cruz,06087,0,0,913,18,1,zip,1.9,37.032242,-121.984402,registry_stand_in
+1005,1005,Alta California Medical Group,0,Simi Valley,CA,93065,Ventura,06111,0,0,2326,10,1,zip,1.4,34.262388,-118.772219,registry_stand_in
+1006,1006,Clinical Trial Site,1,Santa Monica,CA,91361,Ventura,06111,0,0,2328,10,1,zip,1.6,34.137283,-118.882044,registry_stand_in
+1007,1007,Clinical Trials Research Institute,0,Thousand Oaks,CA,91320,Ventura,06111,0,0,2088,10,1,zip,1.2,34.173377,-118.947977,registry_stand_in
+1008,1008,"Dr. Manoj Khatore, MD, FACC (Cardiology Practice",0,Oxnard,CA,93036,Ventura,06111,0,0,1175,10,1,zip,0.4,34.248141,-119.153454,registry_stand_in
+1009,1009,FOMAT Medical Research,0,Oxnard,CA,93030,Ventura,06111,0,0,1315,10,2,zip,0.1,34.205097,-119.17532,registry_stand_in
+1010,1010,GSK Investigational Site,1,Ventura,CA,93003,Ventura,06111,0,0,924,10,2,zip,0.9,34.283668,-119.223196,registry_stand_in
+1011,1011,Los Robles Hospital & Medical Center,0,Thousand Oaks,CA,91360,Ventura,06111,0,0,2234,10,1,zip,1.3,34.213305,-118.874135,registry_stand_in
+1012,1012,Medvin Clinical Research 2,0,Thousand Oaks,CA,91360,Ventura,06111,0,0,2234,10,1,zip,1.3,34.213305,-118.874135,registry_stand_in
+1013,1013,ProgenaBiome,0,Ventura,CA,93003,Ventura,06111,0,0,924,10,1,zip,0.9,34.283668,-119.223196,registry_stand_in
+1014,1014,Cancer Care at CommonSpirit St. Anthony North Hospital,0,Westminster,CO,80023,Broomfield,08014,0,0,928,16,1,zip,0.6,39.975844,-105.009381,registry_stand_in
+1015,1015,UCHealth-Southern Colorado,0,Colorado Springs,CO,80863,Teller,08119,0,0,184,0,1,zip,1.1,39.032718,-105.054396,registry_stand_in
+1016,1016,"CCD Research, PLLC",0,Cromwell,CT,06416,Middlesex,09007,0,0,955,0,1,zip,0.4,41.616609,-72.66156,registry_stand_in
+1017,1017,Middlesex Hospital,0,Middletown,CT,06457,Middlesex,09007,0,0,956,0,15,zip,0.3,41.544209,-72.657501,registry_stand_in
+1018,1018,Coastal Family Medicine - Orange Park,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,2,zip,0.2,30.167711,-81.739816,registry_stand_in
+1019,1019,HCA Florida First Coast Neurology- Orange Park,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
+1020,1020,Park Avenue Dermatology,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,2,zip,0.2,30.167711,-81.739816,registry_stand_in
+1021,1021,Park Avenue Dermatology Administration Annex,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
+1022,1022,Park Avenue Dermatology Administrative Annex,0,Orange Park,FL,32073,Clay,12019,0,0,405,3,1,zip,0.2,30.167711,-81.739816,registry_stand_in
+1023,1023,929m,1,Lady Lake,FL,32159,Lake,12069,0,0,609,18,1,zip,1.4,28.918072,-81.897655,registry_stand_in
+1024,1024,Arrivent Investigative Site,1,The Villages,FL,32159,Lake,12069,0,0,609,18,1,zip,1.4,28.918072,-81.897655,registry_stand_in
+1025,1025,Clermont,1,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
+1026,1026,Florida Cancer Specialist,0,Leesburg,FL,34748,Lake,12069,0,0,816,18,2,zip,0.2,28.773001,-81.882622,registry_stand_in
+1027,1027,Ra0098 131,0,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
+1028,1028,Sandoz Investigational Site,1,Clermont,FL,34711,Lake,12069,0,0,843,18,1,zip,1.4,28.52078,-81.753851,registry_stand_in
+1029,1029,South Lake Pain Institute,0,Clermont,FL,34711,Lake,12069,0,0,843,18,3,zip,1.4,28.52078,-81.753851,registry_stand_in
+1030,1030,922-D,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,2,zip,1.5,27.454365,-82.383383,registry_stand_in
+1031,1031,922D,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,1,zip,1.5,27.454365,-82.383383,registry_stand_in
+1032,1032,Clinical Study Site,1,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
+1033,1033,Clinical Trial Site,1,Bradenton,FL,34211,Manatee,12081,0,0,798,8,1,zip,1.5,27.454365,-82.383383,registry_stand_in
+1034,1034,Comprehensive Hematology Oncology - Bradenton Clinic,0,Bradenton,FL,34210,Manatee,12081,0,0,808,8,1,zip,1.7,27.437548,-82.630178,registry_stand_in
+1035,1035,Galderma Investigational Site,1,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
+1036,1036,Manatee Medical Research,0,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
+1037,1037,Sarah Cannon Research Institute at Florida Cancer Specialists,0,Sarasota,FL,34203,Manatee,12081,0,0,864,8,1,zip,0.4,27.440337,-82.509384,registry_stand_in
+1038,1038,SCRI Florida Cancer Specialists South,0,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
+1039,1039,Site reference,1,Bradenton,FL,34209,Manatee,12081,0,0,837,8,1,zip,0.6,27.50473,-82.654669,registry_stand_in
+1040,1040,Site US10072,1,Bradenton,FL,34205,Manatee,12081,0,0,902,8,1,zip,0.8,27.483321,-82.585125,registry_stand_in
+1041,1041,896-A,1,Celebration,FL,34747,Osceola,12097,0,0,803,15,1,zip,1.0,28.308991,-81.591266,registry_stand_in
+1042,1042,ArriVent Investigative Site,1,Celebration,FL,34747,Osceola,12097,0,0,803,15,1,zip,1.0,28.308991,-81.591266,registry_stand_in
+1043,1043,Moffitt-Advent Health Clinical Research Unit,0,Celebration,FL,34747,Osceola,12097,0,0,803,15,3,zip,1.0,28.308991,-81.591266,registry_stand_in
+1044,1044,Center for Rare Neurological Diseases,0,Norcross,GA,30093,Gwinnett,13135,0,0,1556,9,1,zip,1.1,33.908911,-84.17924,registry_stand_in
+1045,1045,"Gwinnett Clinical Research Center, Inc.",0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,2,zip,0.0,33.861019,-84.017993,registry_stand_in
+1046,1046,Gwinnett Hospital System Center for Cancer Care,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
+1047,1047,Journey Medical Research Institute - Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,1,zip,0.0,33.861019,-84.017993,registry_stand_in
+1048,1048,Kaiser Permanente-Gwinnett Medical Center,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
+1049,1049,NHCI Suburban Hematology-oncology Associates - Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
+1050,1050,Norcross,1,Norcross,GA,30093,Gwinnett,13135,0,0,1556,9,5,zip,1.1,33.908911,-84.17924,registry_stand_in
+1051,1051,Site reference,1,Norcross,GA,30092,Gwinnett,13135,0,0,1543,9,1,zip,0.6,33.972386,-84.231986,registry_stand_in
+1052,1052,Suburban Hematology-Oncology Associates - Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
+1053,1053,Suburban Hematology Oncology Associates - Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,13,zip,0.0,33.861019,-84.017993,registry_stand_in
+1054,1054,The Center for Cancer Care-Duluth,0,Duluth,GA,30096,Gwinnett,13135,0,0,1542,9,1,zip,0.8,33.974302,-84.145384,registry_stand_in
+1055,1055,The Center for Cancer Care-Snellville,0,Snellville,GA,30078,Gwinnett,13135,0,0,1527,9,1,zip,0.0,33.861019,-84.017993,registry_stand_in
+1056,1056,941,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1057,1057,967,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1058,1058,Exelixis,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1059,1059,Investigator Site - Athens,1,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1060,1060,"Northeast Georgia Cancer Care, LLC",0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1061,1061,Research-0,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1062,1062,University Cancer and Blood Cent,0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1063,1063,University Cancer and Blood Center LLC,0,Athens,GA,30607,Jackson,13157,0,0,769,0,39,zip,0.9,34.017305,-83.447551,registry_stand_in
+1064,1064,"University Cancer & Blood Center, 3320 Old Jefferson Rd",0,Athens,GA,30607,Jackson,13157,0,0,769,0,1,zip,0.9,34.017305,-83.447551,registry_stand_in
+1065,1065,Clark Memorial Hospital Radiology,0,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
+1066,1066,Jeffersonville,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
+1067,1067,Site US10007,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
+1068,1068,Site US10009,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
+1069,1069,Site US10045,1,Jeffersonville,IN,47130,Clark,18019,0,0,455,8,1,zip,0.7,38.332415,-85.696087,registry_stand_in
+1070,1070,Franciscan Saint Anthony Health-Michigan City,0,Michigan City,IN,46360,LaPorte,18091,0,0,1174,1,8,zip,0.1,41.689234,-86.86512,registry_stand_in
+1071,1071,LaPorte County Institute for Clinical Research,0,Michigan City,IN,46360,LaPorte,18091,0,0,1174,1,1,zip,0.1,41.689234,-86.86512,registry_stand_in
+1072,1072,Northern Indiana Cancer Research Consortium,0,Westville,IN,46391,LaPorte,18091,0,0,1278,1,1,zip,0.7,41.554106,-86.918985,registry_stand_in
+1073,1073,University of Kansas Hospital,0,Kansas City,KS,66016,Atchison,20005,0,0,302,0,1,zip,0.6,39.467255,-95.222694,registry_stand_in
+1074,1074,Veteran Administration Eastern Kansas Healthcare,0,Leavenworth,KS,66048,Leavenworth,20103,0,0,651,0,4,city_large_zip,0.4,39.322717,-94.925013,registry_stand_in
+1075,1075,Norton Cancer Institute,0,Louisville,KY,40127,Breckinridge,21027,0,0,463,0,1,city,0.1,38.224728,-85.740614,registry_stand_in
+1076,1076,Saint Elizabeth Healthcare Fort Thomas,0,Fort Thomas,KY,41075,Campbell,21037,0,0,733,0,8,zip,0.3,39.082436,-84.457113,registry_stand_in
+1077,1077,"Norton Cancer Institute, St. Matthews Campus",0,Shelbyville,KY,40065,Shelby,21211,0,0,546,0,2,zip,0.1,38.212858,-85.208553,registry_stand_in
+1078,1078,827,1,Biddeford,ME,04005,York,23031,0,0,291,17,1,zip,0.3,43.492102,-70.486566,registry_stand_in
+1079,1079,954 - A,0,Kennebunk,ME,04043,York,23031,0,0,316,17,1,zip,0.1,43.395947,-70.570221,registry_stand_in
+1080,1080,Maine Center for Cancer Medicine-Kennebunk,0,Kennebunk,ME,04043,York,23031,0,0,316,17,3,zip,0.1,43.395947,-70.570221,registry_stand_in
+1081,1081,Maine Health Cancer Care,0,Biddeford,ME,04046,York,23031,0,0,282,17,1,zip,1.6,43.429822,-70.474142,registry_stand_in
+1082,1082,Maine Health CC of York County - Sanford,0,Sanford,ME,04073,York,23031,0,0,363,17,1,zip,0.2,43.411936,-70.737326,registry_stand_in
+1083,1083,Maine Health/SMHCancer Care and Blood Disorders - Sanford,0,Sanford,ME,04073,York,23031,0,0,363,17,1,zip,0.2,43.411936,-70.737326,registry_stand_in
+1084,1084,MaineHealth Maine Medical Center - Biddeford,0,Biddeford,ME,04005,York,23031,0,0,291,17,28,zip,0.3,43.492102,-70.486566,registry_stand_in
+1085,1085,MaineHealth/SMHC Cancer Care and Blood Disorders-Biddeford,0,Biddeford,ME,04005,York,23031,0,0,291,17,17,zip,0.3,43.492102,-70.486566,registry_stand_in
+1086,1086,Southern Maine Health Care,0,Biddeford,ME,04005,York,23031,0,0,291,17,2,zip,0.3,43.492102,-70.486566,registry_stand_in
+1087,1087,University of Maryland Radiation Oncology Center at Union Hospital,0,Elkton,MD,21921,Cecil,24015,0,0,1943,9,1,zip,0.2,39.627145,-75.859891,registry_stand_in
+1088,1088,856,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1089,1089,Arrivent Investigative Site,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1090,1090,Capital Women's Care - Frederi,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1091,1091,FMH James M Stockman Cancer Institute (JIT,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1092,1092,Frederick Health Hospital,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,2,zip,2.3,39.479251,-77.443194,registry_stand_in
+1093,1093,Frederick Memorial Healthcare System,0,Frederick,MD,21701,Frederick,24021,0,0,1859,16,1,zip,0.7,39.443584,-77.332891,registry_stand_in
+1094,1094,Frederick Memorial Hospital,0,Frederick,MD,21701,Frederick,24021,0,0,1859,16,9,zip,0.7,39.443584,-77.332891,registry_stand_in
+1095,1095,Maryland Oncology Hematology,0,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1096,1096,Site reference,1,Frederick,MD,21702,Frederick,24021,0,0,1776,16,1,zip,2.3,39.479251,-77.443194,registry_stand_in
+1097,1097,University of Maryland Medical System - University of Maryland Medical Center,0,Baltimore,MD,21021,Harford,24025,0,0,2027,18,1,city,0.0,39.300032,-76.610476,registry_stand_in
+1098,1098,Womens Health Center,0,Glen Burnie,MD,21063,Harford,24025,0,0,2014,18,1,city,0.1,39.156271,-76.606996,registry_stand_in
+1099,1099,Munson Medical Center,0,Traverse City,MI,49684,Leelanau,26089,0,0,78,0,143,zip,0.9,44.762372,-85.685156,registry_stand_in
+1100,1100,Munson Medical Center Cowell Family Cancer Center,0,Traverse City,MI,49684,Leelanau,26089,0,0,78,0,1,zip,0.9,44.762372,-85.685156,registry_stand_in
+1101,1101,Hickman Cancer Center,0,Adrian,MI,49221,Lenawee,26091,0,0,671,1,49,zip,0.1,41.902354,-84.064698,registry_stand_in
+1102,1102,Monroe Cancer Center,0,Monroe,MI,48162,Monroe,26115,0,0,1475,1,11,zip,1.7,41.960425,-83.429323,registry_stand_in
+1103,1103,St. Joseph Mercy Hospital Cancer Care Center,0,Ypsilanti,MI,48179,Monroe,26115,0,0,1570,1,1,zip,1.3,42.035095,-83.255444,registry_stand_in
+1104,1104,Toledo Clinic Cancer Centers-Monroe,0,Monroe,MI,48162,Monroe,26115,0,0,1475,1,47,zip,1.7,41.960425,-83.429323,registry_stand_in
+1105,1105,McLaren Cancer Institute-Owosso,0,Owosso,MI,48867,Shiawassee,26155,0,0,546,0,6,zip,0.6,43.005586,-84.187626,registry_stand_in
+1106,1106,Ascension Saint Joseph Hospital,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,22,city,0.2,44.267154,-83.522985,registry_stand_in
+1107,1107,MyMichigan Medical Center Tawas,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,87,city,0.2,44.267154,-83.522985,registry_stand_in
+1108,1108,Saint Joseph Health System-Tawas City,0,Tawas City,MI,48764,Tuscola,26157,0,0,43,2,1,city,0.2,44.267154,-83.522985,registry_stand_in
+1109,1109,Monticello Cancer Center (MMCORC,0,Monticello,MN,55362,Wright,27171,0,0,791,18,1,zip,1.3,45.300334,-93.847481,registry_stand_in
+1110,1110,Forrest General Hospital / Cancer Center,0,Hattiesburg,MS,39404,Jones,28067,0,0,125,0,8,city,0.0,31.307305,-89.317434,registry_stand_in
+1111,1111,Central Recruiting Site,1,Fenton,MO,63026,Jefferson,29099,0,0,691,1,1,zip,0.1,38.50272,-90.458936,registry_stand_in
+1112,1112,SSM Health Cancer Care - St. Clare,0,Fenton,MO,63026,Jefferson,29099,0,0,691,1,2,zip,0.1,38.50272,-90.458936,registry_stand_in
+1113,1113,University Of Nebraska Medical Center,0,Omaha,NE,69198,Lincoln,31111,0,0,361,0,2,city,0.0,41.262705,-96.053475,registry_stand_in
+1114,1114,Portsmouth Regional Hospital,0,Portsmouth,NH,03802,Carroll,33003,0,0,1000,0,2,city,0.1,43.060594,-70.780349,registry_stand_in
+1115,1115,Catholic Medical Center,0,Manchester,NH,03102,Hillsborough,33011,0,0,1059,16,2,zip,0.5,43.011907,-71.491063,registry_stand_in
+1116,1116,Norris Cotton Cancer Center-Manchester,0,Manchester,NH,03102,Hillsborough,33011,0,0,1059,16,6,zip,0.5,43.011907,-71.491063,registry_stand_in
+1117,1117,New Hampshire Oncology Hematology PA-Hooksett,0,Hooksett,NH,03106,Merrimack,33013,0,0,974,12,3,zip,0.6,43.081242,-71.446616,registry_stand_in
+1118,1118,"Activmed Practices & Research, Inc",0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
+1119,1119,ActivMed Research - Borthwick,0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
+1120,1120,Galderma Investigational Site,1,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
+1121,1121,Portsmouth Regional Hospital,0,Portsmouth,NH,03801,Rockingham,33015,0,0,945,9,1,zip,0.8,43.074812,-70.805443,registry_stand_in
+1122,1122,Wentworth-Douglass Hospital,0,Dover,NH,03820,Strafford,33017,0,0,676,0,7,zip,0.1,43.18636,-70.883623,registry_stand_in
+1123,1123,Cooper University Hospital/Sheridan Pavilion,0,Marlton,NJ,08053,Burlington,34005,0,0,2039,9,1,zip,1.1,39.856677,-74.90081,registry_stand_in
+1124,1124,Deborah Heart and Lung Center,0,Browns Mills,NJ,08015,Burlington,34005,0,0,1857,9,1,zip,0.6,39.931536,-74.54372,registry_stand_in
+1125,1125,Delaware Valley Urology,0,Mount Laurel,NJ,08054,Burlington,34005,0,0,2254,9,1,zip,1.1,39.948992,-74.900247,registry_stand_in
+1126,1126,New Jersey Urology,0,Mount Laurel,NJ,08054,Burlington,34005,0,0,2254,9,1,zip,1.1,39.948992,-74.900247,registry_stand_in
+1127,1127,Virtua Memorial,0,Mount Holly,NJ,08060,Burlington,34005,0,0,2286,9,17,zip,1.9,40.010005,-74.792207,registry_stand_in
+1128,1128,Care Access - Clifton,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,2,zip,0.2,40.869405,-74.173062,registry_stand_in
+1129,1129,New Jersey Urology - Clifton,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,1,zip,0.2,40.869405,-74.173062,registry_stand_in
+1130,1130,New Jersey Urology Saddle Brook,0,Clifton,NJ,07013,Passaic,34031,0,0,4833,5,1,zip,0.2,40.869405,-74.173062,registry_stand_in
+1131,1131,The Valley Hospital Inc.,0,Ridgewood,NJ,07540,Passaic,34031,0,0,4667,5,1,city,1.1,40.981591,-74.113506,registry_stand_in
+1132,1132,Valley Medical Group - Wayne Multispecialty Practice,0,Wayne,NJ,07470,Passaic,34031,0,0,4536,5,8,zip,1.0,40.945855,-74.245077,registry_stand_in
+1133,1133,Umdnj Njms,0,Newark,NJ,07840,Warren,34041,0,0,3234,2,1,zip,0.3,40.860045,-74.831795,registry_stand_in
+1134,1134,GSK Investigational Site,1,Rio Rancho,NM,87124,Sandoval,35043,0,0,232,14,1,zip,6.3,35.26992,-106.795643,registry_stand_in
+1135,1135,Great Lakes Physician PC d/b/a Western New York Urology Associates,0,Sanborn,NY,14132,Niagara,36063,0,0,381,0,1,zip,0.3,43.147873,-78.878565,registry_stand_in
+1136,1136,Hematology Oncology Center at Nyack Hospital,0,Nyack,NY,10960,Rockland,36087,0,0,4686,4,1,zip,0.1,41.088841,-73.926471,registry_stand_in
+1137,1137,Nyack Hospital,0,Nyack,NY,10960,Rockland,36087,0,0,4686,4,5,zip,0.1,41.088841,-73.926471,registry_stand_in
+1138,1138,GSK Investigational Site,1,Clifton Park,NY,12065,Saratoga,36091,0,0,393,5,1,zip,0.6,42.852284,-73.785597,registry_stand_in
+1139,1139,Comprehensive Cancer Center of Wake Forest*,0,Winston-Salem,NC,27215,Alamance,37001,0,0,639,6,1,zip,0.4,36.019137,-79.5137,registry_stand_in
+1140,1140,Cone Heath Cancer Center at Mebane,0,Mebane,NC,27302,Alamance,37001,0,0,717,6,17,city_large_zip,0.8,36.081679,-79.276742,registry_stand_in
+1141,1141,LABORATORY CORPORATION OF AMERICA HOLDINGS (Data or Specimen Analysis Only,0,Burlington,NC,27215,Alamance,37001,0,0,639,6,1,zip,0.4,36.019137,-79.5137,registry_stand_in
+1142,1142,Research Center,0,Chapel Hill,NC,27517,Chatham,37037,0,0,628,0,1,zip,2.8,35.842663,-79.032015,registry_stand_in
+1143,1143,University of North Carolina,0,Chapel Hill,NC,27517,Chatham,37037,0,0,628,0,1,zip,2.8,35.842663,-79.032015,registry_stand_in
+1144,1144,Wake Forest University at Lexington,0,Lexington,NC,27292,Davidson,37057,0,0,685,7,3,city_large_zip,0.7,35.79718,-80.274285,registry_stand_in
+1145,1145,Kenansville Medical Center,0,Kenansville,NC,28349,Duplin,37061,0,0,242,2,1,zip,0.6,34.981159,-77.927059,registry_stand_in
+1146,1146,Vidant Oncology-Kenansville,0,Kenansville,NC,28349,Duplin,37061,0,0,242,2,6,zip,0.6,34.981159,-77.927059,registry_stand_in
+1147,1147,Gaston Hematology and Oncology Associates,0,Gastonia,NC,28054,Gaston,37071,0,0,855,17,3,zip,0.0,35.261363,-81.15015,registry_stand_in
+1148,1148,Gaston Hematology and Oncology Associates-Belmont,0,Belmont,NC,28012,Gaston,37071,0,0,799,17,2,zip,0.4,35.211504,-81.037865,registry_stand_in
+1149,1149,Duke University Medical Center,0,Butner,NC,27509,Granville,37077,0,0,512,0,1,zip,0.9,36.131468,-78.773709,registry_stand_in
+1150,1150,University of North Carolina at Chapel Hill Lineberger Comprehensive Cancer Center,0,Chapel Hill,NC,27509,Granville,37077,0,0,512,0,1,zip,0.9,36.131468,-78.773709,registry_stand_in
+1151,1151,Alliance Urology,0,Greensboro,NC,27403,Guilford,37081,0,0,577,18,1,zip,0.8,36.064078,-79.825417,registry_stand_in
+1152,1152,"AmDerma Pharmaceuticals, LLC",0,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1153,1153,Cone Health Cancer Center at Alamance Regional,0,Greensboro,NC,27403,Guilford,37081,0,0,577,18,1,zip,0.8,36.064078,-79.825417,registry_stand_in
+1154,1154,Dermatology Consulting Services,0,High Point,NC,27262,Guilford,37081,0,0,535,18,2,zip,0.5,35.96313,-80.041667,registry_stand_in
+1155,1155,Greensboro,1,Greensboro,NC,27403,Guilford,37081,0,0,577,18,1,zip,0.8,36.064078,-79.825417,registry_stand_in
+1156,1156,High Point Medical Center,0,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1157,1157,High Point Regional Hospital,0,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1158,1158,"Medication Management, LLC",0,Greensboro,NC,27408,Guilford,37081,0,0,585,18,3,zip,0.4,36.103667,-79.813712,registry_stand_in
+1159,1159,Moses H Cone Memorial Hospital,0,Greensboro,NC,27401,Guilford,37081,0,0,600,18,2,zip,0.1,36.070822,-79.767692,registry_stand_in
+1160,1160,"Pinewest Ob-Gyn, Inc.",0,High Point,NC,27262,Guilford,37081,0,0,535,18,2,zip,0.5,35.96313,-80.041667,registry_stand_in
+1161,1161,Site reference,1,Greensboro,NC,27408,Guilford,37081,0,0,585,18,1,zip,0.4,36.103667,-79.813712,registry_stand_in
+1162,1162,Site US10031,1,Greensboro,NC,27403,Guilford,37081,0,0,577,18,1,zip,0.8,36.064078,-79.825417,registry_stand_in
+1163,1163,SUN-131-03 Investigational Site,1,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1164,1164,UNC Regional Physicians Hematology and Oncolgoy,0,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1165,1165,Unified Women's Clinical Research-Greensboro,0,Greensboro,NC,27408,Guilford,37081,0,0,585,18,3,zip,0.4,36.103667,-79.813712,registry_stand_in
+1166,1166,Wake Forest Baptist Health - High Point Medical Center,0,High Point,NC,27262,Guilford,37081,0,0,535,18,1,zip,0.5,35.96313,-80.041667,registry_stand_in
+1167,1167,Wake Forest Baptist Medical Center,0,High Point,NC,27265,Guilford,37081,0,0,532,18,2,zip,0.1,36.009229,-80.032388,registry_stand_in
+1168,1168,Hendersonville Hematology and Oncology at Pardee,0,Hendersonville,NC,28791,Henderson,37089,0,0,429,16,2,zip,0.1,35.356985,-82.506995,registry_stand_in
+1169,1169,Park Ridge Health,0,Hendersonville,NC,28792,Henderson,37089,0,0,447,16,1,city_large_zip,0.2,35.323353,-82.45584,registry_stand_in
+1170,1170,Park Ridge Hospital Breast Health Center,0,Hendersonville,NC,28792,Henderson,37089,0,0,447,16,1,city_large_zip,0.2,35.323353,-82.45584,registry_stand_in
+1171,1171,Duke University,0,Durham,NC,27371,Montgomery,37123,0,0,392,0,1,zip,1.5,35.40575,-79.948344,registry_stand_in
+1172,1172,University of North Carolina at Chapel Hill,0,Chapel Hill,NC,27899,Northampton,37131,0,0,655,0,1,city,0.7,35.928328,-79.041375,registry_stand_in
+1173,1173,Carolina Oncology Associates PA,0,Salisbury,NC,28144,Rowan,37159,0,0,813,10,1,zip,1.8,35.715746,-80.458946,registry_stand_in
+1174,1174,PMG Research of Salisbury,0,Salisbury,NC,28144,Rowan,37159,0,0,813,10,1,zip,1.8,35.715746,-80.458946,registry_stand_in
+1175,1175,Maria Parham Healthcare Association,0,Henderson,NC,27536,Vance,37181,0,0,478,0,1,zip,0.1,36.325908,-78.406772,registry_stand_in
+1176,1176,Maria Parham Hospital,0,Henderson,NC,27536,Vance,37181,0,0,478,0,4,zip,0.1,36.325908,-78.406772,registry_stand_in
+1177,1177,Heart House Research Foundation,0,Springfield,OH,45504,Clark,39023,0,0,826,12,1,zip,0.2,39.94697,-83.864897,registry_stand_in
+1178,1178,893-C,1,Cincinnati,OH,45245,Clermont,39025,0,0,716,10,1,zip,0.3,39.059884,-84.280417,registry_stand_in
+1179,1179,Sarah Cannon Research Institute at Tennessee Oncology,0,Cincinnati,OH,45245,Clermont,39025,0,0,716,10,1,zip,0.3,39.059884,-84.280417,registry_stand_in
+1180,1180,Ireland Cancer Center at Firelands Regional Medical Center,0,Sandusky,OH,44870,Erie,39043,0,0,570,9,2,zip,0.4,41.41952,-82.713212,registry_stand_in
+1181,1181,North Ohio Heart Center-Sandusky,0,Sandusky,OH,44870,Erie,39043,0,0,570,9,1,zip,0.4,41.41952,-82.713212,registry_stand_in
+1182,1182,Mercy Cancer Center,0,Elyria,OH,44024,Geauga,39055,0,0,1005,10,1,zip,0.4,41.578209,-81.19126,registry_stand_in
+1183,1183,SCC at UH Geauga Medical Center,0,Chardon,OH,44024,Geauga,39055,0,0,1005,10,1,zip,0.4,41.578209,-81.19126,registry_stand_in
+1184,1184,Clinical Inquest Center Ltd,0,Beavercreek,OH,45432,Greene,39057,0,0,789,9,3,zip,0.3,39.739828,-84.086034,registry_stand_in
+1185,1185,Naval Medical Research Unit,0,Dayton,OH,45433,Greene,39057,0,0,718,9,1,zip,0.9,39.822834,-84.048504,registry_stand_in
+1186,1186,Wright-Patterson Medical Center,0,Wright-Patterson Air Force Base,OH,45433,Greene,39057,0,0,718,9,16,zip,0.9,39.822834,-84.048504,registry_stand_in
+1187,1187,Wright State Physicians,0,Fairborn,OH,45324,Greene,39057,0,0,742,9,1,zip,0.1,39.820725,-84.00029,registry_stand_in
+1188,1188,University of Cincinnati (UC) - Cancer Institute,0,Cincinnati,OH,45627,Scioto,39145,0,0,790,11,1,city,0.6,39.140183,-84.505829,registry_stand_in
+1189,1189,Cleveland Clinic,0,Cleveland,OH,44333,Summit,39153,0,0,1083,19,1,zip,0.4,41.164952,-81.633826,registry_stand_in
+1190,1190,Research-0,0,Akron,OH,44305,Summit,39153,0,0,1125,19,1,zip,1.0,41.076637,-81.462675,registry_stand_in
+1191,1191,University Hospitals Seidman Cancer Center and Case Western Reserve University,0,Cleveland,OH,44087,Summit,39153,0,0,1114,19,1,zip,0.2,41.317111,-81.443521,registry_stand_in
+1192,1192,Wooster Specialty and Surgery Center,0,Wooster,OH,44691,Wayne,39169,0,0,795,9,1,zip,0.4,40.806029,-81.977588,registry_stand_in
+1193,1193,OHSU Knight Cancer Institute,0,Portland,OR,97120,Tillamook,41057,0,0,658,0,1,city,0.5,45.536951,-122.649971,registry_stand_in
+1194,1194,Arrivent Investigative Site,1,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1195,1195,Gettysburg Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,11,zip,0.2,39.826258,-77.227606,registry_stand_in
+1196,1196,Gettysburg/Hanover Cancer Centers,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1197,1197,Gettysburg-PCSRI,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1198,1198,Pennsylvania Cancer Specialists & Research Institute,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,3,zip,0.2,39.826258,-77.227606,registry_stand_in
+1199,1199,Pennsylvania Cancer Specialists & Research Institute (Formerly Gettysburg Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1200,1200,Regeneron Research Site,1,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1201,1201,Research Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1202,1202,Sargon Research - Pennsylvania Cancer Specialists and Research Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1203,1203,WellSpan Health Adams Cancer Center,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,2,zip,0.2,39.826258,-77.227606,registry_stand_in
+1204,1204,Wellspan Medical Oncology,0,Gettysburg,PA,17325,Adams,42001,0,0,1061,16,1,zip,0.2,39.826258,-77.227606,registry_stand_in
+1205,1205,UPMC Hillman Cancer Center-Beaver,0,Beaver,PA,15009,Beaver,42007,0,0,919,17,2,zip,0.1,40.697912,-80.365277,registry_stand_in
+1206,1206,"Magee-Womens Hospital of UPMC,3 St. Francis Way",0,Cranberry Township,PA,16066,Butler,42019,0,0,918,11,1,zip,0.1,40.709967,-80.105642,registry_stand_in
+1207,1207,783,1,Media,PA,19063,Delaware,42045,0,0,1998,17,1,zip,0.0,39.922229,-75.414058,registry_stand_in
+1208,1208,Aclaris Invesgational Site,1,Broomall,PA,19008,Delaware,42045,0,0,2042,17,1,zip,0.1,39.974219,-75.361244,registry_stand_in
+1209,1209,Aclaris Investigational Site,1,Broomall,PA,19008,Delaware,42045,0,0,2042,17,2,zip,0.1,39.974219,-75.361244,registry_stand_in
+1210,1210,"Associates in Hematology and Oncology, PC",0,Upland,PA,19013,Delaware,42045,0,0,1948,17,1,zip,0.1,39.845414,-75.374817,registry_stand_in
+1211,1211,Consultants In Med Onco And Hema,0,Drexel Hill,PA,19026,Delaware,42045,0,0,2001,17,1,zip,0.8,39.950354,-75.304047,registry_stand_in
+1212,1212,Crozer-Chester Medical Center,0,Upland,PA,19013,Delaware,42045,0,0,1948,17,3,zip,0.1,39.845414,-75.374817,registry_stand_in
+1213,1213,Crozer-Keystone Regional Cancer Center at Broomall,0,Broomall,PA,19008,Delaware,42045,0,0,2042,17,19,zip,0.1,39.974219,-75.361244,registry_stand_in
+1214,1214,Crozer Regional Cancer Center at Brinton Lake,0,Glen Mills,PA,19342,Delaware,42045,0,0,1937,17,15,zip,0.8,39.907638,-75.500025,registry_stand_in
+1215,1215,Delaware County Memorial Hospital,0,Drexel Hill,PA,19026,Delaware,42045,0,0,2001,17,10,zip,0.8,39.950354,-75.304047,registry_stand_in
+1216,1216,Philadelphia CyberKnife,0,Philadelphia,PA,19083,Delaware,42045,0,0,2047,17,2,zip,0.4,39.977153,-75.311947,registry_stand_in
+1217,1217,Research-0,0,Broomall,PA,19008,Delaware,42045,0,0,2042,17,1,zip,0.1,39.974219,-75.361244,registry_stand_in
+1218,1218,Medical Center Clinic-New Castle Office,0,New Castle,PA,16105,Lawrence,42073,0,0,732,16,1,zip,0.9,41.05404,-80.339414,registry_stand_in
+1219,1219,UPMC Jameson,0,New Castle,PA,16105,Lawrence,42073,0,0,732,16,1,zip,0.9,41.05404,-80.339414,registry_stand_in
+1220,1220,WellSpan Health Sechler Family Cancer Center,0,Lebanon,PA,17042,Lebanon,42075,0,0,738,18,1,zip,0.2,40.296378,-76.421124,registry_stand_in
+1221,1221,Oncology Hematology Associates,0,Greenville,PA,16125,Mercer,42085,0,0,461,18,5,zip,0.3,41.406506,-80.369729,registry_stand_in
+1222,1222,UPMC Hillman Cancer Center,0,Pittsburgh,PA,16148,Mercer,42085,0,0,489,18,1,zip,0.6,41.228478,-80.417623,registry_stand_in
+1223,1223,UPMC Hillman Cancer Center in Greenville/UPMC Horizon,0,Greenville,PA,16125,Mercer,42085,0,0,461,18,12,zip,0.3,41.406506,-80.369729,registry_stand_in
+1224,1224,Allegheny Health,0,Pittsburgh,PA,15524,Somerset,42111,0,0,870,0,1,city,0.2,40.439936,-79.975676,registry_stand_in
+1225,1225,Omega Medical Research,0,Warwick,RI,02886,Kent,44003,0,0,1335,3,2,zip,0.0,41.701615,-71.455217,registry_stand_in
+1226,1226,"Omega Medical Research, 400 Bald Hill Road, Warwick, RI 02886",0,Warwick,RI,02886,Kent,44003,0,0,1335,3,1,zip,0.0,41.701615,-71.455217,registry_stand_in
+1227,1227,Site US10014,1,Warwick,RI,02886,Kent,44003,0,0,1335,3,1,zip,0.0,41.701615,-71.455217,registry_stand_in
+1228,1228,Newport Hospital,0,Newport,RI,02840,Newport,44005,0,0,663,0,1,zip,0.6,41.476681,-71.319627,registry_stand_in
+1229,1229,Aclaris Investigational Site,1,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
+1230,1230,Anderson Dermatology,0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
+1231,1231,"Palmetto Clinical Trial Services, LLC",0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
+1232,1232,SCOR AnMed Health Cancer Center,0,Anderson,SC,29621,Anderson,45007,0,0,397,4,1,zip,0.1,34.506294,-82.603598,registry_stand_in
+1233,1233,Piedmont Research Partners,0,Fort Mill,SC,29707,Lancaster,45057,0,0,710,2,1,zip,0.3,34.987552,-80.858188,registry_stand_in
+1234,1234,MGC Hematology Oncology-Union,0,Union,SC,29379,Union,45087,0,0,494,13,15,zip,0.2,34.687626,-81.601568,registry_stand_in
+1235,1235,GC2202,1,Rockville,SC,29732,York,45091,0,0,731,12,1,zip,0.4,34.970716,-81.081364,registry_stand_in
+1236,1236,Avera Cancer Institute,0,Sioux Falls,SD,57108,Lincoln,46083,0,0,80,0,3,zip,0.3,43.477461,-96.704757,registry_stand_in
+1237,1237,Mary Crowley Cancer Research,0,Dallas,TX,75521,Cass,48067,0,0,1690,0,1,city,0.3,32.793333,-96.766513,registry_stand_in
+1238,1238,Mg0014 50574,0,Flower Mound,TX,75028,Denton,48121,0,0,1644,17,1,zip,3.4,33.032998,-97.064618,registry_stand_in
+1239,1239,976-C,1,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
+1240,1240,Alpine Research Organization,0,Farmington,UT,84025,Davis,49011,0,0,525,11,1,zip,0.2,40.975812,-111.899335,registry_stand_in
+1241,1241,Endo,0,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
+1242,1242,"University of Utah, Farmington Health Center",0,Farmington,UT,84025,Davis,49011,0,0,525,11,2,zip,0.2,40.975812,-111.899335,registry_stand_in
+1243,1243,Utah Cancer Specialists,0,Bountiful,UT,84010,Davis,49011,0,0,538,11,1,zip,2.7,40.873122,-111.835036,registry_stand_in
+1244,1244,Sentara Martha Jefferson Hospital,0,Charlottesville,VA,22911,Albemarle,51003,0,0,181,4,3,zip,0.9,38.097005,-78.410147,registry_stand_in
+1245,1245,814-A,1,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
+1246,1246,814 - B,0,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
+1247,1247,814-D,1,Arlington,VA,22201,Arlington,51013,0,0,2094,10,1,zip,0.2,38.886804,-77.094992,registry_stand_in
+1248,1248,Investigative Site,1,Arlington,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
+1249,1249,NeoTX - 10311,0,Fairfax,VA,22205,Arlington,51013,0,0,2090,10,1,zip,0.1,38.883371,-77.139537,registry_stand_in
+1250,1250,Carilion Clinic Gynecological Oncology,0,Roanoke,VA,24106,Giles,51071,0,0,212,0,1,city,0.4,37.278458,-79.958174,registry_stand_in
+1251,1251,814-C,1,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
+1252,1252,814 - D,0,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
+1253,1253,Virginia Cancer Care Specialist,0,Leesburg,VA,20176,Loudoun,51107,0,0,1606,7,1,zip,0.1,39.180323,-77.533459,registry_stand_in
+1254,1254,BRCC/Oncology & Hematology Associates of SW Virginia,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
+1255,1255,Exelixis,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
+1256,1256,"Oncology Associates of Southwest Virginia, Inc.",0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
+1257,1257,Oncology & Hematology Associates of SW Virginia,0,Blacksburg,VA,24060,Montgomery,51121,0,0,147,17,1,zip,0.2,37.260526,-80.416722,registry_stand_in
+1258,1258,Potomac Urology Satellite,0,Woodbridge,VA,22191,Prince William,51153,0,0,1578,12,1,zip,0.8,38.622914,-77.262938,registry_stand_in
+1259,1259,Vascular Institute of Virginia,0,Woodbridge,VA,22193,Prince William,51153,0,0,1513,12,1,zip,1.8,38.644065,-77.350545,registry_stand_in
+1260,1260,Arrivent Investigative Site,1,Fredericksburg,VA,22408,Spotsylvania,51177,0,0,834,16,1,zip,0.9,38.211478,-77.452502,registry_stand_in
+1261,1261,814-A,1,Alexandria,VA,22304,Alexandria,51510,0,0,2060,9,1,zip,0.1,38.813204,-77.112268,registry_stand_in
+1262,1262,Inova Schar Cancer Institute - Alexandria,0,Alexandria,VA,22311,Alexandria,51510,0,0,2076,9,1,zip,0.6,38.833991,-77.125511,registry_stand_in
+1263,1263,"Virginia Cancer Specialists, PC",0,Alexandria,VA,22304,Alexandria,51510,0,0,2060,9,3,zip,0.1,38.813204,-77.112268,registry_stand_in
+1264,1264,SUN-131-03 Investigational Site,1,Falls Church,VA,22046,Falls Church,51610,0,0,2087,0,1,zip,0.1,38.886334,-77.180975,registry_stand_in
+1265,1265,Sentara Cancer Institute at Sentara CarePlex Hospital,0,Hampton,VA,23666,Hampton,51650,0,0,509,6,4,zip,0.2,37.057009,-76.408083,registry_stand_in
+1266,1266,Velocity Clinical Hampton,0,Hampton,VA,23666,Hampton,51650,0,0,509,6,1,zip,0.2,37.057009,-76.408083,registry_stand_in
+1267,1267,882,1,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
+1268,1268,"Health Research of Hampton Roads, Inc.",0,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
+1269,1269,Newport News,1,Newport News,VA,23606,Newport News,51700,0,0,508,7,1,zip,1.3,37.065696,-76.516665,registry_stand_in
+1270,1270,Chesapeake Regional Surgery Center - Virginia Beach,0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
+1271,1271,Group For Women - Tidewater Clinical Research Inc.,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1272,1272,MorphoSys Research Site,1,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1273,1273,Sentara Princess Anne Hospital,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1274,1274,Sentara Virginia Beach General Hospital,0,Virginia Beach,VA,23454,Virginia Beach,51810,0,0,477,12,2,zip,0.5,36.864599,-76.055124,registry_stand_in
+1275,1275,Site US10015,1,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
+1276,1276,Site US10040,1,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
+1277,1277,SUN-131-03 Investigational Site,1,Norfolk,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1278,1278,Tidewater Clinical Research,0,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1279,1279,"Urology of Virginia, PLCC",0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,4,zip,0.1,36.836242,-76.145948,registry_stand_in
+1280,1280,Urology of Virginia (UVA) - Virginia Beach (Devine-Tidewater Urology,0,Virginia Beach,VA,23462,Virginia Beach,51810,0,0,493,12,1,zip,0.1,36.836242,-76.145948,registry_stand_in
+1281,1281,Virginia Beach,1,Virginia Beach,VA,23456,Virginia Beach,51810,0,0,470,12,1,zip,1.2,36.736954,-76.035987,registry_stand_in
+1282,1282,University of Washington,0,Seattle,WA,98915,Yakima,53077,0,0,887,15,1,city,0.4,47.619335,-122.351538,registry_stand_in
+1283,1283,West Virginia University Hospitals Inc,0,Morgantown,WV,26056,Hancock,54029,0,0,801,0,2,zip,1.2,40.516958,-80.570164,registry_stand_in
+1284,1284,"Green Bay Oncology, Ltd./Door County Memorial Hospital",0,Sturgeon Bay,WI,54135,Menominee,55078,0,0,154,0,1,zip,1.1,44.907717,-88.626589,registry_stand_in
+1285,1285,SSM Health Dean Medical Group - Janesville,0,Janesville,WI,53546,Rock,55105,0,0,555,10,2,zip,0.8,42.652244,-88.948166,registry_stand_in
+1286,1286,ThedaCare Cancer Care - Berlin,0,Berlin,WI,54923,Waushara,55137,0,0,186,0,12,zip,0.5,43.99772,-88.9668,registry_stand_in

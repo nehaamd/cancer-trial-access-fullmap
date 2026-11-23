@@ -1,9 +1,9 @@
 {
-  "site_rows": 55160,
+  "site_rows": 55413,
   "geocode": {
-    "zip_centroid": 50329,
-    "city_centroid_large_zip": 2396,
-    "city_centroid": 2125,
+    "zip_centroid": 50557,
+    "city_centroid_large_zip": 2407,
+    "city_centroid": 2139,
     "city_centroid_zip_spans_counties": 255,
     "zip_typo_corrected": 37,
     "county_centroid": 10,
@@ -11,10 +11,10 @@
   },
   "unlocated_rows": 0,
   "unlocated_list": [],
-  "site_points": 2411,
+  "site_points": 2413,
   "site_points_off_network_gt30mi": 0,
-  "tract_sitepoint_pairs_within_120": 5698169,
-  "county_sitepoint_pairs_within_120": 96845,
+  "tract_sitepoint_pairs_within_120": 5699412,
+  "county_sitepoint_pairs_within_120": 96889,
   "screen_site_near_in_straight_line_far_by_road": {
     "rule": "contiguous states; nearest site point within 20 straight-line miles, none within 60 road-miles",
     "tracts": 21,
@@ -47,5 +47,5 @@
       }
     ]
   },
-  "seconds": 88
+  "seconds": 80
 }

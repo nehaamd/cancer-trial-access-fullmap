@@ -1,7 +1,6 @@
 county_fips,zip,shorter,longer,suggested_canonical
 01069,36303,dothan hematology oncology,xcancer research network dothan hematology oncology,xcancer research network dothan hematology oncology
 01073,35243,alabama oncology,alabama oncology grandview cancer center,alabama oncology grandview cancer center
-04019,85711,arizona oncology associates,scri arizona oncology associates pc hope,scri arizona oncology associates pc hope
 04019,85715,arizona clinical research center,acrc arizona clinical research center,acrc arizona clinical research center
 05119,72205,university of arkansas,university of arkansas for medical sciences,university of arkansas for medical sciences
 05119,72205,university of arkansas,university of arkansas medical school,university of arkansas medical school
@@ -15,7 +14,6 @@ county_fips,zip,shorter,longer,suggested_canonical
 06037,90095,university of california,the regents of the university of california,the regents of the university of california
 06037,90095,university of california,the regents of the university of california on behalf of its los angeles campus,the regents of the university of california on behalf of its los angeles campus
 06037,90095,university of california,university of california los angeles,university of california los angeles
-06037,90212,nextgen oncology,precision nextgen oncology and research center,precision nextgen oncology and research center
 06037,90703,the oncology institute of hope and innovation,the oncology institute of hope and innovation corporate office,the oncology institute of hope and innovation corporate office
 06037,90806,long beach memorial medical center,long beach memorial medical center todd cancer institute,long beach memorial medical center todd cancer institute
 06037,91010,investigational,dren investigational site,dren investigational site
@@ -27,6 +25,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 06075,94143,university of california,university of california san fransico,university of california san fransico
 06077,95204,stockton hematology oncology medical group,stockton hematology oncology medical group 2626 n california st,stockton hematology oncology medical group 2626 n california st
 06083,93105,ridley tree cancer center,samsun clinic ridley tree cancer center,samsun clinic ridley tree cancer center
+06085,94305,investigational,gsk investigational site,gsk investigational site
 06115,95901,rideout cancer center,fremont rideout cancer center,fremont rideout cancer center
 08005,80113,skin cancer institute,the melanoma and skin cancer institute,the melanoma and skin cancer institute
 08035,80129,highlands ranch hospital,uchealth highlands ranch hospital,uchealth highlands ranch hospital
@@ -57,7 +56,6 @@ county_fips,zip,shorter,longer,suggested_canonical
 12095,32827,research,sarah cannon research institute lake nona,sarah cannon research institute lake nona
 12099,33458,jupiter medical center,jupiter medical center anderson family cancer institute,jupiter medical center anderson family cancer institute
 12099,33486,boca raton regional hospital,baptist health boca raton regional hospital,baptist health boca raton regional hospital
-12099,33486,boca raton regional hospital,boca raton regional hospital lynn cancer institute,boca raton regional hospital lynn cancer institute
 12103,33756,morton plant hospital,morton plant hospital baycare health system,morton plant hospital baycare health system
 12103,33771,advanced urology institute,advanced urology institute pinellas,advanced urology institute pinellas
 13051,31404,low country cancer care,low country cancer care associates savannah 2,low country cancer care associates savannah 2
@@ -78,6 +76,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 17113,61701,saint joseph medical center,osf saint joseph medical center,osf saint joseph medical center
 17119,62002,saint anthony s health,osf saint anthony s health center,osf saint anthony s health center
 17163,62269,memorial hospital,memorial hospital east,memorial hospital east
+17167,62702,springfield clinic,springfield clinic 1st 900 building cancer center,springfield clinic 1st 900 building cancer center
 17167,62702,springfield clinic,springfield clinic radiology 800 building,springfield clinic radiology 800 building
 17167,62702,springfield clinic,springfield clinic urgent care plus,springfield clinic urgent care plus
 18081,46143,urology of indiana,016 urology of indiana,016 urology of indiana
@@ -134,7 +133,6 @@ county_fips,zip,shorter,longer,suggested_canonical
 31109,68516,cancer partners of nebraska,cancer partners of nebraska pine lake,cancer partners of nebraska pine lake
 32003,89102,optumcare cancer care,optumcare cancer care at charleston,optumcare cancer care at charleston
 32003,89169,comprehensive cancer centers,comprehensive cancer centers of nevada,comprehensive cancer centers of nevada
-32003,89169,research,research site,research site
 32031,89521,renown health conrad breast center,renown health conrad breast center at south meadows,renown health conrad breast center at south meadows
 34003,07601,ascentage,ascentage investigative site,ascentage investigative site
 34003,07652,valley health system,the valley hospital valley health system the robert and audrey luckow pavilion,the valley hospital valley health system the robert and audrey luckow pavilion
@@ -216,6 +214,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 48113,75230,research,sarah cannon research institute,sarah cannon research institute
 48113,75246,baylor university,baylor university medical center,baylor university medical center
 48113,75390,university of texas southwestern medical center,university of texas southwestern medical center children s medical center pediatrics only,university of texas southwestern medical center children s medical center pediatrics only
+48201,77025,kelsey seybold clinic,kelsey seybold clinic berthelsen main campus,kelsey seybold clinic berthelsen main campus
 48201,77027,houston metro urology,houston metro urology hmu southwest location,houston metro urology hmu southwest location
 48201,77027,houston metro urology,houston metro urology memorial city,houston metro urology memorial city
 48201,77030,ascentage,ascentage investigative site,ascentage investigative site

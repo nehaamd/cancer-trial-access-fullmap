@@ -27,13 +27,13 @@
   "cosponsor_rows": 39,
   "counties": 3143,
   "districts": 436,
-  "facilities": 4994,
-  "facilities_unresolved": 1167,
-  "history": 12,
+  "facilities": 5016,
+  "facilities_unresolved": 1166,
+  "history": 13,
   "nci": 67,
   "senators": 100,
   "states": 51,
-  "trials": 4033
+  "trials": 4031
  },
  "districts": {
   "cosponsoring": 37,
@@ -246,7 +246,7 @@
    "trials": 3919,
    "z60": 4.6
   },
-  "history_len": 12,
+  "history_len": 13,
   "metro_pct_lt20": 6.0,
   "mortality_all": {
    "deaths": 609828.0,
@@ -301,7 +301,7 @@
    "West Virginia",
    "Wyoming"
   ],
-  "trials_listed_here": 4033
+  "trials_listed_here": 4031
  },
  "oh_by_metro": {
   "metro": {
@@ -317,7 +317,7 @@
   }
  },
  "ops": {
-  "center_gt_wmean": 1102,
+  "center_gt_wmean": 1106,
   "districts_intersect_48215": [
    "TX-15",
    "TX-34"
@@ -575,7 +575,7 @@
   "tx_nonmetro_pct_lt100": 87.4,
   "tx_pct_lt20": 19.6,
   "tx_sum_county_pop55": 7398511,
-  "tx_trials_distinct": 1463,
+  "tx_trials_distinct": 1460,
   "va_cosponsoring": 1
  },
  "tie_break": {
@@ -584,16 +584,16 @@
    "01089",
    "48061"
   ],
-  "n": 1063
+  "n": 1062
  },
  "trials": {
-  "national": 4033,
-  "national_lung": 556,
-  "national_min_age_at_most_18": 3896,
+  "national": 4031,
+  "national_lung": 555,
+  "national_min_age_at_most_18": 3893,
   "national_phase3": 385,
-  "tx_distinct": 1463,
+  "tx_distinct": 1460,
   "tx_keyword_pembrolizumab": 175,
-  "tx_state_data": 1463
+  "tx_state_data": 1460
  },
  "tx_agg": {
   "count": 254,

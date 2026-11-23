@@ -1,6 +1,6 @@
 {
- "built": "2026-11-18",
- "data_as_of": "2026-11-17",
+ "built": "2026-11-23",
+ "data_as_of": "2026-11-23",
  "n": 110,
  "questions": {
   "R01": {
@@ -156,15 +156,15 @@
     "48157",
     "48167",
     "48141",
-    "48027",
     "48375",
+    "48027",
     "48441",
     "48303",
-    "48121",
     "48215",
+    "48121",
     "48181",
-    "48309",
     "48183",
+    "48309",
     "48491",
     "48245",
     "48061",
@@ -175,15 +175,15 @@
     "48039",
     "48479",
     "48329",
-    "48171",
     "48091",
+    "48171",
     "48277",
     "48355",
     "48367",
     "48251",
-    "48209",
-    "48139",
     "48041",
+    "48139",
+    "48209",
     "48031",
     "48473",
     "48475",
@@ -574,11 +574,11 @@
      "48141": [
       "El Paso County"
      ],
-     "48027": [
-      "Bell County"
-     ],
      "48375": [
       "Potter County"
+     ],
+     "48027": [
+      "Bell County"
      ],
      "48441": [
       "Taylor County"
@@ -586,20 +586,20 @@
      "48303": [
       "Lubbock County"
      ],
-     "48121": [
-      "Denton County"
-     ],
      "48215": [
       "Hidalgo County"
+     ],
+     "48121": [
+      "Denton County"
      ],
      "48181": [
       "Grayson County"
      ],
-     "48309": [
-      "McLennan County"
-     ],
      "48183": [
       "Gregg County"
+     ],
+     "48309": [
+      "McLennan County"
      ],
      "48491": [
       "Williamson County"
@@ -631,11 +631,11 @@
      "48329": [
       "Midland County"
      ],
-     "48171": [
-      "Gillespie County"
-     ],
      "48091": [
       "Comal County"
+     ],
+     "48171": [
+      "Gillespie County"
      ],
      "48277": [
       "Lamar County"
@@ -649,14 +649,14 @@
      "48251": [
       "Johnson County"
      ],
-     "48209": [
-      "Hays County"
+     "48041": [
+      "Brazos County"
      ],
      "48139": [
       "Ellis County"
      ],
-     "48041": [
-      "Brazos County"
+     "48209": [
+      "Hays County"
      ],
      "48031": [
       "Blanco County"
@@ -7715,11 +7715,11 @@
     "39113",
     "39095",
     "39017",
-    "39037",
     "39165",
+    "39037",
     "39109",
-    "39093",
     "39085",
+    "39093",
     "39139",
     "39041",
     "39101",
@@ -7729,19 +7729,19 @@
     "39173",
     "39089",
     "39023",
-    "39141",
     "39167",
+    "39141",
     "39145",
     "39099",
-    "39083",
     "39055",
-    "39025",
     "39009",
+    "39083",
+    "39025",
+    "39169",
+    "39159",
+    "39057",
     "39043",
     "39063",
-    "39057",
-    "39159",
-    "39169",
     "39155",
     "39003",
     "39103",
@@ -7749,8 +7749,8 @@
     "39081",
     "39027",
     "39143",
-    "39039",
     "39147",
+    "39039",
     "39107",
     "39111",
     "39115",
@@ -7823,20 +7823,20 @@
      "39017": [
       "Butler County"
      ],
-     "39037": [
-      "Darke County"
-     ],
      "39165": [
       "Warren County"
+     ],
+     "39037": [
+      "Darke County"
      ],
      "39109": [
       "Miami County"
      ],
-     "39093": [
-      "Lorain County"
-     ],
      "39085": [
       "Lake County"
+     ],
+     "39093": [
+      "Lorain County"
      ],
      "39139": [
       "Richland County"
@@ -7865,11 +7865,11 @@
      "39023": [
       "Clark County"
      ],
-     "39141": [
-      "Ross County"
-     ],
      "39167": [
       "Washington County"
+     ],
+     "39141": [
+      "Ross County"
      ],
      "39145": [
       "Scioto County"
@@ -7877,32 +7877,32 @@
      "39099": [
       "Mahoning County"
      ],
-     "39083": [
-      "Knox County"
-     ],
      "39055": [
       "Geauga County"
+     ],
+     "39009": [
+      "Athens County"
+     ],
+     "39083": [
+      "Knox County"
      ],
      "39025": [
       "Clermont County"
      ],
-     "39009": [
-      "Athens County"
+     "39169": [
+      "Wayne County"
+     ],
+     "39159": [
+      "Union County"
+     ],
+     "39057": [
+      "Greene County"
      ],
      "39043": [
       "Erie County"
      ],
      "39063": [
       "Hancock County"
-     ],
-     "39057": [
-      "Greene County"
-     ],
-     "39159": [
-      "Union County"
-     ],
-     "39169": [
-      "Wayne County"
      ],
      "39155": [
       "Trumbull County"
@@ -7925,11 +7925,11 @@
      "39143": [
       "Sandusky County"
      ],
-     "39039": [
-      "Defiance County"
-     ],
      "39147": [
       "Seneca County"
+     ],
+     "39039": [
+      "Defiance County"
      ],
      "39107": [
       "Mercer County"
@@ -8069,7 +8069,7 @@
     }
    },
    "numbers": {
-    "top_value": 408,
+    "top_value": 405,
     "tenth_value": 39,
     "eleventh_value": 24
    }
@@ -8312,23 +8312,25 @@
   "R06": {
    "mt_ids": [
     "30111",
-    "30013",
     "30063",
+    "30013",
     "30031",
     "30029",
     "30023",
     "30041",
     "30049",
     "30093",
+    "30099",
     "30101",
     "30103",
     "30105",
     "30107",
     "30109",
+    "30081",
     "30083",
     "30085",
     "30087",
-    "30089",
+    "30003",
     "30005",
     "30007",
     "30009",
@@ -8337,7 +8339,6 @@
     "30017",
     "30019",
     "30001",
-    "30003",
     "30021",
     "30025",
     "30027",
@@ -8346,27 +8347,26 @@
     "30037",
     "30039",
     "30043",
-    "30045",
+    "30089",
     "30091",
     "30095",
     "30097",
-    "30099",
+    "30065",
     "30067",
     "30069",
     "30071",
     "30073",
-    "30075",
-    "30065",
+    "30061",
+    "30077",
     "30079",
-    "30081",
+    "30045",
     "30047",
     "30051",
     "30053",
     "30055",
     "30057",
     "30059",
-    "30061",
-    "30077"
+    "30075"
    ],
    "place_first": {
     "first": [
@@ -8376,11 +8376,11 @@
      "30111": [
       "Yellowstone County"
      ],
-     "30013": [
-      "Cascade County"
-     ],
      "30063": [
       "Missoula County"
+     ],
+     "30013": [
+      "Cascade County"
      ],
      "30031": [
       "Gallatin County"
@@ -8400,6 +8400,9 @@
      "30093": [
       "Silver Bow County"
      ],
+     "30099": [
+      "Teton County"
+     ],
      "30101": [
       "Toole County"
      ],
@@ -8415,6 +8418,9 @@
      "30109": [
       "Wibaux County"
      ],
+     "30081": [
+      "Ravalli County"
+     ],
      "30083": [
       "Richland County"
      ],
@@ -8424,8 +8430,8 @@
      "30087": [
       "Rosebud County"
      ],
-     "30089": [
-      "Sanders County"
+     "30003": [
+      "Big Horn County"
      ],
      "30005": [
       "Blaine County"
@@ -8451,9 +8457,6 @@
      "30001": [
       "Beaverhead County"
      ],
-     "30003": [
-      "Big Horn County"
-     ],
      "30021": [
       "Dawson County"
      ],
@@ -8478,8 +8481,8 @@
      "30043": [
       "Jefferson County"
      ],
-     "30045": [
-      "Judith Basin County"
+     "30089": [
+      "Sanders County"
      ],
      "30091": [
       "Sheridan County"
@@ -8490,8 +8493,8 @@
      "30097": [
       "Sweet Grass County"
      ],
-     "30099": [
-      "Teton County"
+     "30065": [
+      "Musselshell County"
      ],
      "30067": [
       "Park County"
@@ -8505,17 +8508,17 @@
      "30073": [
       "Pondera County"
      ],
-     "30075": [
-      "Powder River County"
+     "30061": [
+      "Mineral County"
      ],
-     "30065": [
-      "Musselshell County"
+     "30077": [
+      "Powell County"
      ],
      "30079": [
       "Prairie County"
      ],
-     "30081": [
-      "Ravalli County"
+     "30045": [
+      "Judith Basin County"
      ],
      "30047": [
       "Lake County"
@@ -8535,11 +8538,8 @@
      "30059": [
       "Meagher County"
      ],
-     "30061": [
-      "Mineral County"
-     ],
-     "30077": [
-      "Powell County"
+     "30075": [
+      "Powder River County"
      ]
     }
    },
@@ -8745,7 +8745,7 @@
    },
    "numbers": {
     "min_lt20": 0.0,
-    "max_wmean": 449
+    "max_wmean": 451
    }
   },
   "R08": {
@@ -14603,11 +14603,11 @@
      "39049": [
       "Franklin County"
      ],
-     "36059": [
-      "Nassau County"
-     ],
      "53033": [
       "King County"
+     ],
+     "36059": [
+      "Nassau County"
      ],
      "51059": [
       "Fairfax County"
@@ -14630,11 +14630,14 @@
      "42003": [
       "Allegheny County"
      ],
+     "39035": [
+      "Cuyahoga County"
+     ],
      "49035": [
       "Salt Lake County"
      ],
-     "39035": [
-      "Cuyahoga County"
+     "13089": [
+      "DeKalb County"
      ],
      "09009": [
       "New Haven County"
@@ -14642,20 +14645,17 @@
      "12057": [
       "Hillsborough County"
      ],
-     "13089": [
-      "DeKalb County"
-     ],
      "24510": [
       "Baltimore city"
      ],
      "48029": [
       "Bexar County"
      ],
-     "26163": [
-      "Wayne County"
-     ],
      "36103": [
       "Suffolk County"
+     ],
+     "26163": [
+      "Wayne County"
      ],
      "27109": [
       "Olmsted County"
@@ -14669,11 +14669,11 @@
      "37063": [
       "Durham County"
      ],
-     "06073": [
-      "San Diego County"
-     ],
      "12031": [
       "Duval County"
+     ],
+     "06073": [
+      "San Diego County"
      ],
      "26161": [
       "Washtenaw County"
@@ -14687,11 +14687,11 @@
      "26081": [
       "Kent County"
      ],
-     "55079": [
-      "Milwaukee County"
-     ],
      "06085": [
       "Santa Clara County"
+     ],
+     "55079": [
+      "Milwaukee County"
      ],
      "34035": [
       "Somerset County"
@@ -14735,20 +14735,23 @@
      "12095": [
       "Orange County"
      ],
-     "13121": [
-      "Fulton County"
-     ],
      "51760": [
       "Richmond city"
      ],
-     "37119": [
-      "Mecklenburg County"
+     "13121": [
+      "Fulton County"
      ],
      "18097": [
       "Marion County"
      ],
+     "37119": [
+      "Mecklenburg County"
+     ],
      "51540": [
       "Charlottesville city"
+     ],
+     "55025": [
+      "Dane County"
      ],
      "29189": [
       "St. Louis County"
@@ -14756,17 +14759,14 @@
      "06067": [
       "Sacramento County"
      ],
-     "55025": [
-      "Dane County"
-     ],
      "36005": [
       "Bronx County"
      ],
-     "36029": [
-      "Erie County"
-     ],
      "20091": [
       "Johnson County"
+     ],
+     "36029": [
+      "Erie County"
      ],
      "48453": [
       "Travis County"
@@ -14792,17 +14792,17 @@
      "47157": [
       "Shelby County"
      ],
-     "36055": [
-      "Monroe County"
-     ],
-     "26125": [
-      "Oakland County"
-     ],
      "46099": [
       "Minnehaha County"
      ],
+     "36055": [
+      "Monroe County"
+     ],
      "37067": [
       "Forsyth County"
+     ],
+     "26125": [
+      "Oakland County"
      ],
      "44007": [
       "Providence County"
@@ -14816,11 +14816,11 @@
      "41067": [
       "Washington County"
      ],
-     "27123": [
-      "Ramsey County"
-     ],
      "30111": [
       "Yellowstone County"
+     ],
+     "27123": [
+      "Ramsey County"
      ],
      "29095": [
       "Jackson County"
@@ -14837,11 +14837,11 @@
      "17019": [
       "Champaign County"
      ],
-     "39151": [
-      "Stark County"
-     ],
      "12115": [
       "Sarasota County"
+     ],
+     "39151": [
+      "Stark County"
      ],
      "20209": [
       "Wyandotte County"
@@ -14852,38 +14852,38 @@
      "17115": [
       "Macon County"
      ],
-     "10003": [
-      "New Castle County"
+     "19153": [
+      "Polk County"
      ],
      "05119": [
       "Pulaski County"
      ],
-     "42043": [
-      "Dauphin County"
+     "17167": [
+      "Sangamon County"
      ],
      "17049": [
       "Effingham County"
      ],
-     "17167": [
-      "Sangamon County"
+     "10003": [
+      "New Castle County"
      ],
-     "19153": [
-      "Polk County"
+     "42043": [
+      "Dauphin County"
      ],
      "19049": [
       "Dallas County"
      ],
-     "45045": [
-      "Greenville County"
-     ],
      "12001": [
       "Alachua County"
      ],
-     "38017": [
-      "Cass County"
+     "45045": [
+      "Greenville County"
      ],
      "36067": [
       "Onondaga County"
+     ],
+     "38017": [
+      "Cass County"
      ],
      "26093": [
       "Livingston County"
@@ -14894,14 +14894,14 @@
      "09001": [
       "Fairfield County"
      ],
-     "39113": [
-      "Montgomery County"
-     ],
      "32003": [
       "Clark County"
      ],
      "12103": [
       "Pinellas County"
+     ],
+     "39113": [
+      "Montgomery County"
      ],
      "17183": [
       "Vermilion County"
@@ -14909,38 +14909,38 @@
      "41039": [
       "Lane County"
      ],
-     "22051": [
-      "Jefferson Parish"
-     ],
-     "48423": [
-      "Smith County"
-     ],
      "17029": [
       "Coles County"
      ],
      "55133": [
       "Waukesha County"
      ],
-     "08035": [
-      "Douglas County"
+     "22051": [
+      "Jefferson Parish"
      ],
      "09003": [
       "Hartford County"
      ],
-     "27003": [
-      "Anoka County"
-     ],
      "32031": [
       "Washoe County"
+     ],
+     "08035": [
+      "Douglas County"
+     ],
+     "48423": [
+      "Smith County"
+     ],
+     "27003": [
+      "Anoka County"
      ],
      "16055": [
       "Kootenai County"
      ],
-     "30013": [
-      "Cascade County"
-     ],
      "16001": [
       "Ada County"
+     ],
+     "22033": [
+      "East Baton Rouge Parish"
      ],
      "30063": [
       "Missoula County"
@@ -14948,20 +14948,20 @@
      "55073": [
       "Marathon County"
      ],
-     "12099": [
-      "Palm Beach County"
+     "30013": [
+      "Cascade County"
      ],
      "48339": [
       "Montgomery County"
      ],
-     "22033": [
-      "East Baton Rouge Parish"
+     "12099": [
+      "Palm Beach County"
      ],
      "55141": [
       "Wood County"
      ],
-     "51041": [
-      "Chesterfield County"
+     "30031": [
+      "Gallatin County"
      ],
      "26065": [
       "Ingham County"
@@ -14969,17 +14969,14 @@
      "17113": [
       "McLean County"
      ],
-     "51710": [
-      "Norfolk city"
-     ],
-     "42091": [
-      "Montgomery County"
+     "51041": [
+      "Chesterfield County"
      ],
      "16027": [
       "Canyon County"
      ],
-     "39095": [
-      "Lucas County"
+     "42091": [
+      "Montgomery County"
      ],
      "54061": [
       "Monongalia County"
@@ -14990,20 +14987,14 @@
      "55097": [
       "Portage County"
      ],
+     "51710": [
+      "Norfolk city"
+     ],
      "26049": [
       "Genesee County"
      ],
-     "30031": [
-      "Gallatin County"
-     ],
-     "29031": [
-      "Cape Girardeau County"
-     ],
-     "47093": [
-      "Knox County"
-     ],
-     "30029": [
-      "Flathead County"
+     "39095": [
+      "Lucas County"
      ],
      "17089": [
       "Kane County"
@@ -15011,38 +15002,50 @@
      "23005": [
       "Cumberland County"
      ],
+     "47093": [
+      "Knox County"
+     ],
+     "29031": [
+      "Cape Girardeau County"
+     ],
+     "30029": [
+      "Flathead County"
+     ],
+     "18003": [
+      "Allen County"
+     ],
      "29183": [
       "St. Charles County"
      ],
      "27137": [
       "St. Louis County"
      ],
-     "41005": [
-      "Clackamas County"
-     ],
-     "55063": [
-      "La Crosse County"
-     ],
-     "16017": [
-      "Bonner County"
-     ],
-     "05143": [
-      "Washington County"
+     "06061": [
+      "Placer County"
      ],
      "18089": [
       "Lake County"
      ],
-     "06061": [
-      "Placer County"
-     ],
-     "18003": [
-      "Allen County"
+     "55063": [
+      "La Crosse County"
      ],
      "06071": [
       "San Bernardino County"
      ],
+     "41005": [
+      "Clackamas County"
+     ],
+     "16017": [
+      "Bonner County"
+     ],
+     "34027": [
+      "Morris County"
+     ],
      "55009": [
       "Brown County"
+     ],
+     "05143": [
+      "Washington County"
      ],
      "29077": [
       "Greene County"
@@ -15053,14 +15056,11 @@
      "12071": [
       "Lee County"
      ],
-     "55035": [
-      "Eau Claire County"
+     "53063": [
+      "Spokane County"
      ],
      "42079": [
       "Luzerne County"
-     ],
-     "34027": [
-      "Morris County"
      ],
      "17099": [
       "LaSalle County"
@@ -15068,26 +15068,20 @@
      "17179": [
       "Tazewell County"
      ],
-     "53063": [
-      "Spokane County"
-     ],
      "53053": [
       "Pierce County"
      ],
-     "17197": [
-      "Will County"
+     "55035": [
+      "Eau Claire County"
      ],
      "17095": [
       "Knox County"
      ],
-     "06001": [
-      "Alameda County"
-     ],
      "34007": [
       "Camden County"
      ],
-     "09011": [
-      "New London County"
+     "06001": [
+      "Alameda County"
      ],
      "55131": [
       "Washington County"
@@ -15095,11 +15089,17 @@
      "17037": [
       "DeKalb County"
      ],
-     "45051": [
-      "Horry County"
+     "17197": [
+      "Will County"
+     ],
+     "09011": [
+      "New London County"
      ],
      "02020": [
       "Anchorage Municipality"
+     ],
+     "22071": [
+      "Orleans Parish"
      ],
      "26099": [
       "Macomb County"
@@ -15116,59 +15116,59 @@
      "17057": [
       "Fulton County"
      ],
-     "22071": [
-      "Orleans Parish"
-     ],
-     "41071": [
-      "Yamhill County"
+     "45051": [
+      "Horry County"
      ],
      "17011": [
       "Bureau County"
      ],
-     "17203": [
-      "Woodford County"
-     ],
-     "17109": [
-      "McDonough County"
+     "17073": [
+      "Henry County"
      ],
      "17067": [
       "Hancock County"
      ],
-     "17073": [
-      "Henry County"
+     "17109": [
+      "McDonough County"
      ],
-     "53011": [
-      "Clark County"
+     "17203": [
+      "Woodford County"
      ],
      "55117": [
       "Sheboygan County"
      ],
-     "55085": [
-      "Oneida County"
+     "41071": [
+      "Yamhill County"
      ],
-     "08005": [
-      "Arapahoe County"
-     ],
-     "06013": [
-      "Contra Costa County"
-     ],
-     "50007": [
-      "Chittenden County"
+     "53011": [
+      "Clark County"
      ],
      "37183": [
       "Wake County"
      ],
-     "55005": [
-      "Barron County"
-     ],
-     "08059": [
-      "Jefferson County"
+     "55085": [
+      "Oneida County"
      ],
      "06065": [
       "Riverside County"
      ],
+     "50007": [
+      "Chittenden County"
+     ],
      "24005": [
       "Baltimore County"
+     ],
+     "06013": [
+      "Contra Costa County"
+     ],
+     "55005": [
+      "Barron County"
+     ],
+     "08005": [
+      "Arapahoe County"
+     ],
+     "08059": [
+      "Jefferson County"
      ],
      "06095": [
       "Solano County"
@@ -15182,8 +15182,8 @@
      "42095": [
       "Northampton County"
      ],
-     "19113": [
-      "Linn County"
+     "15003": [
+      "Honolulu County"
      ],
      "08041": [
       "El Paso County"
@@ -15191,44 +15191,62 @@
      "06019": [
       "Fresno County"
      ],
+     "19113": [
+      "Linn County"
+     ],
      "06081": [
       "San Mateo County"
-     ],
-     "26077": [
-      "Kalamazoo County"
-     ],
-     "13245": [
-      "Richmond County"
-     ],
-     "34013": [
-      "Essex County"
      ],
      "38015": [
       "Burleigh County"
      ],
-     "48157": [
-      "Fort Bend County"
-     ],
-     "51087": [
-      "Henrico County"
-     ],
-     "19169": [
-      "Story County"
+     "13245": [
+      "Richmond County"
      ],
      "19187": [
       "Webster County"
      ],
-     "39017": [
-      "Butler County"
+     "26077": [
+      "Kalamazoo County"
+     ],
+     "19169": [
+      "Story County"
+     ],
+     "51087": [
+      "Henrico County"
+     ],
+     "34013": [
+      "Essex County"
+     ],
+     "48157": [
+      "Fort Bend County"
+     ],
+     "27007": [
+      "Beltrami County"
      ],
      "29071": [
       "Franklin County"
      ],
-     "15003": [
-      "Honolulu County"
+     "39017": [
+      "Butler County"
      ],
      "29186": [
       "Ste. Genevieve County"
+     ],
+     "29019": [
+      "Boone County"
+     ],
+     "27163": [
+      "Washington County"
+     ],
+     "45083": [
+      "Spartanburg County"
+     ],
+     "42071": [
+      "Lancaster County"
+     ],
+     "53067": [
+      "Thurston County"
      ],
      "16075": [
       "Payette County"
@@ -15236,50 +15254,26 @@
      "42077": [
       "Lehigh County"
      ],
-     "42071": [
-      "Lancaster County"
-     ],
-     "45083": [
-      "Spartanburg County"
-     ],
-     "27007": [
-      "Beltrami County"
-     ],
-     "53067": [
-      "Thurston County"
-     ],
-     "27163": [
-      "Washington County"
+     "26055": [
+      "Grand Traverse County"
      ],
      "29187": [
       "St. Francois County"
      ],
-     "26055": [
-      "Grand Traverse County"
-     ],
      "22017": [
       "Caddo Parish"
-     ],
-     "42049": [
-      "Erie County"
-     ],
-     "29019": [
-      "Boone County"
-     ],
-     "25017": [
-      "Middlesex County"
-     ],
-     "24003": [
-      "Anne Arundel County"
-     ],
-     "39037": [
-      "Darke County"
      ],
      "29165": [
       "Platte County"
      ],
-     "42133": [
-      "York County"
+     "25017": [
+      "Middlesex County"
+     ],
+     "42049": [
+      "Erie County"
+     ],
+     "39165": [
+      "Warren County"
      ],
      "27037": [
       "Dakota County"
@@ -15290,14 +15284,20 @@
      "08069": [
       "Larimer County"
      ],
-     "39165": [
-      "Warren County"
+     "42133": [
+      "York County"
+     ],
+     "39037": [
+      "Darke County"
+     ],
+     "36081": [
+      "Queens County"
      ],
      "36047": [
       "Kings County"
      ],
-     "37125": [
-      "Moore County"
+     "24003": [
+      "Anne Arundel County"
      ],
      "27035": [
       "Crow Wing County"
@@ -15305,23 +15305,8 @@
      "55029": [
       "Door County"
      ],
-     "55089": [
-      "Ozaukee County"
-     ],
-     "39109": [
-      "Miami County"
-     ],
-     "55087": [
-      "Outagamie County"
-     ],
-     "55139": [
-      "Winnebago County"
-     ],
-     "08013": [
-      "Boulder County"
-     ],
-     "41045": [
-      "Malheur County"
+     "37125": [
+      "Moore County"
      ],
      "31109": [
       "Lancaster County"
@@ -15329,26 +15314,35 @@
      "51770": [
       "Roanoke city"
      ],
-     "36081": [
-      "Queens County"
+     "39109": [
+      "Miami County"
      ],
-     "06041": [
-      "Marin County"
+     "08013": [
+      "Boulder County"
      ],
-     "55101": [
-      "Racine County"
+     "55089": [
+      "Ozaukee County"
      ],
-     "34029": [
-      "Ocean County"
+     "41045": [
+      "Malheur County"
      ],
-     "26021": [
-      "Berrien County"
+     "55139": [
+      "Winnebago County"
+     ],
+     "55087": [
+      "Outagamie County"
      ],
      "24027": [
       "Howard County"
      ],
-     "09005": [
-      "Litchfield County"
+     "06041": [
+      "Marin County"
+     ],
+     "31153": [
+      "Sarpy County"
+     ],
+     "34029": [
+      "Ocean County"
      ],
      "34039": [
       "Union County"
@@ -15356,29 +15350,50 @@
      "55109": [
       "St. Croix County"
      ],
-     "31153": [
-      "Sarpy County"
+     "55101": [
+      "Racine County"
      ],
-     "13077": [
-      "Coweta County"
-     ],
-     "13051": [
-      "Chatham County"
-     ],
-     "08123": [
-      "Weld County"
+     "09005": [
+      "Litchfield County"
      ],
      "28033": [
       "DeSoto County"
      ],
-     "17121": [
-      "Marion County"
+     "26021": [
+      "Berrien County"
+     ],
+     "08123": [
+      "Weld County"
+     ],
+     "06083": [
+      "Santa Barbara County"
+     ],
+     "13051": [
+      "Chatham County"
      ],
      "26025": [
       "Calhoun County"
      ],
+     "13077": [
+      "Coweta County"
+     ],
+     "17121": [
+      "Marion County"
+     ],
+     "12127": [
+      "Volusia County"
+     ],
+     "26133": [
+      "Osceola County"
+     ],
+     "47065": [
+      "Hamilton County"
+     ],
      "36001": [
       "Albany County"
+     ],
+     "41017": [
+      "Deschutes County"
      ],
      "19127": [
       "Marshall County"
@@ -15386,104 +15401,68 @@
      "26145": [
       "Saginaw County"
      ],
-     "47065": [
-      "Hamilton County"
-     ],
-     "26133": [
-      "Osceola County"
-     ],
-     "41017": [
-      "Deschutes County"
-     ],
-     "06083": [
-      "Santa Barbara County"
-     ],
-     "12127": [
-      "Volusia County"
-     ],
      "37147": [
       "Pitt County"
      ],
      "55075": [
       "Marinette County"
      ],
-     "42029": [
-      "Chester County"
-     ],
-     "17199": [
-      "Williamson County"
-     ],
-     "55071": [
-      "Manitowoc County"
-     ],
      "42119": [
       "Union County"
-     ],
-     "27139": [
-      "Scott County"
-     ],
-     "01097": [
-      "Mobile County"
-     ],
-     "55059": [
-      "Kenosha County"
      ],
      "06079": [
       "San Luis Obispo County"
      ],
-     "17103": [
-      "Lee County"
-     ],
-     "20173": [
-      "Sedgwick County"
-     ],
      "55083": [
       "Oconto County"
      ],
-     "17111": [
-      "McHenry County"
+     "17199": [
+      "Williamson County"
+     ],
+     "27139": [
+      "Scott County"
+     ],
+     "55059": [
+      "Kenosha County"
+     ],
+     "17103": [
+      "Lee County"
+     ],
+     "55071": [
+      "Manitowoc County"
+     ],
+     "01097": [
+      "Mobile County"
      ],
      "29047": [
       "Clay County"
      ],
-     "26075": [
-      "Jackson County"
-     ],
-     "26147": [
-      "St. Clair County"
-     ],
-     "20177": [
-      "Shawnee County"
+     "42029": [
+      "Chester County"
      ],
      "25009": [
       "Essex County"
      ],
+     "26075": [
+      "Jackson County"
+     ],
+     "17111": [
+      "McHenry County"
+     ],
      "10005": [
       "Sussex County"
      ],
+     "20177": [
+      "Shawnee County"
+     ],
+     "20173": [
+      "Sedgwick County"
+     ],
+     "26147": [
+      "St. Clair County"
+     ],
      "27019": [
       "Carver County"
-     ],
-     "20045": [
-      "Douglas County"
-     ],
-     "17081": [
-      "Jefferson County"
-     ],
-     "28071": [
-      "Lafayette County"
-     ],
-     "28049": [
-      "Hinds County"
-     ],
-     "26069": [
-      "Iosco County"
-     ],
-     "45073": [
-      "Oconee County"
-     ],
-     "05007": [
-      "Benton County"
      ],
      "25021": [
       "Norfolk County"
@@ -15491,32 +15470,53 @@
      "53005": [
       "Benton County"
      ],
-     "42129": [
-      "Westmoreland County"
+     "28071": [
+      "Lafayette County"
      ],
-     "05031": [
-      "Craighead County"
+     "28049": [
+      "Hinds County"
      ],
-     "20169": [
-      "Saline County"
+     "20045": [
+      "Douglas County"
+     ],
+     "17081": [
+      "Jefferson County"
+     ],
+     "26069": [
+      "Iosco County"
+     ],
+     "45073": [
+      "Oconee County"
      ],
      "48167": [
       "Galveston County"
      ],
-     "24033": [
-      "Prince George's County"
+     "26121": [
+      "Muskegon County"
      ],
      "08077": [
       "Mesa County"
      ],
-     "26121": [
-      "Muskegon County"
+     "42129": [
+      "Westmoreland County"
      ],
-     "17201": [
-      "Winnebago County"
+     "20169": [
+      "Saline County"
+     ],
+     "05031": [
+      "Craighead County"
+     ],
+     "05007": [
+      "Benton County"
+     ],
+     "24033": [
+      "Prince George's County"
      ],
      "44009": [
       "Washington County"
+     ],
+     "17201": [
+      "Winnebago County"
      ],
      "28145": [
       "Union County"
@@ -15524,11 +15524,11 @@
      "28043": [
       "Grenada County"
      ],
-     "16083": [
-      "Twin Falls County"
-     ],
      "50005": [
       "Caledonia County"
+     ],
+     "16083": [
+      "Twin Falls County"
      ],
      "55067": [
       "Langlade County"
@@ -15539,14 +15539,14 @@
      "42041": [
       "Cumberland County"
      ],
-     "42069": [
-      "Lackawanna County"
-     ],
      "06077": [
       "San Joaquin County"
      ],
      "13059": [
       "Clarke County"
+     ],
+     "42069": [
+      "Lackawanna County"
      ],
      "19027": [
       "Carroll County"
@@ -15554,20 +15554,14 @@
      "45077": [
       "Pickens County"
      ],
-     "21117": [
-      "Kenton County"
+     "29021": [
+      "Buchanan County"
      ],
      "28087": [
       "Lowndes County"
      ],
-     "29021": [
-      "Buchanan County"
-     ],
-     "42011": [
-      "Berks County"
-     ],
-     "48141": [
-      "El Paso County"
+     "21117": [
+      "Kenton County"
      ],
      "42089": [
       "Monroe County"
@@ -15578,62 +15572,59 @@
      "34015": [
       "Gloucester County"
      ],
+     "42011": [
+      "Berks County"
+     ],
      "04015": [
       "Mohave County"
      ],
      "20051": [
       "Ellis County"
      ],
-     "23019": [
-      "Penobscot County"
-     ],
-     "39093": [
-      "Lorain County"
-     ],
-     "29145": [
-      "Newton County"
-     ],
-     "06113": [
-      "Yolo County"
+     "53073": [
+      "Whatcom County"
      ],
      "39085": [
       "Lake County"
      ],
+     "39093": [
+      "Lorain County"
+     ],
      "29029": [
       "Camden County"
      ],
-     "53073": [
-      "Whatcom County"
+     "06113": [
+      "Yolo County"
+     ],
+     "29145": [
+      "Newton County"
      ],
      "34021": [
       "Mercer County"
      ],
-     "37191": [
-      "Wayne County"
+     "26041": [
+      "Delta County"
      ],
-     "55031": [
-      "Douglas County"
+     "48141": [
+      "El Paso County"
      ],
-     "40031": [
-      "Comanche County"
+     "48375": [
+      "Potter County"
      ],
-     "27145": [
-      "Stearns County"
-     ],
-     "48027": [
-      "Bell County"
+     "23019": [
+      "Penobscot County"
      ],
      "12117": [
       "Seminole County"
      ],
-     "26041": [
-      "Delta County"
+     "48027": [
+      "Bell County"
      ],
-     "37133": [
-      "Onslow County"
+     "34017": [
+      "Hudson County"
      ],
-     "54039": [
-      "Kanawha County"
+     "27145": [
+      "Stearns County"
      ],
      "31079": [
       "Hall County"
@@ -15641,20 +15632,29 @@
      "29161": [
       "Phelps County"
      ],
-     "48375": [
-      "Potter County"
+     "37191": [
+      "Wayne County"
      ],
-     "48441": [
-      "Taylor County"
+     "55031": [
+      "Douglas County"
+     ],
+     "37133": [
+      "Onslow County"
+     ],
+     "40031": [
+      "Comanche County"
+     ],
+     "54039": [
+      "Kanawha County"
+     ],
+     "51117": [
+      "Mecklenburg County"
      ],
      "17119": [
       "Madison County"
      ],
-     "13067": [
-      "Cobb County"
-     ],
-     "51117": [
-      "Mecklenburg County"
+     "18057": [
+      "Hamilton County"
      ],
      "51085": [
       "Hanover County"
@@ -15662,53 +15662,59 @@
      "37163": [
       "Sampson County"
      ],
-     "34017": [
-      "Hudson County"
-     ],
      "31019": [
       "Buffalo County"
      ],
      "06029": [
       "Kern County"
      ],
-     "18057": [
-      "Hamilton County"
+     "12101": [
+      "Pasco County"
      ],
-     "48303": [
-      "Lubbock County"
+     "48441": [
+      "Taylor County"
      ],
      "37025": [
       "Cabarrus County"
      ],
-     "12101": [
-      "Pasco County"
+     "13067": [
+      "Cobb County"
      ],
-     "05131": [
-      "Sebastian County"
-     ],
-     "39139": [
-      "Richland County"
+     "48303": [
+      "Lubbock County"
      ],
      "53027": [
       "Grays Harbor County"
      ],
+     "39139": [
+      "Richland County"
+     ],
      "39041": [
       "Delaware County"
      ],
-     "50023": [
-      "Washington County"
+     "05131": [
+      "Sebastian County"
+     ],
+     "27067": [
+      "Kandiyohi County"
      ],
      "53041": [
       "Lewis County"
      ],
-     "53015": [
-      "Cowlitz County"
+     "28035": [
+      "Forrest County"
+     ],
+     "17077": [
+      "Jackson County"
+     ],
+     "42125": [
+      "Washington County"
+     ],
+     "50023": [
+      "Washington County"
      ],
      "39101": [
       "Marion County"
-     ],
-     "08101": [
-      "Pueblo County"
      ],
      "53057": [
       "Skagit County"
@@ -15719,29 +15725,32 @@
      "55129": [
       "Washburn County"
      ],
-     "17077": [
-      "Jackson County"
+     "53015": [
+      "Cowlitz County"
      ],
-     "28035": [
-      "Forrest County"
-     ],
-     "27067": [
-      "Kandiyohi County"
-     ],
-     "42125": [
-      "Washington County"
-     ],
-     "42017": [
-      "Bucks County"
+     "08101": [
+      "Pueblo County"
      ],
      "39153": [
       "Summit County"
      ],
-     "22103": [
-      "St. Tammany Parish"
+     "54011": [
+      "Cabell County"
      ],
-     "42085": [
-      "Mercer County"
+     "53035": [
+      "Kitsap County"
+     ],
+     "27171": [
+      "Wright County"
+     ],
+     "30041": [
+      "Hill County"
+     ],
+     "06087": [
+      "Santa Cruz County"
+     ],
+     "42017": [
+      "Bucks County"
      ],
      "42121": [
       "Venango County"
@@ -15749,137 +15758,125 @@
      "42075": [
       "Lebanon County"
      ],
-     "27171": [
-      "Wright County"
-     ],
-     "27015": [
-      "Brown County"
-     ],
-     "48121": [
-      "Denton County"
-     ],
      "42063": [
       "Indiana County"
-     ],
-     "46065": [
-      "Hughes County"
-     ],
-     "54011": [
-      "Cabell County"
      ],
      "56021": [
       "Laramie County"
      ],
-     "53035": [
-      "Kitsap County"
-     ],
-     "55113": [
-      "Sawyer County"
-     ],
-     "30041": [
-      "Hill County"
-     ],
      "12105": [
       "Polk County"
-     ],
-     "24025": [
-      "Harford County"
      ],
      "12083": [
       "Marion County"
      ],
-     "46135": [
-      "Yankton County"
-     ],
      "12069": [
       "Lake County"
      ],
-     "51121": [
-      "Montgomery County"
+     "46135": [
+      "Yankton County"
      ],
-     "20055": [
-      "Finney County"
+     "42085": [
+      "Mercer County"
+     ],
+     "55113": [
+      "Sawyer County"
      ],
      "37081": [
       "Guilford County"
      ],
-     "41027": [
-      "Hood River County"
+     "22103": [
+      "St. Tammany Parish"
      ],
-     "56029": [
-      "Park County"
+     "24025": [
+      "Harford County"
      ],
-     "21235": [
-      "Whitley County"
+     "27015": [
+      "Brown County"
      ],
-     "41001": [
-      "Baker County"
-     ],
-     "20037": [
-      "Crawford County"
-     ],
-     "39045": [
-      "Fairfield County"
-     ],
-     "23031": [
-      "York County"
-     ],
-     "42021": [
-      "Cambria County"
-     ],
-     "54107": [
-      "Wood County"
-     ],
-     "02090": [
-      "Fairbanks North Star Borough"
+     "46065": [
+      "Hughes County"
      ],
      "48215": [
       "Hidalgo County"
      ],
-     "06055": [
-      "Napa County"
+     "48121": [
+      "Denton County"
      ],
-     "42055": [
-      "Franklin County"
-     ],
-     "42045": [
-      "Delaware County"
-     ],
-     "42007": [
-      "Beaver County"
+     "41001": [
+      "Baker County"
      ],
      "27005": [
       "Becker County"
      ],
-     "06087": [
-      "Santa Cruz County"
+     "42055": [
+      "Franklin County"
      ],
-     "29167": [
-      "Polk County"
+     "20037": [
+      "Crawford County"
+     ],
+     "20055": [
+      "Finney County"
+     ],
+     "56029": [
+      "Park County"
+     ],
+     "51121": [
+      "Montgomery County"
      ],
      "42015": [
       "Bradford County"
      ],
-     "42001": [
-      "Adams County"
+     "41027": [
+      "Hood River County"
+     ],
+     "29167": [
+      "Polk County"
+     ],
+     "06055": [
+      "Napa County"
+     ],
+     "23031": [
+      "York County"
+     ],
+     "37071": [
+      "Gaston County"
+     ],
+     "54107": [
+      "Wood County"
+     ],
+     "21235": [
+      "Whitley County"
+     ],
+     "42007": [
+      "Beaver County"
+     ],
+     "42045": [
+      "Delaware County"
+     ],
+     "39045": [
+      "Fairfield County"
+     ],
+     "42021": [
+      "Cambria County"
+     ],
+     "02090": [
+      "Fairbanks North Star Borough"
+     ],
+     "24021": [
+      "Frederick County"
+     ],
+     "46013": [
+      "Brown County"
+     ],
+     "26073": [
+      "Isabella County"
      ],
      "55119": [
       "Taylor County"
      ],
-     "19163": [
-      "Scott County"
-     ],
-     "27095": [
-      "Mille Lacs County"
-     ],
-     "08037": [
-      "Eagle County"
-     ],
      "01003": [
       "Baldwin County"
-     ],
-     "24021": [
-      "Frederick County"
      ],
      "36113": [
       "Warren County"
@@ -15887,32 +15884,47 @@
      "37089": [
       "Henderson County"
      ],
-     "46013": [
-      "Brown County"
+     "42073": [
+      "Lawrence County"
      ],
      "33011": [
       "Hillsborough County"
      ],
+     "27095": [
+      "Mille Lacs County"
+     ],
+     "42001": [
+      "Adams County"
+     ],
+     "08037": [
+      "Eagle County"
+     ],
+     "51177": [
+      "Spotsylvania County"
+     ],
      "08014": [
       "Broomfield County"
      ],
-     "37071": [
-      "Gaston County"
+     "19163": [
+      "Scott County"
      ],
-     "26073": [
-      "Isabella County"
+     "53077": [
+      "Yakima County"
      ],
-     "42073": [
-      "Lawrence County"
+     "37179": [
+      "Union County"
      ],
      "39119": [
       "Muskingum County"
      ],
-     "35049": [
-      "Santa Fe County"
+     "20009": [
+      "Barton County"
      ],
      "06017": [
       "El Dorado County"
+     ],
+     "29213": [
+      "Taney County"
      ],
      "12097": [
       "Osceola County"
@@ -15920,56 +15932,56 @@
      "41011": [
       "Coos County"
      ],
-     "51177": [
-      "Spotsylvania County"
-     ],
-     "53077": [
-      "Yakima County"
-     ],
-     "29213": [
-      "Taney County"
-     ],
-     "20009": [
-      "Barton County"
-     ],
      "55055": [
       "Jefferson County"
-     ],
-     "45021": [
-      "Cherokee County"
-     ],
-     "54033": [
-      "Harrison County"
-     ],
-     "37179": [
-      "Union County"
-     ],
-     "37195": [
-      "Wilson County"
-     ],
-     "25013": [
-      "Hampden County"
-     ],
-     "35043": [
-      "Sandoval County"
-     ],
-     "12009": [
-      "Brevard County"
-     ],
-     "36065": [
-      "Oneida County"
-     ],
-     "45013": [
-      "Beaufort County"
      ],
      "27119": [
       "Polk County"
      ],
-     "36085": [
-      "Richmond County"
+     "37195": [
+      "Wilson County"
      ],
-     "36075": [
-      "Oswego County"
+     "45021": [
+      "Cherokee County"
+     ],
+     "12009": [
+      "Brevard County"
+     ],
+     "35043": [
+      "Sandoval County"
+     ],
+     "45013": [
+      "Beaufort County"
+     ],
+     "25013": [
+      "Hampden County"
+     ],
+     "54033": [
+      "Harrison County"
+     ],
+     "36065": [
+      "Oneida County"
+     ],
+     "37097": [
+      "Iredell County"
+     ],
+     "46035": [
+      "Davison County"
+     ],
+     "35049": [
+      "Santa Fe County"
+     ],
+     "38093": [
+      "Stutsman County"
+     ],
+     "27057": [
+      "Hubbard County"
+     ],
+     "42051": [
+      "Fayette County"
+     ],
+     "19175": [
+      "Union County"
      ],
      "39173": [
       "Wood County"
@@ -15977,8 +15989,20 @@
      "39089": [
       "Licking County"
      ],
-     "46035": [
-      "Davison County"
+     "36075": [
+      "Oswego County"
+     ],
+     "21125": [
+      "Laurel County"
+     ],
+     "21179": [
+      "Nelson County"
+     ],
+     "24001": [
+      "Allegany County"
+     ],
+     "01089": [
+      "Madison County"
      ],
      "45087": [
       "Union County"
@@ -15986,47 +16010,11 @@
      "46103": [
       "Pennington County"
      ],
-     "51840": [
-      "Winchester city"
-     ],
-     "24001": [
-      "Allegany County"
-     ],
-     "37097": [
-      "Iredell County"
-     ],
-     "42051": [
-      "Fayette County"
+     "36085": [
+      "Richmond County"
      ],
      "27105": [
       "Nobles County"
-     ],
-     "27057": [
-      "Hubbard County"
-     ],
-     "38093": [
-      "Stutsman County"
-     ],
-     "19175": [
-      "Union County"
-     ],
-     "01089": [
-      "Madison County"
-     ],
-     "21179": [
-      "Nelson County"
-     ],
-     "21125": [
-      "Laurel County"
-     ],
-     "54069": [
-      "Ohio County"
-     ],
-     "21173": [
-      "Montgomery County"
-     ],
-     "05051": [
-      "Garland County"
      ],
      "27059": [
       "Isanti County"
@@ -16034,11 +16022,23 @@
      "39023": [
       "Clark County"
      ],
-     "51153": [
-      "Prince William County"
+     "12033": [
+      "Escambia County"
      ],
-     "26047": [
-      "Emmet County"
+     "27017": [
+      "Carlton County"
+     ],
+     "45091": [
+      "York County"
+     ],
+     "33013": [
+      "Merrimack County"
+     ],
+     "26111": [
+      "Midland County"
+     ],
+     "51840": [
+      "Winchester city"
      ],
      "51775": [
       "Salem city"
@@ -16046,116 +16046,104 @@
      "51810": [
       "Virginia Beach city"
      ],
-     "13021": [
-      "Bibb County"
-     ],
-     "37021": [
-      "Buncombe County"
-     ],
-     "12033": [
-      "Escambia County"
+     "39167": [
+      "Washington County"
      ],
      "39141": [
       "Ross County"
      ],
-     "39167": [
-      "Washington County"
-     ],
-     "27017": [
-      "Carlton County"
-     ],
-     "26111": [
-      "Midland County"
-     ],
-     "26087": [
-      "Lapeer County"
-     ],
-     "33013": [
-      "Merrimack County"
-     ],
      "08067": [
       "La Plata County"
+     ],
+     "51153": [
+      "Prince William County"
      ],
      "48181": [
       "Grayson County"
      ],
+     "21173": [
+      "Montgomery County"
+     ],
+     "05051": [
+      "Garland County"
+     ],
+     "54069": [
+      "Ohio County"
+     ],
+     "26047": [
+      "Emmet County"
+     ],
+     "26087": [
+      "Lapeer County"
+     ],
+     "13021": [
+      "Bibb County"
+     ],
      "23011": [
       "Kennebec County"
-     ],
-     "48309": [
-      "McLennan County"
-     ],
-     "45091": [
-      "York County"
-     ],
-     "26017": [
-      "Bay County"
-     ],
-     "27113": [
-      "Pennington County"
-     ],
-     "39145": [
-      "Scioto County"
-     ],
-     "26057": [
-      "Gratiot County"
      ],
      "49057": [
       "Weber County"
      ],
-     "23023": [
-      "Sagadahoc County"
+     "37021": [
+      "Buncombe County"
      ],
-     "49011": [
-      "Davis County"
-     ],
-     "42081": [
-      "Lycoming County"
+     "27113": [
+      "Pennington County"
      ],
      "27001": [
       "Aitkin County"
      ],
+     "42081": [
+      "Lycoming County"
+     ],
      "27071": [
       "Koochiching County"
-     ],
-     "42013": [
-      "Blair County"
-     ],
-     "30049": [
-      "Lewis and Clark County"
-     ],
-     "06047": [
-      "Merced County"
-     ],
-     "48183": [
-      "Gregg County"
      ],
      "42019": [
       "Butler County"
      ],
-     "48491": [
-      "Williamson County"
+     "42013": [
+      "Blair County"
      ],
-     "37159": [
-      "Rowan County"
+     "26017": [
+      "Bay County"
      ],
-     "47187": [
-      "Williamson County"
+     "39145": [
+      "Scioto County"
+     ],
+     "06047": [
+      "Merced County"
+     ],
+     "30049": [
+      "Lewis and Clark County"
+     ],
+     "23023": [
+      "Sagadahoc County"
+     ],
+     "48183": [
+      "Gregg County"
+     ],
+     "48309": [
+      "McLennan County"
+     ],
+     "49011": [
+      "Davis County"
+     ],
+     "26057": [
+      "Gratiot County"
      ],
      "26007": [
       "Alpena County"
      ],
-     "06115": [
-      "Yuba County"
+     "55105": [
+      "Rock County"
      ],
-     "41029": [
-      "Jackson County"
+     "48491": [
+      "Williamson County"
      ],
-     "51680": [
-      "Lynchburg city"
-     ],
-     "51197": [
-      "Wythe County"
+     "51013": [
+      "Arlington County"
      ],
      "39099": [
       "Mahoning County"
@@ -16163,65 +16151,80 @@
      "24013": [
       "Carroll County"
      ],
-     "51013": [
-      "Arlington County"
-     ],
-     "39083": [
-      "Knox County"
+     "12111": [
+      "St. Lucie County"
      ],
      "39055": [
       "Geauga County"
      ],
-     "39025": [
-      "Clermont County"
-     ],
-     "39009": [
-      "Athens County"
-     ],
-     "21093": [
-      "Hardin County"
-     ],
-     "55105": [
-      "Rock County"
-     ],
      "27021": [
       "Cass County"
-     ],
-     "32510": [
-      "Carson City"
-     ],
-     "18177": [
-      "Wayne County"
-     ],
-     "06057": [
-      "Nevada County"
-     ],
-     "27153": [
-      "Todd County"
-     ],
-     "13095": [
-      "Dougherty County"
-     ],
-     "26051": [
-      "Gladwin County"
-     ],
-     "12111": [
-      "St. Lucie County"
      ],
      "42107": [
       "Schuylkill County"
      ],
-     "24015": [
-      "Cecil County"
+     "26051": [
+      "Gladwin County"
      ],
-     "45063": [
-      "Lexington County"
+     "47187": [
+      "Williamson County"
      ],
-     "17093": [
-      "Kendall County"
+     "13095": [
+      "Dougherty County"
      ],
-     "17161": [
-      "Rock Island County"
+     "39009": [
+      "Athens County"
+     ],
+     "32510": [
+      "Carson City"
+     ],
+     "06115": [
+      "Yuba County"
+     ],
+     "41029": [
+      "Jackson County"
+     ],
+     "06057": [
+      "Nevada County"
+     ],
+     "51197": [
+      "Wythe County"
+     ],
+     "21093": [
+      "Hardin County"
+     ],
+     "37159": [
+      "Rowan County"
+     ],
+     "51680": [
+      "Lynchburg city"
+     ],
+     "37167": [
+      "Stanly County"
+     ],
+     "06111": [
+      "Ventura County"
+     ],
+     "39083": [
+      "Knox County"
+     ],
+     "18177": [
+      "Wayne County"
+     ],
+     "27153": [
+      "Todd County"
+     ],
+     "39025": [
+      "Clermont County"
+     ],
+     "55017": [
+      "Chippewa County"
+     ],
+     "22073": [
+      "Ouachita Parish"
+     ],
+     "48245": [
+      "Jefferson County"
      ],
      "21145": [
       "McCracken County"
@@ -16229,56 +16232,11 @@
      "55015": [
       "Calumet County"
      ],
-     "55017": [
-      "Chippewa County"
-     ],
-     "51057": [
-      "Essex County"
-     ],
-     "39043": [
-      "Erie County"
-     ],
-     "39063": [
-      "Hancock County"
-     ],
-     "37167": [
-      "Stanly County"
-     ],
-     "39057": [
-      "Greene County"
-     ],
-     "41047": [
-      "Marion County"
-     ],
-     "13135": [
-      "Gwinnett County"
-     ],
-     "39159": [
-      "Union County"
-     ],
      "32023": [
       "Nye County"
      ],
      "33015": [
       "Rockingham County"
-     ],
-     "39169": [
-      "Wayne County"
-     ],
-     "06111": [
-      "Ventura County"
-     ],
-     "34005": [
-      "Burlington County"
-     ],
-     "48245": [
-      "Jefferson County"
-     ],
-     "19125": [
-      "Marion County"
-     ],
-     "22073": [
-      "Ouachita Parish"
      ],
      "48061": [
       "Cameron County"
@@ -16286,8 +16244,44 @@
      "48085": [
       "Collin County"
      ],
+     "45063": [
+      "Lexington County"
+     ],
+     "17161": [
+      "Rock Island County"
+     ],
+     "17093": [
+      "Kendall County"
+     ],
+     "13135": [
+      "Gwinnett County"
+     ],
      "51510": [
       "Alexandria city"
+     ],
+     "39169": [
+      "Wayne County"
+     ],
+     "39159": [
+      "Union County"
+     ],
+     "19125": [
+      "Marion County"
+     ],
+     "41047": [
+      "Marion County"
+     ],
+     "18039": [
+      "Elkhart County"
+     ],
+     "51057": [
+      "Essex County"
+     ],
+     "24015": [
+      "Cecil County"
+     ],
+     "39057": [
+      "Greene County"
      ],
      "48001": [
       "Anderson County"
@@ -16295,32 +16289,29 @@
      "48135": [
       "Ector County"
      ],
-     "55107": [
-      "Rusk County"
+     "39043": [
+      "Erie County"
      ],
-     "39155": [
-      "Trumbull County"
+     "39063": [
+      "Hancock County"
      ],
-     "54003": [
-      "Berkeley County"
-     ],
-     "18039": [
-      "Elkhart County"
-     ],
-     "18019": [
-      "Clark County"
-     ],
-     "41003": [
-      "Benton County"
-     ],
-     "27083": [
-      "Lyon County"
+     "34005": [
+      "Burlington County"
      ],
      "19155": [
       "Pottawattamie County"
      ],
+     "12081": [
+      "Manatee County"
+     ],
      "49053": [
       "Washington County"
+     ],
+     "55107": [
+      "Rusk County"
+     ],
+     "37045": [
+      "Cleveland County"
      ],
      "36027": [
       "Dutchess County"
@@ -16328,116 +16319,95 @@
      "06007": [
       "Butte County"
      ],
-     "12081": [
-      "Manatee County"
+     "26153": [
+      "Schoolcraft County"
      ],
-     "21059": [
-      "Daviess County"
+     "27083": [
+      "Lyon County"
      ],
-     "48485": [
-      "Wichita County"
+     "41003": [
+      "Benton County"
      ],
-     "37171": [
-      "Surry County"
+     "54003": [
+      "Berkeley County"
      ],
-     "37193": [
-      "Wilkes County"
-     ],
-     "37157": [
-      "Rockingham County"
+     "39155": [
+      "Trumbull County"
      ],
      "37161": [
       "Rutherford County"
      ],
-     "37057": [
-      "Davidson County"
-     ],
-     "51107": [
-      "Loudoun County"
-     ],
-     "30093": [
-      "Silver Bow County"
+     "18019": [
+      "Clark County"
      ],
      "55115": [
       "Shawano County"
      ],
-     "13139": [
-      "Hall County"
-     ],
-     "45043": [
-      "Georgetown County"
-     ],
-     "38035": [
-      "Grand Forks County"
-     ],
      "22055": [
       "Lafayette Parish"
      ],
-     "15007": [
-      "Kauai County"
+     "30093": [
+      "Silver Bow County"
      ],
      "06053": [
       "Monterey County"
      ],
-     "37045": [
-      "Cleveland County"
-     ],
-     "48039": [
-      "Brazoria County"
-     ],
-     "47189": [
-      "Wilson County"
-     ],
-     "47149": [
-      "Rutherford County"
-     ],
      "37129": [
       "New Hanover County"
-     ],
-     "24041": [
-      "Talbot County"
      ],
      "51700": [
       "Newport News city"
      ],
-     "18043": [
-      "Floyd County"
+     "21059": [
+      "Daviess County"
      ],
-     "48479": [
-      "Webb County"
+     "13139": [
+      "Hall County"
      ],
-     "35045": [
-      "San Juan County"
+     "51107": [
+      "Loudoun County"
      ],
-     "27013": [
-      "Blue Earth County"
+     "37157": [
+      "Rockingham County"
      ],
-     "55135": [
-      "Waupaca County"
+     "37193": [
+      "Wilkes County"
      ],
-     "18081": [
-      "Johnson County"
+     "37171": [
+      "Surry County"
      ],
-     "18063": [
-      "Hendricks County"
+     "38035": [
+      "Grand Forks County"
      ],
-     "35013": [
-      "Doña Ana County"
+     "47149": [
+      "Rutherford County"
      ],
-     "26153": [
-      "Schoolcraft County"
+     "48485": [
+      "Wichita County"
      ],
-     "39003": [
-      "Allen County"
+     "15007": [
+      "Kauai County"
      ],
-     "51550": [
-      "Chesapeake city"
+     "37057": [
+      "Davidson County"
      ],
-     "47003": [
-      "Bedford County"
+     "45043": [
+      "Georgetown County"
      ],
-     "25023": [
-      "Plymouth County"
+     "47189": [
+      "Wilson County"
+     ],
+     "48039": [
+      "Brazoria County"
+     ],
+     "24041": [
+      "Talbot County"
+     ],
+     "23013": [
+      "Knox County"
+     ],
+     "51095": [
+      "James City County"
      ],
      "51650": [
       "Hampton city"
@@ -16445,80 +16415,101 @@
      "37151": [
       "Randolph County"
      ],
+     "51550": [
+      "Chesapeake city"
+     ],
      "51683": [
       "Manassas city"
+     ],
+     "18043": [
+      "Floyd County"
+     ],
+     "47003": [
+      "Bedford County"
+     ],
+     "27013": [
+      "Blue Earth County"
+     ],
+     "39003": [
+      "Allen County"
+     ],
+     "35045": [
+      "San Juan County"
+     ],
+     "35013": [
+      "Doña Ana County"
      ],
      "12073": [
       "Leon County"
      ],
-     "39103": [
-      "Medina County"
+     "37109": [
+      "Lincoln County"
      ],
-     "51095": [
-      "James City County"
-     ],
-     "23013": [
-      "Knox County"
-     ],
-     "36069": [
-      "Ontario County"
-     ],
-     "37001": [
-      "Alamance County"
+     "25023": [
+      "Plymouth County"
      ],
      "51005": [
       "Alleghany County"
      ],
-     "36091": [
-      "Saratoga County"
+     "39103": [
+      "Medina County"
      ],
-     "37109": [
-      "Lincoln County"
+     "37001": [
+      "Alamance County"
      ],
-     "55019": [
-      "Clark County"
+     "36069": [
+      "Ontario County"
      ],
-     "08117": [
-      "Summit County"
+     "48479": [
+      "Webb County"
      ],
-     "28047": [
-      "Harrison County"
+     "18081": [
+      "Johnson County"
      ],
-     "55047": [
-      "Green Lake County"
+     "18063": [
+      "Hendricks County"
      ],
-     "55039": [
-      "Fond du Lac County"
-     ],
-     "27047": [
-      "Freeborn County"
-     ],
-     "42039": [
-      "Crawford County"
+     "55135": [
+      "Waupaca County"
      ],
      "10001": [
       "Kent County"
      ],
-     "04021": [
-      "Pinal County"
-     ],
-     "12015": [
-      "Charlotte County"
+     "55019": [
+      "Clark County"
      ],
      "12085": [
       "Martin County"
      ],
+     "12015": [
+      "Charlotte County"
+     ],
+     "27047": [
+      "Freeborn County"
+     ],
      "48329": [
       "Midland County"
+     ],
+     "36091": [
+      "Saratoga County"
+     ],
+     "48091": [
+      "Comal County"
      ],
      "54055": [
       "Mercer County"
      ],
-     "34019": [
-      "Hunterdon County"
+     "55047": [
+      "Green Lake County"
      ],
-     "34031": [
-      "Passaic County"
+     "04021": [
+      "Pinal County"
+     ],
+     "51015": [
+      "Augusta County"
+     ],
+     "55039": [
+      "Fond du Lac County"
      ],
      "20151": [
       "Pratt County"
@@ -16526,23 +16517,83 @@
      "48171": [
       "Gillespie County"
      ],
+     "08117": [
+      "Summit County"
+     ],
      "45047": [
       "Greenwood County"
      ],
-     "51015": [
-      "Augusta County"
+     "42039": [
+      "Crawford County"
      ],
-     "48091": [
-      "Comal County"
+     "34019": [
+      "Hunterdon County"
      ],
-     "23015": [
-      "Lincoln County"
+     "28047": [
+      "Harrison County"
+     ],
+     "34031": [
+      "Passaic County"
+     ],
+     "15009": [
+      "Maui County"
      ],
      "45041": [
       "Florence County"
      ],
+     "42087": [
+      "Mifflin County"
+     ],
+     "01069": [
+      "Houston County"
+     ],
+     "12109": [
+      "St. Johns County"
+     ],
+     "36051": [
+      "Livingston County"
+     ],
      "39133": [
       "Portage County"
+     ],
+     "20015": [
+      "Butler County"
+     ],
+     "20057": [
+      "Ford County"
+     ],
+     "20125": [
+      "Montgomery County"
+     ],
+     "20035": [
+      "Cowley County"
+     ],
+     "19015": [
+      "Boone County"
+     ],
+     "13047": [
+      "Catoosa County"
+     ],
+     "13215": [
+      "Muscogee County"
+     ],
+     "13185": [
+      "Lowndes County"
+     ],
+     "23015": [
+      "Lincoln County"
+     ],
+     "47165": [
+      "Sumner County"
+     ],
+     "47163": [
+      "Sullivan County"
+     ],
+     "49021": [
+      "Iron County"
+     ],
+     "18109": [
+      "Morgan County"
      ],
      "26139": [
       "Ottawa County"
@@ -16550,203 +16601,125 @@
      "20133": [
       "Neosho County"
      ],
-     "20015": [
-      "Butler County"
+     "20175": [
+      "Seward County"
      ],
      "48277": [
       "Lamar County"
      ],
-     "51003": [
-      "Albemarle County"
-     ],
-     "36051": [
-      "Livingston County"
-     ],
      "20191": [
       "Sumner County"
-     ],
-     "45007": [
-      "Anderson County"
-     ],
-     "13185": [
-      "Lowndes County"
-     ],
-     "49021": [
-      "Iron County"
-     ],
-     "13215": [
-      "Muscogee County"
-     ],
-     "39081": [
-      "Jefferson County"
-     ],
-     "13047": [
-      "Catoosa County"
-     ],
-     "18109": [
-      "Morgan County"
-     ],
-     "20079": [
-      "Harvey County"
-     ],
-     "42087": [
-      "Mifflin County"
-     ],
-     "17001": [
-      "Adams County"
      ],
      "19073": [
       "Greene County"
      ],
-     "36087": [
-      "Rockland County"
+     "23027": [
+      "Waldo County"
      ],
      "20095": [
       "Kingman County"
      ],
-     "47165": [
-      "Sumner County"
+     "36087": [
+      "Rockland County"
      ],
-     "23027": [
-      "Waldo County"
+     "51003": [
+      "Albemarle County"
      ],
-     "20035": [
-      "Cowley County"
+     "45007": [
+      "Anderson County"
      ],
-     "20099": [
-      "Labette County"
-     ],
-     "20125": [
-      "Montgomery County"
-     ],
-     "20057": [
-      "Ford County"
-     ],
-     "47163": [
-      "Sullivan County"
-     ],
-     "19015": [
-      "Boone County"
-     ],
-     "01069": [
-      "Houston County"
-     ],
-     "20175": [
-      "Seward County"
-     ],
-     "15009": [
-      "Maui County"
+     "20079": [
+      "Harvey County"
      ],
      "36109": [
       "Tompkins County"
      ],
-     "49005": [
-      "Cache County"
+     "20099": [
+      "Labette County"
      ],
-     "18157": [
-      "Tippecanoe County"
+     "39081": [
+      "Jefferson County"
      ],
-     "49049": [
-      "Utah County"
-     ],
-     "12019": [
-      "Clay County"
-     ],
-     "53007": [
-      "Chelan County"
-     ],
-     "20113": [
-      "McPherson County"
+     "51520": [
+      "Bristol city"
      ],
      "13313": [
       "Whitfield County"
      ],
-     "41033": [
-      "Josephine County"
+     "18157": [
+      "Tippecanoe County"
      ],
-     "48355": [
-      "Nueces County"
-     ],
-     "26043": [
-      "Dickinson County"
-     ],
-     "51740": [
-      "Portsmouth city"
+     "53007": [
+      "Chelan County"
      ],
      "19013": [
       "Black Hawk County"
      ],
-     "47179": [
-      "Washington County"
+     "51740": [
+      "Portsmouth city"
      ],
      "12021": [
       "Collier County"
      ],
-     "44003": [
-      "Kent County"
+     "12019": [
+      "Clay County"
      ],
-     "26107": [
-      "Mecosta County"
+     "26043": [
+      "Dickinson County"
      ],
      "24045": [
       "Wicomico County"
      ],
-     "36093": [
-      "Schenectady County"
-     ],
-     "47141": [
-      "Putnam County"
-     ],
-     "50027": [
-      "Windsor County"
-     ],
-     "13275": [
-      "Thomas County"
-     ],
-     "56033": [
-      "Sheridan County"
-     ],
-     "31001": [
-      "Adams County"
-     ],
-     "37049": [
-      "Craven County"
-     ],
-     "22113": [
-      "Vermilion Parish"
-     ],
-     "13151": [
-      "Henry County"
-     ],
-     "28081": [
-      "Lee County"
-     ],
-     "29051": [
-      "Cole County"
-     ],
-     "12109": [
-      "St. Johns County"
-     ],
-     "13277": [
-      "Tift County"
-     ],
-     "53045": [
-      "Mason County"
-     ],
-     "45079": [
-      "Richland County"
-     ],
-     "34001": [
-      "Atlantic County"
-     ],
-     "47043": [
-      "Dickson County"
+     "47179": [
+      "Washington County"
      ],
      "47011": [
       "Bradley County"
      ],
-     "39027": [
-      "Clinton County"
+     "53045": [
+      "Mason County"
+     ],
+     "34001": [
+      "Atlantic County"
+     ],
+     "28081": [
+      "Lee County"
+     ],
+     "37049": [
+      "Craven County"
+     ],
+     "50027": [
+      "Windsor County"
+     ],
+     "47141": [
+      "Putnam County"
+     ],
+     "36093": [
+      "Schenectady County"
+     ],
+     "48355": [
+      "Nueces County"
+     ],
+     "26107": [
+      "Mecosta County"
+     ],
+     "47043": [
+      "Dickson County"
+     ],
+     "56033": [
+      "Sheridan County"
+     ],
+     "44003": [
+      "Kent County"
+     ],
+     "49049": [
+      "Utah County"
+     ],
+     "29051": [
+      "Cole County"
+     ],
+     "20113": [
+      "McPherson County"
      ],
      "06039": [
       "Madera County"
@@ -16754,32 +16727,35 @@
      "22079": [
       "Rapides Parish"
      ],
-     "51520": [
-      "Bristol city"
+     "39027": [
+      "Clinton County"
      ],
-     "48367": [
-      "Parker County"
+     "17001": [
+      "Adams County"
      ],
-     "18141": [
-      "St. Joseph County"
+     "13151": [
+      "Henry County"
      ],
-     "24047": [
-      "Worcester County"
+     "49005": [
+      "Cache County"
      ],
-     "51800": [
-      "Suffolk city"
+     "13275": [
+      "Thomas County"
      ],
-     "34037": [
-      "Sussex County"
+     "13277": [
+      "Tift County"
      ],
-     "34041": [
-      "Warren County"
+     "31001": [
+      "Adams County"
      ],
-     "51720": [
-      "Norton city"
+     "45079": [
+      "Richland County"
      ],
-     "53031": [
-      "Jefferson County"
+     "41033": [
+      "Josephine County"
+     ],
+     "22113": [
+      "Vermilion Parish"
      ],
      "16045": [
       "Gem County"
@@ -16787,422 +16763,485 @@
      "34009": [
       "Cape May County"
      ],
-     "13113": [
-      "Fayette County"
-     ],
-     "47009": [
-      "Blount County"
-     ],
-     "37035": [
-      "Catawba County"
-     ],
-     "22105": [
-      "Tangipahoa Parish"
-     ],
-     "48251": [
-      "Johnson County"
-     ],
-     "51127": [
-      "New Kent County"
-     ],
-     "37019": [
-      "Brunswick County"
-     ],
-     "45057": [
-      "Lancaster County"
-     ],
-     "37051": [
-      "Cumberland County"
-     ],
-     "37107": [
-      "Lenoir County"
-     ],
-     "26103": [
-      "Marquette County"
-     ],
-     "25005": [
-      "Bristol County"
-     ],
-     "36071": [
-      "Orange County"
-     ],
-     "47001": [
-      "Anderson County"
-     ],
-     "36077": [
-      "Otsego County"
-     ],
-     "26151": [
-      "Sanilac County"
-     ],
-     "37087": [
-      "Haywood County"
-     ],
-     "26157": [
-      "Tuscola County"
-     ],
-     "36023": [
-      "Cortland County"
-     ],
-     "22005": [
-      "Ascension Parish"
-     ],
-     "26129": [
-      "Ogemaw County"
-     ],
      "13153": [
       "Houston County"
      ],
-     "01125": [
-      "Tuscaloosa County"
-     ],
-     "48209": [
-      "Hays County"
-     ],
-     "22109": [
-      "Terrebonne Parish"
-     ],
-     "51179": [
-      "Stafford County"
-     ],
-     "18091": [
-      "LaPorte County"
-     ],
-     "51047": [
-      "Culpeper County"
-     ],
-     "25003": [
-      "Berkshire County"
-     ],
-     "12055": [
-      "Highlands County"
-     ],
-     "18095": [
-      "Madison County"
-     ],
-     "21195": [
-      "Pike County"
-     ],
-     "51730": [
-      "Petersburg city"
-     ],
-     "18173": [
-      "Warrick County"
-     ],
-     "16019": [
-      "Bonneville County"
-     ],
-     "12023": [
-      "Columbia County"
-     ],
-     "12005": [
-      "Bay County"
-     ],
-     "46029": [
-      "Codington County"
-     ],
-     "42109": [
-      "Snyder County"
-     ],
-     "04025": [
-      "Yavapai County"
-     ],
-     "21151": [
-      "Madison County"
-     ],
-     "39143": [
-      "Sandusky County"
-     ],
-     "31053": [
-      "Dodge County"
-     ],
-     "45015": [
-      "Berkeley County"
-     ],
-     "12017": [
-      "Citrus County"
-     ],
-     "13117": [
-      "Forsyth County"
-     ],
-     "39039": [
-      "Defiance County"
-     ],
-     "51073": [
-      "Gloucester County"
-     ],
-     "09015": [
-      "Windham County"
-     ],
-     "51690": [
-      "Martinsville city"
-     ],
-     "39147": [
-      "Seneca County"
-     ],
-     "51137": [
-      "Orange County"
-     ],
-     "48139": [
-      "Ellis County"
-     ],
-     "34011": [
-      "Cumberland County"
-     ],
-     "29099": [
-      "Jefferson County"
-     ],
-     "23017": [
-      "Oxford County"
-     ],
-     "29037": [
-      "Cass County"
-     ],
-     "26091": [
-      "Lenawee County"
-     ],
-     "37061": [
-      "Duplin County"
-     ],
-     "20161": [
-      "Riley County"
-     ],
-     "05069": [
-      "Jefferson County"
-     ],
-     "36011": [
-      "Cayuga County"
-     ],
-     "26115": [
-      "Monroe County"
-     ],
-     "41043": [
-      "Linn County"
-     ],
-     "48041": [
-      "Brazos County"
-     ],
-     "27131": [
-      "Rice County"
-     ],
-     "37013": [
-      "Beaufort County"
-     ],
-     "36007": [
-      "Broome County"
-     ],
-     "37139": [
-      "Pasquotank County"
-     ],
-     "18035": [
-      "Delaware County"
-     ],
-     "12119": [
-      "Sumter County"
-     ],
-     "36053": [
-      "Madison County"
-     ],
-     "21019": [
-      "Boyd County"
-     ],
-     "37121": [
-      "Mitchell County"
-     ],
-     "18067": [
-      "Howard County"
-     ],
-     "12053": [
-      "Hernando County"
-     ],
-     "01117": [
-      "Shelby County"
-     ],
-     "21205": [
-      "Rowan County"
-     ],
-     "05045": [
-      "Faulkner County"
-     ],
-     "36057": [
-      "Montgomery County"
-     ],
-     "13029": [
-      "Bryan County"
-     ],
-     "17063": [
-      "Grundy County"
-     ],
-     "13031": [
-      "Bulloch County"
-     ],
-     "06107": [
-      "Tulare County"
-     ],
-     "13179": [
-      "Liberty County"
-     ],
-     "06023": [
-      "Humboldt County"
+     "48367": [
+      "Parker County"
      ],
      "05125": [
       "Saline County"
      ],
-     "21073": [
-      "Franklin County"
+     "53031": [
+      "Jefferson County"
+     ],
+     "34041": [
+      "Warren County"
+     ],
+     "34037": [
+      "Sussex County"
+     ],
+     "18141": [
+      "St. Joseph County"
+     ],
+     "24047": [
+      "Worcester County"
+     ],
+     "25005": [
+      "Bristol County"
+     ],
+     "51720": [
+      "Norton city"
+     ],
+     "13113": [
+      "Fayette County"
+     ],
+     "51800": [
+      "Suffolk city"
+     ],
+     "22005": [
+      "Ascension Parish"
+     ],
+     "45057": [
+      "Lancaster County"
+     ],
+     "22105": [
+      "Tangipahoa Parish"
+     ],
+     "51127": [
+      "New Kent County"
+     ],
+     "48251": [
+      "Johnson County"
+     ],
+     "05045": [
+      "Faulkner County"
+     ],
+     "37087": [
+      "Haywood County"
+     ],
+     "37019": [
+      "Brunswick County"
+     ],
+     "37061": [
+      "Duplin County"
+     ],
+     "26151": [
+      "Sanilac County"
+     ],
+     "36077": [
+      "Otsego County"
+     ],
+     "37035": [
+      "Catawba County"
+     ],
+     "47001": [
+      "Anderson County"
+     ],
+     "36071": [
+      "Orange County"
+     ],
+     "26157": [
+      "Tuscola County"
+     ],
+     "26129": [
+      "Ogemaw County"
+     ],
+     "47009": [
+      "Blount County"
+     ],
+     "01125": [
+      "Tuscaloosa County"
+     ],
+     "26103": [
+      "Marquette County"
+     ],
+     "37107": [
+      "Lenoir County"
+     ],
+     "36023": [
+      "Cortland County"
+     ],
+     "37051": [
+      "Cumberland County"
+     ],
+     "39143": [
+      "Sandusky County"
+     ],
+     "12023": [
+      "Columbia County"
+     ],
+     "39147": [
+      "Seneca County"
+     ],
+     "48041": [
+      "Brazos County"
+     ],
+     "21205": [
+      "Rowan County"
+     ],
+     "12017": [
+      "Citrus County"
+     ],
+     "16019": [
+      "Bonneville County"
+     ],
+     "04025": [
+      "Yavapai County"
+     ],
+     "41043": [
+      "Linn County"
+     ],
+     "51690": [
+      "Martinsville city"
+     ],
+     "26115": [
+      "Monroe County"
+     ],
+     "22109": [
+      "Terrebonne Parish"
+     ],
+     "37121": [
+      "Mitchell County"
+     ],
+     "06023": [
+      "Humboldt County"
+     ],
+     "25003": [
+      "Berkshire County"
+     ],
+     "51137": [
+      "Orange County"
+     ],
+     "13029": [
+      "Bryan County"
+     ],
+     "13031": [
+      "Bulloch County"
+     ],
+     "20161": [
+      "Riley County"
+     ],
+     "21195": [
+      "Pike County"
+     ],
+     "06107": [
+      "Tulare County"
+     ],
+     "39039": [
+      "Defiance County"
+     ],
+     "12005": [
+      "Bay County"
+     ],
+     "45015": [
+      "Berkeley County"
+     ],
+     "29037": [
+      "Cass County"
      ],
      "13057": [
       "Cherokee County"
      ],
-     "08027": [
-      "Custer County"
+     "46029": [
+      "Codington County"
      ],
-     "41061": [
-      "Union County"
+     "21073": [
+      "Franklin County"
      ],
-     "08025": [
-      "Crowley County"
+     "09015": [
+      "Windham County"
      ],
-     "08021": [
-      "Conejos County"
+     "18173": [
+      "Warrick County"
      ],
-     "08023": [
-      "Costilla County"
+     "51730": [
+      "Petersburg city"
      ],
-     "06035": [
-      "Lassen County"
+     "48139": [
+      "Ellis County"
      ],
-     "08029": [
-      "Delta County"
+     "42109": [
+      "Snyder County"
      ],
-     "41059": [
-      "Umatilla County"
+     "36057": [
+      "Montgomery County"
      ],
-     "08033": [
-      "Dolores County"
+     "36011": [
+      "Cayuga County"
      ],
-     "06043": [
-      "Mariposa County"
+     "18035": [
+      "Delaware County"
      ],
-     "08073": [
-      "Lincoln County"
+     "37013": [
+      "Beaufort County"
      ],
-     "45081": [
-      "Saluda County"
+     "29099": [
+      "Jefferson County"
      ],
-     "08075": [
-      "Logan County"
+     "21019": [
+      "Boyd County"
      ],
-     "45075": [
-      "Orangeburg County"
+     "01117": [
+      "Shelby County"
      ],
-     "08079": [
-      "Mineral County"
+     "27131": [
+      "Rice County"
      ],
-     "45071": [
-      "Newberry County"
+     "31053": [
+      "Dodge County"
      ],
-     "45069": [
-      "Marlboro County"
+     "13117": [
+      "Forsyth County"
      ],
-     "08039": [
-      "Elbert County"
+     "13179": [
+      "Liberty County"
      ],
-     "45067": [
-      "Marion County"
+     "36007": [
+      "Broome County"
      ],
-     "06069": [
-      "San Benito County"
+     "18067": [
+      "Howard County"
      ],
-     "42097": [
-      "Northumberland County"
+     "37139": [
+      "Pasquotank County"
      ],
-     "06063": [
-      "Plumas County"
+     "18095": [
+      "Madison County"
      ],
-     "06051": [
-      "Mono County"
+     "51073": [
+      "Gloucester County"
      ],
-     "08045": [
-      "Garfield County"
+     "18091": [
+      "LaPorte County"
      ],
-     "08047": [
-      "Gilpin County"
+     "05069": [
+      "Jefferson County"
      ],
-     "08049": [
-      "Grand County"
+     "34011": [
+      "Cumberland County"
      ],
-     "06049": [
-      "Modoc County"
+     "12055": [
+      "Highlands County"
      ],
-     "06045": [
-      "Mendocino County"
+     "51047": [
+      "Culpeper County"
      ],
-     "08051": [
-      "Gunnison County"
+     "17063": [
+      "Grundy County"
      ],
-     "08053": [
-      "Hinsdale County"
+     "48209": [
+      "Hays County"
      ],
-     "08055": [
-      "Huerfano County"
+     "12119": [
+      "Sumter County"
      ],
-     "08043": [
-      "Fremont County"
+     "21151": [
+      "Madison County"
      ],
-     "42037": [
-      "Columbia County"
+     "12053": [
+      "Hernando County"
      ],
-     "45001": [
-      "Abbeville County"
+     "51179": [
+      "Stafford County"
      ],
-     "44005": [
-      "Newport County"
+     "26091": [
+      "Lenawee County"
      ],
-     "42047": [
-      "Elk County"
+     "23017": [
+      "Oxford County"
      ],
-     "42053": [
-      "Forest County"
+     "36053": [
+      "Madison County"
      ],
-     "08019": [
-      "Clear Creek County"
+     "47085": [
+      "Humphreys County"
      ],
-     "41063": [
-      "Wallowa County"
+     "47069": [
+      "Hardeman County"
      ],
-     "41065": [
-      "Wasco County"
-     ],
-     "41069": [
-      "Wheeler County"
+     "47067": [
+      "Hancock County"
      ],
      "44001": [
       "Bristol County"
      ],
-     "42005": [
-      "Armstrong County"
+     "06049": [
+      "Modoc County"
      ],
-     "45085": [
-      "Sumter County"
+     "06043": [
+      "Mariposa County"
      ],
-     "42023": [
-      "Cameron County"
+     "45001": [
+      "Abbeville County"
      ],
-     "42025": [
-      "Carbon County"
+     "47063": [
+      "Hamblen County"
      ],
-     "06109": [
-      "Tuolumne County"
+     "06045": [
+      "Mendocino County"
      ],
-     "08003": [
-      "Alamosa County"
+     "44005": [
+      "Newport County"
      ],
-     "08007": [
-      "Archuleta County"
+     "47059": [
+      "Greene County"
+     ],
+     "42057": [
+      "Fulton County"
+     ],
+     "42059": [
+      "Greene County"
+     ],
+     "47057": [
+      "Grainger County"
+     ],
+     "42117": [
+      "Tioga County"
+     ],
+     "47061": [
+      "Grundy County"
+     ],
+     "42061": [
+      "Huntingdon County"
+     ],
+     "42115": [
+      "Susquehanna County"
+     ],
+     "42113": [
+      "Sullivan County"
+     ],
+     "42065": [
+      "Jefferson County"
+     ],
+     "47083": [
+      "Houston County"
+     ],
+     "42111": [
+      "Somerset County"
+     ],
+     "42083": [
+      "McKean County"
+     ],
+     "42097": [
+      "Northumberland County"
+     ],
+     "42105": [
+      "Potter County"
+     ],
+     "06035": [
+      "Lassen County"
+     ],
+     "47055": [
+      "Giles County"
+     ],
+     "47087": [
+      "Jackson County"
+     ],
+     "42103": [
+      "Pike County"
+     ],
+     "42099": [
+      "Perry County"
+     ],
+     "45003": [
+      "Aiken County"
+     ],
+     "42067": [
+      "Juniata County"
+     ],
+     "06031": [
+      "Kings County"
+     ],
+     "06027": [
+      "Inyo County"
+     ],
+     "06025": [
+      "Imperial County"
+     ],
+     "06021": [
+      "Glenn County"
+     ],
+     "47047": [
+      "Fayette County"
+     ],
+     "06015": [
+      "Del Norte County"
+     ],
+     "06011": [
+      "Colusa County"
+     ],
+     "08033": [
+      "Dolores County"
+     ],
+     "08029": [
+      "Delta County"
+     ],
+     "08027": [
+      "Custer County"
+     ],
+     "08025": [
+      "Crowley County"
+     ],
+     "08023": [
+      "Costilla County"
+     ],
+     "08021": [
+      "Conejos County"
+     ],
+     "06051": [
+      "Mono County"
+     ],
+     "41059": [
+      "Umatilla County"
+     ],
+     "08055": [
+      "Huerfano County"
+     ],
+     "08053": [
+      "Hinsdale County"
+     ],
+     "08051": [
+      "Gunnison County"
+     ],
+     "08049": [
+      "Grand County"
+     ],
+     "08047": [
+      "Gilpin County"
+     ],
+     "08045": [
+      "Garfield County"
+     ],
+     "08043": [
+      "Fremont County"
+     ],
+     "08039": [
+      "Elbert County"
+     ],
+     "08079": [
+      "Mineral County"
+     ],
+     "08075": [
+      "Logan County"
+     ],
+     "47051": [
+      "Franklin County"
+     ],
+     "08073": [
+      "Lincoln County"
+     ],
+     "08071": [
+      "Las Animas County"
+     ],
+     "41061": [
+      "Union County"
      ],
      "42131": [
       "Wyoming County"
+     ],
+     "47071": [
+      "Hardin County"
      ],
      "42127": [
       "Wayne County"
@@ -17216,173 +17255,179 @@
      "08015": [
       "Chaffee County"
      ],
-     "08009": [
-      "Baca County"
-     ],
      "08011": [
       "Bent County"
      ],
-     "42009": [
-      "Bedford County"
+     "08009": [
+      "Baca County"
      ],
-     "06011": [
-      "Colusa County"
+     "08007": [
+      "Archuleta County"
      ],
-     "42083": [
-      "McKean County"
+     "47039": [
+      "Decatur County"
      ],
-     "42067": [
-      "Juniata County"
+     "08003": [
+      "Alamosa County"
      ],
-     "42065": [
-      "Jefferson County"
+     "06109": [
+      "Tuolumne County"
      ],
-     "42061": [
-      "Huntingdon County"
+     "42025": [
+      "Carbon County"
      ],
-     "06015": [
-      "Del Norte County"
-     ],
-     "42059": [
-      "Greene County"
-     ],
-     "42057": [
-      "Fulton County"
-     ],
-     "06021": [
-      "Glenn County"
-     ],
-     "06025": [
-      "Imperial County"
-     ],
-     "06027": [
-      "Inyo County"
-     ],
-     "45003": [
-      "Aiken County"
-     ],
-     "42117": [
-      "Tioga County"
-     ],
-     "42115": [
-      "Susquehanna County"
-     ],
-     "42113": [
-      "Sullivan County"
+     "42023": [
+      "Cameron County"
      ],
      "06033": [
       "Lake County"
      ],
-     "42111": [
-      "Somerset County"
+     "42005": [
+      "Armstrong County"
      ],
-     "42027": [
-      "Centre County"
+     "41069": [
+      "Wheeler County"
      ],
-     "42105": [
-      "Potter County"
+     "41065": [
+      "Wasco County"
      ],
-     "42103": [
-      "Pike County"
+     "47041": [
+      "DeKalb County"
      ],
-     "42031": [
-      "Clarion County"
+     "41063": [
+      "Wallowa County"
      ],
-     "42033": [
-      "Clearfield County"
+     "08019": [
+      "Clear Creek County"
      ],
-     "42099": [
-      "Perry County"
+     "42053": [
+      "Forest County"
+     ],
+     "42047": [
+      "Elk County"
+     ],
+     "47045": [
+      "Dyer County"
+     ],
+     "42037": [
+      "Columbia County"
      ],
      "42035": [
       "Clinton County"
      ],
-     "06031": [
-      "Kings County"
+     "42033": [
+      "Clearfield County"
      ],
-     "46107": [
-      "Potter County"
+     "42031": [
+      "Clarion County"
      ],
-     "46105": [
-      "Perkins County"
+     "42027": [
+      "Centre County"
      ],
-     "46102": [
-      "Oglala Lakota County"
+     "42009": [
+      "Bedford County"
      ],
-     "46101": [
-      "Moody County"
-     ],
-     "46137": [
-      "Ziebach County"
-     ],
-     "46129": [
-      "Walworth County"
-     ],
-     "46127": [
-      "Union County"
-     ],
-     "46125": [
-      "Turner County"
-     ],
-     "46123": [
-      "Tripp County"
+     "46079": [
+      "Lake County"
      ],
      "46121": [
       "Todd County"
      ],
-     "46119": [
-      "Sully County"
+     "46077": [
+      "Kingsbury County"
      ],
-     "47019": [
-      "Carter County"
+     "06009": [
+      "Calaveras County"
      ],
-     "47017": [
-      "Carroll County"
+     "06005": [
+      "Amador County"
      ],
-     "47015": [
-      "Cannon County"
+     "06003": [
+      "Alpine County"
      ],
-     "47013": [
-      "Campbell County"
+     "05149": [
+      "Yell County"
+     ],
+     "05147": [
+      "Woodruff County"
+     ],
+     "46019": [
+      "Butte County"
+     ],
+     "46017": [
+      "Buffalo County"
+     ],
+     "46015": [
+      "Brule County"
+     ],
+     "46123": [
+      "Tripp County"
+     ],
+     "46011": [
+      "Brookings County"
+     ],
+     "46009": [
+      "Bon Homme County"
+     ],
+     "45065": [
+      "McCormick County"
+     ],
+     "46125": [
+      "Turner County"
+     ],
+     "46127": [
+      "Union County"
+     ],
+     "46129": [
+      "Walworth County"
+     ],
+     "46137": [
+      "Ziebach County"
+     ],
+     "46005": [
+      "Beadle County"
+     ],
+     "46101": [
+      "Moody County"
+     ],
+     "46102": [
+      "Oglala Lakota County"
+     ],
+     "46003": [
+      "Aurora County"
+     ],
+     "46037": [
+      "Day County"
+     ],
+     "46033": [
+      "Custer County"
+     ],
+     "46031": [
+      "Corson County"
+     ],
+     "46027": [
+      "Clay County"
+     ],
+     "46105": [
+      "Perkins County"
      ],
      "46025": [
       "Clark County"
      ],
-     "05109": [
-      "Pike County"
+     "46107": [
+      "Potter County"
      ],
-     "05111": [
-      "Poinsett County"
+     "46007": [
+      "Bennett County"
      ],
-     "05113": [
-      "Polk County"
-     ],
-     "05115": [
-      "Pope County"
-     ],
-     "05117": [
-      "Prairie County"
-     ],
-     "05121": [
-      "Randolph County"
-     ],
-     "05123": [
-      "St. Francis County"
-     ],
-     "47007": [
-      "Bledsoe County"
-     ],
-     "46075": [
-      "Jones County"
-     ],
-     "05097": [
-      "Montgomery County"
+     "05101": [
+      "Newton County"
      ],
      "05099": [
       "Nevada County"
      ],
-     "05101": [
-      "Newton County"
+     "05097": [
+      "Montgomery County"
      ],
      "05103": [
       "Ouachita County"
@@ -17396,83 +17441,89 @@
      "47005": [
       "Benton County"
      ],
+     "46075": [
+      "Jones County"
+     ],
+     "47007": [
+      "Bledsoe County"
+     ],
      "46073": [
       "Jerauld County"
      ],
-     "47049": [
-      "Fentress County"
+     "05123": [
+      "St. Francis County"
      ],
-     "47047": [
-      "Fayette County"
+     "05121": [
+      "Randolph County"
      ],
-     "47045": [
-      "Dyer County"
+     "05117": [
+      "Prairie County"
      ],
-     "47041": [
-      "DeKalb County"
+     "05115": [
+      "Pope County"
      ],
-     "47039": [
-      "Decatur County"
+     "46081": [
+      "Lawrence County"
      ],
-     "47071": [
-      "Hardin County"
+     "47013": [
+      "Campbell County"
      ],
-     "47069": [
-      "Hardeman County"
+     "47015": [
+      "Cannon County"
      ],
-     "47067": [
-      "Hancock County"
+     "05111": [
+      "Poinsett County"
      ],
-     "47063": [
-      "Hamblen County"
+     "47017": [
+      "Carroll County"
      ],
-     "47061": [
-      "Grundy County"
+     "05109": [
+      "Pike County"
      ],
-     "47059": [
-      "Greene County"
+     "47019": [
+      "Carter County"
      ],
-     "47057": [
-      "Grainger County"
+     "05145": [
+      "White County"
      ],
-     "47055": [
-      "Giles County"
+     "05141": [
+      "Van Buren County"
      ],
-     "47087": [
-      "Jackson County"
+     "05139": [
+      "Union County"
      ],
-     "47085": [
-      "Humphreys County"
+     "46119": [
+      "Sully County"
      ],
-     "46109": [
-      "Roberts County"
+     "05137": [
+      "Stone County"
      ],
-     "46111": [
-      "Sanborn County"
+     "05135": [
+      "Sharp County"
      ],
-     "46115": [
-      "Spink County"
+     "05133": [
+      "Sevier County"
      ],
-     "46117": [
-      "Stanley County"
+     "05129": [
+      "Searcy County"
      ],
-     "46083": [
-      "Lincoln County"
+     "05127": [
+      "Scott County"
      ],
-     "46085": [
-      "Lyman County"
+     "05113": [
+      "Polk County"
      ],
-     "46087": [
-      "McCook County"
-     ],
-     "46089": [
-      "McPherson County"
-     ],
-     "47083": [
-      "Houston County"
+     "45005": [
+      "Allendale County"
      ],
      "46093": [
       "Meade County"
+     ],
+     "45039": [
+      "Fairfield County"
+     ],
+     "45037": [
+      "Edgefield County"
      ],
      "46095": [
       "Mellette County"
@@ -17483,11 +17534,50 @@
      "47073": [
       "Hawkins County"
      ],
+     "45035": [
+      "Dorchester County"
+     ],
+     "45033": [
+      "Dillon County"
+     ],
+     "45031": [
+      "Darlington County"
+     ],
+     "45029": [
+      "Colleton County"
+     ],
+     "45027": [
+      "Clarendon County"
+     ],
+     "45061": [
+      "Lee County"
+     ],
+     "45059": [
+      "Laurens County"
+     ],
+     "46023": [
+      "Charles Mix County"
+     ],
+     "45053": [
+      "Jasper County"
+     ],
+     "45049": [
+      "Hampton County"
+     ],
      "47075": [
       "Haywood County"
      ],
      "47077": [
       "Henderson County"
+     ],
+     "45089": [
+      "Williamsburg County"
+     ],
+     "45085": [
+      "Sumter County"
+     ],
+     "45081": [
+      "Saluda County"
      ],
      "47079": [
       "Henry County"
@@ -17495,8 +17585,47 @@
      "47081": [
       "Hickman County"
      ],
-     "46091": [
-      "Marshall County"
+     "45075": [
+      "Orangeburg County"
+     ],
+     "45071": [
+      "Newberry County"
+     ],
+     "45069": [
+      "Marlboro County"
+     ],
+     "45067": [
+      "Marion County"
+     ],
+     "06069": [
+      "San Benito County"
+     ],
+     "06063": [
+      "Plumas County"
+     ],
+     "45055": [
+      "Kershaw County"
+     ],
+     "46021": [
+      "Campbell County"
+     ],
+     "46053": [
+      "Gregory County"
+     ],
+     "46051": [
+      "Grant County"
+     ],
+     "46109": [
+      "Roberts County"
+     ],
+     "46049": [
+      "Faulk County"
+     ],
+     "46047": [
+      "Fall River County"
+     ],
+     "46111": [
+      "Sanborn County"
      ],
      "46045": [
       "Edmunds County"
@@ -17507,11 +17636,20 @@
      "46041": [
       "Dewey County"
      ],
+     "46115": [
+      "Spink County"
+     ],
+     "46117": [
+      "Stanley County"
+     ],
+     "46083": [
+      "Lincoln County"
+     ],
      "46039": [
       "Deuel County"
      ],
-     "46071": [
-      "Jackson County"
+     "46091": [
+      "Marshall County"
      ],
      "46069": [
       "Hyde County"
@@ -17528,6 +17666,9 @@
      "46059": [
       "Hand County"
      ],
+     "46085": [
+      "Lyman County"
+     ],
      "46057": [
       "Hamlin County"
      ],
@@ -17543,161 +17684,20 @@
      "45017": [
       "Calhoun County"
      ],
-     "05145": [
-      "White County"
-     ],
-     "45089": [
-      "Williamsburg County"
-     ],
-     "45049": [
-      "Hampton County"
-     ],
-     "45053": [
-      "Jasper County"
-     ],
-     "45055": [
-      "Kershaw County"
-     ],
-     "45059": [
-      "Laurens County"
-     ],
-     "45061": [
-      "Lee County"
-     ],
-     "45065": [
-      "McCormick County"
+     "46087": [
+      "McCook County"
      ],
      "45011": [
       "Barnwell County"
      ],
-     "45029": [
-      "Colleton County"
-     ],
-     "45031": [
-      "Darlington County"
-     ],
-     "45033": [
-      "Dillon County"
-     ],
-     "45035": [
-      "Dorchester County"
-     ],
-     "45037": [
-      "Edgefield County"
-     ],
-     "45039": [
-      "Fairfield County"
-     ],
-     "45005": [
-      "Allendale County"
-     ],
      "45009": [
       "Bamberg County"
      ],
-     "45027": [
-      "Clarendon County"
+     "46089": [
+      "McPherson County"
      ],
-     "46019": [
-      "Butte County"
-     ],
-     "05147": [
-      "Woodruff County"
-     ],
-     "05149": [
-      "Yell County"
-     ],
-     "06003": [
-      "Alpine County"
-     ],
-     "06005": [
-      "Amador County"
-     ],
-     "06009": [
-      "Calaveras County"
-     ],
-     "46077": [
-      "Kingsbury County"
-     ],
-     "46047": [
-      "Fall River County"
-     ],
-     "46081": [
-      "Lawrence County"
-     ],
-     "05127": [
-      "Scott County"
-     ],
-     "05129": [
-      "Searcy County"
-     ],
-     "05133": [
-      "Sevier County"
-     ],
-     "05135": [
-      "Sharp County"
-     ],
-     "05137": [
-      "Stone County"
-     ],
-     "05139": [
-      "Union County"
-     ],
-     "05141": [
-      "Van Buren County"
-     ],
-     "46079": [
-      "Lake County"
-     ],
-     "46049": [
-      "Faulk County"
-     ],
-     "46051": [
-      "Grant County"
-     ],
-     "46053": [
-      "Gregory County"
-     ],
-     "46021": [
-      "Campbell County"
-     ],
-     "46023": [
-      "Charles Mix County"
-     ],
-     "08071": [
-      "Las Animas County"
-     ],
-     "46027": [
-      "Clay County"
-     ],
-     "46017": [
-      "Buffalo County"
-     ],
-     "46033": [
-      "Custer County"
-     ],
-     "46037": [
-      "Day County"
-     ],
-     "46003": [
-      "Aurora County"
-     ],
-     "46005": [
-      "Beadle County"
-     ],
-     "46007": [
-      "Bennett County"
-     ],
-     "46009": [
-      "Bon Homme County"
-     ],
-     "46011": [
-      "Brookings County"
-     ],
-     "46015": [
-      "Brule County"
-     ],
-     "46031": [
-      "Corson County"
+     "46071": [
+      "Jackson County"
      ],
      "38055": [
       "McLean County"
@@ -17723,8 +17723,8 @@
      "38069": [
       "Pierce County"
      ],
-     "40063": [
-      "Hughes County"
+     "47049": [
+      "Fentress County"
      ],
      "38041": [
       "Hettinger County"
@@ -17918,9 +17918,6 @@
      "12045": [
       "Gulf County"
      ],
-     "12123": [
-      "Taylor County"
-     ],
      "12125": [
       "Union County"
      ],
@@ -17942,11 +17939,11 @@
      "12089": [
       "Nassau County"
      ],
+     "12091": [
+      "Okaloosa County"
+     ],
      "37165": [
       "Scotland County"
-     ],
-     "12093": [
-      "Okeechobee County"
      ],
      "12107": [
       "Putnam County"
@@ -17969,8 +17966,11 @@
      "12077": [
       "Liberty County"
      ],
-     "12091": [
-      "Okaloosa County"
+     "12079": [
+      "Madison County"
+     ],
+     "12093": [
+      "Okeechobee County"
      ],
      "37065": [
       "Edgecombe County"
@@ -17987,8 +17987,8 @@
      "37077": [
       "Granville County"
      ],
-     "37079": [
-      "Greene County"
+     "37037": [
+      "Chatham County"
      ],
      "37039": [
       "Cherokee County"
@@ -17996,8 +17996,8 @@
      "37041": [
       "Chowan County"
      ],
-     "37037": [
-      "Chatham County"
+     "12123": [
+      "Taylor County"
      ],
      "37047": [
       "Columbus County"
@@ -18005,8 +18005,8 @@
      "37053": [
       "Currituck County"
      ],
-     "37055": [
-      "Dare County"
+     "37017": [
+      "Bladen County"
      ],
      "37023": [
       "Burke County"
@@ -18050,8 +18050,8 @@
      "37185": [
       "Warren County"
      ],
-     "12079": [
-      "Madison County"
+     "12087": [
+      "Monroe County"
      ],
      "37189": [
       "Watauga County"
@@ -18080,8 +18080,8 @@
      "37187": [
       "Washington County"
      ],
-     "12087": [
-      "Monroe County"
+     "37101": [
+      "Johnston County"
      ],
      "37103": [
       "Jones County"
@@ -18155,8 +18155,8 @@
      "40061": [
       "Haskell County"
      ],
-     "47051": [
-      "Franklin County"
+     "40063": [
+      "Hughes County"
      ],
      "40065": [
       "Jackson County"
@@ -19046,8 +19046,8 @@
      "01105": [
       "Perry County"
      ],
-     "56023": [
-      "Lincoln County"
+     "55037": [
+      "Florence County"
      ],
      "01071": [
       "Jackson County"
@@ -19241,8 +19241,8 @@
      "56043": [
       "Washakie County"
      ],
-     "01107": [
-      "Pickens County"
+     "01123": [
+      "Tallapoosa County"
      ],
      "55069": [
       "Lincoln County"
@@ -19250,8 +19250,8 @@
      "55077": [
       "Marquette County"
      ],
-     "01049": [
-      "DeKalb County"
+     "01107": [
+      "Pickens County"
      ],
      "53051": [
       "Pend Oreille County"
@@ -19757,6 +19757,9 @@
      "47097": [
       "Lauderdale County"
      ],
+     "47099": [
+      "Lawrence County"
+     ],
      "47113": [
       "Madison County"
      ],
@@ -19841,8 +19844,8 @@
      "47167": [
       "Tipton County"
      ],
-     "47099": [
-      "Lawrence County"
+     "47101": [
+      "Lewis County"
      ],
      "47171": [
       "Unicoi County"
@@ -19874,9 +19877,6 @@
      "47169": [
       "Trousdale County"
      ],
-     "47101": [
-      "Lewis County"
-     ],
      "47103": [
       "Lincoln County"
      ],
@@ -19888,6 +19888,9 @@
      ],
      "48025": [
       "Bee County"
+     ],
+     "37059": [
+      "Davie County"
      ],
      "48033": [
       "Borden County"
@@ -20384,8 +20387,8 @@
      "48365": [
       "Panola County"
      ],
-     "16081": [
-      "Teton County"
+     "21055": [
+      "Crittenden County"
      ],
      "21057": [
       "Cumberland County"
@@ -20408,8 +20411,8 @@
      "16061": [
       "Lewis County"
      ],
-     "13017": [
-      "Ben Hill County"
+     "36043": [
+      "Herkimer County"
      ],
      "21127": [
       "Lawrence County"
@@ -20432,11 +20435,11 @@
      "21139": [
       "Livingston County"
      ],
-     "21141": [
-      "Logan County"
+     "21103": [
+      "Henry County"
      ],
-     "16063": [
-      "Lincoln County"
+     "21123": [
+      "Larue County"
      ],
      "17023": [
       "Clark County"
@@ -20450,8 +20453,8 @@
      "21065": [
       "Estill County"
      ],
-     "21069": [
-      "Fleming County"
+     "16081": [
+      "Teton County"
      ],
      "16085": [
       "Valley County"
@@ -20471,8 +20474,8 @@
      "17009": [
       "Brown County"
      ],
-     "17013": [
-      "Calhoun County"
+     "16063": [
+      "Lincoln County"
      ],
      "16065": [
       "Madison County"
@@ -20501,9 +20504,6 @@
      "21083": [
       "Graves County"
      ],
-     "21085": [
-      "Grayson County"
-     ],
      "21197": [
       "Powell County"
      ],
@@ -20519,11 +20519,11 @@
      "21207": [
       "Russell County"
      ],
+     "21209": [
+      "Scott County"
+     ],
      "21105": [
       "Hickman County"
-     ],
-     "21211": [
-      "Shelby County"
      ],
      "21181": [
       "Nicholas County"
@@ -20546,11 +20546,14 @@
      "21193": [
       "Perry County"
      ],
+     "21159": [
+      "Martin County"
+     ],
      "21161": [
       "Mason County"
      ],
-     "21209": [
-      "Scott County"
+     "21177": [
+      "Muhlenberg County"
      ],
      "21107": [
       "Hopkins County"
@@ -20570,8 +20573,8 @@
      "21121": [
       "Knox County"
      ],
-     "21123": [
-      "Larue County"
+     "21085": [
+      "Grayson County"
      ],
      "21087": [
       "Green County"
@@ -20594,8 +20597,8 @@
      "21101": [
       "Henderson County"
      ],
-     "21103": [
-      "Henry County"
+     "21069": [
+      "Fleming County"
      ],
      "21071": [
       "Floyd County"
@@ -20611,9 +20614,6 @@
      ],
      "20197": [
       "Wabaunsee County"
-     ],
-     "20199": [
-      "Wallace County"
      ],
      "20163": [
       "Rooks County"
@@ -20633,11 +20633,11 @@
      "20181": [
       "Sherman County"
      ],
+     "20145": [
+      "Pawnee County"
+     ],
      "17021": [
       "Christian County"
-     ],
-     "20147": [
-      "Phillips County"
      ],
      "20149": [
       "Pottawatomie County"
@@ -20654,17 +20654,17 @@
      "20159": [
       "Rice County"
      ],
+     "20129": [
+      "Morton County"
+     ],
      "20131": [
       "Nemaha County"
      ],
      "20135": [
       "Ness County"
      ],
-     "20183": [
-      "Smith County"
-     ],
-     "20081": [
-      "Haskell County"
+     "20147": [
+      "Phillips County"
      ],
      "20083": [
       "Hodgeman County"
@@ -20681,17 +20681,17 @@
      "20093": [
       "Kearny County"
      ],
-     "20097": [
-      "Kiowa County"
+     "20063": [
+      "Gove County"
      ],
      "20065": [
       "Graham County"
      ],
+     "20067": [
+      "Grant County"
+     ],
      "20195": [
       "Trego County"
-     ],
-     "20069": [
-      "Gray County"
      ],
      "20071": [
       "Greeley County"
@@ -20705,6 +20705,9 @@
      "20077": [
       "Harper County"
      ],
+     "20183": [
+      "Smith County"
+     ],
      "20185": [
       "Stafford County"
      ],
@@ -20717,11 +20720,11 @@
      "20193": [
       "Thomas County"
      ],
-     "20067": [
-      "Grant County"
+     "20069": [
+      "Gray County"
      ],
-     "21039": [
-      "Carlisle County"
+     "21007": [
+      "Ballard County"
      ],
      "21009": [
       "Barren County"
@@ -20741,8 +20744,8 @@
      "21021": [
       "Boyle County"
      ],
-     "21023": [
-      "Bracken County"
+     "20199": [
+      "Wallace County"
      ],
      "20137": [
       "Norton County"
@@ -20765,8 +20768,8 @@
      "21005": [
       "Anderson County"
      ],
-     "21007": [
-      "Ballard County"
+     "17013": [
+      "Calhoun County"
      ],
      "17015": [
       "Carroll County"
@@ -20786,8 +20789,8 @@
      "20143": [
       "Ottawa County"
      ],
-     "20145": [
-      "Pawnee County"
+     "21039": [
+      "Carlisle County"
      ],
      "21041": [
       "Carroll County"
@@ -20810,8 +20813,8 @@
      "21053": [
       "Clinton County"
      ],
-     "21055": [
-      "Crittenden County"
+     "21023": [
+      "Bracken County"
      ],
      "21025": [
       "Breathitt County"
@@ -20852,8 +20855,8 @@
      "23001": [
       "Androscoggin County"
      ],
-     "23003": [
-      "Aroostook County"
+     "25001": [
+      "Barnstable County"
      ],
      "25007": [
       "Dukes County"
@@ -20870,8 +20873,8 @@
      "26001": [
       "Alcona County"
      ],
-     "26003": [
-      "Alger County"
+     "24023": [
+      "Garrett County"
      ],
      "24029": [
       "Kent County"
@@ -20888,17 +20891,11 @@
      "25011": [
       "Franklin County"
      ],
-     "16031": [
-      "Cassia County"
-     ],
      "16033": [
       "Clark County"
      ],
      "16035": [
       "Clearwater County"
-     ],
-     "16037": [
-      "Custer County"
      ],
      "16003": [
       "Adams County"
@@ -20912,14 +20909,17 @@
      "16009": [
       "Benewah County"
      ],
-     "22117": [
-      "Washington Parish"
+     "16011": [
+      "Bingham County"
      ],
      "16013": [
       "Blaine County"
      ],
-     "16015": [
-      "Boise County"
+     "22117": [
+      "Washington Parish"
+     ],
+     "23003": [
+      "Aroostook County"
      ],
      "23007": [
       "Franklin County"
@@ -20942,11 +20942,14 @@
      "15005": [
       "Kalawao County"
      ],
-     "16011": [
-      "Bingham County"
+     "22115": [
+      "Vernon Parish"
      ],
-     "13259": [
-      "Stewart County"
+     "16015": [
+      "Boise County"
+     ],
+     "26045": [
+      "Eaton County"
      ],
      "26053": [
       "Gogebic County"
@@ -20990,8 +20993,8 @@
      "26039": [
       "Crawford County"
      ],
-     "26045": [
-      "Eaton County"
+     "26003": [
+      "Alger County"
      ],
      "26005": [
       "Allegan County"
@@ -20999,11 +21002,11 @@
      "26009": [
       "Antrim County"
      ],
-     "26083": [
-      "Keweenaw County"
+     "26027": [
+      "Cass County"
      ],
-     "25001": [
-      "Barnstable County"
+     "23021": [
+      "Piscataquis County"
      ],
      "23025": [
       "Somerset County"
@@ -21023,8 +21026,8 @@
      "24019": [
       "Dorchester County"
      ],
-     "24023": [
-      "Garrett County"
+     "16037": [
+      "Custer County"
      ],
      "13257": [
       "Stephens County"
@@ -21038,8 +21041,8 @@
      "16047": [
       "Gooding County"
      ],
-     "23021": [
-      "Piscataquis County"
+     "26083": [
+      "Keweenaw County"
      ],
      "26085": [
       "Lake County"
@@ -21062,9 +21065,6 @@
      "22039": [
       "Evangeline Parish"
      ],
-     "22041": [
-      "Franklin Parish"
-     ],
      "22007": [
       "Assumption Parish"
      ],
@@ -21083,11 +21083,11 @@
      "22019": [
       "Calcasieu Parish"
      ],
-     "16029": [
-      "Caribou County"
+     "22021": [
+      "Caldwell Parish"
      ],
-     "22023": [
-      "Cameron Parish"
+     "16031": [
+      "Cassia County"
      ],
      "21229": [
       "Washington County"
@@ -21110,11 +21110,14 @@
      "22003": [
       "Allen Parish"
      ],
+     "21211": [
+      "Shelby County"
+     ],
      "21213": [
       "Simpson County"
      ],
-     "22021": [
-      "Caldwell Parish"
+     "21227": [
+      "Warren County"
      ],
      "21165": [
       "Menifee County"
@@ -21131,8 +21134,8 @@
      "21175": [
       "Morgan County"
      ],
-     "21177": [
-      "Muhlenberg County"
+     "21141": [
+      "Logan County"
      ],
      "21143": [
       "Lyon County"
@@ -21152,8 +21155,8 @@
      "21157": [
       "Marshall County"
      ],
-     "21159": [
-      "Martin County"
+     "22023": [
+      "Cameron Parish"
      ],
      "22025": [
       "Catahoula Parish"
@@ -21191,8 +21194,8 @@
      "22077": [
       "Pointe Coupee Parish"
      ],
-     "22081": [
-      "Red River Parish"
+     "22041": [
+      "Franklin Parish"
      ],
      "22043": [
       "Grant Parish"
@@ -21215,9 +21218,6 @@
      "22059": [
       "LaSalle Parish"
      ],
-     "22061": [
-      "Lincoln Parish"
-     ],
      "16021": [
       "Boundary County"
      ],
@@ -21226,6 +21226,9 @@
      ],
      "16025": [
       "Camas County"
+     ],
+     "16029": [
+      "Caribou County"
      ],
      "22045": [
       "Iberia Parish"
@@ -21245,8 +21248,8 @@
      "21225": [
       "Union County"
      ],
-     "21227": [
-      "Warren County"
+     "22097": [
+      "St. Landry Parish"
      ],
      "22099": [
       "St. Martin Parish"
@@ -21254,14 +21257,14 @@
      "22101": [
       "St. Mary Parish"
      ],
-     "22097": [
-      "St. Landry Parish"
+     "22061": [
+      "Lincoln Parish"
      ],
      "22111": [
       "Union Parish"
      ],
-     "22115": [
-      "Vernon Parish"
+     "22081": [
+      "Red River Parish"
      ],
      "22083": [
       "Richland Parish"
@@ -21308,11 +21311,11 @@
      "18017": [
       "Cass County"
      ],
-     "18021": [
-      "Clay County"
+     "17177": [
+      "Stephenson County"
      ],
-     "20111": [
-      "Lyon County"
+     "20081": [
+      "Haskell County"
      ],
      "17185": [
       "Wabash County"
@@ -21332,11 +21335,11 @@
      "17195": [
       "Whiteside County"
      ],
-     "18001": [
-      "Adams County"
+     "18115": [
+      "Ohio County"
      ],
-     "17075": [
-      "Iroquois County"
+     "18117": [
+      "Orange County"
      ],
      "17181": [
       "Union County"
@@ -21350,8 +21353,8 @@
      "17107": [
       "Logan County"
      ],
-     "17117": [
-      "Macoupin County"
+     "18037": [
+      "Dubois County"
      ],
      "18041": [
       "Fayette County"
@@ -21365,8 +21368,8 @@
      "18049": [
       "Fulton County"
      ],
-     "18037": [
-      "Dubois County"
+     "18001": [
+      "Adams County"
      ],
      "18053": [
       "Grant County"
@@ -21374,8 +21377,8 @@
      "18055": [
       "Greene County"
      ],
-     "18059": [
-      "Hancock County"
+     "18021": [
+      "Clay County"
      ],
      "18023": [
       "Clinton County"
@@ -21398,12 +21401,6 @@
      "18051": [
       "Gibson County"
      ],
-     "17047": [
-      "Edwards County"
-     ],
-     "17051": [
-      "Fayette County"
-     ],
      "18061": [
       "Harrison County"
      ],
@@ -21422,14 +21419,14 @@
      "18075": [
       "Jay County"
      ],
-     "17079": [
-      "Jasper County"
+     "17085": [
+      "Jo Daviess County"
      ],
-     "18139": [
-      "Rush County"
+     "17087": [
+      "Johnson County"
      ],
-     "18143": [
-      "Scott County"
+     "18119": [
+      "Owen County"
      ],
      "18145": [
       "Shelby County"
@@ -21443,45 +21440,6 @@
      "18151": [
       "Steuben County"
      ],
-     "18153": [
-      "Sullivan County"
-     ],
-     "18121": [
-      "Parke County"
-     ],
-     "18123": [
-      "Perry County"
-     ],
-     "17025": [
-      "Clay County"
-     ],
-     "17083": [
-      "Jersey County"
-     ],
-     "17085": [
-      "Jo Daviess County"
-     ],
-     "17087": [
-      "Johnson County"
-     ],
-     "18077": [
-      "Jefferson County"
-     ],
-     "18079": [
-      "Jennings County"
-     ],
-     "18083": [
-      "Knox County"
-     ],
-     "17053": [
-      "Ford County"
-     ],
-     "17055": [
-      "Franklin County"
-     ],
-     "17045": [
-      "Edgar County"
-     ],
      "17061": [
       "Greene County"
      ],
@@ -21494,23 +21452,68 @@
      "17071": [
       "Henderson County"
      ],
-     "17027": [
-      "Clinton County"
+     "17075": [
+      "Iroquois County"
      ],
-     "17033": [
-      "Crawford County"
+     "18143": [
+      "Scott County"
      ],
-     "17035": [
-      "Cumberland County"
+     "18121": [
+      "Parke County"
      ],
-     "17039": [
-      "De Witt County"
+     "18123": [
+      "Perry County"
      ],
-     "17041": [
-      "Douglas County"
+     "18125": [
+      "Pike County"
      ],
-     "17059": [
-      "Gallatin County"
+     "18129": [
+      "Posey County"
+     ],
+     "18131": [
+      "Pulaski County"
+     ],
+     "18099": [
+      "Marshall County"
+     ],
+     "18101": [
+      "Martin County"
+     ],
+     "18103": [
+      "Miami County"
+     ],
+     "18059": [
+      "Hancock County"
+     ],
+     "18107": [
+      "Montgomery County"
+     ],
+     "18111": [
+      "Newton County"
+     ],
+     "18113": [
+      "Noble County"
+     ],
+     "18077": [
+      "Jefferson County"
+     ],
+     "18079": [
+      "Jennings County"
+     ],
+     "18083": [
+      "Knox County"
+     ],
+     "18085": [
+      "Kosciusko County"
+     ],
+     "18087": [
+      "LaGrange County"
+     ],
+     "18093": [
+      "Lawrence County"
+     ],
+     "18105": [
+      "Monroe County"
      ],
      "56013": [
       "Fremont County"
@@ -21521,11 +21524,11 @@
      "56017": [
       "Hot Springs County"
      ],
-     "56019": [
-      "Johnson County"
+     "01047": [
+      "Dallas County"
      ],
-     "56045": [
-      "Weston County"
+     "55111": [
+      "Sauk County"
      ],
      "55121": [
       "Trempealeau County"
@@ -21548,8 +21551,8 @@
      "56003": [
       "Big Horn County"
      ],
-     "56005": [
-      "Campbell County"
+     "01049": [
+      "DeKalb County"
      ],
      "01051": [
       "Elmore County"
@@ -21568,6 +21571,9 @@
      ],
      "55127": [
       "Walworth County"
+     ],
+     "01001": [
+      "Autauga County"
      ],
      "01005": [
       "Barbour County"
@@ -21590,11 +21596,11 @@
      "01017": [
       "Chambers County"
      ],
-     "01019": [
-      "Cherokee County"
-     ],
      "56011": [
       "Crook County"
+     ],
+     "01021": [
+      "Chilton County"
      ],
      "01023": [
       "Choctaw County"
@@ -21611,11 +21617,8 @@
      "01031": [
       "Coffee County"
      ],
-     "01033": [
-      "Colbert County"
-     ],
-     "55037": [
-      "Florence County"
+     "56005": [
+      "Campbell County"
      ],
      "56007": [
       "Carbon County"
@@ -21623,8 +21626,8 @@
      "56009": [
       "Converse County"
      ],
-     "01021": [
-      "Chilton County"
+     "01019": [
+      "Cherokee County"
      ],
      "17141": [
       "Ogle County"
@@ -21644,8 +21647,8 @@
      "17153": [
       "Pulaski County"
      ],
-     "17155": [
-      "Putnam County"
+     "17117": [
+      "Macoupin County"
      ],
      "17123": [
       "Marshall County"
@@ -21668,8 +21671,8 @@
      "17135": [
       "Montgomery County"
      ],
-     "17137": [
-      "Morgan County"
+     "56023": [
+      "Lincoln County"
      ],
      "56025": [
       "Natrona County"
@@ -21686,8 +21689,8 @@
      "01063": [
       "Greene County"
      ],
-     "55111": [
-      "Sauk County"
+     "01033": [
+      "Colbert County"
      ],
      "01035": [
       "Conecuh County"
@@ -21710,8 +21713,8 @@
      "17139": [
       "Moultrie County"
      ],
-     "01123": [
-      "Tallapoosa County"
+     "17155": [
+      "Putnam County"
      ],
      "17157": [
       "Randolph County"
@@ -21734,11 +21737,11 @@
      "17175": [
       "Stark County"
      ],
-     "17177": [
-      "Stephenson County"
+     "17137": [
+      "Morgan County"
      ],
-     "01047": [
-      "Dallas County"
+     "56019": [
+      "Johnson County"
      ],
      "19133": [
       "Monona County"
@@ -21755,8 +21758,8 @@
      "19141": [
       "O'Brien County"
      ],
-     "19143": [
-      "Osceola County"
+     "19105": [
+      "Jones County"
      ],
      "19107": [
       "Keokuk County"
@@ -21764,8 +21767,8 @@
      "19109": [
       "Kossuth County"
      ],
-     "18125": [
-      "Pike County"
+     "17079": [
+      "Jasper County"
      ],
      "19115": [
       "Louisa County"
@@ -21779,8 +21782,8 @@
      "19121": [
       "Madison County"
      ],
-     "19123": [
-      "Mahaska County"
+     "20041": [
+      "Dickinson County"
      ],
      "20043": [
       "Doniphan County"
@@ -21794,8 +21797,8 @@
      "19111": [
       "Lee County"
      ],
-     "19055": [
-      "Delaware County"
+     "19165": [
+      "Shelby County"
      ],
      "19167": [
       "Sioux County"
@@ -21842,14 +21845,14 @@
      "19161": [
       "Sac County"
      ],
-     "19165": [
-      "Shelby County"
+     "19123": [
+      "Mahaska County"
      ],
      "19129": [
       "Mills County"
      ],
-     "19185": [
-      "Wayne County"
+     "19143": [
+      "Osceola County"
      ],
      "19193": [
       "Woodbury County"
@@ -21866,20 +21869,17 @@
      "20003": [
       "Anderson County"
      ],
-     "20005": [
-      "Atchison County"
-     ],
      "20115": [
       "Marion County"
      ],
      "20117": [
       "Marshall County"
      ],
+     "20119": [
+      "Meade County"
+     ],
      "20053": [
       "Ellsworth County"
-     ],
-     "20121": [
-      "Miami County"
      ],
      "20123": [
       "Mitchell County"
@@ -21887,8 +21887,8 @@
      "20127": [
       "Morris County"
      ],
-     "20129": [
-      "Morton County"
+     "20097": [
+      "Kiowa County"
      ],
      "20101": [
       "Lane County"
@@ -21905,8 +21905,11 @@
      "20109": [
       "Logan County"
      ],
-     "20119": [
-      "Meade County"
+     "20111": [
+      "Lyon County"
+     ],
+     "20121": [
+      "Miami County"
      ],
      "20059": [
       "Franklin County"
@@ -21914,8 +21917,8 @@
      "20061": [
       "Geary County"
      ],
-     "20063": [
-      "Gove County"
+     "20023": [
+      "Cheyenne County"
      ],
      "20025": [
       "Clark County"
@@ -21935,8 +21938,8 @@
      "19191": [
       "Winneshiek County"
      ],
-     "20041": [
-      "Dickinson County"
+     "20005": [
+      "Atchison County"
      ],
      "20007": [
       "Barber County"
@@ -21956,8 +21959,8 @@
      "20021": [
       "Cherokee County"
      ],
-     "20023": [
-      "Cheyenne County"
+     "19185": [
+      "Wayne County"
      ],
      "19189": [
       "Winnebago County"
@@ -21983,8 +21986,8 @@
      "19035": [
       "Cherokee County"
      ],
-     "19037": [
-      "Chickasaw County"
+     "19003": [
+      "Adams County"
      ],
      "19005": [
       "Allamakee County"
@@ -22001,8 +22004,8 @@
      "19017": [
       "Bremer County"
      ],
-     "19019": [
-      "Buchanan County"
+     "18169": [
+      "Wabash County"
      ],
      "18171": [
       "Warren County"
@@ -22022,11 +22025,32 @@
      "19007": [
       "Appanoose County"
      ],
-     "18129": [
-      "Posey County"
+     "17083": [
+      "Jersey County"
      ],
-     "18131": [
-      "Pulaski County"
+     "17039": [
+      "De Witt County"
+     ],
+     "17041": [
+      "Douglas County"
+     ],
+     "17045": [
+      "Edgar County"
+     ],
+     "17047": [
+      "Edwards County"
+     ],
+     "17051": [
+      "Fayette County"
+     ],
+     "17053": [
+      "Ford County"
+     ],
+     "17055": [
+      "Franklin County"
+     ],
+     "19021": [
+      "Buena Vista County"
      ],
      "18133": [
       "Putnam County"
@@ -22037,47 +22061,26 @@
      "18137": [
       "Ripley County"
      ],
-     "18105": [
-      "Monroe County"
+     "18139": [
+      "Rush County"
      ],
-     "18107": [
-      "Montgomery County"
+     "17025": [
+      "Clay County"
      ],
-     "18111": [
-      "Newton County"
+     "17027": [
+      "Clinton County"
      ],
-     "19021": [
-      "Buena Vista County"
+     "17033": [
+      "Crawford County"
      ],
-     "18115": [
-      "Ohio County"
+     "17035": [
+      "Cumberland County"
      ],
-     "18117": [
-      "Orange County"
+     "19019": [
+      "Buchanan County"
      ],
-     "18119": [
-      "Owen County"
-     ],
-     "18085": [
-      "Kosciusko County"
-     ],
-     "18087": [
-      "LaGrange County"
-     ],
-     "18093": [
-      "Lawrence County"
-     ],
-     "18099": [
-      "Marshall County"
-     ],
-     "18101": [
-      "Martin County"
-     ],
-     "18103": [
-      "Miami County"
-     ],
-     "18113": [
-      "Noble County"
+     "17059": [
+      "Gallatin County"
      ],
      "19081": [
       "Hancock County"
@@ -22088,8 +22091,8 @@
      "19085": [
       "Harrison County"
      ],
-     "19087": [
-      "Henry County"
+     "19055": [
+      "Delaware County"
      ],
      "19057": [
       "Des Moines County"
@@ -22112,8 +22115,8 @@
      "19069": [
       "Franklin County"
      ],
-     "19071": [
-      "Fremont County"
+     "19037": [
+      "Chickasaw County"
      ],
      "19039": [
       "Clarke County"
@@ -22136,8 +22139,8 @@
      "19065": [
       "Fayette County"
      ],
-     "19003": [
-      "Adams County"
+     "18153": [
+      "Sullivan County"
      ],
      "18155": [
       "Switzerland County"
@@ -22157,8 +22160,8 @@
      "18167": [
       "Vigo County"
      ],
-     "18169": [
-      "Wabash County"
+     "19087": [
+      "Henry County"
      ],
      "19079": [
       "Hamilton County"
@@ -22181,8 +22184,8 @@
      "19101": [
       "Jefferson County"
      ],
-     "19105": [
-      "Jones County"
+     "19071": [
+      "Fremont County"
      ],
      "19075": [
       "Grundy County"
@@ -22192,6 +22195,9 @@
      ],
      "19089": [
       "Howard County"
+     ],
+     "31107": [
+      "Knox County"
      ],
      "31111": [
       "Lincoln County"
@@ -22214,11 +22220,11 @@
      "31123": [
       "Morrill County"
      ],
-     "31125": [
-      "Nance County"
-     ],
      "26011": [
       "Arenac County"
+     ],
+     "31093": [
+      "Howard County"
      ],
      "31095": [
       "Jefferson County"
@@ -22238,14 +22244,14 @@
      "31105": [
       "Kimball County"
      ],
-     "31107": [
-      "Knox County"
+     "31073": [
+      "Gosper County"
      ],
-     "31075": [
-      "Grant County"
+     "31091": [
+      "Hooker County"
      ],
-     "31093": [
-      "Howard County"
+     "31031": [
+      "Cherry County"
      ],
      "31033": [
       "Cheyenne County"
@@ -22256,8 +22262,8 @@
      "31037": [
       "Colfax County"
      ],
-     "31039": [
-      "Cuming County"
+     "31005": [
+      "Arthur County"
      ],
      "31007": [
       "Banner County"
@@ -22268,11 +22274,11 @@
      "31011": [
       "Boone County"
      ],
-     "31013": [
-      "Box Butte County"
+     "31003": [
+      "Antelope County"
      ],
-     "31005": [
-      "Arthur County"
+     "31015": [
+      "Boyd County"
      ],
      "31017": [
       "Brown County"
@@ -22280,8 +22286,8 @@
      "31021": [
       "Burt County"
      ],
-     "31023": [
-      "Butler County"
+     "30099": [
+      "Teton County"
      ],
      "30101": [
       "Toole County"
@@ -22298,11 +22304,11 @@
      "30109": [
       "Wibaux County"
      ],
-     "31003": [
-      "Antelope County"
+     "31013": [
+      "Box Butte County"
      ],
-     "31015": [
-      "Boyd County"
+     "31185": [
+      "York County"
      ],
      "32001": [
       "Churchill County"
@@ -22310,8 +22316,8 @@
      "32005": [
       "Douglas County"
      ],
-     "32007": [
-      "Elko County"
+     "31159": [
+      "Seward County"
      ],
      "31161": [
       "Sheridan County"
@@ -22325,17 +22331,17 @@
      "31167": [
       "Stanton County"
      ],
-     "31169": [
-      "Thayer County"
+     "31075": [
+      "Grant County"
      ],
-     "31077": [
-      "Greeley County"
+     "31171": [
+      "Thomas County"
      ],
      "31173": [
       "Thurston County"
      ],
-     "31175": [
-      "Valley County"
+     "31141": [
+      "Platte County"
      ],
      "31143": [
       "Polk County"
@@ -22355,11 +22361,11 @@
      "31155": [
       "Saunders County"
      ],
-     "31157": [
-      "Scotts Bluff County"
+     "31169": [
+      "Thayer County"
      ],
-     "31171": [
-      "Thomas County"
+     "31077": [
+      "Greeley County"
      ],
      "31081": [
       "Hamilton County"
@@ -22376,17 +22382,17 @@
      "31089": [
       "Holt County"
      ],
-     "31091": [
-      "Hooker County"
+     "31057": [
+      "Dundy County"
      ],
      "31059": [
       "Fillmore County"
      ],
-     "31061": [
-      "Franklin County"
+     "31183": [
+      "Wheeler County"
      ],
-     "31185": [
-      "York County"
+     "31063": [
+      "Frontier County"
      ],
      "31065": [
       "Furnas County"
@@ -22400,8 +22406,8 @@
      "31071": [
       "Garfield County"
      ],
-     "31073": [
-      "Gosper County"
+     "31175": [
+      "Valley County"
      ],
      "31177": [
       "Washington County"
@@ -22412,11 +22418,8 @@
      "31181": [
       "Webster County"
      ],
-     "31183": [
-      "Wheeler County"
-     ],
-     "31063": [
-      "Frontier County"
+     "31061": [
+      "Franklin County"
      ],
      "29205": [
       "Shelby County"
@@ -22433,8 +22436,8 @@
      "29215": [
       "Texas County"
      ],
-     "29217": [
-      "Vernon County"
+     "29173": [
+      "Ralls County"
      ],
      "29175": [
       "Randolph County"
@@ -22442,8 +22445,8 @@
      "29177": [
       "Ray County"
      ],
-     "31031": [
-      "Cherry County"
+     "31029": [
+      "Chase County"
      ],
      "29181": [
       "Ripley County"
@@ -22457,8 +22460,8 @@
      "29197": [
       "Schuyler County"
      ],
-     "29199": [
-      "Scotland County"
+     "30081": [
+      "Ravalli County"
      ],
      "30083": [
       "Richland County"
@@ -22469,14 +22472,11 @@
      "30087": [
       "Rosebud County"
      ],
-     "30089": [
-      "Sanders County"
-     ],
      "29179": [
       "Reynolds County"
      ],
-     "13143": [
-      "Haralson County"
+     "30003": [
+      "Big Horn County"
      ],
      "30005": [
       "Blaine County"
@@ -22523,11 +22523,14 @@
      "30001": [
       "Beaverhead County"
      ],
-     "30003": [
-      "Big Horn County"
+     "29199": [
+      "Scotland County"
      ],
      "29201": [
       "Scott County"
+     ],
+     "29217": [
+      "Vernon County"
      ],
      "30021": [
       "Dawson County"
@@ -22553,11 +22556,11 @@
      "30043": [
       "Jefferson County"
      ],
-     "30045": [
-      "Judith Basin County"
+     "30089": [
+      "Sanders County"
      ],
-     "30091": [
-      "Sheridan County"
+     "31041": [
+      "Custer County"
      ],
      "31043": [
       "Dakota County"
@@ -22574,8 +22577,8 @@
      "31051": [
       "Dixon County"
      ],
-     "31057": [
-      "Dundy County"
+     "31023": [
+      "Butler County"
      ],
      "31025": [
       "Cass County"
@@ -22583,11 +22586,11 @@
      "31027": [
       "Cedar County"
      ],
-     "31029": [
-      "Chase County"
+     "31039": [
+      "Cuming County"
      ],
-     "31041": [
-      "Custer County"
+     "30091": [
+      "Sheridan County"
      ],
      "30095": [
       "Stillwater County"
@@ -22595,8 +22598,8 @@
      "30097": [
       "Sweet Grass County"
      ],
-     "30099": [
-      "Teton County"
+     "30065": [
+      "Musselshell County"
      ],
      "30067": [
       "Park County"
@@ -22610,17 +22613,17 @@
      "30073": [
       "Pondera County"
      ],
-     "30075": [
-      "Powder River County"
+     "30061": [
+      "Mineral County"
      ],
-     "30065": [
-      "Musselshell County"
+     "30077": [
+      "Powell County"
      ],
      "30079": [
       "Prairie County"
      ],
-     "30081": [
-      "Ravalli County"
+     "30045": [
+      "Judith Basin County"
      ],
      "30047": [
       "Lake County"
@@ -22640,11 +22643,11 @@
      "30059": [
       "Meagher County"
      ],
-     "30061": [
-      "Mineral County"
+     "30075": [
+      "Powder River County"
      ],
-     "30077": [
-      "Powell County"
+     "13043": [
+      "Candler County"
      ],
      "13045": [
       "Carroll County"
@@ -22655,8 +22658,8 @@
      "13053": [
       "Chattahoochee County"
      ],
-     "13055": [
-      "Chattooga County"
+     "13017": [
+      "Ben Hill County"
      ],
      "13019": [
       "Berrien County"
@@ -22667,14 +22670,14 @@
      "13025": [
       "Brantley County"
      ],
-     "13027": [
-      "Brooks County"
+     "31157": [
+      "Scotts Bluff County"
      ],
-     "31159": [
-      "Seward County"
+     "13033": [
+      "Burke County"
      ],
-     "13035": [
-      "Butts County"
+     "13001": [
+      "Appling County"
      ],
      "13003": [
       "Atkinson County"
@@ -22694,14 +22697,11 @@
      "13013": [
       "Barrow County"
      ],
-     "13015": [
-      "Bartow County"
+     "13027": [
+      "Brooks County"
      ],
-     "13033": [
-      "Burke County"
-     ],
-     "36021": [
-      "Columbia County"
+     "35047": [
+      "San Miguel County"
      ],
      "35051": [
       "Sierra County"
@@ -22724,8 +22724,11 @@
      "36003": [
       "Allegany County"
      ],
-     "13043": [
-      "Candler County"
+     "13039": [
+      "Camden County"
+     ],
+     "35029": [
+      "Luna County"
      ],
      "35031": [
       "McKinley County"
@@ -22745,20 +22748,20 @@
      "35041": [
       "Roosevelt County"
      ],
-     "35047": [
-      "San Miguel County"
+     "13035": [
+      "Butts County"
      ],
      "13037": [
       "Calhoun County"
      ],
-     "13039": [
-      "Camden County"
+     "35028": [
+      "Los Alamos County"
      ],
-     "35029": [
-      "Luna County"
+     "36121": [
+      "Wyoming County"
      ],
-     "36123": [
-      "Yates County"
+     "36083": [
+      "Rensselaer County"
      ],
      "36089": [
       "St. Lawrence County"
@@ -22772,20 +22775,20 @@
      "36099": [
       "Seneca County"
      ],
-     "36101": [
-      "Steuben County"
+     "13055": [
+      "Chattooga County"
      ],
      "36063": [
       "Niagara County"
      ],
-     "36073": [
-      "Orleans County"
+     "13015": [
+      "Bartow County"
      ],
-     "01001": [
-      "Autauga County"
+     "36079": [
+      "Putnam County"
      ],
-     "36083": [
-      "Rensselaer County"
+     "37079": [
+      "Greene County"
      ],
      "37083": [
       "Halifax County"
@@ -22805,14 +22808,14 @@
      "37099": [
       "Jackson County"
      ],
-     "37101": [
-      "Johnston County"
+     "37055": [
+      "Dare County"
      ],
-     "37059": [
-      "Davie County"
+     "36073": [
+      "Orleans County"
      ],
-     "36079": [
-      "Putnam County"
+     "56045": [
+      "Weston County"
      ],
      "36045": [
       "Jefferson County"
@@ -22829,17 +22832,17 @@
      "12133": [
       "Washington County"
      ],
-     "13001": [
-      "Appling County"
+     "36123": [
+      "Yates County"
      ],
      "37003": [
       "Alexander County"
      ],
-     "37005": [
-      "Alleghany County"
+     "36117": [
+      "Wayne County"
      ],
-     "36121": [
-      "Wyoming County"
+     "37007": [
+      "Anson County"
      ],
      "37009": [
       "Ashe County"
@@ -22850,8 +22853,8 @@
      "37015": [
       "Bertie County"
      ],
-     "37017": [
-      "Bladen County"
+     "36101": [
+      "Steuben County"
      ],
      "36105": [
       "Sullivan County"
@@ -22865,11 +22868,14 @@
      "36115": [
       "Washington County"
      ],
-     "36117": [
-      "Wayne County"
+     "37005": [
+      "Alleghany County"
      ],
-     "37007": [
-      "Anson County"
+     "13091": [
+      "Dodge County"
+     ],
+     "13093": [
+      "Dooly County"
      ],
      "13097": [
       "Douglas County"
@@ -22877,8 +22883,8 @@
      "13099": [
       "Early County"
      ],
-     "13101": [
-      "Echols County"
+     "13061": [
+      "Clay County"
      ],
      "13063": [
       "Clayton County"
@@ -22889,20 +22895,20 @@
      "13069": [
       "Coffee County"
      ],
-     "13071": [
-      "Colquitt County"
+     "36021": [
+      "Columbia County"
      ],
      "13073": [
       "Columbia County"
      ],
-     "36019": [
-      "Clinton County"
+     "13075": [
+      "Cook County"
      ],
      "13079": [
       "Crawford County"
      ],
-     "13081": [
-      "Crisp County"
+     "32007": [
+      "Elko County"
      ],
      "32009": [
       "Esmeralda County"
@@ -22919,14 +22925,11 @@
      "32017": [
       "Lincoln County"
      ],
-     "32019": [
-      "Lyon County"
+     "13071": [
+      "Colquitt County"
      ],
-     "32021": [
-      "Mineral County"
-     ],
-     "13075": [
-      "Cook County"
+     "31125": [
+      "Nance County"
      ],
      "31127": [
       "Nemaha County"
@@ -22949,11 +22952,11 @@
      "31139": [
       "Pierce County"
      ],
-     "31141": [
-      "Platte County"
+     "13087": [
+      "Decatur County"
      ],
-     "13093": [
-      "Dooly County"
+     "13103": [
+      "Effingham County"
      ],
      "13105": [
       "Elbert County"
@@ -22970,20 +22973,20 @@
      "13115": [
       "Floyd County"
      ],
+     "13081": [
+      "Crisp County"
+     ],
      "13083": [
       "Dade County"
      ],
      "13085": [
       "Dawson County"
      ],
-     "13087": [
-      "Decatur County"
+     "13101": [
+      "Echols County"
      ],
-     "13091": [
-      "Dodge County"
-     ],
-     "13103": [
-      "Effingham County"
+     "32027": [
+      "Pershing County"
      ],
      "32029": [
       "Storey County"
@@ -23000,17 +23003,14 @@
      "33005": [
       "Cheshire County"
      ],
-     "33007": [
-      "Coos County"
-     ],
      "36025": [
       "Delaware County"
      ],
      "36031": [
       "Essex County"
      ],
-     "13061": [
-      "Clay County"
+     "32019": [
+      "Lyon County"
      ],
      "36035": [
       "Fulton County"
@@ -23024,9 +23024,6 @@
      "36041": [
       "Hamilton County"
      ],
-     "36043": [
-      "Herkimer County"
-     ],
      "36009": [
       "Cattaraugus County"
      ],
@@ -23039,8 +23036,17 @@
      "36017": [
       "Chenango County"
      ],
+     "36019": [
+      "Clinton County"
+     ],
      "36033": [
       "Franklin County"
+     ],
+     "32021": [
+      "Mineral County"
+     ],
+     "35011": [
+      "De Baca County"
      ],
      "35015": [
       "Eddy County"
@@ -23060,14 +23066,14 @@
      "35025": [
       "Lea County"
      ],
-     "35027": [
-      "Lincoln County"
+     "13119": [
+      "Franklin County"
      ],
-     "35028": [
-      "Los Alamos County"
+     "34033": [
+      "Salem County"
      ],
-     "32027": [
-      "Pershing County"
+     "35003": [
+      "Catron County"
      ],
      "35005": [
       "Chaves County"
@@ -23081,8 +23087,8 @@
      "35009": [
       "Curry County"
      ],
-     "35011": [
-      "De Baca County"
+     "33007": [
+      "Coos County"
      ],
      "33017": [
       "Strafford County"
@@ -23090,41 +23096,62 @@
      "33019": [
       "Sullivan County"
      ],
-     "34033": [
-      "Salem County"
+     "35027": [
+      "Lincoln County"
      ],
-     "13119": [
-      "Franklin County"
+     "27135": [
+      "Roseau County"
      ],
-     "35003": [
-      "Catron County"
+     "13231": [
+      "Pike County"
      ],
-     "27141": [
-      "Sherburne County"
+     "13233": [
+      "Polk County"
      ],
-     "27093": [
-      "Meeker County"
+     "13235": [
+      "Pulaski County"
      ],
-     "27097": [
-      "Morrison County"
+     "13237": [
+      "Putnam County"
      ],
-     "27099": [
-      "Mower County"
+     "13239": [
+      "Quitman County"
      ],
-     "27101": [
-      "Murray County"
+     "13241": [
+      "Rabun County"
      ],
-     "27103": [
-      "Nicollet County"
-     ],
-     "27107": [
-      "Norman County"
-     ],
-     "27111": [
-      "Otter Tail County"
+     "13243": [
+      "Randolph County"
      ],
      "13141": [
       "Hancock County"
+     ],
+     "13217": [
+      "Newton County"
+     ],
+     "13219": [
+      "Oconee County"
+     ],
+     "13221": [
+      "Oglethorpe County"
+     ],
+     "13223": [
+      "Paulding County"
+     ],
+     "13225": [
+      "Peach County"
+     ],
+     "13227": [
+      "Pickens County"
+     ],
+     "13229": [
+      "Pierce County"
+     ],
+     "13197": [
+      "Marion County"
+     ],
+     "13247": [
+      "Rockdale County"
      ],
      "27075": [
       "Lake County"
@@ -23144,56 +23171,32 @@
      "27087": [
       "Mahnomen County"
      ],
-     "27089": [
-      "Marshall County"
-     ],
-     "27091": [
-      "Martin County"
-     ],
-     "27117": [
-      "Pipestone County"
-     ],
-     "13197": [
-      "Marion County"
-     ],
-     "13199": [
-      "Meriwether County"
-     ],
-     "13201": [
-      "Miller County"
-     ],
-     "13205": [
-      "Mitchell County"
-     ],
-     "13207": [
-      "Monroe County"
-     ],
-     "13209": [
-      "Montgomery County"
+     "27043": [
+      "Faribault County"
      ],
      "27045": [
       "Fillmore County"
      ],
-     "27049": [
-      "Goodhue County"
+     "27133": [
+      "Rock County"
      ],
-     "27135": [
-      "Roseau County"
+     "27051": [
+      "Grant County"
      ],
      "27055": [
       "Houston County"
      ],
-     "13187": [
-      "Lumpkin County"
+     "27063": [
+      "Jackson County"
      ],
-     "13189": [
-      "McDuffie County"
+     "27065": [
+      "Kanabec County"
      ],
-     "13191": [
-      "McIntosh County"
+     "13249": [
+      "Schley County"
      ],
-     "27121": [
-      "Pope County"
+     "13251": [
+      "Screven County"
      ],
      "27125": [
       "Red Lake County"
@@ -23204,11 +23207,8 @@
      "27129": [
       "Renville County"
      ],
-     "27133": [
-      "Rock County"
-     ],
-     "27051": [
-      "Grant County"
+     "27049": [
+      "Goodhue County"
      ],
      "28017": [
       "Chickasaw County"
@@ -23219,8 +23219,8 @@
      "28021": [
       "Claiborne County"
      ],
-     "28023": [
-      "Clarke County"
+     "27161": [
+      "Waseca County"
      ],
      "27165": [
       "Watonwan County"
@@ -23234,8 +23234,8 @@
      "27173": [
       "Yellow Medicine County"
      ],
-     "13243": [
-      "Randolph County"
+     "13199": [
+      "Meriwether County"
      ],
      "28003": [
       "Alcorn County"
@@ -23243,8 +23243,8 @@
      "28005": [
       "Amite County"
      ],
-     "28007": [
-      "Attala County"
+     "27141": [
+      "Sherburne County"
      ],
      "27143": [
       "Sibley County"
@@ -23267,26 +23267,26 @@
      "28001": [
       "Adams County"
      ],
-     "13247": [
-      "Rockdale County"
+     "13201": [
+      "Miller County"
      ],
-     "13249": [
-      "Schley County"
+     "13205": [
+      "Mitchell County"
      ],
-     "13251": [
-      "Screven County"
+     "13207": [
+      "Monroe County"
      ],
-     "27063": [
-      "Jackson County"
+     "13209": [
+      "Montgomery County"
      ],
-     "27065": [
-      "Kanabec County"
+     "13211": [
+      "Morgan County"
      ],
-     "27069": [
-      "Kittson County"
+     "13213": [
+      "Murray County"
      ],
-     "27073": [
-      "Lac qui Parle County"
+     "28023": [
+      "Clarke County"
      ],
      "28025": [
       "Clay County"
@@ -23309,8 +23309,8 @@
      "28041": [
       "Greene County"
      ],
-     "28045": [
-      "Hancock County"
+     "28007": [
+      "Attala County"
      ],
      "28009": [
       "Benton County"
@@ -23323,9 +23323,6 @@
      ],
      "28027": [
       "Coahoma County"
-     ],
-     "13279": [
-      "Toombs County"
      ],
      "13281": [
       "Towns County"
@@ -23342,17 +23339,17 @@
      "13289": [
       "Twiggs County"
      ],
-     "13291": [
-      "Union County"
+     "13259": [
+      "Stewart County"
      ],
      "13261": [
       "Sumter County"
      ],
-     "13195": [
-      "Madison County"
+     "13263": [
+      "Talbot County"
      ],
-     "13265": [
-      "Taliaferro County"
+     "27073": [
+      "Lac qui Parle County"
      ],
      "13267": [
       "Tattnall County"
@@ -23366,6 +23363,9 @@
      "13273": [
       "Terrell County"
      ],
+     "27023": [
+      "Chippewa County"
+     ],
      "27025": [
       "Chisago County"
      ],
@@ -23378,8 +23378,8 @@
      "27031": [
       "Cook County"
      ],
-     "13263": [
-      "Talbot County"
+     "13265": [
+      "Taliaferro County"
      ],
      "26013": [
       "Baraga County"
@@ -23393,8 +23393,8 @@
      "26023": [
       "Branch County"
      ],
-     "26027": [
-      "Cass County"
+     "13307": [
+      "Webster County"
      ],
      "13309": [
       "Wheeler County"
@@ -23405,14 +23405,14 @@
      "13315": [
       "Wilcox County"
      ],
-     "13307": [
-      "Webster County"
+     "13279": [
+      "Toombs County"
      ],
      "26101": [
       "Manistee County"
      ],
-     "26105": [
-      "Mason County"
+     "13291": [
+      "Union County"
      ],
      "13293": [
       "Upson County"
@@ -23441,59 +23441,59 @@
      "26123": [
       "Newaygo County"
      ],
-     "26127": [
-      "Oceana County"
+     "27111": [
+      "Otter Tail County"
      ],
-     "13227": [
-      "Pickens County"
+     "27117": [
+      "Pipestone County"
      ],
-     "13229": [
-      "Pierce County"
+     "27121": [
+      "Pope County"
      ],
-     "13231": [
-      "Pike County"
+     "13187": [
+      "Lumpkin County"
      ],
-     "13233": [
-      "Polk County"
+     "13189": [
+      "McDuffie County"
      ],
-     "13235": [
-      "Pulaski County"
-     ],
-     "13237": [
-      "Putnam County"
-     ],
-     "27033": [
-      "Cottonwood County"
-     ],
-     "13241": [
-      "Rabun County"
-     ],
-     "13211": [
-      "Morgan County"
-     ],
-     "13213": [
-      "Murray County"
-     ],
-     "13217": [
-      "Newton County"
-     ],
-     "13219": [
-      "Oconee County"
-     ],
-     "13221": [
-      "Oglethorpe County"
-     ],
-     "13223": [
-      "Paulding County"
-     ],
-     "13225": [
-      "Peach County"
+     "13191": [
+      "McIntosh County"
      ],
      "13193": [
       "Macon County"
      ],
-     "13239": [
-      "Quitman County"
+     "27033": [
+      "Cottonwood County"
+     ],
+     "27089": [
+      "Marshall County"
+     ],
+     "27091": [
+      "Martin County"
+     ],
+     "27093": [
+      "Meeker County"
+     ],
+     "27097": [
+      "Morrison County"
+     ],
+     "27099": [
+      "Mower County"
+     ],
+     "27101": [
+      "Murray County"
+     ],
+     "27103": [
+      "Nicollet County"
+     ],
+     "27107": [
+      "Norman County"
+     ],
+     "27069": [
+      "Kittson County"
+     ],
+     "13195": [
+      "Madison County"
      ],
      "27039": [
       "Dodge County"
@@ -23501,8 +23501,8 @@
      "27041": [
       "Douglas County"
      ],
-     "27043": [
-      "Faribault County"
+     "26149": [
+      "St. Joseph County"
      ],
      "26155": [
       "Shiawassee County"
@@ -23537,8 +23537,8 @@
      "26143": [
       "Roscommon County"
      ],
-     "26149": [
-      "St. Joseph County"
+     "26105": [
+      "Mason County"
      ],
      "26109": [
       "Menominee County"
@@ -23549,8 +23549,8 @@
      "26117": [
       "Montcalm County"
      ],
-     "27023": [
-      "Chippewa County"
+     "26127": [
+      "Oceana County"
      ],
      "29153": [
       "Ozark County"
@@ -23567,8 +23567,8 @@
      "29163": [
       "Pike County"
      ],
-     "13123": [
-      "Gilmer County"
+     "29129": [
+      "Mercer County"
      ],
      "29131": [
       "Miller County"
@@ -23591,8 +23591,8 @@
      "29143": [
       "New Madrid County"
      ],
-     "29147": [
-      "Nodaway County"
+     "29113": [
+      "Lincoln County"
      ],
      "29115": [
       "Linn County"
@@ -23612,8 +23612,8 @@
      "29075": [
       "Gentry County"
      ],
-     "29079": [
-      "Grundy County"
+     "29041": [
+      "Chariton County"
      ],
      "29043": [
       "Christian County"
@@ -23633,8 +23633,8 @@
      "29151": [
       "Osage County"
      ],
-     "29059": [
-      "Dallas County"
+     "29017": [
+      "Bollinger County"
      ],
      "29023": [
       "Butler County"
@@ -23654,8 +23654,8 @@
      "29039": [
       "Cedar County"
      ],
-     "29041": [
-      "Chariton County"
+     "29147": [
+      "Nodaway County"
      ],
      "29149": [
       "Oregon County"
@@ -23678,8 +23678,8 @@
      "13173": [
       "Lanier County"
      ],
-     "13175": [
-      "Laurens County"
+     "13143": [
+      "Haralson County"
      ],
      "13145": [
       "Harris County"
@@ -23696,8 +23696,8 @@
      "13157": [
       "Jackson County"
      ],
-     "13159": [
-      "Jasper County"
+     "13123": [
+      "Gilmer County"
      ],
      "13125": [
       "Glascock County"
@@ -23729,8 +23729,8 @@
      "29127": [
       "Marion County"
      ],
-     "29129": [
-      "Mercer County"
+     "29097": [
+      "Jasper County"
      ],
      "29101": [
       "Johnson County"
@@ -23750,8 +23750,8 @@
      "29111": [
       "Lewis County"
      ],
-     "29113": [
-      "Lincoln County"
+     "13175": [
+      "Laurens County"
      ],
      "13177": [
       "Lee County"
@@ -23768,17 +23768,14 @@
      "29171": [
       "Putnam County"
      ],
-     "29173": [
-      "Ralls County"
+     "13159": [
+      "Jasper County"
      ],
      "13161": [
       "Jeff Davis County"
      ],
      "29109": [
       "Lawrence County"
-     ],
-     "28069": [
-      "Kemper County"
      ],
      "28073": [
       "Lamar County"
@@ -23791,6 +23788,9 @@
      ],
      "28079": [
       "Leake County"
+     ],
+     "28045": [
+      "Hancock County"
      ],
      "28051": [
       "Holmes County"
@@ -23810,8 +23810,8 @@
      "28061": [
       "Jasper County"
      ],
-     "28063": [
-      "Jefferson County"
+     "29001": [
+      "Adair County"
      ],
      "29003": [
       "Andrew County"
@@ -23834,8 +23834,8 @@
      "28057": [
       "Itawamba County"
      ],
-     "27161": [
-      "Waseca County"
+     "28099": [
+      "Neshoba County"
      ],
      "28101": [
       "Newton County"
@@ -23858,11 +23858,8 @@
      "28113": [
       "Pike County"
      ],
-     "28067": [
-      "Jones County"
-     ],
-     "28083": [
-      "Leflore County"
+     "28069": [
+      "Kemper County"
      ],
      "28085": [
       "Lincoln County"
@@ -23882,14 +23879,17 @@
      "28097": [
       "Montgomery County"
      ],
-     "28099": [
-      "Neshoba County"
+     "28063": [
+      "Jefferson County"
      ],
      "28065": [
       "Jefferson Davis County"
      ],
-     "28115": [
-      "Pontotoc County"
+     "28067": [
+      "Jones County"
+     ],
+     "28083": [
+      "Leflore County"
      ],
      "28121": [
       "Rankin County"
@@ -23906,8 +23906,8 @@
      "28129": [
       "Smith County"
      ],
-     "28131": [
-      "Stone County"
+     "29079": [
+      "Grundy County"
      ],
      "29081": [
       "Harrison County"
@@ -23930,8 +23930,8 @@
      "29093": [
       "Iron County"
      ],
-     "29097": [
-      "Jasper County"
+     "29059": [
+      "Dallas County"
      ],
      "29061": [
       "Daviess County"
@@ -23948,8 +23948,8 @@
      "29085": [
       "Hickory County"
      ],
-     "29017": [
-      "Bollinger County"
+     "28149": [
+      "Warren County"
      ],
      "28151": [
       "Washington County"
@@ -23996,19 +23996,19 @@
      "28147": [
       "Walthall County"
      ],
-     "28149": [
-      "Warren County"
+     "28115": [
+      "Pontotoc County"
      ],
      "28117": [
       "Prentiss County"
      ],
-     "29001": [
-      "Adair County"
+     "28131": [
+      "Stone County"
      ]
     }
    },
    "numbers": {
-    "value": 1061
+    "value": 1059
    }
   },
   "R11": {
@@ -24022,17 +24022,18 @@
     "21111",
     "21117",
     "21235",
-    "21179",
     "21125",
+    "21179",
     "21173",
     "21093",
     "21145",
     "21059",
-    "21195",
-    "21151",
-    "21019",
     "21205",
+    "21195",
     "21073",
+    "21019",
+    "21151",
+    "21055",
     "21057",
     "21127",
     "21129",
@@ -24041,21 +24042,20 @@
     "21135",
     "21137",
     "21139",
-    "21141",
+    "21103",
+    "21123",
     "21061",
     "21063",
     "21065",
-    "21069",
     "21081",
     "21083",
-    "21085",
     "21197",
     "21199",
     "21201",
     "21203",
     "21207",
+    "21209",
     "21105",
-    "21211",
     "21181",
     "21183",
     "21185",
@@ -24063,15 +24063,16 @@
     "21189",
     "21191",
     "21193",
+    "21159",
     "21161",
-    "21209",
+    "21177",
     "21107",
     "21109",
     "21113",
     "21115",
     "21119",
     "21121",
-    "21123",
+    "21085",
     "21087",
     "21079",
     "21091",
@@ -24079,23 +24080,22 @@
     "21097",
     "21099",
     "21101",
-    "21103",
+    "21069",
     "21071",
     "21075",
     "21077",
     "21089",
-    "21039",
+    "21007",
     "21009",
     "21011",
     "21013",
     "21015",
     "21017",
     "21021",
-    "21023",
     "21001",
     "21003",
     "21005",
-    "21007",
+    "21039",
     "21041",
     "21043",
     "21045",
@@ -24103,7 +24103,7 @@
     "21037",
     "21051",
     "21053",
-    "21055",
+    "21023",
     "21025",
     "21027",
     "21029",
@@ -24117,27 +24117,27 @@
     "21233",
     "21237",
     "21239",
+    "21211",
     "21213",
+    "21227",
     "21165",
     "21167",
     "21169",
     "21171",
     "21175",
-    "21177",
+    "21141",
     "21143",
     "21147",
     "21153",
     "21155",
     "21157",
-    "21159",
     "21149",
     "21215",
     "21217",
     "21219",
     "21221",
     "21223",
-    "21225",
-    "21227"
+    "21225"
    ],
    "place_first": {
     "first": [
@@ -24156,11 +24156,11 @@
      "21235": [
       "Whitley County"
      ],
-     "21179": [
-      "Nelson County"
-     ],
      "21125": [
       "Laurel County"
+     ],
+     "21179": [
+      "Nelson County"
      ],
      "21173": [
       "Montgomery County"
@@ -24174,20 +24174,23 @@
      "21059": [
       "Daviess County"
      ],
+     "21205": [
+      "Rowan County"
+     ],
      "21195": [
       "Pike County"
      ],
-     "21151": [
-      "Madison County"
+     "21073": [
+      "Franklin County"
      ],
      "21019": [
       "Boyd County"
      ],
-     "21205": [
-      "Rowan County"
+     "21151": [
+      "Madison County"
      ],
-     "21073": [
-      "Franklin County"
+     "21055": [
+      "Crittenden County"
      ],
      "21057": [
       "Cumberland County"
@@ -24213,8 +24216,11 @@
      "21139": [
       "Livingston County"
      ],
-     "21141": [
-      "Logan County"
+     "21103": [
+      "Henry County"
+     ],
+     "21123": [
+      "Larue County"
      ],
      "21061": [
       "Edmonson County"
@@ -24225,17 +24231,11 @@
      "21065": [
       "Estill County"
      ],
-     "21069": [
-      "Fleming County"
-     ],
      "21081": [
       "Grant County"
      ],
      "21083": [
       "Graves County"
-     ],
-     "21085": [
-      "Grayson County"
      ],
      "21197": [
       "Powell County"
@@ -24252,11 +24252,11 @@
      "21207": [
       "Russell County"
      ],
+     "21209": [
+      "Scott County"
+     ],
      "21105": [
       "Hickman County"
-     ],
-     "21211": [
-      "Shelby County"
      ],
      "21181": [
       "Nicholas County"
@@ -24279,11 +24279,14 @@
      "21193": [
       "Perry County"
      ],
+     "21159": [
+      "Martin County"
+     ],
      "21161": [
       "Mason County"
      ],
-     "21209": [
-      "Scott County"
+     "21177": [
+      "Muhlenberg County"
      ],
      "21107": [
       "Hopkins County"
@@ -24303,8 +24306,8 @@
      "21121": [
       "Knox County"
      ],
-     "21123": [
-      "Larue County"
+     "21085": [
+      "Grayson County"
      ],
      "21087": [
       "Green County"
@@ -24327,8 +24330,8 @@
      "21101": [
       "Henderson County"
      ],
-     "21103": [
-      "Henry County"
+     "21069": [
+      "Fleming County"
      ],
      "21071": [
       "Floyd County"
@@ -24342,8 +24345,8 @@
      "21089": [
       "Greenup County"
      ],
-     "21039": [
-      "Carlisle County"
+     "21007": [
+      "Ballard County"
      ],
      "21009": [
       "Barren County"
@@ -24363,9 +24366,6 @@
      "21021": [
       "Boyle County"
      ],
-     "21023": [
-      "Bracken County"
-     ],
      "21001": [
       "Adair County"
      ],
@@ -24375,8 +24375,8 @@
      "21005": [
       "Anderson County"
      ],
-     "21007": [
-      "Ballard County"
+     "21039": [
+      "Carlisle County"
      ],
      "21041": [
       "Carroll County"
@@ -24399,8 +24399,8 @@
      "21053": [
       "Clinton County"
      ],
-     "21055": [
-      "Crittenden County"
+     "21023": [
+      "Bracken County"
      ],
      "21025": [
       "Breathitt County"
@@ -24441,8 +24441,14 @@
      "21239": [
       "Woodford County"
      ],
+     "21211": [
+      "Shelby County"
+     ],
      "21213": [
       "Simpson County"
+     ],
+     "21227": [
+      "Warren County"
      ],
      "21165": [
       "Menifee County"
@@ -24459,8 +24465,8 @@
      "21175": [
       "Morgan County"
      ],
-     "21177": [
-      "Muhlenberg County"
+     "21141": [
+      "Logan County"
      ],
      "21143": [
       "Lyon County"
@@ -24476,9 +24482,6 @@
      ],
      "21157": [
       "Marshall County"
-     ],
-     "21159": [
-      "Martin County"
      ],
      "21149": [
       "McLean County"
@@ -24500,9 +24503,6 @@
      ],
      "21225": [
       "Union County"
-     ],
-     "21227": [
-      "Warren County"
      ]
     }
    },
@@ -24900,33 +24900,33 @@
     "01119",
     "01065",
     "01067",
+    "01123",
     "01131",
     "01133",
+    "01047",
     "01051",
     "01053",
     "01055",
     "01059",
+    "01001",
     "01005",
     "01011",
     "01013",
     "01015",
-    "01019",
     "01023",
     "01025",
     "01027",
     "01029",
     "01031",
-    "01033",
+    "01019",
     "01061",
     "01063",
+    "01033",
     "01035",
     "01037",
     "01039",
     "01041",
-    "01045",
-    "01123",
-    "01047",
-    "01001"
+    "01045"
    ],
    "numbers": {
     "count": 47,
@@ -24937,8 +24937,8 @@
    "ids_center": [
     "48423",
     "48141",
-    "48027",
     "48375",
+    "48027",
     "48441",
     "48303",
     "48215",
@@ -25117,13 +25117,13 @@
    "ids_median": [
     "48423",
     "48141",
-    "48027",
     "48375",
+    "48027",
     "48441",
     "48303",
     "48215",
-    "48309",
     "48183",
+    "48309",
     "48491",
     "48061",
     "48001",
@@ -25348,18 +25348,17 @@
   "T06": {
    "ids": [
     "28043",
-    "28007",
     "28039",
+    "28007",
     "28011",
     "28027",
     "28051",
     "28053",
     "28055",
-    "28063",
     "28107",
-    "28083",
     "28093",
-    "28115",
+    "28063",
+    "28083",
     "28125",
     "28151",
     "28163",
@@ -25367,7 +25366,8 @@
     "28133",
     "28137",
     "28141",
-    "28143"
+    "28143",
+    "28115"
    ],
    "numbers": {
     "count": 21
@@ -25379,6 +25379,7 @@
     "21059",
     "21195",
     "21019",
+    "21055",
     "21057",
     "21127",
     "21131",
@@ -25386,13 +25387,15 @@
     "21135",
     "21139",
     "21083",
-    "21085",
     "21105",
     "21183",
     "21193",
+    "21159",
+    "21177",
     "21107",
     "21115",
     "21119",
+    "21085",
     "21087",
     "21091",
     "21095",
@@ -25400,13 +25403,12 @@
     "21071",
     "21075",
     "21089",
-    "21039",
+    "21007",
     "21013",
     "21001",
-    "21007",
+    "21039",
     "21051",
     "21053",
-    "21055",
     "21025",
     "21027",
     "21033",
@@ -25416,11 +25418,9 @@
     "21233",
     "21169",
     "21171",
-    "21177",
     "21147",
     "21153",
     "21157",
-    "21159",
     "21149",
     "21225"
    ],
@@ -25457,8 +25457,8 @@
     "21073"
    ],
    "numbers": {
-    "center": 259,
-    "wmean": 257
+    "center": 258,
+    "wmean": 256
    },
    "name": "Franklin County, Kentucky"
   },
@@ -26034,35 +26034,35 @@
   "N03": {
    "ids": [
     "13095",
-    "13017",
     "13319",
-    "13259",
+    "13043",
     "13053",
+    "13017",
     "13023",
     "13025",
     "13003",
     "13005",
-    "13043",
     "13037",
     "13099",
     "13079",
-    "13081",
-    "13107",
     "13087",
+    "13107",
+    "13081",
+    "13225",
+    "13229",
+    "13251",
     "13201",
     "13205",
     "13209",
-    "13251",
-    "13279",
     "13283",
     "13289",
+    "13259",
     "13261",
     "13273",
+    "13279",
     "13299",
     "13303",
     "13305",
-    "13229",
-    "13225",
     "13193",
     "13177",
     "13161"
@@ -26622,20 +26622,20 @@
      "39017": [
       "Butler County"
      ],
-     "39037": [
-      "Darke County"
-     ],
      "39165": [
       "Warren County"
+     ],
+     "39037": [
+      "Darke County"
      ],
      "39109": [
       "Miami County"
      ],
-     "39093": [
-      "Lorain County"
-     ],
      "39085": [
       "Lake County"
+     ],
+     "39093": [
+      "Lorain County"
      ],
      "39139": [
       "Richland County"
@@ -26664,11 +26664,11 @@
      "39023": [
       "Clark County"
      ],
-     "39141": [
-      "Ross County"
-     ],
      "39167": [
       "Washington County"
+     ],
+     "39141": [
+      "Ross County"
      ],
      "39145": [
       "Scioto County"
@@ -26676,32 +26676,32 @@
      "39099": [
       "Mahoning County"
      ],
-     "39083": [
-      "Knox County"
-     ],
      "39055": [
       "Geauga County"
+     ],
+     "39009": [
+      "Athens County"
+     ],
+     "39083": [
+      "Knox County"
      ],
      "39025": [
       "Clermont County"
      ],
-     "39009": [
-      "Athens County"
+     "39169": [
+      "Wayne County"
+     ],
+     "39159": [
+      "Union County"
+     ],
+     "39057": [
+      "Greene County"
      ],
      "39043": [
       "Erie County"
      ],
      "39063": [
       "Hancock County"
-     ],
-     "39057": [
-      "Greene County"
-     ],
-     "39159": [
-      "Union County"
-     ],
-     "39169": [
-      "Wayne County"
      ],
      "39155": [
       "Trumbull County"
@@ -26724,11 +26724,11 @@
      "39143": [
       "Sandusky County"
      ],
-     "39039": [
-      "Defiance County"
-     ],
      "39147": [
       "Seneca County"
+     ],
+     "39039": [
+      "Defiance County"
      ],
      "39107": [
       "Mercer County"
@@ -27400,18 +27400,18 @@
     "30027",
     "30033",
     "30035",
-    "30045",
     "30091",
     "30097",
     "30069",
     "30071",
     "30073",
-    "30075",
     "30079",
+    "30045",
     "30051",
     "30053",
     "30055",
-    "30059"
+    "30059",
+    "30075"
    ],
    "numbers": {
     "count": 28,
@@ -27422,7 +27422,7 @@
    "numbers": {
     "count_cats": 33,
     "count_ct": 33,
-    "lung_all_phases": 180
+    "lung_all_phases": 179
    }
   },
   "O01": {
@@ -28098,17 +28098,20 @@
      "35001": [
       "Bernalillo County"
      ],
-     "35049": [
-      "Santa Fe County"
-     ],
      "35043": [
       "Sandoval County"
+     ],
+     "35049": [
+      "Santa Fe County"
      ],
      "35045": [
       "San Juan County"
      ],
      "35013": [
       "Doña Ana County"
+     ],
+     "35047": [
+      "San Miguel County"
      ],
      "35051": [
       "Sierra County"
@@ -28128,6 +28131,9 @@
      "35061": [
       "Valencia County"
      ],
+     "35029": [
+      "Luna County"
+     ],
      "35031": [
       "McKinley County"
      ],
@@ -28146,11 +28152,11 @@
      "35041": [
       "Roosevelt County"
      ],
-     "35047": [
-      "San Miguel County"
+     "35028": [
+      "Los Alamos County"
      ],
-     "35029": [
-      "Luna County"
+     "35011": [
+      "De Baca County"
      ],
      "35015": [
       "Eddy County"
@@ -28170,11 +28176,8 @@
      "35025": [
       "Lea County"
      ],
-     "35027": [
-      "Lincoln County"
-     ],
-     "35028": [
-      "Los Alamos County"
+     "35003": [
+      "Catron County"
      ],
      "35005": [
       "Chaves County"
@@ -28188,11 +28191,8 @@
      "35009": [
       "Curry County"
      ],
-     "35011": [
-      "De Baca County"
-     ],
-     "35003": [
-      "Catron County"
+     "35027": [
+      "Lincoln County"
      ]
     }
    },
@@ -28743,14 +28743,14 @@
   },
   "F01": {
    "numbers": {
-    "count": 1061,
-    "data_js": 1061
+    "count": 1059,
+    "data_js": 1059
    }
   },
   "F02": {
    "numbers": {
-    "count": 513,
-    "oh_trials": 799
+    "count": 509,
+    "oh_trials": 795
    }
   },
   "F03": {
@@ -28777,15 +28777,15 @@
   },
   "F04": {
    "numbers": {
-    "count": 1131,
-    "pct": 28.0,
-    "trials": 4033
+    "count": 1126,
+    "pct": 27.9,
+    "trials": 4031
    }
   },
   "P01": {
    "numbers": {
-    "people": 4251029,
-    "pct": 4.3
+    "people": 4250565,
+    "pct": 4.2
    }
   },
   "P02": {
@@ -28802,8 +28802,8 @@
     "55131",
     "27163",
     "44009",
-    "50023",
     "42125",
+    "50023",
     "39167",
     "49053",
     "47179",
@@ -28872,7 +28872,6 @@
     "46083",
     "41041",
     "40081",
-    "56023",
     "55069",
     "53043",
     "54043",
@@ -28880,6 +28879,7 @@
     "05079",
     "21137",
     "16063",
+    "56023",
     "20105",
     "31111",
     "30053",
@@ -28985,11 +28985,11 @@
      "48141": [
       "El Paso County"
      ],
-     "48027": [
-      "Bell County"
-     ],
      "48375": [
       "Potter County"
+     ],
+     "48027": [
+      "Bell County"
      ],
      "48441": [
       "Taylor County"
@@ -28997,20 +28997,20 @@
      "48303": [
       "Lubbock County"
      ],
-     "48121": [
-      "Denton County"
-     ],
      "48215": [
       "Hidalgo County"
+     ],
+     "48121": [
+      "Denton County"
      ],
      "48181": [
       "Grayson County"
      ],
-     "48309": [
-      "McLennan County"
-     ],
      "48183": [
       "Gregg County"
+     ],
+     "48309": [
+      "McLennan County"
      ],
      "48491": [
       "Williamson County"
@@ -29042,11 +29042,11 @@
      "48329": [
       "Midland County"
      ],
-     "48171": [
-      "Gillespie County"
-     ],
      "48091": [
       "Comal County"
+     ],
+     "48171": [
+      "Gillespie County"
      ],
      "48277": [
       "Lamar County"
@@ -29060,14 +29060,14 @@
      "48251": [
       "Johnson County"
      ],
-     "48209": [
-      "Hays County"
+     "48041": [
+      "Brazos County"
      ],
      "48139": [
       "Ellis County"
      ],
-     "48041": [
-      "Brazos County"
+     "48209": [
+      "Hays County"
      ],
      "48031": [
       "Blanco County"
@@ -29720,7 +29720,7 @@
     }
    },
    "numbers": {
-    "top_value": 1061
+    "top_value": 1059
    }
   },
   "Z01": {
@@ -29753,7 +29753,7 @@
   },
   "Q08": {
    "numbers": {
-    "history_pulls": 12
+    "history_pulls": 13
    }
   },
   "G01": {
