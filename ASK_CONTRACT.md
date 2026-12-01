@@ -52,12 +52,18 @@ The client drives the loop; the worker keeps no state. Each HTTP call is one mod
   "turns": [ { "assistant": [ ...content blocks exactly as the worker returned them... ],
                "sig": "hex",
                "results": [ { "tool_use_id": "toolu_…", "content": "…JSON string…", "is_error": false } ] } ],
-  "prior": [ { "q": "previous question", "answer": "its final answer text" } ],
-  "client": { "page": "map", "unit": "county" } }
+  "prior": [ { "q": "previous question", "answer": "its final answer text", "how": "Read as: …. Calls: query {…}. Result: 48 counties" } ],
+  "client": { "page": "map", "unit": "county", "follow": 1 } }
 ```
 
 * `q`: 3–400 characters. `turns`: 0–8 earlier steps of *this* question. `prior`: up to 3 earlier (question, answer) pairs for
-  follow-ups (the worker renders them as earlier user/assistant text turns). `client` is informational.
+  follow-ups (the worker renders them as earlier user/assistant text turns). `prior[i].how` (optional, ≤ 1,500 characters, since
+  December 2026) says how that answer was computed: how the question was read, its last four tool calls and the size of the
+  result; the worker appends it to the earlier answer in brackets so that "which of those are rural?" can repeat the earlier
+  conditions and add one. `prior` is written by the page and is not signed: it is context only. The verifier reads figures from
+  the tool results of *this* question alone, so a number that appears only in an earlier answer or its note does not verify.
+  `client` is informational; `client.follow: 1` marks a question asked from the answer card's follow-up field (kept only when
+  `prior` is not empty) and is saved as a count (worker README, "Use counts").
 * Each `turns[i].assistant` must verify against `turns[i].sig` (HMAC over the canonical JSON of the blocks with the worker's
   secret); otherwise 400 `{error:"bad transcript"}`. Each `tool_use` block in a turn must have exactly one result; a result's
   `content` is capped at 24 KB (the client truncates with `"…(truncated)"` before sending; the engine already caps rows).
@@ -322,8 +328,14 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
 * Map: validate `map` against the catalog and the map's `UNIT_METRICS`; build the query string (`u`, `m`, params, `s`, `c/d`),
   `history.pushState`, `applyURL(false)`, `highlight(ids)`, focus dim; outlines survive repaint/zoom/unit change (existing
   `__askSync`). Ids of a unit other than the current are kept and drawn when the unit matches, as now.
-* Follow-ups: the client keeps the last 3 (q, answer) pairs and sends them as `prior`; "Ask a follow-up" placeholder after an
-  answer; "Clear" starts fresh.
+* Follow-ups (December 2026): every answer card ends with a follow-up field ("Ask a follow-up") that stays at the foot of the card
+  while it scrolls, the follow-ups the answer suggests, and "Start a new question". A question typed there (or a suggestion) is
+  asked with the conversation as `prior`: the last 3 pairs, each with its `how` (render.js `priorFor`, `priorEntry`, `howText`).
+  Each answer's history entry carries its own thread (`snap.thread`), so the conversation is rebuilt from the answer on screen
+  after Back, Forward or a reload, and going back to an earlier answer drops what came after it. A follow-up's card names the
+  question it follows ("Follow-up to …"; opened, every earlier pair). An out-of-scope or failed follow-up offers "Back to the
+  previous answer". The map's own box still says "Ask a follow-up, or search a place…" while an answer is open and sends the same
+  `prior` without the `follow` mark.
 * Errors: 429 → the worker's sentence + retry countdown; 502/504 → "The question box is unavailable right now; the map and its
   filters still work." + detail; network timeout per step 120 s.
 * Everything the model wrote is HTML-escaped; links come only from the engine/catalog (never from model text).
@@ -338,7 +350,7 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
   markdown, advice), internal retry, limits, prompt/tool schema validity (JSON-schema shape, every catalog field referenced
   exists in the engine).
 * `node worker/tests/eval.js [--max N] [--only substr] [--worker URL] [--model NAME] [--verbose] [--json out.json] [--md summary.md]`:
-  115 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
+  127 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
   comparisons, need- and deaths-vs-access, cancer types, oncologists, cosponsors, rural, household context, demographics, NCI centers,
   facilities and trials, "how many people", namesakes and typos, a territory, unanswerable asks, scope, off-topic/injection,
   definitions and methods, follow-ups with `prior`) through the real model: in-process (`ANTHROPIC_API_KEY` in env, loop.js +
@@ -361,7 +373,7 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
 * `node worker/tests/methods.test.js`: every method of `methods.js` run through the engine for a sample state / place, each sub-result
   compared with the equivalent free-tool call written out by hand from the rule; parameters validated; no method marked reviewed;
   `docs/ask/METHODS_REVIEW.md` current (`node worker/tests/methods_doc.js` rewrites it).
-* The eval has 115 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
+* The eval has 127 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
   each place must carry its own figure, checked with `pairs` (EVAL.md).
 * `.github/workflows/ask-eval.yml` runs on pull requests and pushes to main that touch `docs/api/**`, `docs/ask/**` or `worker/**` (30
   questions), after "Refresh registry data" and "Refresh cosponsors" complete (`workflow_run`: those workflows push with GITHUB_TOKEN,

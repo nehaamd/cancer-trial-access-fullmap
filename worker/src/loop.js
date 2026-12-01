@@ -3,7 +3,8 @@
    calls the model once (plus up to MAX_RETRIES extra calls when a final_answer fails verification), signs the assistant blocks
    and returns the response object. Pure apart from callModel: no fetch, no clock, no storage; errors are StepError(status, text).
 
-   The transcript the model sees: [prior Q/A pairs as plain text turns] → the question → for each earlier turn the assistant
+   The transcript the model sees: [prior Q/A pairs as plain text turns; an answer may be followed by a bracketed note on how it
+   was computed, PRIOR_HOW_LEAD] → the question → for each earlier turn the assistant
    blocks and a user turn of tool_result blocks → (within this request, on a verification failure) the failed assistant turn and
    a tool_result error for its final_answer call.
 
@@ -23,6 +24,11 @@ export const MAX_RESULT_BYTES = 24 * 1024;
 export const MAX_CALLS_PER_TURN = 8;
 export const MAX_RETRIES = 2;
 export const MAX_PRIOR = 3;
+export const PRIOR_ANSWER_MAX = 1200, PRIOR_HOW_MAX = 1500;
+// what precedes the note on how an earlier answer was computed (its reading, its tool calls, the size of its result). The note is
+// context for a follow-up and nothing more: it is written by the page, it is not signed, and the verifier never reads a figure from
+// it or from the earlier answer (every number in an answer must come from the tool results of its own question).
+export const PRIOR_HOW_LEAD = 'How that answer was computed, for building a follow-up on (not a source of figures)';
 export const Q_MIN = 3, Q_MAX = 400;
 export const DEFAULT_MODEL = 'claude-sonnet-5-5';
 export const FINAL_NOTE = 'call final_answer alone, after the other results';   // what the client answers a premature final_answer with
@@ -60,15 +66,15 @@ export function validateBody(body) {
   }
   let prior = body.prior === undefined || body.prior === null ? [] : body.prior;
   if (!Array.isArray(prior)) throw bad('The request was not understood.', 'prior must be a list');
-  prior = prior.slice(-MAX_PRIOR).filter(p => p && typeof p === 'object' && typeof p.q === 'string' && typeof p.answer === 'string' && p.q.trim() && p.answer.trim()).map(p => ({ q: p.q.replace(/\s+/g, ' ').trim().slice(0, Q_MAX), answer: p.answer.replace(/\s+/g, ' ').trim().slice(0, 1200) }));
-  const client = body.client && typeof body.client === 'object' ? { page: String(body.client.page || '').slice(0, 20), unit: String(body.client.unit || '').slice(0, 10) } : null;
+  prior = prior.slice(-MAX_PRIOR).filter(p => p && typeof p === 'object' && typeof p.q === 'string' && typeof p.answer === 'string' && p.q.trim() && p.answer.trim()).map(p => { const how = typeof p.how === 'string' ? p.how.replace(/\s+/g, ' ').trim().slice(0, PRIOR_HOW_MAX) : ''; return { q: p.q.replace(/\s+/g, ' ').trim().slice(0, Q_MAX), answer: p.answer.replace(/\s+/g, ' ').trim().slice(0, PRIOR_ANSWER_MAX), ...(how ? { how } : {}) }; });
+  const client = body.client && typeof body.client === 'object' ? { page: String(body.client.page || '').slice(0, 20), unit: String(body.client.unit || '').slice(0, 10), ...(body.client.follow && prior.length ? { follow: 1 } : {}) } : null;   // follow: asked from the answer card's follow-up field
   return { q, turns, prior, client };
 }
 
 // ---------- messages ----------
 export function buildMessages(req, extra = []) {
   const messages = [];
-  for (const p of req.prior) { messages.push({ role: 'user', content: p.q }); messages.push({ role: 'assistant', content: p.answer }); }
+  for (const p of req.prior) { messages.push({ role: 'user', content: p.q }); messages.push({ role: 'assistant', content: p.how ? `${p.answer}\n\n[${PRIOR_HOW_LEAD}: ${p.how}]` : p.answer }); }
   messages.push({ role: 'user', content: req.q });
   for (const t of req.turns) {
     messages.push({ role: 'assistant', content: t.assistant });

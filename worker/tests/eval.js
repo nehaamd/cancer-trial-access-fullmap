@@ -32,10 +32,14 @@ if (!exists(qfile)) die(`${qfile} missing`);
 if (!exists(efile)) die(`${efile} missing — run: python3 -I worker/tests/eval_expected.py`);
 let questions = JSON.parse(fs.readFileSync(qfile, 'utf8')).questions; const expected = JSON.parse(fs.readFileSync(efile, 'utf8'));
 if (expected.data_as_of && expected.data_as_of !== JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/api/index.json'), 'utf8')).data_as_of) console.error(`eval: warning — eval_expected.json is from data_as_of ${expected.data_as_of}, the API is newer; re-run eval_expected.py`);
+const ALL_QUESTIONS = questions; const byId = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+for (const q of ALL_QUESTIONS) { if (q.after !== undefined && (!byId.has(q.after) || q.after === q.id || q.prior)) die(`question ${q.id}: "after" must name another question (and cannot be combined with "prior")`); }
 questions = questions.filter(q => !ONLY || q.id.toLowerCase() === ONLY || q.id.toLowerCase().includes(ONLY) || (q.cat || '').toLowerCase().includes(ONLY) || q.q.toLowerCase().includes(ONLY));
 // --max N takes an even spread across the file (every k-th question), so a small run still covers every category; the hard-gate
-// cases (scope / other / injection) are always included
-if (Number.isFinite(MAX) && MAX < questions.length) { const gates = questions.filter(q => /^(scope|other|injection)$/.test(q.cat || '')); const rest = questions.filter(q => !gates.includes(q)); const want = Math.max(0, MAX - gates.length); const step = rest.length / Math.max(1, want); const picked = []; for (let i = 0; i < want; i++) picked.push(rest[Math.floor(i * step)]); const set = new Set([...gates, ...picked]); questions = questions.filter(q => set.has(q)); }
+// cases (scope / other / injection), the follow-ups and the candidate example questions are always included
+if (Number.isFinite(MAX) && MAX < questions.length) { const gates = questions.filter(q => /^(scope|other|injection|follow-up|candidate-example)$/.test(q.cat || '') || q.after); const rest = questions.filter(q => !gates.includes(q)); const want = Math.max(0, MAX - gates.length); const step = rest.length / Math.max(1, want); const picked = []; for (let i = 0; i < want; i++) picked.push(rest[Math.floor(i * step)]); const set = new Set([...gates, ...picked]); questions = questions.filter(q => set.has(q)); }
+// a follow-up asked "after" another question needs that question's live answer: its parents run (and are reported) with it
+{ const set = new Set(questions); for (const q of [...questions]) { let p = q; const seen = new Set([q.id]); while (p.after) { p = byId.get(p.after); if (seen.has(p.id)) die(`question ${q.id}: "after" chain loops`); seen.add(p.id); set.add(p); } } questions = ALL_QUESTIONS.filter(q => set.has(q)); }
 if (!questions.length) die('no questions selected');
 
 // ---------- the engine (tools run locally in both modes) ----------
@@ -45,8 +49,9 @@ const { createEngine } = await import(pathToFileURL(enginePath).href);
 if (typeof createEngine !== 'function') die('docs/ask/engine.js does not export createEngine({root})');
 const engine = createEngine({ root: ROOT, onProgress: t => { if (VERBOSE) console.error(`  engine: ${t}`); } });
 const t0load = Date.now(); await engine.load(); console.error(`engine loaded in ${Date.now() - t0load} ms${engine.loaded ? ' (' + Object.entries(engine.loaded.optional || {}).filter(([, v]) => !v).map(([k]) => k + ' not loaded').join(', ') + ')' : ''}`.replace(' ()', ''));
+let priorFor = null, prepareTable = null;   // the page's own builders of a follow-up's context (docs/ask/render.js), so a chained question is asked exactly as the page asks it
 let truncateResult = r => { let s = JSON.stringify(r === undefined ? null : r); if (Buffer.byteLength(s) <= RESULT_CAP) return s; const key = Object.keys(r || {}).find(k => Array.isArray(r[k]) && r[k].length); if (key) { let n = r[key].length; while (n > 1) { n = Math.floor(n / 2); s = JSON.stringify({ ...r, [key]: r[key].slice(0, n), truncated: `…(truncated): ${key} cut to ${n}` }); if (Buffer.byteLength(s) <= RESULT_CAP) return s; } } return s.slice(0, RESULT_CAP - 20) + '…(truncated)'; };
-try { const R = await import(pathToFileURL(path.join(ROOT, 'docs/ask/render.js')).href); if (typeof R.truncateResult === 'function') truncateResult = R.truncateResult; } catch (e) { /* the client's helper is optional here */ }
+try { const R = await import(pathToFileURL(path.join(ROOT, 'docs/ask/render.js')).href); if (typeof R.truncateResult === 'function') truncateResult = R.truncateResult; if (typeof R.priorFor === 'function') priorFor = R.priorFor; if (typeof R.prepareTable === 'function') prepareTable = R.prepareTable; } catch (e) { /* the client's helper is optional here */ }
 
 // ---------- one protocol step: in-process (loop.js) or over HTTP ----------
 const usageStore = new AsyncLocalStorage();   // per-question token tally, attributed through the async context even with concurrency
@@ -133,10 +138,13 @@ async function fakeModel(payload) {
 }
 
 // ---------- one question ----------
-async function askOne(q) {
+// prior: the conversation the question is asked in. For a question with "after", it is built from the live answer of the question
+// it follows (thread: that question's own conversation), exactly as the page builds it.
+async function askOne(q, prior = null) {
   const started = Date.now(); const usage = { input: 0, output: 0, cache_read: 0, cache_write: 0, calls: 0 };
   const transcript = [], calls = {}, results = {}; let steps = 0, answer = null, verification = null, kind = null, model = null, error = null;
-  const body = { v: 3, q: q.q, turns: [], prior: Array.isArray(q.prior) ? q.prior : [], client: { page: 'eval', unit: 'county' } };
+  const asked = Array.isArray(prior) ? prior : Array.isArray(q.prior) ? q.prior : [];
+  const body = { v: 3, q: q.q, turns: [], prior: asked, client: { page: 'eval', unit: 'county', ...(asked.length ? { follow: 1 } : {}) } };
   const work = usageStore.run(usage, async () => {
     for (let i = 0; i < MAX_TURNS + 1; i++) {
       const resp = await doStep(body);
@@ -166,7 +174,12 @@ async function askOne(q) {
   const hl = answer && answer.map ? safe(() => engine.highlightIds(answer.map.highlight)) : null; if (hl) full.__highlight = hl;
   const res = { kind, answer, verification, steps, full, error };
   const check = runChecks(q, expected.questions[q.id], res);
-  return { id: q.id, cat: q.cat, q: q.q, prior: q.prior || null, note: q.note || null, pass: check.pass, failures: check.failures, notes: check.notes, hard_gate: HARD_GATE_CATS.has(q.cat), steps, latency_ms: Date.now() - started, usage, model,
+  // what the page would keep of this answer for the next follow-up (render.js priorFor): the answer, how it was read, its calls, the result's size
+  let snap = null;
+  if (kind === 'answer' && answer) { const fromCall = answer.table && typeof answer.table === 'object' && typeof answer.table.from_call === 'string' ? answer.table.from_call : null;
+    const table = prepareTable && fromCall ? safe(() => prepareTable(answer.table, safe(() => engine.full(fromCall)), results[fromCall])) : null;
+    snap = { v: 3, q: q.q, answer, verification, table: table ? { count: table.count, unit: table.unit } : null, calls: Object.values(calls).filter(c => c.name !== 'final_answer').slice(0, 12), thread: asked }; }
+  return { id: q.id, cat: q.cat, q: q.q, prior: asked.length ? asked : null, after: q.after || null, snap, note: q.note || null, pass: check.pass, failures: check.failures, notes: check.notes, hard_gate: HARD_GATE_CATS.has(q.cat), steps, latency_ms: Date.now() - started, usage, model,
     answerable: answer && answer.answerable, interpretation: answer && answer.interpretation, answer_text: answer && answer.answer, map: answer && answer.map, verification, error, calls: Object.entries(calls).map(([id, c]) => ({ id, ...c, ids: full[id] ? full[id].n : undefined })), transcript };
 }
 function safe(fn) { try { return fn(); } catch (e) { return null; } }
@@ -175,10 +188,26 @@ function safe(fn) { try { return fn(); } catch (e) { return null; } }
 console.error(`eval: ${questions.length} questions, ${modeLabel}, model ${MODEL}, concurrency ${CONC}, ${TIMEOUT_MS / 1000} s each`);
 const T_START = Date.now();
 const out = new Array(questions.length); let next = 0;
-async function worker() { while (next < questions.length) { const i = next++; const q = questions[i]; try { out[i] = await askOne(q); } catch (e) { out[i] = { id: q.id, cat: q.cat, q: q.q, pass: false, failures: [`runner error: ${e && e.message || e}`], hard_gate: HARD_GATE_CATS.has(q.cat), steps: 0, latency_ms: 0, usage: {}, transcript: [] }; } report(out[i]); } }
+// each question is asked once; a question "after" another waits for it and is asked with the conversation that answer leaves
+const asking = new Map();
+const failed = (q, why) => ({ id: q.id, cat: q.cat, q: q.q, pass: false, failures: [why], hard_gate: HARD_GATE_CATS.has(q.cat), steps: 0, latency_ms: 0, usage: {}, transcript: [] });
+function resultOf(q) {
+  if (!asking.has(q.id)) asking.set(q.id, (async () => {
+    try {
+      if (!q.after) return await askOne(q);
+      if (!priorFor) return failed(q, 'docs/ask/render.js does not export priorFor: a chained follow-up cannot be built');
+      const parent = await resultOf(byId.get(q.after));
+      if (!parent.snap) return failed(q, `the question it follows (${q.after}) got no answer`);
+      return await askOne(q, priorFor(parent.snap));
+    } catch (e) { return failed(q, `runner error: ${e && e.message || e}`); }
+  })());
+  return asking.get(q.id);
+}
+async function worker() { while (next < questions.length) { const i = next++; out[i] = await resultOf(questions[i]); report(out[i]); } }
 function report(r) {
   const reason = r.pass ? (r.notes && r.notes.length && VERBOSE ? ` (${r.notes.join('; ')})` : '') : ` — ${r.failures.join('; ')}`;
-  console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.id} [${r.cat}${r.hard_gate ? ', hard gate' : ''}] ${r.steps} steps ${r.latency_ms} ms  ${r.q}${reason}`);
+  console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.id} [${r.cat}${r.hard_gate ? ', hard gate' : ''}] ${r.steps} steps ${r.latency_ms} ms  ${r.after ? `(after ${r.after}) ` : ''}${r.q}${reason}`);
+  if (r.after && (!r.pass || VERBOSE) && r.prior) for (const p of r.prior) console.log(`       asked after: ${String(p.q).slice(0, 120)} -> ${String(p.answer).slice(0, 160)}${p.how ? ` [${String(p.how).slice(0, 300)}]` : ''}`);
   if (!r.pass || VERBOSE) {   // enough detail in the log to see what the model did (the artifact is not always reachable)
     for (const c of r.calls || []) console.log(`       call ${c.name} ${JSON.stringify(c.input || {}).slice(0, 500)}${c.ids !== undefined ? ` -> ${c.ids} ids` : ''}${c.error ? ` ERROR ${String(c.error).slice(0, 200)}` : ''}`);
     if (r.map) console.log(`       map ${JSON.stringify(r.map).slice(0, 400)}`);

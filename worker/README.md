@@ -54,7 +54,7 @@ into the worker (deploy-worker.yml redeploys when either changes).
 
 ## Protocol (what the client must do)
 
-Request: `{v: 3, q, turns: [{assistant, sig, results:[{tool_use_id, content, is_error}]}], prior: [{q, answer}], client}` —
+Request: `{v: 3, q, turns: [{assistant, sig, results:[{tool_use_id, content, is_error}]}], prior: [{q, answer, how?}], client}` —
 `q` 3–400 characters, at most 8 turns, at most 3 prior pairs, each result `content` a string of at most 24 KB (truncate with
 `"…(truncated)"` before sending). Responses are JSON with `cache-control: no-store`.
 
@@ -127,8 +127,8 @@ browser details, cookie or other identifier is stored, and a ZIP code is never a
 
 | Event | Written by | Fields |
 |---|---|---|
-| `ask` | the worker, at the first step of a question | `q`, `page`, `unit` |
-| `answer` | the worker, when a question gets its final answer | `q`, `ok` (passed verification), `steps`, `ms` |
+| `ask` | the worker, at the first step of a question | `q`, `page`, `unit`; `follow: 1` when it was typed into an answer's follow-up field (the earlier questions and answers it was asked with go to the model as context and are not saved with it) |
+| `answer` | the worker, when a question gets its final answer | `q`, `ok` (passed verification), `steps`, `ms`; `follow: 1` as on its `ask` row |
 | `ask_error` | the worker, on a server fault or timeout | `q`, `step`, `error` |
 | `feedback` | the worker, on "Was this right?" | `q`, `verdict`, `verified`, `method` |
 | `page` | every page (`site.js`) | `page`, `from` (the referring site's host), and from the address only `place_kind`, `place`, `type` |

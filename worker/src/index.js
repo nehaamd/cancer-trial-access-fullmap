@@ -40,7 +40,9 @@ export async function handle(request, env, callModel, ctx) {
   const r = checkLimits(request.headers.get('CF-Connecting-IP') || 'x', env, Date.now(), turns > 0);
   if (!r.ok) return json({ error: r.error, retry_after_s: r.retry_after_s }, { ...cors, 'retry-after': String(r.retry_after_s) }, 429);
   const t0 = Date.now(); const q = body && typeof body.q === 'string' ? body.q.slice(0, 400) : '', ql = maskZip(q);   // ql: the question as it is saved and logged, with any ZIP code replaced (events.js)
-  const from = cleanProps({ page: body && body.client && body.client.page, unit: body && body.client && body.client.unit });   // which page the box was on
+  // which page the box was on, and whether the question was typed into an answer's follow-up field (a count of 1; the earlier
+  // questions and answers it was asked with are sent to the model as context and are not saved with it)
+  const from = { ...cleanProps({ page: body && body.client && body.client.page, unit: body && body.client && body.client.unit }), ...(body && body.client && body.client.follow && Array.isArray(body.prior) && body.prior.length ? { follow: 1 } : {}) };
   const save = live && !(body && body.client && body.client.nc);
   const rec = (name, props) => { if (save) later(record(env, name, props)); };
   if (turns === 0 && q) rec('ask', { ...from, q });

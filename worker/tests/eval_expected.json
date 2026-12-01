@@ -1,7 +1,7 @@
 {
  "built": "2026-12-01",
  "data_as_of": "2026-11-30",
- "n": 115,
+ "n": 127,
  "questions": {
   "R01": {
    "tx_lt20_max_ids": [
@@ -30415,6 +30415,1127 @@
     "John Cornyn",
     "Ted Cruz"
    ]
+  },
+  "W03": {
+   "ids": [
+    "01105",
+    "01011",
+    "01091",
+    "01093",
+    "01095",
+    "01099",
+    "01109",
+    "01119",
+    "01131",
+    "01133",
+    "01005",
+    "01019",
+    "01023",
+    "01025",
+    "01027",
+    "01029",
+    "01031",
+    "01035",
+    "01037",
+    "01041",
+    "01045",
+    "01047",
+    "01123",
+    "01039",
+    "01013",
+    "01053",
+    "01059"
+   ],
+   "numbers": {
+    "count": 27
+   }
+  },
+  "W04": {
+   "ids": [
+    "01105",
+    "01011",
+    "01091",
+    "01093",
+    "01095",
+    "01099",
+    "01109",
+    "01119",
+    "01131",
+    "01133",
+    "01005",
+    "01019",
+    "01023",
+    "01025",
+    "01027",
+    "01029",
+    "01031",
+    "01035",
+    "01037",
+    "01041",
+    "01045",
+    "01047",
+    "01123",
+    "01039",
+    "01013",
+    "01053",
+    "01059"
+   ],
+   "numbers": {
+    "people": 240300,
+    "count": 27
+   }
+  },
+  "W05": {
+   "ids": [
+    "21067",
+    "21111",
+    "21117",
+    "21235",
+    "21125",
+    "21179",
+    "21173",
+    "21093",
+    "21145",
+    "21059"
+   ],
+   "scope_ids": [
+    "21067",
+    "21111",
+    "21117",
+    "21235",
+    "21179",
+    "21125",
+    "21173",
+    "21093",
+    "21145",
+    "21059",
+    "21205",
+    "21073",
+    "21019",
+    "21151",
+    "21195",
+    "21129",
+    "21131",
+    "21133",
+    "21135",
+    "21099",
+    "21101",
+    "21103",
+    "21105",
+    "21109",
+    "21113",
+    "21115",
+    "21081",
+    "21083",
+    "21085",
+    "21087",
+    "21089",
+    "21107",
+    "21043",
+    "21013",
+    "21015",
+    "21017",
+    "21021",
+    "21023",
+    "21025",
+    "21027",
+    "21127",
+    "21139",
+    "21141",
+    "21143",
+    "21147",
+    "21149",
+    "21153",
+    "21119",
+    "21121",
+    "21123",
+    "21137",
+    "21181",
+    "21183",
+    "21185",
+    "21187",
+    "21189",
+    "21155",
+    "21157",
+    "21159",
+    "21091",
+    "21163",
+    "21165",
+    "21167",
+    "21169",
+    "21161",
+    "21095",
+    "21097",
+    "21207",
+    "21209",
+    "21211",
+    "21213",
+    "21215",
+    "21217",
+    "21177",
+    "21221",
+    "21191",
+    "21193",
+    "21197",
+    "21199",
+    "21201",
+    "21203",
+    "21171",
+    "21175",
+    "21219",
+    "21001",
+    "21041",
+    "21005",
+    "21007",
+    "21009",
+    "21011",
+    "21003",
+    "21071",
+    "21075",
+    "21077",
+    "21079",
+    "21045",
+    "21047",
+    "21049",
+    "21051",
+    "21055",
+    "21057",
+    "21061",
+    "21029",
+    "21031",
+    "21033",
+    "21035",
+    "21037",
+    "21039",
+    "21053",
+    "21069",
+    "21063",
+    "21065",
+    "21225",
+    "21227",
+    "21229",
+    "21231",
+    "21233",
+    "21237",
+    "21239",
+    "21223"
+   ],
+   "place_first": {
+    "first": [
+     "21067"
+    ],
+    "among": {
+     "21067": [
+      "Fayette County"
+     ],
+     "21111": [
+      "Jefferson County"
+     ],
+     "21117": [
+      "Kenton County"
+     ],
+     "21235": [
+      "Whitley County"
+     ],
+     "21179": [
+      "Nelson County"
+     ],
+     "21125": [
+      "Laurel County"
+     ],
+     "21173": [
+      "Montgomery County"
+     ],
+     "21093": [
+      "Hardin County"
+     ],
+     "21145": [
+      "McCracken County"
+     ],
+     "21059": [
+      "Daviess County"
+     ],
+     "21205": [
+      "Rowan County"
+     ],
+     "21073": [
+      "Franklin County"
+     ],
+     "21019": [
+      "Boyd County"
+     ],
+     "21151": [
+      "Madison County"
+     ],
+     "21195": [
+      "Pike County"
+     ],
+     "21129": [
+      "Lee County"
+     ],
+     "21131": [
+      "Leslie County"
+     ],
+     "21133": [
+      "Letcher County"
+     ],
+     "21135": [
+      "Lewis County"
+     ],
+     "21099": [
+      "Hart County"
+     ],
+     "21101": [
+      "Henderson County"
+     ],
+     "21103": [
+      "Henry County"
+     ],
+     "21105": [
+      "Hickman County"
+     ],
+     "21109": [
+      "Jackson County"
+     ],
+     "21113": [
+      "Jessamine County"
+     ],
+     "21115": [
+      "Johnson County"
+     ],
+     "21081": [
+      "Grant County"
+     ],
+     "21083": [
+      "Graves County"
+     ],
+     "21085": [
+      "Grayson County"
+     ],
+     "21087": [
+      "Green County"
+     ],
+     "21089": [
+      "Greenup County"
+     ],
+     "21107": [
+      "Hopkins County"
+     ],
+     "21043": [
+      "Carter County"
+     ],
+     "21013": [
+      "Bell County"
+     ],
+     "21015": [
+      "Boone County"
+     ],
+     "21017": [
+      "Bourbon County"
+     ],
+     "21021": [
+      "Boyle County"
+     ],
+     "21023": [
+      "Bracken County"
+     ],
+     "21025": [
+      "Breathitt County"
+     ],
+     "21027": [
+      "Breckinridge County"
+     ],
+     "21127": [
+      "Lawrence County"
+     ],
+     "21139": [
+      "Livingston County"
+     ],
+     "21141": [
+      "Logan County"
+     ],
+     "21143": [
+      "Lyon County"
+     ],
+     "21147": [
+      "McCreary County"
+     ],
+     "21149": [
+      "McLean County"
+     ],
+     "21153": [
+      "Magoffin County"
+     ],
+     "21119": [
+      "Knott County"
+     ],
+     "21121": [
+      "Knox County"
+     ],
+     "21123": [
+      "Larue County"
+     ],
+     "21137": [
+      "Lincoln County"
+     ],
+     "21181": [
+      "Nicholas County"
+     ],
+     "21183": [
+      "Ohio County"
+     ],
+     "21185": [
+      "Oldham County"
+     ],
+     "21187": [
+      "Owen County"
+     ],
+     "21189": [
+      "Owsley County"
+     ],
+     "21155": [
+      "Marion County"
+     ],
+     "21157": [
+      "Marshall County"
+     ],
+     "21159": [
+      "Martin County"
+     ],
+     "21091": [
+      "Hancock County"
+     ],
+     "21163": [
+      "Meade County"
+     ],
+     "21165": [
+      "Menifee County"
+     ],
+     "21167": [
+      "Mercer County"
+     ],
+     "21169": [
+      "Metcalfe County"
+     ],
+     "21161": [
+      "Mason County"
+     ],
+     "21095": [
+      "Harlan County"
+     ],
+     "21097": [
+      "Harrison County"
+     ],
+     "21207": [
+      "Russell County"
+     ],
+     "21209": [
+      "Scott County"
+     ],
+     "21211": [
+      "Shelby County"
+     ],
+     "21213": [
+      "Simpson County"
+     ],
+     "21215": [
+      "Spencer County"
+     ],
+     "21217": [
+      "Taylor County"
+     ],
+     "21177": [
+      "Muhlenberg County"
+     ],
+     "21221": [
+      "Trigg County"
+     ],
+     "21191": [
+      "Pendleton County"
+     ],
+     "21193": [
+      "Perry County"
+     ],
+     "21197": [
+      "Powell County"
+     ],
+     "21199": [
+      "Pulaski County"
+     ],
+     "21201": [
+      "Robertson County"
+     ],
+     "21203": [
+      "Rockcastle County"
+     ],
+     "21171": [
+      "Monroe County"
+     ],
+     "21175": [
+      "Morgan County"
+     ],
+     "21219": [
+      "Todd County"
+     ],
+     "21001": [
+      "Adair County"
+     ],
+     "21041": [
+      "Carroll County"
+     ],
+     "21005": [
+      "Anderson County"
+     ],
+     "21007": [
+      "Ballard County"
+     ],
+     "21009": [
+      "Barren County"
+     ],
+     "21011": [
+      "Bath County"
+     ],
+     "21003": [
+      "Allen County"
+     ],
+     "21071": [
+      "Floyd County"
+     ],
+     "21075": [
+      "Fulton County"
+     ],
+     "21077": [
+      "Gallatin County"
+     ],
+     "21079": [
+      "Garrard County"
+     ],
+     "21045": [
+      "Casey County"
+     ],
+     "21047": [
+      "Christian County"
+     ],
+     "21049": [
+      "Clark County"
+     ],
+     "21051": [
+      "Clay County"
+     ],
+     "21055": [
+      "Crittenden County"
+     ],
+     "21057": [
+      "Cumberland County"
+     ],
+     "21061": [
+      "Edmonson County"
+     ],
+     "21029": [
+      "Bullitt County"
+     ],
+     "21031": [
+      "Butler County"
+     ],
+     "21033": [
+      "Caldwell County"
+     ],
+     "21035": [
+      "Calloway County"
+     ],
+     "21037": [
+      "Campbell County"
+     ],
+     "21039": [
+      "Carlisle County"
+     ],
+     "21053": [
+      "Clinton County"
+     ],
+     "21069": [
+      "Fleming County"
+     ],
+     "21063": [
+      "Elliott County"
+     ],
+     "21065": [
+      "Estill County"
+     ],
+     "21225": [
+      "Union County"
+     ],
+     "21227": [
+      "Warren County"
+     ],
+     "21229": [
+      "Washington County"
+     ],
+     "21231": [
+      "Wayne County"
+     ],
+     "21233": [
+      "Webster County"
+     ],
+     "21237": [
+      "Wolfe County"
+     ],
+     "21239": [
+      "Woodford County"
+     ],
+     "21223": [
+      "Trimble County"
+     ]
+    }
+   },
+   "numbers": {
+    "top_value": 147
+   }
+  },
+  "W06": {
+   "place_first": {
+    "first": [
+     "TX-27",
+     "TX-19",
+     "TX-11",
+     "TX-34"
+    ],
+    "among": {
+     "TX-01": [
+      "Texas 1st",
+      "TX-01",
+      "TX-1",
+      "TX01",
+      "Texas's 1st",
+      "Texas’s 1st",
+      "1st district of Texas",
+      "Texas 1st district",
+      "1st congressional district of Texas",
+      "1st district",
+      "1st congressional district"
+     ],
+     "TX-02": [
+      "Texas 2nd",
+      "TX-02",
+      "TX-2",
+      "TX02",
+      "Texas's 2nd",
+      "Texas’s 2nd",
+      "2nd district of Texas",
+      "Texas 2nd district",
+      "2nd congressional district of Texas",
+      "2nd district",
+      "2nd congressional district"
+     ],
+     "TX-03": [
+      "Texas 3rd",
+      "TX-03",
+      "TX-3",
+      "TX03",
+      "Texas's 3rd",
+      "Texas’s 3rd",
+      "3rd district of Texas",
+      "Texas 3rd district",
+      "3rd congressional district of Texas",
+      "3rd district",
+      "3rd congressional district"
+     ],
+     "TX-04": [
+      "Texas 4th",
+      "TX-04",
+      "TX-4",
+      "TX04",
+      "Texas's 4th",
+      "Texas’s 4th",
+      "4th district of Texas",
+      "Texas 4th district",
+      "4th congressional district of Texas",
+      "4th district",
+      "4th congressional district"
+     ],
+     "TX-05": [
+      "Texas 5th",
+      "TX-05",
+      "TX-5",
+      "TX05",
+      "Texas's 5th",
+      "Texas’s 5th",
+      "5th district of Texas",
+      "Texas 5th district",
+      "5th congressional district of Texas",
+      "5th district",
+      "5th congressional district"
+     ],
+     "TX-06": [
+      "Texas 6th",
+      "TX-06",
+      "TX-6",
+      "TX06",
+      "Texas's 6th",
+      "Texas’s 6th",
+      "6th district of Texas",
+      "Texas 6th district",
+      "6th congressional district of Texas",
+      "6th district",
+      "6th congressional district"
+     ],
+     "TX-07": [
+      "Texas 7th",
+      "TX-07",
+      "TX-7",
+      "TX07",
+      "Texas's 7th",
+      "Texas’s 7th",
+      "7th district of Texas",
+      "Texas 7th district",
+      "7th congressional district of Texas",
+      "7th district",
+      "7th congressional district"
+     ],
+     "TX-08": [
+      "Texas 8th",
+      "TX-08",
+      "TX-8",
+      "TX08",
+      "Texas's 8th",
+      "Texas’s 8th",
+      "8th district of Texas",
+      "Texas 8th district",
+      "8th congressional district of Texas",
+      "8th district",
+      "8th congressional district"
+     ],
+     "TX-09": [
+      "Texas 9th",
+      "TX-09",
+      "TX-9",
+      "TX09",
+      "Texas's 9th",
+      "Texas’s 9th",
+      "9th district of Texas",
+      "Texas 9th district",
+      "9th congressional district of Texas",
+      "9th district",
+      "9th congressional district"
+     ],
+     "TX-10": [
+      "Texas 10th",
+      "TX-10",
+      "TX-10",
+      "TX10",
+      "Texas's 10th",
+      "Texas’s 10th",
+      "10th district of Texas",
+      "Texas 10th district",
+      "10th congressional district of Texas",
+      "10th district",
+      "10th congressional district"
+     ],
+     "TX-11": [
+      "Texas 11th",
+      "TX-11",
+      "TX-11",
+      "TX11",
+      "Texas's 11th",
+      "Texas’s 11th",
+      "11th district of Texas",
+      "Texas 11th district",
+      "11th congressional district of Texas",
+      "11th district",
+      "11th congressional district"
+     ],
+     "TX-12": [
+      "Texas 12th",
+      "TX-12",
+      "TX-12",
+      "TX12",
+      "Texas's 12th",
+      "Texas’s 12th",
+      "12th district of Texas",
+      "Texas 12th district",
+      "12th congressional district of Texas",
+      "12th district",
+      "12th congressional district"
+     ],
+     "TX-13": [
+      "Texas 13th",
+      "TX-13",
+      "TX-13",
+      "TX13",
+      "Texas's 13th",
+      "Texas’s 13th",
+      "13th district of Texas",
+      "Texas 13th district",
+      "13th congressional district of Texas",
+      "13th district",
+      "13th congressional district"
+     ],
+     "TX-14": [
+      "Texas 14th",
+      "TX-14",
+      "TX-14",
+      "TX14",
+      "Texas's 14th",
+      "Texas’s 14th",
+      "14th district of Texas",
+      "Texas 14th district",
+      "14th congressional district of Texas",
+      "14th district",
+      "14th congressional district"
+     ],
+     "TX-15": [
+      "Texas 15th",
+      "TX-15",
+      "TX-15",
+      "TX15",
+      "Texas's 15th",
+      "Texas’s 15th",
+      "15th district of Texas",
+      "Texas 15th district",
+      "15th congressional district of Texas",
+      "15th district",
+      "15th congressional district"
+     ],
+     "TX-16": [
+      "Texas 16th",
+      "TX-16",
+      "TX-16",
+      "TX16",
+      "Texas's 16th",
+      "Texas’s 16th",
+      "16th district of Texas",
+      "Texas 16th district",
+      "16th congressional district of Texas",
+      "16th district",
+      "16th congressional district"
+     ],
+     "TX-17": [
+      "Texas 17th",
+      "TX-17",
+      "TX-17",
+      "TX17",
+      "Texas's 17th",
+      "Texas’s 17th",
+      "17th district of Texas",
+      "Texas 17th district",
+      "17th congressional district of Texas",
+      "17th district",
+      "17th congressional district"
+     ],
+     "TX-18": [
+      "Texas 18th",
+      "TX-18",
+      "TX-18",
+      "TX18",
+      "Texas's 18th",
+      "Texas’s 18th",
+      "18th district of Texas",
+      "Texas 18th district",
+      "18th congressional district of Texas",
+      "18th district",
+      "18th congressional district"
+     ],
+     "TX-19": [
+      "Texas 19th",
+      "TX-19",
+      "TX-19",
+      "TX19",
+      "Texas's 19th",
+      "Texas’s 19th",
+      "19th district of Texas",
+      "Texas 19th district",
+      "19th congressional district of Texas",
+      "19th district",
+      "19th congressional district"
+     ],
+     "TX-20": [
+      "Texas 20th",
+      "TX-20",
+      "TX-20",
+      "TX20",
+      "Texas's 20th",
+      "Texas’s 20th",
+      "20th district of Texas",
+      "Texas 20th district",
+      "20th congressional district of Texas",
+      "20th district",
+      "20th congressional district"
+     ],
+     "TX-21": [
+      "Texas 21st",
+      "TX-21",
+      "TX-21",
+      "TX21",
+      "Texas's 21st",
+      "Texas’s 21st",
+      "21st district of Texas",
+      "Texas 21st district",
+      "21st congressional district of Texas",
+      "21st district",
+      "21st congressional district"
+     ],
+     "TX-22": [
+      "Texas 22nd",
+      "TX-22",
+      "TX-22",
+      "TX22",
+      "Texas's 22nd",
+      "Texas’s 22nd",
+      "22nd district of Texas",
+      "Texas 22nd district",
+      "22nd congressional district of Texas",
+      "22nd district",
+      "22nd congressional district"
+     ],
+     "TX-23": [
+      "Texas 23rd",
+      "TX-23",
+      "TX-23",
+      "TX23",
+      "Texas's 23rd",
+      "Texas’s 23rd",
+      "23rd district of Texas",
+      "Texas 23rd district",
+      "23rd congressional district of Texas",
+      "23rd district",
+      "23rd congressional district"
+     ],
+     "TX-24": [
+      "Texas 24th",
+      "TX-24",
+      "TX-24",
+      "TX24",
+      "Texas's 24th",
+      "Texas’s 24th",
+      "24th district of Texas",
+      "Texas 24th district",
+      "24th congressional district of Texas",
+      "24th district",
+      "24th congressional district"
+     ],
+     "TX-25": [
+      "Texas 25th",
+      "TX-25",
+      "TX-25",
+      "TX25",
+      "Texas's 25th",
+      "Texas’s 25th",
+      "25th district of Texas",
+      "Texas 25th district",
+      "25th congressional district of Texas",
+      "25th district",
+      "25th congressional district"
+     ],
+     "TX-26": [
+      "Texas 26th",
+      "TX-26",
+      "TX-26",
+      "TX26",
+      "Texas's 26th",
+      "Texas’s 26th",
+      "26th district of Texas",
+      "Texas 26th district",
+      "26th congressional district of Texas",
+      "26th district",
+      "26th congressional district"
+     ],
+     "TX-27": [
+      "Texas 27th",
+      "TX-27",
+      "TX-27",
+      "TX27",
+      "Texas's 27th",
+      "Texas’s 27th",
+      "27th district of Texas",
+      "Texas 27th district",
+      "27th congressional district of Texas",
+      "27th district",
+      "27th congressional district"
+     ],
+     "TX-28": [
+      "Texas 28th",
+      "TX-28",
+      "TX-28",
+      "TX28",
+      "Texas's 28th",
+      "Texas’s 28th",
+      "28th district of Texas",
+      "Texas 28th district",
+      "28th congressional district of Texas",
+      "28th district",
+      "28th congressional district"
+     ],
+     "TX-29": [
+      "Texas 29th",
+      "TX-29",
+      "TX-29",
+      "TX29",
+      "Texas's 29th",
+      "Texas’s 29th",
+      "29th district of Texas",
+      "Texas 29th district",
+      "29th congressional district of Texas",
+      "29th district",
+      "29th congressional district"
+     ],
+     "TX-30": [
+      "Texas 30th",
+      "TX-30",
+      "TX-30",
+      "TX30",
+      "Texas's 30th",
+      "Texas’s 30th",
+      "30th district of Texas",
+      "Texas 30th district",
+      "30th congressional district of Texas",
+      "30th district",
+      "30th congressional district"
+     ],
+     "TX-31": [
+      "Texas 31st",
+      "TX-31",
+      "TX-31",
+      "TX31",
+      "Texas's 31st",
+      "Texas’s 31st",
+      "31st district of Texas",
+      "Texas 31st district",
+      "31st congressional district of Texas",
+      "31st district",
+      "31st congressional district"
+     ],
+     "TX-32": [
+      "Texas 32nd",
+      "TX-32",
+      "TX-32",
+      "TX32",
+      "Texas's 32nd",
+      "Texas’s 32nd",
+      "32nd district of Texas",
+      "Texas 32nd district",
+      "32nd congressional district of Texas",
+      "32nd district",
+      "32nd congressional district"
+     ],
+     "TX-33": [
+      "Texas 33rd",
+      "TX-33",
+      "TX-33",
+      "TX33",
+      "Texas's 33rd",
+      "Texas’s 33rd",
+      "33rd district of Texas",
+      "Texas 33rd district",
+      "33rd congressional district of Texas",
+      "33rd district",
+      "33rd congressional district"
+     ],
+     "TX-34": [
+      "Texas 34th",
+      "TX-34",
+      "TX-34",
+      "TX34",
+      "Texas's 34th",
+      "Texas’s 34th",
+      "34th district of Texas",
+      "Texas 34th district",
+      "34th congressional district of Texas",
+      "34th district",
+      "34th congressional district"
+     ],
+     "TX-35": [
+      "Texas 35th",
+      "TX-35",
+      "TX-35",
+      "TX35",
+      "Texas's 35th",
+      "Texas’s 35th",
+      "35th district of Texas",
+      "Texas 35th district",
+      "35th congressional district of Texas",
+      "35th district",
+      "35th congressional district"
+     ],
+     "TX-36": [
+      "Texas 36th",
+      "TX-36",
+      "TX-36",
+      "TX36",
+      "Texas's 36th",
+      "Texas’s 36th",
+      "36th district of Texas",
+      "Texas 36th district",
+      "36th congressional district of Texas",
+      "36th district",
+      "36th congressional district"
+     ],
+     "TX-37": [
+      "Texas 37th",
+      "TX-37",
+      "TX-37",
+      "TX37",
+      "Texas's 37th",
+      "Texas’s 37th",
+      "37th district of Texas",
+      "Texas 37th district",
+      "37th congressional district of Texas",
+      "37th district",
+      "37th congressional district"
+     ],
+     "TX-38": [
+      "Texas 38th",
+      "TX-38",
+      "TX-38",
+      "TX38",
+      "Texas's 38th",
+      "Texas’s 38th",
+      "38th district of Texas",
+      "Texas 38th district",
+      "38th congressional district of Texas",
+      "38th district",
+      "38th congressional district"
+     ]
+    }
+   },
+   "numbers": {
+    "top_value": 3
+   }
+  },
+  "W07": {
+   "ids": [
+    "48215"
+   ],
+   "numbers": {
+    "oncologists": 17
+   }
+  },
+  "W08": {
+   "names": [
+    "Dan L Duncan Comprehensive Cancer Center (Baylor)",
+    "Harold C. Simmons Comprehensive Cancer Center (UTSW)",
+    "Mays Cancer Center (UT Health San Antonio)",
+    "MD Anderson Cancer Center"
+   ],
+   "numbers": {
+    "count": 4
+   }
+  },
+  "W09": {
+   "numbers": {}
+  },
+  "G04": {
+   "numbers": {}
+  },
+  "J05": {
+   "numbers": {}
+  },
+  "B01": {
+   "numbers": {}
+  },
+  "B02": {
+   "numbers": {}
+  },
+  "B03": {
+   "numbers": {}
   }
  }
 }

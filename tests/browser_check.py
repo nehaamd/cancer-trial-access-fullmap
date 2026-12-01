@@ -212,6 +212,69 @@ async def main(base):
         check("homepage ZIP search: the ZIP code is never in an address or in a count", zhome != chome and all(zhome not in u for u in hurls) and all(zhome not in x and '"zip"' not in x for x in hsent) and any('"place":"' + chome + '"' in x for x in hsent), f"{len(hurls)} requests, {len(hsent)} counts read")
         await hctx.close()
 
+        # ------------------------------------------------------------------ the question box: a follow-up typed into the answer card
+        # The question box's server is played here (two steps: one lookup the page runs itself, then an answer about its result), so the
+        # check reads exactly what the page sends with a follow-up and what the card shows. No model is called.
+        asked = []
+
+        async def play(route):
+            if route.request.method != "POST": return await route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"})
+            b = json.loads(route.request.post_data or "{}"); turns = b.get("turns") or []; q = b.get("q", "")
+            if not turns: asked.append(b)
+            if re.search(r"father", q): body = {"v": 3, "kind": "answer", "step": 1, "assistant": [], "sig": "x", "answer": {"answer": SCOPE, "answerable": "no", "not_in_data": ["Eligibility is not in the data."]}, "verification": {"ok": True, "issues": []}, "model": "played"}
+            elif not turns:
+                where = [{"field": "state", "op": "=", "value": "TX"}, {"field": "oncologists.count", "op": ">", "value": 0}, {"field": "trials_listed_here", "op": "=", "value": 0}] + ([{"field": "metro", "op": "=", "value": False}] if "rural" in q else [])
+                call = {"id": "toolu_1", "name": "query", "input": {"table": "counties", "where": where, "order_by": [{"field": "pop55", "dir": "desc"}], "limit": 50}}
+                body = {"v": 3, "kind": "tools", "step": 1, "assistant": [{"type": "tool_use", **call}], "sig": "x", "calls": [call]}
+            else:
+                n = json.loads(turns[-1]["results"][0]["content"]).get("count")
+                body = {"v": 3, "kind": "answer", "step": 2, "assistant": [], "sig": "x", "model": "played", "verification": {"ok": True, "issues": []},
+                        "answer": {"answer": f"{n} Texas counties match.", "answerable": "yes", "interpretation": "Counties in Texas with oncologists and no recruiting trial" + (" that are rural." if "rural" in q else "."),
+                                   "map": {"unit": "county", "layer": "onc", "state": "TX", "highlight": {"from_call": "toolu_1"}, "highlight_label": "Matching counties"}, "table": {"from_call": "toolu_1"}, "sources": ["counties"], "follow_ups": ["Which of them are rural?"]}}
+            await route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=json.dumps(body))
+        fctx = await browser.new_context(viewport={"width": 1440, "height": 900})
+        await fctx.add_init_script("try { localStorage.setItem('askUrl', 'https://ask.test/ask'); } catch (e) {}")
+        await fctx.route(re.compile(r"ask\.test"), play); await fctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+        fq = await fctx.new_page(); fq.on("pageerror", lambda e: errors.append(f"follow-up: {str(e)[:160]}"))
+        Q1, Q2, Q3 = "Which Texas counties have oncologists but no trials?", "Which of those are rural?", "How many is that?"
+        ANSWERED = "(q => { const c = document.querySelector('#ask-card:not(.busy):not(.err)'); return !!c && c.querySelector('.ask-q').textContent === q; })"
+
+        async def answered(q): await fq.wait_for_function(ANSWERED + f"({json.dumps(q)})", timeout=90000); await fq.wait_for_timeout(400)
+        await fq.goto(base + "map.html"); await fq.wait_for_function("window.DATA && window.ASK && document.querySelectorAll('#map path').length > 3000", timeout=60000)
+        SCOPE = await fq.evaluate("import('./ask/catalog.js').then(m => m.SCOPE_TEXT)")
+        await fq.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1)
+        n1 = await fq.evaluate("window.__askState.table.count")
+        box = await fq.evaluate("(() => { const f = document.getElementById('ask-fuf'), i = document.getElementById('ask-fui'), r = f.getBoundingClientRect(); return { label: (document.querySelector('label[for=ask-fui]') || {}).textContent || '', button: !!f.querySelector('button[type=submit]'), top: r.top, bottom: r.bottom, vh: innerHeight, thread: !!document.querySelector('#ask-card .ask-thread'), card: document.getElementById('ask-card').getBoundingClientRect().height }; })()")
+        check("follow-up: the answer card ends with a labelled follow-up field, in view without scrolling", box["label"].startswith("Ask a follow-up") and box["button"] and 0 < box["top"] and box["bottom"] <= box["vh"] + 1 and not box["thread"], f"field at {box['top']:.0f} to {box['bottom']:.0f} px of {box['vh']}; the card is {box['card']:.0f} px tall")
+        await fq.fill("#ask-fui", Q2); await fq.press("#ask-fui", "Enter"); await answered(Q2)
+        b2 = asked[-1]; pr = b2.get("prior") or []
+        check("follow-up: a typed follow-up is sent with the answer before it, how that was read and the lookup behind it", b2.get("q") == Q2 and len(pr) == 1 and pr[0].get("q") == Q1 and pr[0].get("answer") == f"{n1} Texas counties match." and "Read as: Counties in Texas with oncologists" in pr[0].get("how", "") and '"oncologists.count"' in pr[0].get("how", "") and f"Result: {n1} counties" in pr[0].get("how", "") and (b2.get("client") or {}).get("follow") == 1, json.dumps(pr)[:200])
+        th = await fq.evaluate("(() => { const t = document.querySelector('#ask-card .ask-thread'); return t ? { summary: t.querySelector('summary').textContent, items: t.querySelectorAll('li').length, kick: document.querySelector('#ask-card .ask-kick').textContent } : null; })()")
+        n2 = await fq.evaluate("window.__askState.table.count")
+        check("follow-up: its card says which question it follows, and the map and table are the follow-up's own", bool(th) and Q1 in th["summary"] and th["items"] == 1 and "follow-up" in th["kick"] and 0 < n2 < n1, f"{n1} counties, then {n2} rural")
+        await fq.reload(); await fq.wait_for_function("window.DATA && window.ASK && document.querySelector('#ask-card .ask-q')", timeout=60000); await fq.wait_for_timeout(1200)
+        await fq.fill("#ask-fui", Q3); await fq.click("#ask-fuf button[type=submit]"); await answered(Q3)
+        check("follow-up: after a reload the conversation continues from the answer on screen", [p_.get("q") for p_ in asked[-1].get("prior") or []] == [Q1, Q2] and await fq.locator("#ask-card .ask-thread li").count() == 2)
+        await fq.go_back(); await fq.wait_for_function(ANSWERED + f"({json.dumps(Q2)})", timeout=20000); await fq.wait_for_timeout(600)
+        await fq.fill("#ask-fui", "Which trial should my father join?"); await fq.press("#ask-fui", "Enter"); await fq.wait_for_selector("#ask-card.plain", timeout=30000)
+        plain = await fq.evaluate("({ field: !!document.getElementById('ask-fui'), back: !!document.querySelector('#ask-card .ask-prev'), text: document.querySelector('#ask-card .ask-a').textContent })")
+        check("follow-up: Back returns to the earlier answer, and a follow-up from there leaves out what came after it", [p_.get("q") for p_ in asked[-1].get("prior") or []] == [Q1, Q2])
+        check("follow-up: a question about a person's care gets the fixed scope text, no follow-up field, and a way back to the answer", plain["text"].strip() == SCOPE.strip() and not plain["field"] and plain["back"])
+        await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ANSWERED + f"({json.dumps(Q2)})", timeout=20000)
+        await fq.click("#ask-card .ask-fuq"); await answered("Which of them are rural?")
+        check("follow-up: a suggested follow-up is asked in the same conversation", (asked[-1].get("client") or {}).get("follow") == 1 and len(asked[-1].get("prior") or []) == 2)
+        await fq.click("#ask-card .ask-new"); await fq.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1)
+        check("follow-up: 'Start a new question' ends the conversation", (asked[-1].get("prior") or []) == [] and "follow" not in (asked[-1].get("client") or {}) and await fq.locator("#ask-card .ask-thread").count() == 0)
+        await fctx.close()
+        pctx = await browser.new_context(viewport={"width": 390, "height": 844}); await pctx.add_init_script("try { localStorage.setItem('askUrl', 'https://ask.test/ask'); } catch (e) {}")
+        await pctx.route(re.compile(r"ask\.test"), play); await pctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+        fp = await pctx.new_page(); fp.on("pageerror", lambda e: errors.append(f"follow-up (phone): {str(e)[:160]}"))
+        await fp.goto(base + "map.html"); await fp.wait_for_function("window.DATA && window.ASK && document.querySelectorAll('#map path').length > 3000", timeout=60000)
+        await fp.evaluate(f"ASK.run({json.dumps(Q1)})"); await fp.wait_for_function(ANSWERED + f"({json.dumps(Q1)})", timeout=90000); await fp.wait_for_timeout(1500)
+        ph = await fp.evaluate("(() => { const i = document.getElementById('ask-fui').getBoundingClientRect(), b = document.querySelector('#ask-fuf button').getBoundingClientRect(); return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, ih: i.height, bh: b.height, right: b.right, vw: innerWidth, fs: parseFloat(getComputedStyle(document.getElementById('ask-fui')).fontSize) }; })()")
+        check("follow-up: on a phone the field fits the screen, is large enough to tap and does not zoom the page when focused", ph["over"] <= 2 and ph["ih"] >= 40 and ph["bh"] >= 40 and ph["right"] <= ph["vw"] and ph["fs"] >= 16, json.dumps(ph))
+        await pctx.close()
+
         # ------------------------------------------------------------------ use counts: what the pages send to the site's helper
         # A local copy sends nothing unless localStorage countUrl is set. Here it points at an address this check intercepts, so the
         # test reads exactly what a page would send: the ZIP finder must send the county and never the ZIP code or the age.

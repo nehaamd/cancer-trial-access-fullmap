@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as catalog from '../../docs/ask/catalog.js';
-import { step, validateBody, buildMessages, MAX_STEPS, MAX_RESULT_BYTES, MAX_CALLS_PER_TURN, FINAL_NOTE, StepError } from '../src/loop.js';
+import { step, validateBody, buildMessages, MAX_STEPS, PRIOR_HOW_MAX, PRIOR_HOW_LEAD, MAX_RESULT_BYTES, MAX_CALLS_PER_TURN, FINAL_NOTE, StepError } from '../src/loop.js';
 import { sign, verifySig, canonical, constantTimeEqual, secretFor, sha256hex } from '../src/sign.js';
 import { verify, numbersIn, numberWordsIn, capitalisedTokens, buildContext } from '../src/verify.js';
 import { systemPrompt, toolDefinitions, catalogPaths, EXAMPLES, TOOL_NAMES } from '../src/prompt.js';
@@ -363,6 +363,18 @@ await test('loop: prior Q/A pairs are rendered as plain user/assistant turns bef
   const r = await step({ v: 3, q: 'which of them are rural', turns: [], prior: [{ q: 'how many counties in texas', answer: 'Texas has 254 counties.' }, { q: 'and in ohio', answer: 'Ohio has 88 counties.' }] }, ENV, model);
   eq(r.kind, 'answer'); assert(!r.verification.ok, 'prior answers are not tool results: 254 is unverified'); eq(r.verification.retries, 2);
   eq(buildMessages({ q: 'q1', prior: [], turns: [] }), [{ role: 'user', content: 'q1' }]);
+});
+await test('loop: a prior answer may carry how it was computed; the note is context, capped, and never a source of figures', async () => {
+  const how = 'Read as: Texas counties with oncologists and no trials. Calls: query {"table":"counties","where":[{"field":"state","op":"=","value":"TX"}]}. Result: 48 counties';
+  const v = validateBody({ q: 'which of those are rural', prior: [{ q: 'q1', answer: 'a1', how: '  ' + how + '  ' }, { q: 'q2', answer: 'a2', how: 42 }, { q: 'q3', answer: 'a3', how: 'x'.repeat(5000), junk: 1 }], client: { page: 'map', unit: 'county', follow: 1 } });
+  eq(v.prior[0], { q: 'q1', answer: 'a1', how }); eq(v.prior[1], { q: 'q2', answer: 'a2' }); eq(Object.keys(v.prior[2]), ['q', 'answer', 'how']); eq(v.prior[2].how.length, PRIOR_HOW_MAX); eq(v.client, { page: 'map', unit: 'county', follow: 1 });
+  eq(validateBody({ q: 'a new question', prior: [], client: { page: 'map', follow: 1 } }).client, { page: 'map', unit: '' }, 'a question with nothing before it is not a follow-up');
+  const m = buildMessages(v); eq(m[1], { role: 'assistant', content: `a1\n\n[${PRIOR_HOW_LEAD}: ${how}]` }); eq(m[3], { role: 'assistant', content: 'a2' }); eq(m[6], { role: 'user', content: 'which of those are rural' });
+  // 48 is in the earlier answer's note and nowhere in this question's tool results: an answer that repeats it does not verify
+  const wrong = [tu('final_answer', { answer: 'Of the 48 counties, the data cannot say which are rural.', answerable: 'partly', interpretation: 'x' })];
+  const r = await step({ v: 3, q: 'which of those are rural', turns: [], prior: [{ q: 'Which Texas counties have oncologists but no trials?', answer: 'Many Texas counties do.', how }] }, ENV, fakeModel([wrong, wrong, wrong]));
+  eq(r.kind, 'answer'); assert(!r.verification.ok, 'a figure from the note is unverified: ' + JSON.stringify(r.verification.issues));
+  const sp = systemPrompt(catalog); assert(sp.includes('FOLLOW-UPS.') && sp.includes('never a source') && sp.indexOf('FOLLOW-UPS.') > sp.indexOf('HOW TO WORK') && sp.indexOf('FOLLOW-UPS.') < sp.indexOf('WRITING THE ANSWER'), 'the follow-up rules are in the prompt');
 });
 await test('loop: unknown env (no key, no secret) fails with a 5xx-mapped error, env.MODEL is used, MODEL_FAST ignored', async () => {
   await rejects(step({ v: 3, q: Q, turns: [] }, {}, fakeModel([])), undefined, 'neither');

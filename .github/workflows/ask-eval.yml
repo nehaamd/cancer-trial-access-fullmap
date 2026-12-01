@@ -1,6 +1,6 @@
 # Live evaluation of the question box (ASK_CONTRACT.md §8): the offline suites, then worker/tests/eval.js through the real model.
 # Runs on demand (Actions tab -> "Ask the map: evaluation" -> Run workflow); on a pull request and on a push to main that touch the
-# box or the data it reads (a 30-question spread); and after every weekly data refresh. The refresh workflows commit to main with
+# box or the data it reads (a 30-question spread, plus the follow-up conversations and the candidate examples); and after every weekly data refresh. The refresh workflows commit to main with
 # GITHUB_TOKEN, and pushes made with GITHUB_TOKEN do not trigger other workflows, so the push trigger alone would never see them:
 # the workflow_run trigger below runs the eval when "Refresh registry data" or "Refresh cosponsors" completes successfully, on the
 # refreshed main (eval_expected.py rebuilds the expectations from the refreshed files first). A failing eval after a refresh opens
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       max:
-        description: "How many questions (0 = all 115)"
+        description: "How many questions (0 = all 127)"
         required: false
         default: "0"
       only:
