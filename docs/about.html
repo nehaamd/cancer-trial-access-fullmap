@@ -88,7 +88,7 @@
     <h2>How it is built</h2>
     <dl class="facts">
       <dt>Trials.</dt><dd> ClinicalTrials.gov API, limited to recruiting, interventional cancer treatment trials with a United States site and open to at least some adults aged 55 or older. Most supportive-care studies are screened out; a few that carry the registry's treatment label are counted. A refresh is scheduled weekly; each page shows the date of the data it uses.</dd>
-      <dt>People.</dt><dd> Census Bureau tract centroids and American Community Survey population, so distance is measured from where people live rather than from a county's center.</dd>
+      <dt>People.</dt><dd> Census tracts and American Community Survey population, so distance is measured from where people live (each tract's internal point, the Census Bureau's central point for it) rather than from a county's center.</dd>
       <dt>Distance.</dt><dd> The shortest driving route on the highway network, in road miles. Trial sites are placed at the center of their ZIP code or city, so distances are approximate. The routing is compared against published city-pair driving distances; it has not yet been checked against an independent routing engine.</dd>
       <dt>Policy.</dt><dd> Congressional district boundaries from the Census Bureau, members and cosponsors from public records, with the map vintage stated on every brief.</dd>
       <dt>Context.</dt><dd> Cancer mortality from NCI/CDC State Cancer Profiles, rural–urban classification from USDA, and Medicare-enrolled oncologists from CMS Care Compare.</dd>
@@ -98,7 +98,7 @@
 
   <section id="cite">
     <h2>How to cite</h2>
-    <p class="cite" id="cite-text">Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/map.html</p>
+    <p class="cite" id="cite-text">Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/</p>
     <p>Each view of the map has a “Copy link to this view” button that reopens the same place, filters and tab, so a figure in a brief or paper can point to exactly what was shown.</p>
     <div class="actions"><a class="btn primary" href="map.html">Open the map</a><a class="btn" href="findings.html">Key findings</a><a class="btn" href="brief.html">Printable brief</a></div>
   </section>
@@ -125,7 +125,7 @@
   const F = window.FINDINGS; if (!F) return;
   document.querySelectorAll('[data-site-date]').forEach(el => el.textContent = SITE.stampText(F.meta));
   const dd = SITE.dataDate(F.meta);
-  document.getElementById('cite-text').textContent = `Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/map.html (data as of ${SITE.nice(dd)}; accessed ${SITE.nice(SITE.today())}).`;
+  document.getElementById('cite-text').textContent = `Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/ (data as of ${SITE.nice(dd)}; accessed ${SITE.nice(SITE.today())}).`;
 })();
 </script>
 </body>

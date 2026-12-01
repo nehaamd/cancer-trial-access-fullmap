@@ -182,7 +182,7 @@ async def main(base):
         h = await new_page(); await h.goto(base + "index.html"); await h.wait_for_timeout(1500)
         F = await h.evaluate("({ nat: FINDINGS.nat, rural: FINDINGS.rural })"); nm, me = F["rural"]["nonmetro"], F["rural"]["metro"]
         shown = dict(await h.evaluate("[...document.querySelectorAll('.hero-stats [data-f]')].map(e => [e.getAttribute('data-f'), e.textContent.trim()])"))
-        want = {"people_z60_m": f"{int(F['nat']['people_z60'] / 1e5 + 0.5) / 10:.1f}", "z60": f"{F['nat']['z60']:.1f}", "nm_ratio": str(int(nm["z60"] / me["z60"] + 0.5)), "nm_z60_1": f"{nm['z60']:.1f}", "m_z60_1": f"{me['z60']:.1f}"}
+        want = {"people_z60_m": f"{int(F['nat']['people_z60'] / 1e4 + 0.5) / 100:.2f}", "z60": f"{F['nat']['z60']:.1f}", "nm_ratio": str(int((nm["n_z60"] / nm["p"]) / (me["n_z60"] / me["p"]) + 0.5)), "nm_z60_1": f"{nm['z60']:.1f}", "m_z60_1": f"{me['z60']:.1f}"}
         check("homepage: the headline figures are the ones in findings.js", all(shown.get(k) == v for k, v in want.items()), f"{len(want)} figures" + ("" if all(shown.get(k) == v for k, v in want.items()) else f"; shown {shown}, expected {want}"))
         px = await h.evaluate("[...document.querySelectorAll('.bars .bar-row')].map(r => [r.getAttribute('data-fv'), r.querySelector('.bar').getBoundingClientRect().width])")
         wpx = dict(px); track = await h.evaluate("document.querySelector('.bars .track').getBoundingClientRect().width")
@@ -192,8 +192,20 @@ async def main(base):
         bars = "[...document.querySelectorAll('[data-fv]')].map(e => e.getAttribute('data-fv') + '=' + e.style.getPropertyValue('--v').trim())"
         b_on = await h.evaluate(bars); b_off = [f"{await e.get_attribute('data-fv')}={(await e.get_attribute('style')).split('--v:')[1].strip()}" for e in await hoff.locator("[data-fv]").all()]
         check("homepage: the bars are the same length with JavaScript off", b_on == b_off and len(b_on) == 2, f"{b_on} / {b_off}" if b_on != b_off else f"{len(b_on)} lengths")
+        # the figures are English on an English page, whatever language the browser asks for (with scripts off the page shows the English form)
+        de = await browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE"); hde = await de.new_page(); await hde.goto(base + "index.html"); await hde.wait_for_timeout(1500)
+        shown_de = dict(await hde.evaluate("[...document.querySelectorAll('[data-f]')].map(e => [e.getAttribute('data-f'), e.textContent.trim()])")); shown_en = dict(await h.evaluate("[...document.querySelectorAll('[data-f]')].map(e => [e.getAttribute('data-f'), e.textContent.trim()])"))
+        check("homepage: a German browser is shown the same figures as an English one", shown_de == shown_en and shown_de.get("people_z60_m") == want["people_z60_m"], f"{shown_de.get('people_z60_m')} million, {shown_de.get('trials')} trials")
+        await de.close()
+        # the map in the hero is a link: its keyboard focus must be drawn where the card does not clip it
+        await h.focus(".hero-map a"); await h.keyboard.press("Shift+Tab"); await h.keyboard.press("Tab")
+        ring = await h.evaluate("(() => { const a = document.querySelector('.hero-map a'), c = getComputedStyle(a); return [document.activeElement === a, a.matches(':focus-visible'), c.outlineStyle, parseFloat(c.outlineWidth), parseFloat(c.outlineOffset)]; })()")
+        check("homepage: the hero map link shows keyboard focus inside its card", ring[0] and ring[1] and ring[2] == "solid" and ring[3] >= 2 and ring[4] < 0, str(ring))
+        # with scripts off the ZIP form carries nothing: the field has no name, so no ZIP code can reach an address
+        fld = await hoff.evaluate("(() => { const f = document.getElementById('zipf'); return [f.getAttribute('action'), [...f.elements].filter(e => e.name).length]; })()") if False else [await hoff.get_attribute("#zipf", "action"), await hoff.locator("#zipf [name]").count()]
+        check("homepage: with scripts off the ZIP form sends no ZIP code", fld[0] == "community.html" and fld[1] == 0, str(fld))
         # the ZIP search: a ZIP code with a leading zero opens its county on Your community; the ZIP code is never in an address or in a count
-        zc = json.loads((DOCS / "zip_county.json").read_text()); zhome, chome = next((zz, cf) for cf, zs in sorted(zc.items()) for zz in zs if zz.startswith("0"))
+        zc = json.loads((DOCS / "zip_county.json").read_text()); zc_all = {zz for zs in zc.values() for zz in zs}; zhome, chome = next((zz, cf) for cf, zs in sorted(zc.items()) for zz in zs if zz.startswith("0"))
         hsent, hurls = [], []
         hctx = await browser.new_context(viewport={"width": 1280, "height": 900})
         await hctx.add_init_script("try { localStorage.setItem('countUrl', 'https://count.test/event'); } catch (e) {}")
@@ -208,6 +220,15 @@ async def main(base):
             check(f"homepage ZIP search: {bad!r} is refused with a message", z1.url.endswith("index.html") and "five-digit" in await z1.inner_text("#zip-msg") and await z1.get_attribute("#zip", "aria-invalid") == "true")
         await z1.fill("#zip", "00000"); await z1.click("#zipb"); await z1.wait_for_timeout(1500)
         check("homepage ZIP search: a ZIP code that matches no county stays on the page with a message", z1.url.endswith("index.html") and "No county found" in await z1.inner_text("#zip-msg"))
+        for zz, word in (("96799", "territory"), ("00901", "territory"), ("96950", "territory"), ("09012", "military"), ("96201", "military"), ("34002", "military")):
+            await z1.fill("#zip", zz); await z1.press("#zip", "Enter"); await z1.wait_for_timeout(500)
+            check(f"homepage ZIP search: {zz} is named as a {word} ZIP code", zz not in zc_all and z1.url.endswith("index.html") and word in await z1.inner_text("#zip-msg"), (await z1.inner_text("#zip-msg"))[:70])
+        await z1.fill("#zip", "  " + zhome + "-1234 "); check("homepage ZIP search: a ZIP+4 with spaces around it fits the field", (await z1.input_value("#zip")).strip() == zhome + "-1234")
+        # the ZIP file does not arrive: the visitor is told so, and the ZIP code is not marked as wrong
+        zf = await hctx.new_page(); await zf.route(re.compile(r"zip_county\.json"), lambda r: r.abort()); await zf.goto(base + "index.html"); await zf.wait_for_timeout(600)
+        await zf.fill("#zip", zhome); await zf.press("#zip", "Enter"); await zf.wait_for_timeout(900)
+        check("homepage ZIP search: a failed load says so and does not mark the ZIP code as wrong", "could not be loaded" in await zf.inner_text("#zip-msg") and await zf.get_attribute("#zip", "aria-invalid") is None and zf.url.endswith("index.html"))
+        await zf.close()
         await z1.fill("#zip", zhome); await z1.press("#zip", "Enter"); await z1.wait_for_url(re.compile(r"community\.html"), timeout=30000); await z1.wait_for_timeout(1800)
         cname = await z1.evaluate(f"(EXPLORE.county('{chome}') || {{}}).n || ''")
         check("homepage ZIP search: a ZIP code with a leading zero opens its county on Your community", z1.url.endswith(f"community.html?c={chome}") and bool(cname) and cname in await z1.inner_text("#out"), f"{zhome} to {chome} ({cname})")
