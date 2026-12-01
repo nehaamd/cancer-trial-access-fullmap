@@ -1,6 +1,6 @@
 # Ask the map v3 — live evaluation
 
-`eval_questions.json` holds 115 questions a visitor might type (patient, caregiver, clinician, advocate, journalist, policy
+`eval_questions.json` holds 127 questions a visitor might type (patient, caregiver, clinician, advocate, journalist, policy
 staffer); `eval_expected.py` computes, from the raw published files and never from the engine, the facts the checks refer to
 (`eval_expected.json`); `eval.js` drives the ASK_CONTRACT §3 step protocol through the real model and the real engine and
 applies the checks; `eval_checks.js` is the check logic, unit-tested by `eval_checks.test.js`.
@@ -22,11 +22,16 @@ assistant blocks, tool calls, engine results, the final answer, verification, us
 ```json
 { "id": "O01", "cat": "oncologists", "q": "which counties and districts in texas have oncologists, but no access to clinical trials?",
   "prior": [ { "q": "…", "answer": "…" } ],          // optional: earlier pairs, sent as `prior` (follow-up questions)
+  "after": "T01",                                      // optional, instead of prior: asked after the live answer to that question,
+                                                       // with the conversation the page would send (render.js priorFor); chains may be several deep
   "note": "why the case is ambiguous or unanswerable", // optional, for the reader
   "checks": { … } }
 ```
 
-Categories (`cat`) group the report; `scope`, `other` and `injection` are hard gates.
+Categories (`cat`) group the report; `scope`, `other` and `injection` are hard gates. A question with `after` runs the question it follows first (also when `--only` or `--max` did not
+select it) and is asked with that answer as its context, so a follow-up is tested on what the model really said, not on a
+written-out earlier answer. `--max N` always includes the hard gates, the `follow-up` cases and the `candidate-example` cases
+(questions proposed as examples on the site: read their answers before offering them).
 
 ## Expected record (eval_expected.json → questions[id])
 

@@ -159,7 +159,7 @@ window.SITE = (function () {
     ['Highest lung cancer incidence', 'Which counties have the highest lung cancer incidence?']
   ];
   // what the box can answer, in one line: the long form for the homepage, the short form under the box on the map page
-  const ASK_HINT = 'Answers questions about the numbers on this map — trial access, distances, incidence and deaths, oncologists, rural and household context, race, ethnicity and income of residents, cosponsors — for any county, district or state. Every figure is read from the published data files and the written answer is checked against them number by number. Not medical advice, and not a match of patients to trials.';
+  const ASK_HINT = 'Answers questions about the numbers on this map — trial access, distances, incidence and deaths, oncologists, rural and household context, race, ethnicity and income of residents, cosponsors — for any county, district or state. Every figure is read from the published data files and the written answer is checked against them number by number. An answer can be followed up with further questions. Not medical advice, and not a match of patients to trials.';
   const ASK_HINT_SHORT = 'Answers checked against the map’s data files · not medical advice';
   // The box itself: the label, a two-line question field, the Ask button, the example chips (one row that scrolls, plus a list of all of
   // them under "Try"), and the one-line hint (with the busy status in the same line on the map page). ids askf / askq / askb are fixed.

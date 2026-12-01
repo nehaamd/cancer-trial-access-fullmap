@@ -113,9 +113,10 @@ const ctxBase = () => ({ q: 'Texas counties with oncologists but no trials <scri
 test('cardHTML escapes everything the model wrote and has every section in order', () => {
   const h = R.cardHTML(ctxBase());
   assert.ok(!h.includes('<script>'), 'no raw script tag'); assert.ok(h.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;')); assert.ok(!h.includes('<b>bold</b>')); assert.ok(h.includes('&lt;b&gt;bold&lt;/b&gt;')); assert.ok(h.includes('data-q="&lt;i&gt;x&lt;/i&gt;"'));
-  // the calmer card (Nov 2026): the answer first, then its caveats, how it was read, what is not in the data, the table, the map line and the
-  // follow-ups; sources, the rule as read, the steps, the model and the check sit in one Details disclosure at the end
-  const order = ['Back to overview', 'class="ask-q"', 'class="ask-a"', 'class="ask-cav"', 'How this was read', 'Or ask:', 'Not in the data', 'class="ask-tbl"', 'class="ask-sum"', 'Map now shows:', '(2 outlined)', 'id="ask-focus" checked', 'Follow up:', 'New question', '<summary>Details</summary>', 'Read from:', 'Rule as read:', 'How this was answered', 'does not match patients to trials'];
+  // the calmer card (Nov 2026): the answer first, then its caveats, how it was read, what is not in the data, the table and the map line;
+  // sources, the rule as read, the steps, the model and the check sit in one Details disclosure; the card ends with the suggested
+  // follow-ups and the follow-up field (Dec 2026), which stays at the foot of the card while it scrolls
+  const order = ['Back to overview', 'class="ask-q"', 'class="ask-a"', 'class="ask-cav"', 'How this was read', 'Or ask:', 'Not in the data', 'class="ask-tbl"', 'class="ask-sum"', 'Map now shows:', '(2 outlined)', 'id="ask-focus" checked', '<summary>Details</summary>', 'Read from:', 'Rule as read:', 'How this was answered', 'does not match patients to trials', 'Suggested follow-ups', 'Start a new question', 'id="ask-fuf"', 'for="ask-fui"', 'id="ask-fui"', 'class="ask-fuf-go"'];
   let at = -1; for (const s of order) { const i = h.indexOf(s); assert.ok(i > at, `${s} in order (found at ${i}, after ${at})`); at = i; }
   assert.ok(h.includes('href="https://cancertrialaccess.org/api/all_counties.json"')); assert.ok(!h.includes('javascript:'), 'a bad source url is not a link'); assert.ok(h.includes('as of Nov 3, 2026')); assert.ok(h.includes('incidence 2019–2023'));
   assert.ok(h.includes('model claude-sonnet-5-5')); assert.ok(h.includes('2 model steps')); });
@@ -137,7 +138,40 @@ test('an unverified answer omits the answer text and shows the notice, but keeps
   assert.equal(R.priorText(ANSWER, ctx.verification), ANSWER.interpretation, 'the follow-up context falls back to the interpretation'); assert.equal(R.priorText(ANSWER, { ok: true }), ANSWER.answer); });
 test('SCOPE_TEXT and OTHER_TEXT render as a plain card: no table, no map line, no sources, no follow-ups', () => {
   for (const text of [CAT.SCOPE_TEXT, CAT.OTHER_TEXT]) { const ctx = ctxBase(); ctx.answer = { answer: text, answerable: 'no', not_in_data: ['x'], follow_ups: ['y'] }; const h = R.cardHTML(ctx);
-    assert.ok(R.isPlainAnswer(ctx.answer)); assert.ok(h.includes('class="ask-card plain"')); assert.ok(h.includes(R.esc(text).slice(0, 60))); assert.ok(!h.includes('ask-tbl')); assert.ok(!h.includes('Map now shows')); assert.ok(!h.includes('Read from')); assert.ok(!h.includes('Follow up')); assert.ok(!h.includes('Not in the data')); assert.ok(h.includes('does not match patients to trials')); } });
+    assert.ok(R.isPlainAnswer(ctx.answer)); assert.ok(h.includes('class="ask-card plain"')); assert.ok(h.includes(R.esc(text).slice(0, 60))); assert.ok(!h.includes('ask-tbl')); assert.ok(!h.includes('Map now shows')); assert.ok(!h.includes('Read from')); assert.ok(!h.includes('follow-up')); assert.ok(!h.includes('ask-fuf')); assert.ok(!h.includes('Not in the data')); assert.ok(h.includes('does not match patients to trials')); } });
+// ---------- follow-ups: the field, the conversation line, the context a follow-up is asked with ----------
+const SNAP = () => ({ v: 3, q: 'Which Texas counties have oncologists but no trials?', answer: ANSWER, verification: { ok: true, issues: [] }, table: { count: 48, unit: 'county', rows: [] },
+  calls: [{ name: 'find_places', input: { text: 'Texas' } }, { name: 'query', input: { table: 'counties', where: [{ field: 'state', op: '=', value: 'TX' }, { field: 'oncologists.count', op: '>', value: 0 }, { field: 'trials_listed_here', op: '=', value: 0 }], limit: 50 } }, { name: 'final_answer', input: { answer: 'x' } }] });
+test('the follow-up field: a labelled text field and an Ask button after everything else; a draft survives a re-render; suggestions are escaped', () => {
+  const h = R.cardHTML({ ...ctxBase(), draft: 'which of "those" <b>' });
+  assert.ok(h.includes('value="which of &quot;those&quot; &lt;b&gt;"'), 'the draft is kept, escaped'); assert.ok(/<label class="ask-fuf-lab" for="ask-fui">Ask a follow-up/.test(h)); assert.ok(h.includes('maxlength="400"')); assert.ok(h.includes('aria-describedby="ask-fuf-note"') && h.includes('id="ask-fuf-note"'));
+  assert.ok(h.indexOf('id="ask-fuf"') > h.indexOf('Was this right?'), 'the field is the last thing on the card'); assert.ok(h.trimEnd().endsWith('</form></div>')); assert.ok(h.includes('onsubmit="return false"'), 'the form never submits by itself');
+  const f = R.followUpHTML(['<i>x</i>', '', 7, 'a', 'b', 'c'], ''); assert.ok(f.includes('data-q="&lt;i&gt;x&lt;/i&gt;"') && !f.includes('<i>x</i>')); assert.equal((f.match(/ask-fuq/g) || []).length, 3, 'at most three suggestions');
+  assert.ok(!R.followUpHTML([], '').includes('Suggested follow-ups'), 'no heading without suggestions'); assert.ok(R.followUpHTML([], '').includes('Start a new question')); });
+test('a follow-up says what it follows: the question before it, and every earlier pair when opened; escaped; none on a first question', () => {
+  const thread = [{ q: 'Which Texas counties have oncologists but no trials?', answer: '48 counties in Texas.' }, { q: 'Which of <b>those</b> are rural?', answer: 'Of them, 30 are rural <script>.' }];
+  const h = R.cardHTML({ ...ctxBase(), thread });
+  assert.ok(h.includes('Ask the map · follow-up')); assert.ok(h.includes('<span class="ask-th-lead">Follow-up to</span> <span class="ask-th-prev">Which of &lt;b&gt;those&lt;/b&gt; are rural?</span>'), 'the summary names the question just before');
+  assert.equal((h.match(/class="ask-th-q"/g) || []).length, 2); assert.ok(h.includes('48 counties in Texas.')); assert.ok(!h.includes('<script>') && !h.includes('<b>those</b>'));
+  assert.ok(h.indexOf('class="ask-thread"') < h.indexOf('class="ask-q"'), 'above the question');
+  const first = R.cardHTML(ctxBase()); assert.ok(!first.includes('ask-thread') && !first.includes('follow-up</p>') && first.includes('<p class="ask-kick">Ask the map</p>'));
+  assert.equal(R.threadHTML([{ q: '  ' }, null, 'x']), ''); assert.ok(R.threadHTML([{ q: 'q'.repeat(300), answer: 'a'.repeat(900) }]).length < 1100, 'long text is clipped');
+  assert.ok(R.busyHTML('and in Ohio?', [], 'Working', thread).includes('Follow-up to')); assert.ok(!R.busyHTML('q', [], 'Working').includes('Follow-up to'));
+  const e = R.errorHTML('and in Ohio?', 'It failed.', null, { thread, canReturn: true }); assert.ok(e.includes('Follow-up to') && e.includes('class="ask-link ask-prev"')); assert.ok(!R.errorHTML('q', 'It failed.').includes('ask-prev'));
+  const plain = R.cardHTML({ ...ctxBase(), answer: { answer: CAT.SCOPE_TEXT, answerable: 'no' }, thread, canReturn: true }); assert.ok(plain.includes('ask-prev') && plain.includes('Follow-up to') && !plain.includes('ask-fuf'), 'an out-of-scope follow-up offers the way back and no field'); });
+test('the context a follow-up is asked with: the answer, how it was read, the calls that made it and the size of the result', () => {
+  const e = R.priorEntry(SNAP()); assert.equal(e.q, SNAP().q); assert.equal(e.answer, ANSWER.answer);
+  assert.ok(e.how.startsWith('Read as: Counties in Texas with oncologists.count > 0'), e.how); assert.ok(e.how.includes('Calls: find_places {"text":"Texas"} | query {"table":"counties","where":[{"field":"state","op":"=","value":"TX"}')); assert.ok(e.how.endsWith('Result: 48 counties')); assert.ok(!e.how.includes('final_answer'));
+  assert.ok(e.how.length <= R.HOW_MAX); const big = SNAP(); big.calls = Array.from({ length: 9 }, (_, i) => ({ name: 'query', input: { n: i, pad: 'z'.repeat(900) } })); const hb = R.howText(big); assert.ok(hb.length <= R.HOW_MAX && (hb.match(/query \{/g) || []).length <= 4 && hb.includes('"n":8'), 'the last four calls, each cut short');
+  const un = SNAP(); un.verification = { ok: false, issues: ['x'] }; const eu = R.priorEntry(un); assert.equal(eu.answer, ANSWER.interpretation, 'an unshown answer is not passed on'); assert.ok(!eu.how.includes('Read as:') && eu.how.includes('Calls: '));
+  assert.equal(R.howText({ answer: { answer: CAT.SCOPE_TEXT } }), ''); assert.deepEqual(R.priorEntry({ q: 'x', answer: { answer: CAT.OTHER_TEXT }, verification: { ok: true } }), { q: 'x', answer: CAT.OTHER_TEXT }); assert.equal(R.priorEntry({ q: 'x', answer: {} }), null); assert.equal(R.priorEntry(null), null); });
+test('a conversation is the answer\'s own thread plus its own pair, the last three; so Back, Forward and a reload continue from the answer shown', () => {
+  const a = SNAP(); assert.deepEqual(R.priorFor(a).map(p => p.q), [a.q]);
+  const b = { ...SNAP(), q: 'Which of those are rural?', thread: R.priorFor(a) }; assert.deepEqual(R.priorFor(b).map(p => p.q), [a.q, b.q]); assert.ok(R.priorFor(b)[0].how.includes('Calls: '));
+  const c = { ...SNAP(), q: 'q3', thread: R.priorFor(b) }, d = { ...SNAP(), q: 'q4', thread: R.priorFor(c) }; assert.deepEqual(R.priorFor(d).map(p => p.q), [b.q, 'q3', 'q4']); assert.equal(R.PRIOR_MAX, 3);
+  assert.deepEqual(R.priorFor(b).map(p => p.q), [a.q, b.q], 'going back to the second answer drops the third and fourth');
+  assert.deepEqual(R.priorFor({ ...SNAP(), thread: [{ q: '', answer: 'x' }, { q: 'ok', answer: 'fine', how: 7, extra: 'dropped' }, 'junk'] }).map(p => Object.keys(p).join()), ['q,answer', 'q,answer,how']);
+  assert.deepEqual(R.priorFor({ q: 'scope', answer: {}, thread: R.priorFor(a) }).map(p => p.q), [a.q], 'an answer with nothing to refer back to adds no pair'); assert.deepEqual(R.priorFor(null), []); });
 test('answerable partly / no show a tag; a dropped map part is reported; no map -> no map line', () => {
   const ctx = ctxBase(); ctx.answer = { ...ANSWER, answerable: 'no' }; ctx.dropped = ['layer "zzz" is not a county layer on this page']; ctx.mapShows = null; const h = R.cardHTML(ctx);
   assert.ok(h.includes('Not in the data</span>')); assert.ok(h.includes('Not applied to the map: layer &quot;zzz&quot;')); assert.ok(!h.includes('Map now shows'));

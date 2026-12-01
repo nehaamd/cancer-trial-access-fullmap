@@ -327,6 +327,19 @@ E["Q08"]["numbers"] = {"history_pulls": len(load_js(DOCS / "changes.js")["histor
 m = [c for c in c2 if c["metro"] is False]
 put("W01", ids=ids(m), numbers={"count": len(m), "class2": len(c2)})
 put("W02", ids=ids(ds), members=[d["member"].get("name") for d in ds], senators=[s["name"] for s in txs["senators"]])
+# follow-ups asked after another question's live answer (eval_questions.json "after"): the expected facts are for the full question
+# the follow-up stands for
+alr = [c for c in rows_in("counties", "AL") if c["pct_lt20_trials_within_60rdmi"] > 50 and c["metro"] is False]   # T01, then "which of those are rural?"
+put("W03", ids=ids(alr), numbers={"count": len(alr)})
+put("W04", ids=ids(alr), numbers={"people": sum(c["pop55"] for c in alr), "count": len(alr)})
+ky = rows_in("counties", "KY"); kytop = ranked(ky, "trials_listed_here", True, 10)                                # R04, then "what about Kentucky?"
+put("W05", ids=ids(kytop), scope_ids=ids(ky), place_first=place_first(kytop[:1], ky), numbers={"top_value": kytop[0]["trials_listed_here"]})
+blow = ranked(txd, "trials_within_60rdmi_by_cancer_type.breast", False, 5); bmn = blow[0]["trials_within_60rdmi_by_cancer_type"]["breast"]   # Y04, then "and for breast cancer?"
+put("W06", place_first=place_first([d for d in blow if d["trials_within_60rdmi_by_cancer_type"]["breast"] == bmn], txd), numbers={"top_value": bmn})
+put("W07", ids=["48215"], numbers={"oncologists": county["48215"]["oncologists"]["count"]})                        # L01, then "how many oncologists practice there?"
+put("W08", **E["C05"])                                                                                            # a new question after T01
+for qid in ["W09", "G04", "J05", "B01", "B02", "B03"]:
+    put(qid, numbers={})
 
 out = {"built": IDX["built"], "data_as_of": IDX["data_as_of"], "n": len(E), "questions": E}
 qfile = Path(__file__).with_name("eval_questions.json")

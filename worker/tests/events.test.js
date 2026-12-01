@@ -88,6 +88,18 @@ await test('a question writes an ask row and an answer row; feedback writes a fe
   const all = JSON.stringify(env.USAGE.rows); assert(!all.includes('203.0.113.9') && !all.includes('TestBrowser'), 'no address or browser in the question rows');
 });
 
+await test('a follow-up is counted as one; the earlier questions and answers it was asked with are not saved with it', async () => {
+  const env = baseEnv(), c = ctx(); const Q = 'Which of those are rural?';
+  const prior = [{ q: 'Which Texas counties have oncologists but no trials?', answer: 'Forty-eight counties in Texas, Hidalgo County first.', how: 'Calls: query {"table":"counties"}' }];
+  let seen = ''; const model = async req => { seen = JSON.stringify(req.messages); return { content: [{ type: 'tool_use', id: 'toolu_1', name: 'final_answer', input: { answer: catalog.OTHER_TEXT, answerable: 'no', interpretation: 'x', not_in_data: ['y'] } }], stop_reason: 'tool_use', usage: {}, model: 'claude-sonnet-5-5' }; };
+  const r = await handle(post('/ask', { v: 3, q: Q, turns: [], prior, client: { page: 'map', unit: 'county', follow: 1 } }, { type: 'application/json' }), env, model, c); await c.done();
+  eq(r.status, 200); const rows = stored(env); eq(rows.map(x => x.name), ['ask', 'answer']); eq(rows[0].props, { page: 'map', unit: 'county', follow: 1, q: Q }); eq(rows[1].props.follow, 1);
+  assert(seen.includes('Hidalgo County first') && seen.includes('Calls: query'), 'the model is given the conversation');
+  const all = JSON.stringify(env.USAGE.rows); assert(!all.includes('Hidalgo') && !all.includes('oncologists but no trials') && !all.includes('Calls:'), 'the conversation is not in the saved rows');
+  // the flag alone, or earlier pairs alone (a question typed into the map's own box), is not counted as a follow-up
+  const env2 = baseEnv(), c2 = ctx(); await handle(post('/ask', { v: 3, q: Q, turns: [], prior: [], client: { page: 'map', unit: 'county', follow: 1 } }, { type: 'application/json' }), env2, model, c2); await handle(post('/ask', { v: 3, q: Q, turns: [], prior, client: { page: 'map', unit: 'county' } }, { type: 'application/json' }), env2, model, c2); await c2.done();
+  assert(stored(env2).every(x => !('follow' in x.props)), JSON.stringify(stored(env2).map(x => x.props)));
+});
 await test('a ZIP code typed into a question is not saved or logged; the model still gets the question as typed', async () => {
   const env = baseEnv(), c = ctx(); const Q = 'I am in 77030 (77030-1234). Trials near 79901? NCT01234567 has 12,345 patients';
   const SAVED = 'I am in [ZIP] ([ZIP]). Trials near [ZIP]? NCT01234567 has 12,345 patients';

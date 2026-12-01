@@ -148,6 +148,32 @@ export const isPlainAnswer = answer => { const a = String(answer && answer.answe
 export const answerable = answer => ['yes', 'partly', 'no'].includes(answer && answer.answerable) ? answer.answerable : 'yes';
 // the text a follow-up refers back to: the verified answer, else the interpretation
 export function priorText(answer, verification) { const ok = !!(verification && verification.ok); const a = String(answer && answer.answer || '').trim(), i = String(answer && answer.interpretation || '').trim(); return ok && a ? a : i; }
+// How an answer was computed, in a few hundred characters, for the model to build a follow-up on: how the question was read, the
+// tool calls that produced the answer (so "which of those are rural?" can repeat the same conditions and add one) and the size of
+// the result. It is context only: the worker never accepts a figure from it (every number in a follow-up's answer must come from
+// that question's own tool results).
+export const HOW_MAX = 1500;
+export function howText(snap) {
+  const a = snap && snap.answer && typeof snap.answer === 'object' ? snap.answer : {}; if (isPlainAnswer(a)) return '';
+  const ok = !!(snap.verification && snap.verification.ok), parts = [];
+  const read = String(a.interpretation || '').replace(/\s+/g, ' ').trim(); if (ok && read) parts.push('Read as: ' + read.slice(0, 400).replace(/[.\s]+$/, ''));
+  const calls = (Array.isArray(snap.calls) ? snap.calls : []).filter(c => c && typeof c.name === 'string' && c.name !== 'final_answer').slice(-4).map(c => { let j = ''; try { j = JSON.stringify(c.input || {}); } catch (e) { j = '{}'; } return `${c.name} ${j.length > 420 ? j.slice(0, 419) + '…' : j}`; });
+  if (calls.length) parts.push('Calls: ' + calls.join(' | '));
+  const t = snap.table; if (t && Number.isFinite(t.count)) parts.push(`Result: ${t.count} ${t.unit === 'county' ? 'counties' : t.unit === 'district' ? 'districts' : t.unit === 'state' ? 'states' : 'rows'}`);
+  const out = parts.join('. '); return out.length > HOW_MAX ? out.slice(0, HOW_MAX - 1) + '…' : out;
+}
+// one earlier (question, answer) pair as a follow-up sends it, or null when the answer left nothing to refer back to
+export function priorEntry(snap) {
+  if (!snap || typeof snap !== 'object' || typeof snap.q !== 'string') return null;
+  const answer = priorText(snap.answer, snap.verification); if (!answer) return null;
+  const how = howText(snap); return { q: snap.q, answer, ...(how ? { how } : {}) };
+}
+// the conversation an answer belongs to: the pairs it was asked with (its thread), then its own pair; the last PRIOR_MAX are sent
+export const PRIOR_MAX = 3;
+export function priorFor(snap) {
+  const thread = (snap && Array.isArray(snap.thread) ? snap.thread : []).filter(p => p && typeof p.q === 'string' && typeof p.answer === 'string' && p.q.trim() && p.answer.trim()).map(p => ({ q: p.q, answer: p.answer, ...(typeof p.how === 'string' && p.how ? { how: p.how } : {}) }));
+  const own = priorEntry(snap); return (own ? [...thread, own] : thread).slice(-PRIOR_MAX);
+}
 export function niceDate(iso) { if (!iso) return ''; const s = String(iso).slice(0, 10); const d = new Date(s + 'T12:00:00'); return isNaN(d) ? String(iso) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 const safeUrl = u => { const s = String(u || '').trim(); if (!s || /[\s"'<>]/.test(s)) return null; if (/^https?:\/\//i.test(s)) return s; if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return null; if (s.startsWith('//')) return null; return s; };   // a web address or a site-relative path; never javascript:, data: or a scheme-relative link
 const strList = (a, n) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && x.trim()).slice(0, n);
@@ -172,11 +198,23 @@ export function busyStepsHTML(log) {
 // the top row of every card: the way back to the place overview (the card replaces it in the figures column) and the close button
 const TOP = '<div class="ask-top"><button type="button" class="ask-back">← Back to overview</button><button type="button" class="ask-x" aria-label="Close answer">×</button></div>';
 const KICKER = '<p class="ask-kick">Ask the map</p>';
-export function busyHTML(q, log, lead) {
-  return `<div class="ask-card busy" id="ask-card" role="region" aria-label="Answer" aria-busy="true" tabindex="-1">${TOP}${KICKER}<p class="ask-q">${esc(q)}</p><div class="ask-a"><p>${esc(lead || 'Looking this up in the map’s data…')}</p></div><ul class="ask-steps">${busyStepsHTML(log)}</ul></div>`;
+// A follow-up says what it follows: the question before it, and (opened) every earlier question of the conversation with its answer,
+// so "those" and "there" can be read against what they refer to. thread: [{q, answer}], oldest first.
+const threadList = thread => (Array.isArray(thread) ? thread : []).filter(p => p && typeof p.q === 'string' && p.q.trim());
+const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+export function threadHTML(thread) {
+  const th = threadList(thread); if (!th.length) return '';
+  const last = th[th.length - 1];
+  return `<details class="ask-thread"><summary><span class="ask-th-lead">Follow-up to</span> <span class="ask-th-prev">${esc(clip(last.q, 110))}</span></summary><ol class="ask-th-list" aria-label="Earlier in this conversation">${th.map(p => `<li><span class="ask-th-q">${esc(clip(p.q, 400))}</span>${p.answer ? `<span class="ask-th-a">${esc(clip(p.answer, 320))}</span>` : ''}</li>`).join('')}</ol></details>`;
 }
-export function errorHTML(q, message, detail) {
-  return `<div class="ask-card err" id="ask-card" role="region" aria-label="Answer" tabindex="-1">${TOP}${KICKER}<p class="ask-q">${esc(q)}</p><div class="ask-a"><p>${esc(message)}</p>${detail ? `<details class="ask-detail"><summary>Technical detail</summary><p>${esc(String(detail).slice(0, 400))}</p></details>` : ''}</div></div>`;
+const kicker = thread => threadList(thread).length ? '<p class="ask-kick">Ask the map · follow-up</p>' : KICKER;
+export function busyHTML(q, log, lead, thread) {
+  return `<div class="ask-card busy" id="ask-card" role="region" aria-label="Answer" aria-busy="true" tabindex="-1">${TOP}${kicker(thread)}${threadHTML(thread)}<p class="ask-q">${esc(q)}</p><div class="ask-a"><p>${esc(lead || 'Looking this up in the map’s data…')}</p></div><ul class="ask-steps">${busyStepsHTML(log)}</ul></div>`;
+}
+// o.thread: the conversation the failed question was a follow-up in; o.canReturn: the answer before it can be shown again
+export function errorHTML(q, message, detail, o = {}) {
+  const back = o.canReturn ? '<p class="ask-ret"><button type="button" class="ask-link ask-prev">← Back to the previous answer</button></p>' : '';
+  return `<div class="ask-card err" id="ask-card" role="region" aria-label="Answer" tabindex="-1">${TOP}${kicker(o.thread)}${threadHTML(o.thread)}<p class="ask-q">${esc(q)}</p><div class="ask-a"><p>${esc(message)}</p>${detail ? `<details class="ask-detail"><summary>Technical detail</summary><p>${esc(String(detail).slice(0, 400))}</p></details>` : ''}</div>${back}</div>`;
 }
 
 // the sources line: file links (only web addresses or site-relative paths, from the engine) with their dates, then the vintages
@@ -214,7 +252,7 @@ export function plainInterpretation(interp) {
 //        placeIdOf, sources, vintages, mapShows (the map's own line) | null, hl {label, count} | null, focus {on, show} | null,
 //        log [{call, result, error}], model, steps, dropped [strings] }
 export const cardSections = {
-  top: () => TOP + KICKER,
+  top: ctx => TOP + kicker(ctx.thread) + threadHTML(ctx.thread),
   question: ctx => `<p class="ask-q">${esc(ctx.q)}</p>`,
   answer: (ctx, d) => { const kind = answerable(d.a); const tag = kind === 'partly' ? '<span class="ask-tag">Answered in part</span>' : kind === 'no' ? '<span class="ask-tag ask-tag-no">Not in the data</span>' : '';
     return d.ok && String(d.a.answer || '').trim() ? `<div class="ask-a">${tag}${paras(d.a.answer)}</div>` : `<p class="ask-unverified">${esc(UNVERIFIED_NOTICE)}</p>`; },
@@ -228,7 +266,11 @@ export const cardSections = {
     const hl = ctx.hl && ctx.hl.count ? ` · <span class="ask-hl-lab">${esc(ctx.hl.label || 'Outlined')} <span class="ask-hl-n">(${Number(ctx.hl.count).toLocaleString('en-US')} outlined)</span></span>` : '';
     const focus = ctx.focus && ctx.focus.show ? ` <label class="ask-focus"><input type="checkbox" id="ask-focus"${ctx.focus.on ? ' checked' : ''}> Focus</label>` : '';
     return `<p class="ask-map"><span class="ask-map-lead">Map now shows:</span> <b id="ask-map-shows">${esc(ctx.mapShows)}</b>${hl}${focus} · <a href="map.html" class="ask-reset">Reset map</a></p>`; },
-  followUps: (ctx, d) => { const fu = strList(d.a.follow_ups, 3); return `<div class="ask-fu">${fu.length ? `<span class="ask-lead">Follow up:</span>${linksHTML(fu, 'ask-fuq')}` : ''}<button type="button" class="ask-new">New question</button></div>`; },
+  // The suggested follow-ups and the way out of the conversation, then the follow-up field: a question typed there is asked with this
+  // answer (and up to two before it) as its context, so "which of those are rural?" works. The field stays at the foot of the card while
+  // the card scrolls. Its value survives a re-render (sorting the table, Focus) through ctx.draft. The form never submits by itself
+  // (onsubmit): ask.js asks the question, and a page that has an older ask.js in its cache does nothing rather than reload.
+  followUps: (ctx, d) => followUpHTML(strList(d.a.follow_ups, 3), ctx.draft),
   details: (ctx, d) => { const ok = d.ok; const pi = plainInterpretation(d.a.interpretation);
     const rules = pi.rules.length ? `<p class="ask-rule"><span class="ask-lead">Rule as read:</span> ${pi.rules.map(r => `<code>${esc(r)}</code>`).join('; ')}</p>` : '';
     const dropped = Array.isArray(ctx.dropped) && ctx.dropped.length ? `<p class="ask-dropped">Not applied to the map: ${ctx.dropped.map(esc).join('; ')}.</p>` : '';
@@ -237,11 +279,21 @@ export const cardSections = {
     return `<details class="ask-details"><summary>Details</summary>${sourcesHTML(ctx.sources, ctx.vintages)}${rules}${dropped}${steps}${foot ? `<p class="ask-log-foot">${esc(foot)}</p>` : ''}<p class="ask-note">${esc(ok ? STANDING_NOTE : STANDING_NOTE_UNCHECKED)}</p></details>`; },
   end: ctx => feedbackHTML(ctx),   // "Was this right?" and "Report a problem"
 };
-export const CARD_SECTIONS = ['top', 'question', 'answer', 'afterAnswer', 'caveats', 'read', 'notInData', 'table', 'mapLine', 'followUps', 'details', 'end'];
+export const CARD_SECTIONS = ['top', 'question', 'answer', 'afterAnswer', 'caveats', 'read', 'notInData', 'table', 'mapLine', 'details', 'end', 'followUps'];
+export const FOLLOW_PLACEHOLDER = 'e.g. Which of these are rural?';
+export const FOLLOW_NOTE = 'about this answer. No personal or medical details, please.';
+export function followUpHTML(suggested, draft) {
+  const fu = (Array.isArray(suggested) ? suggested : []).filter(x => typeof x === 'string' && x.trim()).slice(0, 3);
+  return `<div class="ask-fu">${fu.length ? `<span class="ask-lead">Suggested follow-ups</span>${linksHTML(fu, 'ask-fuq')}` : ''}<button type="button" class="ask-new">Start a new question</button></div>
+  <form class="ask-fuf" id="ask-fuf" autocomplete="off" novalidate onsubmit="return false">
+    <label class="ask-fuf-lab" for="ask-fui">Ask a follow-up <span class="ask-fuf-note" id="ask-fuf-note">${esc(FOLLOW_NOTE)}</span></label>
+    <div class="ask-fuf-row"><input type="text" id="ask-fui" name="q" maxlength="400" enterkeyhint="send" placeholder="${esc(FOLLOW_PLACEHOLDER)}" value="${esc(draft || '')}" aria-describedby="ask-fuf-note"><button type="submit" class="ask-fuf-go">Ask</button></div>
+  </form>`;
+}
 const linksHTML = (qs, cls) => qs.map(q => `<button type="button" class="ask-link ${cls}" data-q="${esc(q)}">${esc(q)}</button>`).join('');
 export function cardHTML(ctx) {
   const a = ctx.answer && typeof ctx.answer === 'object' ? ctx.answer : {}; const d = { a, ok: !!(ctx.verification && ctx.verification.ok), plain: isPlainAnswer(a) };
-  if (d.plain) return `<div class="ask-card plain" id="ask-card" role="region" aria-label="Answer" tabindex="-1">${cardSections.top(ctx, d)}${cardSections.question(ctx, d)}<div class="ask-a">${paras(a.answer)}</div>${feedbackHTML(ctx)}<p class="ask-note">${esc(STANDING_NOTE_PLAIN)}</p></div>`;
+  if (d.plain) return `<div class="ask-card plain" id="ask-card" role="region" aria-label="Answer" tabindex="-1">${cardSections.top(ctx, d)}${cardSections.question(ctx, d)}<div class="ask-a">${paras(a.answer)}</div>${feedbackHTML(ctx)}<p class="ask-note">${esc(STANDING_NOTE_PLAIN)}</p>${ctx.canReturn ? '<p class="ask-ret"><button type="button" class="ask-link ask-prev">← Back to the previous answer</button></p>' : ''}</div>`;
   return `<div class="ask-card" id="ask-card" role="region" aria-label="Answer" tabindex="-1">${CARD_SECTIONS.map(k => cardSections[k] ? cardSections[k](ctx, d) : '').join('')}</div>`;
 }
 

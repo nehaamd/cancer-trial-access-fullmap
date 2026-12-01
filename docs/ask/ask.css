@@ -54,9 +54,28 @@
 .ask-card .ask-rule code{font-size:.95em;background:var(--paper,#F7F5F0);padding:0 .25rem;border-radius:3px;overflow-wrap:anywhere} .ask-card .ask-log-h{margin-bottom:0}
 .ask-card .ask-log,.ask-card .ask-steps{margin:.3rem 0 0;padding-left:1.3rem;color:var(--ink-2)} .ask-card .ask-log li,.ask-card .ask-steps li{margin:.12rem 0;line-height:1.4} .ask-card .ask-log-r{display:block;color:var(--ink-3);padding-left:.4rem} .ask-card li.err .ask-log-r{color:var(--rust,#8A3B1E)} .ask-card .ask-log-foot{margin:.3rem 0 0;color:var(--ink-3)}
 .ask-card .ask-steps{font-size:.85rem;list-style:none;padding-left:0} .ask-card .ask-steps li{padding-left:1.25rem;position:relative} .ask-card .ask-steps li.done{color:var(--ink-3)} .ask-card .ask-steps li.done::before{content:"\2713";position:absolute;left:.1rem;color:var(--ink-3)} .ask-card .ask-steps li.run{color:var(--ink)} .ask-card.busy .ask-a p::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.4rem;vertical-align:-.15em;border:2px solid var(--gulf,#3F7FB5);border-right-color:transparent;border-radius:50%;animation:ask-spin .9s linear infinite} @keyframes ask-spin{to{transform:rotate(360deg)}}
+/* a follow-up says what it follows: the question before it; opened, every earlier question of the conversation with its answer */
+.ask-card .ask-thread{margin:0 0 .55rem;font-size:var(--fs-0,.84rem);color:var(--ink-2);border-left:3px solid var(--ask-tint-2);padding:.05rem 0 .05rem .6rem}
+.ask-card .ask-thread>summary{cursor:pointer;line-height:1.4} .ask-card .ask-thread>summary:hover .ask-th-prev{color:var(--navy)}
+.ask-card .ask-th-lead{color:var(--ink-3);font-weight:650} .ask-card .ask-th-prev{color:var(--ink);font-weight:600}
+.ask-card .ask-th-list{margin:.4rem 0 .2rem;padding-left:1.2rem} .ask-card .ask-th-list li{margin:0 0 .45rem} .ask-card .ask-th-q{display:block;font-weight:600;color:var(--ink)} .ask-card .ask-th-a{display:block;color:var(--ink-2)}
+.ask-card .ask-ret{margin:.7rem 0 0}
+/* the follow-up field stays at the foot of the card while the card scrolls (the figures column on a laptop, the page on a phone), so
+   the next question can be typed from anywhere in a long answer; its suggestions and the way out of the conversation sit under it */
+.ask-card .ask-fuf{position:sticky;bottom:0;z-index:3;margin:.9rem -1.25rem -1.2rem;padding:.55rem 1.25rem .75rem;background:var(--card,#fff);border-top:1px solid var(--rule-2,#CFCBC2);box-shadow:0 -8px 14px -10px rgba(27,36,48,.22)}
+.ask-card .ask-fuf-lab{display:block;margin:0 0 .3rem;font-size:var(--fs-0,.84rem);font-weight:700;color:var(--navy);line-height:1.35}
+.ask-card .ask-fuf-note{font-weight:400;color:var(--ink-3)}
+.ask-card .ask-fuf-row{display:flex;gap:.45rem;align-items:stretch}
+.ask-card .ask-fuf input{flex:1 1 auto;min-width:0;width:100%;border:1px solid #8793A1;border-radius:8px;padding:.5rem .65rem;font:inherit;font-size:1rem;line-height:1.3;background:var(--card,#fff);color:var(--ink);min-height:42px;box-sizing:border-box}
+.ask-card .ask-fuf input::placeholder{color:var(--ink-3)}
+.ask-card .ask-fuf input:focus{outline:none;border-color:var(--gulf,#3F7FB5);box-shadow:0 0 0 4px rgba(63,127,181,.2)}
+.ask-card .ask-fuf-go{flex:0 0 auto;border:0;border-radius:8px;padding:.5rem 1rem;font:inherit;font-size:var(--fs-1,.95rem);font-weight:700;background:var(--navy,#0B3C5D);color:#fff;cursor:pointer;min-height:42px}
+.ask-card .ask-fuf-go:hover{background:var(--gulf,#3F7FB5)}
+/* a short window: the field waits at the end of the card instead of covering it */
+@media (max-height:520px){.ask-card .ask-fuf{position:static;box-shadow:none}}
 /* a phone: tap targets of at least 40 px, the table scrolls sideways inside the bottom sheet, the card keeps its reading size */
 @media (max-width:640px){
-  .ask-card{padding:.6rem var(--gutter,16px) 1rem} .ask-card .ask-a{font-size:1.02rem} .ask-card .ask-q{font-size:var(--fs-2,1.08rem)}
+  .ask-card{padding:.6rem var(--gutter,16px) 1rem} .ask-card .ask-fuf{margin:.9rem calc(-1 * var(--gutter,16px)) -1rem;padding:.55rem var(--gutter,16px) .7rem} .ask-card .ask-fuf-go{min-height:44px} .ask-card .ask-fuf input{min-height:44px} .ask-card .ask-a{font-size:1.02rem} .ask-card .ask-q{font-size:var(--fs-2,1.08rem)}
   .ask-card .ask-link,.ask-card .ask-new,.ask-card .ask-showall,.ask-card .ask-x,.ask-card .ask-back,.ask-card .ask-focus,.ask-card .ask-details>summary{min-height:40px} .ask-card .ask-link,.ask-card .ask-new{display:inline-flex;align-items:center} .ask-card .ask-x{min-width:40px;display:flex;align-items:center;justify-content:center}
   .ask-card .ask-focus input{width:18px;height:18px} .ask-card .ask-details>summary{display:inline-flex;align-items:center}
   .ask-tbl{max-height:min(55vh,440px);max-width:100%} .ask-tbl table{font-size:.84rem} .ask-tbl th,.ask-tbl td{padding:.4rem .55rem;vertical-align:middle} .ask-tbl .ask-sort{min-height:40px;padding:.5rem .55rem} .ask-tbl .ask-place{display:inline-block;min-height:28px;padding:.2rem 0}

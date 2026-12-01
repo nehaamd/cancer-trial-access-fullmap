@@ -1,8 +1,9 @@
 /* Ask the map v3 — the client (an ES module loaded by map.html after the map's own script; see ASK_CONTRACT.md §3, §6, §7, §11).
    It mounts the question box (SITE.mountAskBox), drives the step protocol against the worker (SITE.ASK_URL), runs every tool call
    the model makes through the engine in this browser (docs/ask/engine.js, over the same data the map shows), shows the progress
-   line and the busy card, renders the answer card into the figures column, applies the answer's map view, keeps follow-ups, and
-   restores an open answer on Back/Forward. The map page hands it a few hooks (window.__askHooks, set in map.html): applyURL,
+   line and the busy card, renders the answer card into the figures column, applies the answer's map view, keeps the conversation
+   (a follow-up typed into the card is asked with the answers before it as context; each answer's history entry carries its own
+   thread, so Back/Forward and a reload continue from the answer on screen), and restores an open answer on Back/Forward. The map page hands it a few hooks (window.__askHooks, set in map.html): applyURL,
    highlight, setFocus, placeName, selectPlace, setTab, stateOf, mapShows, layers, unit, tab, paneHost, layout.
    Nothing here computes a figure: the engine reads the files, the worker verifies the summary, this file only shows the result.
    Pure parts (validation, query string, truncation, sorting, formatting, the card's HTML) live in render.js and are tested in Node. */
@@ -18,7 +19,9 @@ const ASK_URL = devOverride('askUrl') || SITE.ASK_URL || '';
 const TIMEOUT_S = Number(SITE.ASK_TIMEOUT_S) || 90;
 const FEEDBACK_URL = (() => { try { return ASK_URL ? new URL(ASK_URL, location.href).origin + '/feedback' : ''; } catch (e) { return ''; } })();   // the worker's /feedback route (ASK_CONTRACT §7)
 const MAX_TURNS = 10;          // the worker forces final_answer at its 8th model call; this is the client's own stop
-const PRIOR_MAX = 3;           // earlier (question, answer) pairs sent with a follow-up
+const PRIOR_MAX = R.PRIOR_MAX || 3;  // earlier (question, answer) pairs sent with a follow-up
+// the conversation an answer leaves for the next question (render.js priorFor); the plain form covers a browser that still has last week's render.js
+const priorFor = snap => R.priorFor ? R.priorFor(snap) : (() => { const th = Array.isArray(snap.thread) ? snap.thread : [], pt = R.priorText(snap.answer, snap.verification); return (pt ? [...th, { q: snap.q, answer: pt }] : th).slice(-PRIOR_MAX); })();
 const HISTORY_ROWS = 2000;     // table rows kept in the history entry (Back/Forward restores the card without the engine)
 const PH_FOLLOW = 'Ask a follow-up, or a new question…';
 const LOAD_TEXT = 'Loading the data files (first question only)…';
@@ -38,7 +41,8 @@ const ERR = {
 const ui = { form: null, input: null, btn: null, status: null, hint: null, box: null };   // box: the map page's one box for places and questions (H().askBox), when it has one
 let engine = null, enginePromise = null, engineReady = false;
 let gen = 0, ctrl = null, cooldownUntil = 0, cooldownTimer = null;
-let prior = [];
+let prior = [];    // the conversation so far: what the next question is asked with ({q, answer, how}; see render.js priorFor)
+let pending = [];  // the thread of the question that is running (shown on its busy card and, if it fails, its error card)
 let card = null;   // the render context of the open answer card (re-rendered on sort / show all / focus)
 
 // ---------- small helpers ----------
@@ -124,16 +128,21 @@ function closeCard() {   // the × or Escape: the card, the outlines and the foc
   try { history.replaceState(null, '', location.href); } catch (e) { /* file: pages */ }
   sync(); focusBox();
 }
-function renderBusy(q, log, lead) { mountCard(R.busyHTML(q, log, lead), { busy: true, focus: false }); }
+function renderBusy(q, log, lead) { mountCard(R.busyHTML(q, log, lead, pending), { busy: true, focus: false }); }
 function renderSteps(log) { const ol = document.querySelector('#ask-card.busy .ask-steps'); if (ol) ol.innerHTML = R.busyStepsHTML(log); }
 function setLead(text) { const p = document.querySelector('#ask-card.busy .ask-a p'); if (p) p.textContent = text; }
-function renderError(q, message, detail) { window.__askState = null; card = null; mountCard(R.errorHTML(q, message, detail), { focus: true }); }
+// the answer this page's history entry still holds (a failed or out-of-scope follow-up leaves it there): the card can go back to it
+const heldAnswer = () => { const hs = safe(() => history.state); return hs && hs.ask && hs.ask.v === 3 && hs.ask.answer ? hs.ask : null; };
+function renderError(q, message, detail) { window.__askState = null; card = null; const el = mountCard(R.errorHTML(q, message, detail, { thread: pending, canReturn: pending.length > 0 && !!heldAnswer() }), { focus: true });
+  const prev = el && el.querySelector('.ask-prev'); if (prev) prev.addEventListener('click', () => { const st = heldAnswer(); if (st) restore(st); }); }
 function renderAnswer(ctx, opts = {}) {
   card = ctx; const el = mountCard(R.cardHTML(ctx), opts); if (!el) return;
   el.addEventListener('click', e => {
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.dataset.pl) { if (H().selectPlace) H().selectPlace(t.dataset.pl); return; }
-    if ((t.classList.contains('ask-alt') || t.classList.contains('ask-fuq')) && t.dataset.q) { run(t.dataset.q); return; }
+    if (t.classList.contains('ask-fuq') && t.dataset.q) { run(t.dataset.q, { follow: true }); return; }   // a suggested follow-up
+    if (t.classList.contains('ask-alt') && t.dataset.q) { run(t.dataset.q); return; }
+    if (t.classList.contains('ask-prev')) { const st = heldAnswer(); if (st) restore(st); return; }
     if (t.classList.contains('ask-sort')) { toggleSort(t.dataset.col); return; }
     if (t.classList.contains('ask-showall')) { card.showAll = true; rerender({ focusSel: '.ask-tbl' }); return; }
     if (t.classList.contains('ask-new')) { newQuestion(); return; }
@@ -141,6 +150,12 @@ function renderAnswer(ctx, opts = {}) {
     if (t.classList.contains('ask-reset')) { e.preventDefault(); resetMap(); }
   });
   el.addEventListener('change', e => { if (e.target && e.target.id === 'ask-focus') setFocus(e.target.checked, true); });
+  // the follow-up field: always a question (never a place search), asked with this conversation as its context
+  const fuf = el.querySelector('#ask-fuf'), fui = el.querySelector('#ask-fui');
+  if (fuf && fui) {
+    fui.addEventListener('input', () => { if (card) card.draft = fui.value; });
+    fuf.addEventListener('submit', e => { e.preventDefault(); const q = fui.value.trim(); if (q.length < 3) { fui.focus(); return; } if (card) card.draft = ''; run(q, { follow: true }); });
+  }
 }
 function rerender(o = {}) { if (!card) return; const pane = document.getElementById('pane'), top = pane ? pane.scrollTop : 0, aside = !(pane && pane.classList.contains('answering')); renderAnswer(card, { quiet: true, background: aside }); if (pane) pane.scrollTop = top; if (o.focusSel) { const t = document.querySelector('#ask-card ' + o.focusSel); if (t && t.focus) t.focus({ preventScroll: true }); } }
 function toggleSort(col) { if (!card || !col) return; const s = card.sort; card.sort = s && s.key === col ? (s.dir === 'asc' ? { key: col, dir: 'desc' } : null) : { key: col, dir: 'asc' }; rerender({ focusSel: `.ask-sort[data-col="${col.replace(/"/g, '\\"')}"]` }); }   // ascending, then descending, then the engine's order
@@ -164,7 +179,8 @@ function resetMap() {   // the card's "Reset map": back to the default national 
 function ctxOf(snap, table) {
   const t = table || snap.table || null; const ids = Array.isArray(snap.ids) ? snap.ids : [];
   return { q: snap.q, answer: snap.answer, verification: snap.verification, model: snap.model, steps: snap.steps, table: t, sources: snap.sources, vintages: snap.vintages, log: snap.log, dropped: snap.dropped, method: snap.method || null, calls: snap.calls || [], feedback: snap.feedback || null,
-    mapShows: snap.hasMap ? (safe(() => H().mapShows()) || '') : null, hl: { label: snap.hlLabel || '', count: ids.length }, focus: { on: H().focus ? !!H().focus() : !!snap.focus, show: ids.length > 0 && snap.hasMap }, sort: null, showAll: false, placeIdOf: placeIdOf(t && t.unit) };
+    mapShows: snap.hasMap ? (safe(() => H().mapShows()) || '') : null, hl: { label: snap.hlLabel || '', count: ids.length }, focus: { on: H().focus ? !!H().focus() : !!snap.focus, show: ids.length > 0 && snap.hasMap }, sort: null, showAll: false, placeIdOf: placeIdOf(t && t.unit),
+    thread: Array.isArray(snap.thread) ? snap.thread : [], draft: '', canReturn: !!snap.plainAfter };
 }
 const cleanSources = list => (Array.isArray(list) ? list : []).filter(s => s && typeof s === 'object').map(s => ({ table: String(s.table || ''), title: String(s.title || ''), file: String(s.file || ''), url: s.url ? String(s.url) : '', as_of: s.as_of ? String(s.as_of) : '' })).slice(0, 12);
 function sourcesFor(answer, calls) {
@@ -175,12 +191,14 @@ function sourcesFor(answer, calls) {
 const capTable = t => !t ? null : t.rows.length > HISTORY_ROWS ? { ...t, rows: t.rows.slice(0, HISTORY_ROWS), rows_capped: true } : t;
 
 // ---------- the loop (one HTTP step per model call; the engine runs the calls here) ----------
-async function run(q) {
+// o.follow: asked from the card's follow-up field or one of its suggestions (the worker counts it as a follow-up)
+async function run(q, o = {}) {
   q = String(q || '').trim(); if (!q || !ui.form) return;
   if (q.length < 3) { setStatus('Ask a longer question.'); return; }
   if (Date.now() < cooldownUntil) { const wait = `Please wait ${Math.ceil((cooldownUntil - Date.now()) / 1000)} s before the next question.`; setStatus(wait); renderError(q, cooldownMsg || wait); return; }   // said on the card too: the status line is for screen readers only on the map page
   ui.input.value = q; ui.input.scrollTop = 0; ui.input.scrollLeft = 0; const g = ++gen; if (ctrl) ctrl.abort();   // the box shows the start of the question while it runs (a long one scrolls while typed)
   const log = [], results = {}, calls = {}; let step = 0;
+  const used = prior.slice(-PRIOR_MAX), follow = !!o.follow && used.length > 0; pending = used;   // the conversation this question is asked in
   setBusy(true); renderBusy(q, log, engineReady ? LEAD_TEXT : LOAD_TEXT); if (!engineReady) setStatus(LOAD_TEXT); else setStatus('Looking this up…');
   try {
     try { await ensureEngine(); } catch (e) { if (g !== gen) return; renderError(q, ERR.engine, e && e.message); return; }
@@ -189,7 +207,7 @@ async function run(q) {
     for (let i = 0; i < MAX_TURNS; i++) {
       setLead(i < 4 ? LEAD_TEXT : LEAD_LONG); setStatus(i === 0 ? 'Looking this up…' : 'Reading the results…');
       const my = new AbortController(); ctrl = my; const timer = setTimeout(() => my.abort(), TIMEOUT_S * 1000); let resp;
-      try { resp = await postStep({ v: 3, q, turns, prior, client: { page: 'map', unit: safe(() => H().unit()) || 'county' } }, my.signal); }
+      try { resp = await postStep({ v: 3, q, turns, prior: used, client: { page: 'map', unit: safe(() => H().unit()) || 'county', ...(follow ? { follow: 1 } : {}) } }, my.signal); }
       catch (e) { if (g !== gen) return; handleError(q, e); return; }
       finally { clearTimeout(timer); if (ctrl === my) ctrl = null; }
       if (g !== gen) return;
@@ -208,7 +226,7 @@ async function run(q) {
         if (g !== gen) return;
         turns.push({ assistant: resp.assistant, sig: resp.sig, results: out }); continue;
       }
-      if (resp.kind === 'answer') { finish(q, resp, log, results, calls, step); return; }
+      if (resp.kind === 'answer') { finish(q, resp, log, results, calls, step, used); return; }
       renderError(q, ERR.unavailable, `unexpected reply (${short(resp.kind || resp.error || resp, 80)})`); return;
     }
     renderError(q, ERR.steps);
@@ -216,7 +234,7 @@ async function run(q) {
 }
 
 // the answer: table from the engine's full result, the map view (validated), the outlines, the card, the follow-up context
-function finish(q, resp, log, results, calls, steps) {
+function finish(q, resp, log, results, calls, steps, used = []) {
   const answer = resp.answer && typeof resp.answer === 'object' ? resp.answer : { answer: '', answerable: 'partly' };
   const verification = resp.verification && typeof resp.verification === 'object' ? { ok: !!resp.verification.ok, issues: Array.isArray(resp.verification.issues) ? resp.verification.issues.map(x => short(x, 200)) : [] } : { ok: false, issues: ['the reply carried no verification'] };
   const plain = R.isPlainAnswer(answer);
@@ -229,22 +247,25 @@ function finish(q, resp, log, results, calls, steps) {
   const before = ids.length; ids = ids.filter(known); if (mv && before && !ids.length) mv.dropped.push('none of the highlighted ids is on the map');
   const focusOn = decideFocus(ids.length);
   const snap = { v: 3, q, answer, verification, model: typeof resp.model === 'string' ? resp.model : null, steps, ids, focus: focusOn, hasMap: !!mv, hlLabel: mv ? mv.highlight_label : '', table: capTable(table), sources: plain ? [] : sourcesFor(answer, calls), vintages: plain ? { data_as_of: safe(() => engine.vintages().data_as_of) || '' } : (safe(() => engine.vintages()) || {}), log: log.map(e => ({ call: e.call, result: e.result, error: e.error })), dropped: mv ? mv.dropped : [],
-    method: plain ? null : (safe(() => R.methodFor(answer, calls, methodById)) || null), calls: Object.values(calls).filter(c => c.name !== 'final_answer').slice(0, 12).map(c => ({ name: c.name, input: c.input })), feedback: null };
-  if (plain) { window.__askState = null; if (H().highlight) H().highlight([]); if (H().setFocus) H().setFocus(false); renderAnswer(ctxOf(snap, null)); return; }
+    method: plain ? null : (safe(() => R.methodFor(answer, calls, methodById)) || null), calls: Object.values(calls).filter(c => c.name !== 'final_answer').slice(0, 12).map(c => ({ name: c.name, input: c.input })), feedback: null,
+    thread: used.map(p => ({ q: p.q, answer: p.answer, ...(p.how ? { how: p.how } : {}) })) };   // the conversation this answer was asked in: shown on the card, and what a follow-up continues from
+  // an out-of-scope or off-topic reply takes no place in the conversation: the answer before it (still in this history entry) can be shown again
+  if (plain) { window.__askState = null; if (H().highlight) H().highlight([]); if (H().setFocus) H().setFocus(false); snap.plainAfter = used.length > 0 && !!heldAnswer(); renderAnswer(ctxOf(snap, null)); return; }
   window.__askState = snap;   // pushURL (map.html) copies it into every later history entry of this view
   if (H().highlight) H().highlight(ids); if (H().setFocus) H().setFocus(focusOn);   // the outlines first: the card's "Map now shows" line describes them
   if (mv) { const pp = R.placeParamFor(ids, mv, H().stateOf); const qs = R.buildQS(mv, pp); history.pushState({ ask: snap }, '', 'map.html' + (qs ? '?' + qs : '')); if (H().applyURL) H().applyURL(false); }
   else history.pushState({ ask: snap }, '', location.href);   // no view change: the entry still carries the card, so Back returns to the previous answer
   renderAnswer(ctxOf(snap, table));
-  const pt = R.priorText(answer, verification); if (pt) { prior.push({ q, answer: pt }); prior = prior.slice(-PRIOR_MAX); setPlaceholder(true); }
+  prior = priorFor(snap); if (prior.length) setPlaceholder(true);
 }
 
 // ---------- Back/Forward, clearing ----------
 function restore(st) {
-  if (st && typeof st === 'object' && st.v === 3 && st.answer) { window.__askState = st; if (H().highlight) H().highlight(st.ids || []); if (H().setFocus) H().setFocus(!!st.focus && (st.ids || []).length > 0); renderAnswer(ctxOf(st, null), { quiet: true }); }
-  else { window.__askState = null; card = null; removeCard(); if (H().highlight) H().highlight([]); if (H().setFocus) H().setFocus(false); sync(); }
+  if (st && typeof st === 'object' && st.v === 3 && st.answer) { window.__askState = st; if (H().highlight) H().highlight(st.ids || []); if (H().setFocus) H().setFocus(!!st.focus && (st.ids || []).length > 0); renderAnswer(ctxOf(st, null), { quiet: true });
+    prior = priorFor(st); pending = []; setPlaceholder(prior.length > 0); }   // a follow-up continues from the answer on screen, also after Back, Forward or a reload
+  else { window.__askState = null; card = null; removeCard(); if (H().highlight) H().highlight([]); if (H().setFocus) H().setFocus(false); sync(); prior = []; pending = []; setPlaceholder(false); }   // back before the first question: nothing to follow up on
 }
-function newQuestion() { prior = []; setPlaceholder(false); if (ui.input) { ui.input.value = ''; ui.input.focus(); } }   // the shared box opens its Try list on this focus
+function newQuestion() { prior = []; pending = []; setPlaceholder(false); if (ui.input) { ui.input.value = ''; ui.input.focus(); } }   // the shared box opens its Try list on this focus
 function clear() { closeCard(); newQuestion(); setStatus(''); }
 
 // ---------- mount ----------
