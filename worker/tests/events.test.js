@@ -2,7 +2,7 @@
 // Offline tests of the use counts (worker/src/events.js and the /event, /ask and /feedback hooks in index.js). No network.
 //   node worker/tests/events.test.js            (exits 1 on any failure)
 import { handle, resetLimits, isLive } from '../src/index.js';
-import { record, cleanProps, checkEventLimit, resetEvents, CLIENT_EVENTS, EVENT_MAX_BYTES } from '../src/events.js';
+import { record, cleanProps, checkEventLimit, resetEvents, maskZip, CLIENT_EVENTS, EVENT_MAX_BYTES } from '../src/events.js';
 import * as catalog from '../../docs/ask/catalog.js';
 
 let passed = 0, failed = 0;
@@ -86,6 +86,23 @@ await test('a question writes an ask row and an answer row; feedback writes a fe
   const f = await handle(post('/feedback', { v: 3, kind: 'feedback', q: Q, verdict: 'yes', verified: true, method: null }, { type: 'application/json' }), env, model, c); await c.done();
   eq(f.status, 200); eq(stored(env)[2].name, 'feedback'); eq(stored(env)[2].props, { q: Q, verdict: 'yes', verified: true, method: null });
   const all = JSON.stringify(env.USAGE.rows); assert(!all.includes('203.0.113.9') && !all.includes('TestBrowser'), 'no address or browser in the question rows');
+});
+
+await test('a ZIP code typed into a question is not saved or logged; the model still gets the question as typed', async () => {
+  const env = baseEnv(), c = ctx(); const Q = 'I am in 77030 (77030-1234). Trials near 79901? NCT01234567 has 12,345 patients';
+  const SAVED = 'I am in [ZIP] ([ZIP]). Trials near [ZIP]? NCT01234567 has 12,345 patients';
+  eq(maskZip(Q), SAVED); eq(maskZip('77030'), '[ZIP]'); eq(maskZip('about 250 trials in 2026, and 1234567 people'), 'about 250 trials in 2026, and 1234567 people'); eq(maskZip(undefined), undefined);
+  let seen = ''; const model = async req => { seen = JSON.stringify(req); return { content: [{ type: 'tool_use', id: 'toolu_1', name: 'final_answer', input: { answer: catalog.OTHER_TEXT, answerable: 'no', interpretation: 'x', not_in_data: ['y'] } }], stop_reason: 'tool_use', usage: {}, model: 'claude-sonnet-5-5' }; };
+  const logged = []; const log = console.log; console.log = (...a) => logged.push(a.join(' '));
+  let r, f; try {
+    r = await handle(post('/ask', { v: 3, q: Q, turns: [], client: { page: 'find' } }, { type: 'application/json' }), env, model, c); await c.done();
+    f = await handle(post('/feedback', { v: 3, kind: 'feedback', q: Q, verdict: 'no', answer_text: 'ZIP 77030 is in Harris County', interpretation: 'near 77030', steps: [{ tool: 'query', input: '{"zip":"77030"}' }] }, { type: 'application/json' }), env, model, c); await c.done();
+  } finally { console.log = log; }
+  eq(r.status, 200); eq(f.status, 200); const rows = stored(env); eq(rows.map(x => x.name), ['ask', 'answer', 'feedback']);
+  for (const row of rows) eq(row.props.q, SAVED);
+  assert(seen.includes('77030') && seen.includes('79901'), 'the model is sent the question as typed');
+  const everything = JSON.stringify(env.USAGE.rows) + logged.join('\n');
+  assert(!/77030|79901/.test(everything), 'no ZIP code in the database or the log'); assert(everything.includes('NCT01234567'), 'study numbers are kept');
 });
 
 await test('a model failure writes an ask_error row and the worker still answers without a database', async () => {

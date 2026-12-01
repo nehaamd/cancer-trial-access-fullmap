@@ -43,9 +43,16 @@ let ready = null;
 function ensure(db) { return ready || (ready = db.batch(SCHEMA.map(s => db.prepare(s))).catch(e => { ready = null; throw e; })); }
 export function resetEvents() { ready = null; evSeen.clear(); evDay = ''; evCount = 0; }
 
+// A question is kept as text so wrong answers can be found. A ZIP code typed into it is not: any stand-alone five-digit number
+// (with or without the +4) is replaced by "[ZIP]" before the question is saved or logged. The model still gets the question as
+// typed, so the answer is unchanged. A five-digit county code or count typed as bare digits is replaced too; "12,345" and the
+// digits inside an NCT number are not. Applied in record() to every row that carries a question, whoever calls it.
+export function maskZip(text) { return typeof text === 'string' ? text.replace(/(^|[^A-Za-z0-9])\d{5}(?:-\d{4})?(?![A-Za-z0-9])/g, '$1[ZIP]') : text; }
+
 // Writes one row. Never throws: a failed write is logged and the caller carries on.
 export async function record(env, name, props = {}, now = Date.now()) {
   const db = env && env.USAGE; if (!db) return false;
+  if (typeof props.q === 'string') props = { ...props, q: maskZip(props.q) };
   try {
     await ensure(db);
     const iso = new Date(now).toISOString(), hour = iso.slice(0, 13) + ':00Z', day = iso.slice(0, 10);
