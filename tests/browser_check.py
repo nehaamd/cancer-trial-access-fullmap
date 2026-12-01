@@ -141,10 +141,19 @@ async def main(base):
             await f.goto(base + f"find.html?zip={dz}&mi=10"); await f.wait_for_timeout(3000)
             check("ZIP finder: a site whose city and ZIP disagree shows the 'check this address' note", await f.locator(".doubt, .doubt-in").count() > 0, f"ZIP {dz}")
 
+        # the place pages (docs/places/, one per state, district and county): the index, and the state, a district and the county of `cf`
+        place_pages = []
+        man_file = DOCS / "places" / "manifest.json"
+        if man_file.exists():
+            man = json.loads(man_file.read_text(encoding="utf-8"))["pages"]; mine = next((x["path"] for x in man if x["id"] == cf), None)
+            if mine:
+                folder = mine.rsplit("/", 1)[0] + "/"
+                place_pages = ["places/", folder, mine] + [x["path"] for x in man if x["level"] == "district" and x["path"].startswith(folder)][:1]
+        check("place pages: the index, a state, a district and a county page are there to test", len(place_pages) == 4, f"{len(place_pages)} found")
         # ------------------------------------------------------------------ every other page, at phone and laptop width
         for width in (390, 1280):
             pg = await new_page(width, 900)
-            for name in PAGES + [f"trials.html?county={cf}", f"community.html?c={cf}", f"brief.html?c={cf}", f"act.html?c={cf}"]:
+            for name in PAGES + [f"trials.html?county={cf}", f"community.html?c={cf}", f"brief.html?c={cf}", f"act.html?c={cf}"] + place_pages:
                 before = len(errors); await pg.goto(base + name); await pg.wait_for_timeout(1800 if "brief" not in name else 2600)
                 t = await text(pg); over = await pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 h1 = await pg.locator("h1").count()

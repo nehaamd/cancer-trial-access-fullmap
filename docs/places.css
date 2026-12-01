@@ -1,0 +1,28 @@
+/* Place pages (docs/places/, written by build_place_pages.py): layout for the state, district and county profiles.
+   Colours, type and the header and footer come from site.css. */
+*{box-sizing:border-box} html{font-size:16px} html,body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--link)} a:hover{color:var(--navy)}
+main.place{max-width:900px;margin:0 auto;padding:0 var(--gutter) 2rem;font-size:17px}
+.crumbs{font-size:var(--fs-0);color:var(--ink-3);padding:1.4rem 0 .2rem} .crumbs a{color:var(--ink-3)} .crumbs [aria-current]{color:var(--ink)}
+.kicker{color:var(--ink-3);font-size:var(--fs-0);margin:.6rem 0 .4rem;font-weight:650}
+main.place h1{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-h1);line-height:1.1;letter-spacing:-.02em;margin:0 0 .9rem;font-weight:600;max-width:26ch}
+main.place h2{font-size:var(--fs-3);line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem;font-weight:700}
+main.place h3{font-size:var(--fs-1);margin:1.1rem 0 .3rem;font-weight:700}
+main.place p,main.place ul{max-width:70ch} .lede{font-size:var(--fs-2);color:var(--ink);margin:0 0 .4rem}
+main.place section{padding:1.6rem 0 1.1rem;border-top:1px solid var(--rule);margin-top:1.3rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 0;max-width:none}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--rule-2);background:var(--card);border-radius:999px;padding:.5rem 1rem;font-size:var(--fs-1);color:var(--ink);text-decoration:none;min-height:40px} .btn:hover{border-color:var(--navy);color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff} .btn.primary:hover{background:#0d4a72;color:#fff}
+dl.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.6rem;margin:0 0 1.2rem} @media (max-width:640px){dl.figs{grid-template-columns:1fr}}
+dl.figs div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.8rem 1rem}
+dl.figs dt{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-4);line-height:1.1;font-weight:600;color:var(--navy)} dl.figs dd{margin:.2rem 0 0;font-size:var(--fs-1);color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:0 0 .8rem} main.place table{border-collapse:collapse;width:100%;font-size:var(--fs-1);background:var(--card);border:1px solid var(--rule)}
+main.place caption{text-align:left;font-size:var(--fs-0);color:var(--ink-3);padding:0 0 .4rem}
+main.place th,main.place td{text-align:left;padding:.45rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top} main.place td{font-variant-numeric:tabular-nums;white-space:nowrap}
+main.place thead th{font-weight:650;background:var(--paper);font-size:var(--fs-0)} main.place tbody th{font-weight:400}
+ul.facts{padding-left:1.2rem;margin:.2rem 0} ul.facts li{margin:.45rem 0}
+ul.ctx{list-style:none;padding:0;margin:.2rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.6rem;max-width:none} @media (max-width:640px){ul.ctx{grid-template-columns:1fr}}
+ul.links{padding-left:1.2rem;margin:.2rem 0} ul.links li{margin:.3rem 0} ul.links.cols{columns:3 12rem;max-width:none;list-style:none;padding:0}
+.cite{background:var(--card);border:1px dashed var(--rule-2);border-radius:8px;padding:.7rem .9rem;font-size:var(--fs-0);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;max-width:none}
+.about-figures p{font-size:var(--fs-1);color:var(--ink-2)}
+@media print{.actions,.crumbs{display:none}}

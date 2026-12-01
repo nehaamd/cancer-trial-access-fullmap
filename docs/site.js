@@ -139,7 +139,8 @@ window.SITE = (function () {
   // Anonymous use counts (worker/src/events.js): an event's name and a few short fields, nothing about the visitor. Sent from the
   // published site only; on localhost, localStorage countUrl can point it at a stub. A failed or blocked send is ignored.
   const COUNT_URL = (() => { try { const h = location.hostname; if (h === 'localhost' || h === '127.0.0.1') return localStorage.getItem('countUrl') || ''; return (h === 'cancertrialaccess.org' || h === 'www.cancertrialaccess.org') && ASK_URL ? new URL(ASK_URL).origin + '/event' : ''; } catch (e) { return ''; } })();
-  const PAGE = (() => { try { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; } catch (e) { return ''; } })();
+  // the page's name for the counts: the file name, or what a generated page declares (<body data-page>, as the place pages do)
+  const PAGE = (() => { try { return (document.body && document.body.dataset.page) || (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; } catch (e) { return ''; } })();
   // what the page is showing, added to a link followed from it (the ZIP finder sets its search's county, distance and cancer type)
   let COUNT_CTX = {}; const setContext = o => { COUNT_CTX = o && typeof o === 'object' ? o : {}; }, getContext = () => COUNT_CTX;
   function count(name, props) { try { if (!COUNT_URL) return; fetch(COUNT_URL, { method: 'POST', body: JSON.stringify({ v: 1, name, props: { page: PAGE, ...(props || {}) } }), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) { /* counting is best effort */ } }
@@ -235,7 +236,8 @@ window.SITE = (function () {
   if (!window.SITE || !SITE.count) return;
   try {
     let from = ''; try { const h = document.referrer ? new URL(document.referrer).hostname : ''; if (h && h !== location.hostname) from = h.replace(/^www\./, ''); } catch (e) { /* no referrer */ }
-    const p = new URLSearchParams(location.search), place = p.get('d') ? ['district', p.get('d')] : p.get('c') ? ['county', p.get('c')] : p.get('s') ? ['state', p.get('s')] : null;
+    const ds = (document.body && document.body.dataset) || {}, own = { 'place-county': 'county', 'place-district': 'district', 'place-state': 'state' }[ds.page];   // a place page names its own place
+    const p = new URLSearchParams(location.search), place = own && ds.place ? [own, ds.place] : p.get('d') ? ['district', p.get('d')] : p.get('c') ? ['county', p.get('c')] : p.get('s') ? ['state', p.get('s')] : null;
     SITE.count('page', { ...(from ? { from } : {}), ...(place ? { place_kind: place[0], place: place[1] } : {}), ...(p.get('type') ? { type: p.get('type') } : {}) });
     document.addEventListener('click', e => {
       const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
