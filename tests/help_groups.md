@@ -8,6 +8,11 @@ asked whether it wants to be listed. Re-open each page before changing a row, an
 the form of each entry (key, sentence, https link, phone format). `tests/help_links_check.py` tries every link in each refresh and warns on
 the run page when one stops opening (latest result: `out/help_links.json`); it cannot tell whether a page still says what the row says.
 
+On 1 December 2026 the check could settle 15 of the 21 links from GitHub's servers. Six cannot be checked automatically and need a
+person to click them now and then: Komen, Debbie's Dream Foundation, Kidney Cancer Association, Cholangiocarcinoma Foundation and
+Blood Cancer United show a "checking your browser" wall to automated visitors, and the MDS Foundation answers "not found" to them
+although its page opens for a person. The Debbie's Dream Foundation address has therefore never been confirmed by any means.
+
 | Cancer type (key) | Group | Page linked | Phone on that page | Notes |
 |---|---|---|---|---|
 | bladder_urothelial | Bladder Cancer Advocacy Network | https://bcan.org/clinicaltrials/ | 833-275-4222 (Support Line; hours not given) | Link and number are as BCAN's resources page (https://bcan.org/bcan-resources-to-help-your-patients/) gives them; the dashboard page itself was not opened |

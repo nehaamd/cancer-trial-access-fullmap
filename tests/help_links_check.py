@@ -70,6 +70,10 @@ def look(url):
     return "could not tell", last or "no answer", ""
 
 
+# Sites whose "not found" cannot be believed from GitHub's servers. mds-foundation.org answered 404 with an empty page to both the plain
+# request and the browser in two runs on 1 Dec 2026, while the same address opened in full for a person that day. A "did not open" from
+# such a site is reported as "could not tell": open it by hand. Remove an entry if the site starts answering.
+UNRELIABLE = {"mds-foundation.org": "this site answers 'not found' to automated requests although the page opens for a person (1 Dec 2026): open it by hand"}
 GONE = re.compile(r"not found|404|can.?t be found|cannot be found|doesn.?t exist|does not exist|no longer (available|exists)|page (is )?missing", re.I)
 WALL = re.compile(r"just a moment|attention required|access denied|are you a robot|verify you are human|security check", re.I)
 
@@ -116,6 +120,8 @@ def main():
     again = [r for r in rows if r["result"] in ("could not tell", "did not open") and "name was not found" not in r.get("detail", "")]
     note = browser_pass(again) if again else ""
     if note: print("help links: " + note)
+    for r in rows:
+        if r["result"] == "did not open" and norm(r["url"])[0] in UNRELIABLE: r["result"], r["detail"] = "could not tell", UNRELIABLE[norm(r["url"])[0]]
     for r in rows: print(f"{r['result']:14} {r['for']:26} {r['url']}" + (f"  ({r.get('detail', '')}{': ' + r['now_at'] if r.get('now_at') else ''})" if r.get("detail") else ""), flush=True)
     n = lambda k: sum(r["result"] == k for r in rows)
     bad = [r for r in rows if r["result"] in ("did not open", "home page")]; unsure = [r for r in rows if r["result"] == "could not tell"]; moved = [r for r in rows if r["result"] == "moved"]
