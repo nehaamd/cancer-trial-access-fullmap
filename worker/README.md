@@ -118,6 +118,53 @@ each event's message is the JSON line with the question, the verdict, the answer
 live view: `cd worker && npx wrangler tail --search feedback`. Workers Logs keeps events for a limited time (days, by plan): copy out
 anything worth keeping, or open an issue for it.
 
+## Use counts (`POST /event` and the usage database)
+
+What is asked and which parts of the site are used, kept as anonymous rows in the D1 database `trial-map-usage` (bound as
+`USAGE` in `wrangler.toml`; code in `src/events.js`). The worker creates its one table, `events`, on first use. A row holds the
+hour (never a finer time), the day, the event's name, the page and a short JSON object of fields from a fixed list. No address,
+browser details, cookie or other identifier is stored, and a ZIP code is never accepted.
+
+| Event | Written by | Fields |
+|---|---|---|
+| `ask` | the worker, at the first step of a question | `q`, `page`, `unit` |
+| `answer` | the worker, when a question gets its final answer | `q`, `ok` (passed verification), `steps`, `ms` |
+| `ask_error` | the worker, on a server fault or timeout | `q`, `step`, `error` |
+| `feedback` | the worker, on "Was this right?" | `q`, `verdict`, `verified`, `method` |
+| `page` | every page (`site.js`) | `page`, `from` (the referring site's host), and from the address only `place_kind`, `place`, `type` |
+| `map_view` | the map, once per settled view | `unit`, `layer`, `place_kind`, `place`, `tab`, `type`, `rural`, `ph`, `sp` |
+| `finder_search` | the ZIP finder | `county`, `state`, `radius`, `type`, and `words`: only the typed words that match a word in some trial's record (study number, drug, keyword), never a bare number. Never the ZIP code or the age |
+| `outbound` | a link followed off the site | `to` (host), `nct` when the link is a study record; from the ZIP finder also the current search's `county`, `state`, `radius`, `type` |
+| `print` | a page printed | `page` |
+
+`POST /event` takes `{"v":1,"name":…,"props":{…}}` as `text/plain` (no preflight) from an allowed origin, keeps only the listed
+fields (`cleanProps`), applies a per-visitor and a daily limit (`EVENTS_PER_MINUTE`, `EVENTS_DAILY_CAP`; the address is used for
+the limit and not kept) and always answers 204. Pages can write only the five page events; the question rows come from the worker.
+Only calls from the published pages are counted (`isLive`): a call from a local copy or with no Origin writes nothing, and
+neither does a request that carries `client.nc`, which the automated test questions in `tests/eval.js` send. The site's owner is
+counted like any other visitor.
+The pages send nothing from a local copy unless `localStorage.countUrl` is set, which is how `tests/browser_check.py` reads what
+they would send. Tests: `node worker/tests/events.test.js`.
+
+Reading the counts: Cloudflare dashboard → **Storage & databases → D1 → trial-map-usage → Console**. For example:
+
+```sql
+-- questions asked, newest first
+SELECT hour, json_extract(props,'$.q') AS question, json_extract(props,'$.ok') AS verified FROM events WHERE name = 'answer' ORDER BY id DESC LIMIT 100;
+-- ZIP-finder searches by county in the last 30 days
+SELECT json_extract(props,'$.county') AS county, json_extract(props,'$.type') AS cancer_type, COUNT(*) AS searches FROM events WHERE name = 'finder_search' AND day >= date('now','-30 day') GROUP BY 1, 2 ORDER BY searches DESC;
+-- which map layers and places are opened
+SELECT json_extract(props,'$.layer') AS layer, json_extract(props,'$.place_kind') AS place_kind, COUNT(*) AS views FROM events WHERE name = 'map_view' GROUP BY 1, 2 ORDER BY views DESC;
+-- page views by day
+SELECT day, page, COUNT(*) AS views FROM events WHERE name = 'page' GROUP BY 1, 2 ORDER BY day DESC, views DESC;
+-- study records people followed
+SELECT json_extract(props,'$.nct') AS study, COUNT(*) AS clicks FROM events WHERE name = 'outbound' AND json_extract(props,'$.nct') IS NOT NULL GROUP BY 1 ORDER BY clicks DESC LIMIT 50;
+```
+
+Cloudflare's own per-request "invocation logs" would record each caller's address and browser, so they are switched off in
+`wrangler.toml` (`[observability.logs] invocation_logs = false`). After a deploy, confirm it in the dashboard: Workers & Pages →
+trial-map-ask → Settings → Observability.
+
 ## Settings (`wrangler.toml`)
 
 - `MODEL` (default `claude-sonnet-5-5`): the one model. `MODEL_FAST` is read and ignored (kept for a later decision; switching
@@ -136,7 +183,8 @@ Model calls: `POST https://api.anthropic.com/v1/messages`, `anthropic-version: 2
 questions), `tool_choice: {type:"auto"}` (any / tool are rejected by current models; the system prompt requires tool calls), 25 s timeout, one retry after 1.5 s on 429/529/5xx.
 
 Logging: one JSON line per request (question text, step, kind, model, verification ok/issues, retries, tool names, elapsed ms,
-token usage). No visitor identifier is logged or stored.
+token usage). No visitor identifier is logged or stored. The same question text and outcome are also written to the usage database
+(see "Use counts"), which keeps them after the log lines expire.
 
 ## Deploy
 

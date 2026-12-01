@@ -13,7 +13,7 @@ registry refresh cannot make it fail by moving a number. The question box's serv
     python3 tests/browser_check.py http://host/    # or checks a site that is already being served
 Exit code 1 if any check fails. Needs: pip install playwright; playwright install chromium (or set CHROME to a browser's path).
 """
-import asyncio, functools, http.server, os, re, socket, sys, threading
+import asyncio, functools, http.server, json, os, re, socket, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -165,6 +165,39 @@ async def main(base):
             a, b = await on.evaluate(grab) if True else [], None
             b = [f"{await e.get_attribute('data-f')}={(await e.text_content()).strip()}" for e in await off.locator("[data-f]").all()]
             check(f"{name}: the figures are the same with JavaScript off", a == b and len(a) > 5, f"{len(a)} figures" + ("" if a == b else f"; first difference: {next((x, y) for x, y in zip(a, b) if x != y) if len(a) == len(b) else (len(a), len(b))}"))
+
+        # ------------------------------------------------------------------ use counts: what the pages send to the site's helper
+        # A local copy sends nothing unless localStorage countUrl is set. Here it points at an address this check intercepts, so the
+        # test reads exactly what a page would send: the ZIP finder must send the county and never the ZIP code or the age.
+        sent = []
+        cctx = await browser.new_context(viewport={"width": 1280, "height": 900})
+        await cctx.add_init_script("try { localStorage.setItem('countUrl', 'https://count.test/event'); } catch (e) {}")
+
+        async def grab(route):
+            sent.append(route.request.post_data or ""); await route.fulfill(status=204, headers={"access-control-allow-origin": "*"})
+        await cctx.route(re.compile(r"count\.test"), grab); await cctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+        c = await cctx.new_page(); c.on("pageerror", lambda e: errors.append(f"use counts: {str(e)[:160]}"))
+        events = lambda: [json.loads(x) for x in sent if x]
+        await c.goto(base + "find.html"); await c.wait_for_function("window.__findReady", timeout=60000)
+        county = await c.evaluate(f"String(FIND.zcta['{z}'][2])")
+        await c.fill("#zip", z); await c.fill("#age", "63"); await c.click("#go"); await c.wait_for_selector(".card", timeout=60000); await c.wait_for_timeout(800)
+        fs = [e for e in events() if e.get("name") == "finder_search"]
+        check("use counts: opening a page is counted once, by page name", [e["props"].get("page") for e in events() if e.get("name") == "page"] == ["find"])
+        check("use counts: a ZIP search is counted by county, distance and cancer type", len(fs) == 1 and fs[0]["props"].get("county") == county and fs[0]["props"].get("radius") == 60 and set(fs[0]["props"]) <= {"page", "county", "state", "radius", "type"}, json.dumps(fs[:1])[:160])
+        await c.fill("#q", f"{nct} xqzvjkw {z}"); await c.click("#go"); await c.wait_for_timeout(1500)
+        fs = [e for e in events() if e.get("name") == "finder_search"]
+        check("use counts: a search word is sent only when it matches the trial list", len(fs) == 2 and fs[1]["props"].get("words") == nct.lower(), json.dumps(fs[1:2])[:200])
+        check("use counts: the ZIP code and the age are never sent", z != county and all(z not in x and '"age"' not in x and '"zip"' not in x and '"q"' not in x for x in sent), f"{len(sent)} posts read")
+        await c.fill("#q", nct); await c.click("#go"); await c.wait_for_selector(".card", timeout=60000); await c.wait_for_timeout(500)   # one result again, so there is a study link to follow
+        await c.evaluate("(() => { const a = document.querySelector(\".card a[href*='clinicaltrials.gov']\"); a.addEventListener('click', e => e.preventDefault()); a.click(); })()"); await c.wait_for_timeout(500)
+        ob = [e for e in events() if e.get("name") == "outbound"]
+        check("use counts: a link to a study record is counted by its host and study number, with the search's county", len(ob) == 1 and ob[0]["props"].get("to") == "clinicaltrials.gov" and re.fullmatch(r"NCT\d{8}", ob[0]["props"].get("nct", "")) is not None and ob[0]["props"].get("county") == county, json.dumps(ob[:1])[:200])
+        sent.clear(); await c.goto(base + "map.html?lt=1"); await c.wait_for_function("window.DATA && document.querySelectorAll('#map path').length > 3000", timeout=60000); await c.wait_for_timeout(2000)
+        await c.evaluate("(() => { const s = document.getElementById('f-type'); s.value = 'breast'; s.dispatchEvent(new Event('change', { bubbles: true })); })()"); await c.wait_for_timeout(2500)
+        mv = [e["props"] for e in events() if e.get("name") == "map_view"]
+        check("use counts: a change of map view is counted with its layer, unit and filter", any(v.get("type") == "breast" and v.get("unit") == "county" and v.get("place_kind") == "us" and v.get("layer") for v in mv), json.dumps(mv[-1:])[:160])
+        check("use counts: every post is small and carries only a name and short fields", all(len(x) < 600 and set(json.loads(x)) == {"v", "name", "props"} for x in sent if x), f"{len(sent)} posts")
+        await cctx.close()
 
         # the question box: with its server unreachable the visitor gets a sentence, never a raw error
         qb = await new_page(1280, 900); await qb.goto(base + "map.html"); await qb.wait_for_function("window.DATA", timeout=60000); await qb.wait_for_timeout(2500)

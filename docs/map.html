@@ -954,10 +954,12 @@
     p.set('lt', LT); if (tab !== 'map') p.set('tab', tab); if (filt.type) p.set('type', filt.type); if (filt.age !== null) p.set('age', filt.age); if (filt.phase.size < T.phases.length) p.set('ph', filt.phase.size ? [...filt.phase].join(',') : 'none'); if (filt.sponsor.size < T.sponsors.length) p.set('sp', filt.sponsor.size ? [...filt.sponsor].join(',') : 'none');
     if ((isBva(metric) || tab === 'burden') && BU) { if (incSite) p.set('site', BSITE[incSite][0]); if (bvaCritUser) p.set('crit', bvaCrit); if (bvaThr !== 50) p.set('thr', bvaThr); if (tab === 'burden' && measure === 'mort' && !isBva(metric)) p.set('meas', 'mort'); }
     if (!ltOn() && [...p.keys()].length === 1) p.delete('lt');   // the opening view keeps a bare address; any other view names its line, so the link reads the same whatever the map later opens on
-    if (restoring) return; const q = p.toString(), url = q ? '?' + q : location.pathname, key = placeKey();
+    if (restoring) return; const q = p.toString(), url = q ? '?' + q : location.pathname, key = placeKey(); countView();
     // a new place or tab is a new history entry (so Back returns to the previous place); filters and layers update the entry in place
     const st = window.__askState ? { ask: window.__askState } : null;   // an open answer card travels with the entry, so Back and Forward bring it back with its view
     if (lastKey !== null && key !== lastKey) history.pushState(st, '', url); else history.replaceState(st, '', url); lastKey = key; }
+  // one anonymous count per settled view (SITE.count): layer, unit, place, tab and filters. The patient-age box is not sent.
+  let cvLast = '', cvT = 0; function countView() { clearTimeout(cvT); cvT = setTimeout(() => { try { const pr = { unit, layer: metric, place_kind: selectedD ? 'district' : selectedC ? 'county' : selectedState ? 'state' : 'us', place: String(selectedD || selectedC || selectedState || ''), tab, ...(filt.type ? { type: filt.type } : {}), ...(metroOn() && metroApplies() ? { rural: 1 } : {}), ...(filt.phase.size < T.phases.length ? { ph: [...filt.phase].join(',') || 'none' } : {}), ...(filt.sponsor.size < T.sponsors.length ? { sp: [...filt.sponsor].join(',') || 'none' } : {}) }; const k = JSON.stringify(pr); if (k !== cvLast) { cvLast = k; SITE.count('map_view', pr); } } catch (e) { /* counting is best effort */ } }, 1200); }
   let lastKey = null, restoring = false; const placeKey = () => (selectedD ? 'd' + selectedD : selectedC ? 'c' + selectedC : selectedState ? 's' + selectedState : 'us') + '|' + tab;
   function readURL() { const p = new URLSearchParams(location.search);
     // The trial-count line (read before the guide box, whose text quotes it); an unknown value is ignored. A link that names a view (a place,

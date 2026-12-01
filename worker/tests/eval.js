@@ -56,7 +56,7 @@ if (WORKER) {
   modeLabel = `worker ${WORKER}`; const ORIGIN = opt('--origin') || new URL(catalog.SITE_BASE).origin;
   doStep = async (body, signal) => {
     for (let attempt = 0; attempt < 5; attempt++) {
-      const r = await fetch(WORKER, { method: 'POST', headers: { 'content-type': 'application/json', origin: ORIGIN }, body: JSON.stringify(body), signal });
+      const r = await fetch(WORKER, { method: 'POST', headers: { 'content-type': 'application/json', origin: ORIGIN }, body: JSON.stringify({ ...body, client: { ...(body.client || {}), nc: 1 } }), signal });   // nc: test questions are not written to the usage database
       const j = await r.json().catch(() => ({}));
       if (r.status === 429) { const wait = Math.min(120, Math.max(2, Number(j.retry_after_s) || 10)); console.error(`  429: waiting ${wait} s`); await new Promise(res => setTimeout(res, wait * 1000)); continue; }
       if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${j.error || ''} ${j.detail || ''}`.trim()); e.status = r.status; throw e; }

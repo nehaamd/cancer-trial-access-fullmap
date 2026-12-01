@@ -29,6 +29,7 @@ those shapes was answered wrongly or not at all, and every new kind of question 
 | `docs/ask/engine.js` (+ `places.js`) | Loads the data (browser: `window.DATA/BURDEN/…` + fetched `api/*.json`; Node: files on disk), builds indexes, executes tools. Pure functions after load; never throws on well-formed input (returns `{error}` results). | browser, Node |
 | `docs/ask/ask.js` | The client: drives the step protocol, executes tools with the engine, shows progress, renders the answer card and results list, applies the map view, follow-ups. | browser (map.html) |
 | `worker/src/index.js` | HTTP: CORS, limits, `POST /ask` (step protocol), `POST /feedback` (§7), `/health`. | Cloudflare Worker |
+| `worker/src/events.js` | Anonymous use counts: `POST /event` from the pages, and rows for each question, answer and feedback (worker README, "Use counts"). | Cloudflare Worker |
 | `worker/src/prompt.js` | System prompt + tool JSON schemas, generated from the catalog. | worker, Node |
 | `worker/src/verify.js` | Final-answer verification (numbers, names, ids, style). | worker, Node |
 | `worker/src/claims.js` | Rule 6: the per-place claim check (each claim against its call's result; each number in the answer against the claims of the place it is written next to). | worker, Node |
