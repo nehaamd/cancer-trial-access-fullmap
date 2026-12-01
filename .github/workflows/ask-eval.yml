@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       max:
-        description: "How many questions (0 = all 110)"
+        description: "How many questions (0 = all 115)"
         required: false
         default: "0"
       only:

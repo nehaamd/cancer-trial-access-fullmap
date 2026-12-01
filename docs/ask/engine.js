@@ -5,7 +5,7 @@
    is a count/sum/mean of row values; nothing is reformatted. run() never throws: errors come back as {error, hint}.
    Loading: browser → options.globals (window.DATA, BURDEN, …) + options.fetchJSON(base + 'api/…'); Node → options.root (files on disk).
    No dependencies, no build step; plain ES module for Node 22 and modern browsers. */
-import { TABLES, DEFAULT_COLUMNS, FILES, SOURCES, STATES, CANCER_TYPES, SITES, SITE_INFO, PHASES, SPONSOR_TYPES, SITE_BASE, UNIT_OF_TABLE, TYPE_KEYS_BY_TYPE_ACCESS, fieldFor, allPaths, groupableFields } from './catalog.js';
+import { TABLES, DEFAULT_COLUMNS, FILES, SOURCES, STATES, CANCER_TYPES, SITES, SITE_INFO, PHASES, SPONSOR_TYPES, SITE_BASE, UNIT_OF_TABLE, TYPE_KEYS_BY_TYPE_ACCESS, DEMO_GROUPS, DEMO_ACCESS_ROWS, DEMO_ACCESS_MEASURES, fieldFor, allPaths, groupableFields } from './catalog.js';
 import { buildPlaceIndex, findPlaces, stateCode, editDistance } from './places.js';
 import { methodById, checkParams, METHOD_IDS, isReviewed } from './methods.js';
 
@@ -130,7 +130,17 @@ export function createEngine(options = {}) {
     S.byId.districtsByGeoid = new Map(T.districts.map(r => [String(r.geoid), r]));
   }
   // the API row minus boilerplate
-  function strip(r) { const o = { ...r }; for (const k of STRIP) delete o[k]; return o; }
+  // who lives here: every group and every access row present, with null where the API says too_few, so a missing figure reads as
+  // "too few to estimate" (null) and never as "not loaded"; the source line and the margin of error stay in the API files
+  function demoOf(d) {
+    if (!d || typeof d !== 'object') return null;
+    const g = d.residents_55_plus_by_group || {}, a = d.access_by_group;
+    const o = { residents_55_plus_by_group: Object.fromEntries(Object.keys(DEMO_GROUPS).map(k => [k, { pct: isNull(g[k] && g[k].pct) ? null : g[k].pct, people: isNull(g[k] && g[k].people) ? null : g[k].people }])),
+      median_household_income: isNull(d.median_household_income) ? null : d.median_household_income };
+    if (a) o.access_by_group = Object.fromEntries(Object.keys(DEMO_ACCESS_ROWS).map(k => [k, Object.fromEntries(DEMO_ACCESS_MEASURES.map(m => [m, isNull(a[k] && a[k][m]) ? null : a[k][m]]))]));
+    return o;
+  }
+  function strip(r) { const o = { ...r }; for (const k of STRIP) delete o[k]; if ('demographics' in o) o.demographics = demoOf(o.demographics); return o; }
   // county: API row + districts, zero_trial_share_by_type, oncologists.per_100k_pop55, the two computed classifications, menu
   function buildCounty(r, F) {
     const o = strip(r);

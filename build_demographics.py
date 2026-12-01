@@ -26,7 +26,7 @@ Method
 
 Output: out_adult55/demographics.json ({national, state, district, county} -> id -> record), read by build_api.py, plus
 out_adult55/demographics_qc.json (tract sums against the published county, state and national estimates).
-Run after build_tract_context.py and before build_api.py:  python3 build_demographics.py [--refetch]
+Run after build_tract_context.py and before build_findings.py (Key findings carries the national rows) and build_api.py:  python3 build_demographics.py [--refetch]
 """
 import json, math, sys
 import config
@@ -195,7 +195,7 @@ def main():
     pub = lambda gid: (acs.at[gid, "income"], acs.at[gid, "income_moe"]) if gid in acs.index else None
     one = pd.Series(1.0, index=tr.index)
     out = {"meta": {"source": f"U.S. Census Bureau, American Community Survey {config.ACS_SPAN} 5-year estimates (tables B01001, B01001B-I, B19013)",
-                    "acs_year": config.ACS_YEAR, "cv_max": CV_MAX, "income_fifth_cuts": [int(c) for c in cuts], "income_cover_pct": round(cover, 1),
+                    "acs_year": config.ACS_YEAR, "acs_span": config.ACS_SPAN.replace("-", "–"), "cv_max": CV_MAX, "income_fifth_cuts": [int(c) for c in cuts], "income_cover_pct": round(cover, 1),
                     "groups": {k: v[1] for k, v in GROUPS.items()}, "income_fifths": INCOME_LABEL},
            "national": {"US": summarize(tr, one, pub("0100000US"))}, "state": {}, "district": {}, "county": {}}
     tr["state_fips"] = tr.county_fips.str[:2]

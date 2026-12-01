@@ -159,7 +159,7 @@ window.SITE = (function () {
     ['Highest lung cancer incidence', 'Which counties have the highest lung cancer incidence?']
   ];
   // what the box can answer, in one line: the long form for the homepage, the short form under the box on the map page
-  const ASK_HINT = 'Answers questions about the numbers on this map — trial access, distances, incidence and deaths, oncologists, rural and household context, cosponsors — for any county, district or state. Every figure is read from the published data files and the written answer is checked against them number by number. Not medical advice, and not a match of patients to trials.';
+  const ASK_HINT = 'Answers questions about the numbers on this map — trial access, distances, incidence and deaths, oncologists, rural and household context, race, ethnicity and income of residents, cosponsors — for any county, district or state. Every figure is read from the published data files and the written answer is checked against them number by number. Not medical advice, and not a match of patients to trials.';
   const ASK_HINT_SHORT = 'Answers checked against the map’s data files · not medical advice';
   // The box itself: the label, a two-line question field, the Ask button, the example chips (one row that scrolls, plus a list of all of
   // them under "Try"), and the one-line hint (with the busy status in the same line on the map page). ids askf / askq / askb are fixed.
@@ -211,9 +211,33 @@ window.SITE = (function () {
     + '@media (max-width:720px){.ask .ask-lab{font-size:var(--fs-1,.95rem)}.ask.ask-hero{padding:.9rem .9rem .8rem}}'
     + '@media (max-width:640px){.ask textarea,.ask input{font-size:16px}.ask.ask-hero textarea{min-height:calc(3 * 1.3em + 1.2rem + 2px)}.ask .ask-ex-q,.ask .ask-ex-full,.ask button[type=submit],.ask .ask-more>summary{min-height:40px}.ask .ask-ex-list{position:fixed;left:12px;right:12px;top:auto;bottom:12px;max-width:none;width:auto;max-height:70vh;overflow:auto}}'
     + '@media (prefers-reduced-motion:reduce){.ask .ask-ex{scroll-behavior:auto}}';
+  // ---- "Who lives here": residents 55+ by race and ethnicity, median household income and (districts, states, the nation) access by group.
+  // One renderer for the map's side panel and Your community, from demographics.js (window.DEMO, written by build_api.py from the same
+  // records as the data API; the place pages print the same figures). kind: nat | state | district | county; key: USPS, district id or FIPS.
+  function demoRec(kind, key) { const D = window.DEMO; if (!D) return null; return (kind === 'nat' ? D.nat : kind === 'state' ? D.s[key] : kind === 'district' ? D.d[key] : D.c[key]) || null; }
+  const demoNum = v => Number(v).toLocaleString('en-US'), demoPct = v => Number(v).toFixed(1) + '%', demoMoney = v => '$' + demoNum(v);
+  const WHO_OVERLAP = 'Hispanic or Latino residents can be of any race, and the race groups include them, so the groups overlap and do not add to 100%.';
+  const WHO_NOT_ENROLL = 'These figures describe who lives near trials, not who enrolls in them.';
+  /** o.name: the place's name; o.compare: [[label, kind, key]] places whose median household income is shown beside this one's. */
+  function whoHTML(kind, key, o) { o = o || {}; const D = window.DEMO, r = demoRec(kind, key); if (!D || !r) return '';
+    const G = D.meta.groups.map(([k, label], i) => ({ k, label, people: r.g[2 * i], pct: r.g[2 * i + 1] }));
+    const shown = G.filter(x => x.people !== null).sort((a, b) => b.people - a.people), few = G.filter(x => x.people === null).map(x => x.label);
+    let h = `<div class="who" data-who="${escA(kind)}">`;
+    if (shown.length) h += `<table class="who-t"><caption>Residents aged 55 and older, by race and ethnicity</caption><thead><tr><th scope="col">Group</th><th scope="col" class="n">People</th><th scope="col" class="n">Share</th></tr></thead><tbody>${shown.map(x => `<tr data-group="${x.k}"><th scope="row">${escA(x.label)}</th><td class="n">${demoNum(x.people)}</td><td class="n">${demoPct(x.pct)}</td></tr>`).join('')}</tbody></table>`;
+    if (few.length) h += `<p class="who-fine" data-who-few>Too few residents to estimate reliably: ${escA(few.join(', '))}.</p>`;
+    h += `<p class="who-fine">${WHO_OVERLAP}</p>`;
+    const inc = [[o.name || 'here', r.inc]].concat((o.compare || []).map(([label, k2, key2]) => { const x = demoRec(k2, key2); return [label, x ? x.inc : null]; })).filter(x => x[1] !== null && x[1] !== undefined);
+    if (r.inc !== null && r.inc !== undefined) h += `<table class="who-t" data-who-income><caption>Median household income</caption><tbody>${inc.map(([label, v]) => `<tr><th scope="row">${escA(label)}</th><td class="n">${demoMoney(v)}</td></tr>`).join('')}</tbody></table>`;
+    else h += `<p class="who-fine" data-who-income>The Census Bureau publishes no median household income for this county (Connecticut’s former counties).</p>`;
+    if (r.a) { const rows = D.meta.rows.map(([k, label], i) => ({ k, label, v: r.a[i] })).filter(x => x.v);
+      h += `<table class="who-t who-a" data-who-access><caption>Access by group, residents aged 55 and older</caption><thead><tr><th scope="col">Group</th><th scope="col" class="n">No trial within 60 road-miles</th><th scope="col" class="n">Typical number of trials within 60 road-miles</th><th scope="col" class="n">More than 60 road-miles from an NCI center</th></tr></thead><tbody>${rows.map(x => `<tr data-group="${x.k}"><th scope="row">${escA(x.label)}</th><td class="n">${demoPct(x.v[0])}</td><td class="n">${demoNum(x.v[1])}</td><td class="n">${demoPct(x.v[2])}</td></tr>`).join('')}</tbody></table>
+        <p class="who-fine">The typical number is the median: half of the group’s residents have more trials within reach and half have fewer. Neighborhoods are census tracts, ranked nationally by median household income. Groups with too few residents to estimate are left out.</p>`; }
+    h += `<p class="who-fine">${WHO_NOT_ENROLL} Source: ${escA(D.meta.source)}; calculated by this site from census-tract counts. <a href="methods.html#m-demographics">How these are calculated</a></p></div>`;
+    return h; }
+
   function askStyles() { if (document.getElementById('ask-css')) return; const st = document.createElement('style'); st.id = 'ask-css'; st.textContent = ASK_CSS; document.head.appendChild(st); }
 
-  return { count, setContext, getContext, PAGE, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
+  return { count, setContext, getContext, PAGE, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, demoRec, whoHTML, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
 })();
 
 /* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
