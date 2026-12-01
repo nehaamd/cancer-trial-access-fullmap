@@ -53,7 +53,8 @@
   @media (max-width:560px){h1{font-size:var(--fs-3)}}
   details.plain{margin:.45rem 0 0;border-top:1px dashed var(--rule);padding-top:.35rem} details.plain summary{cursor:pointer;color:var(--link);font-size:var(--fs-1)} .plain-body p{margin:.4rem 0;max-width:72ch} .plain-body .two{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.2rem;font-size:var(--fs-1)} .plain-body ul{margin:.2rem 0 .4rem;padding-left:1.1rem} .plain-body .note{color:var(--ink-3);font-size:var(--fs-0)} @media (max-width:560px){.plain-body .two{grid-template-columns:1fr}}
   .print-only,.print-note{display:none}
-  @media print{form.f,.help .sub,.btn,.nav,.more-btn,header.site .hdr-links,footer.site,.about-est,.page-head p,#foot,.summary p,.card details:not([open]){display:none} .print-note{display:block;font-size:9.5pt;border-top:1px solid #000;padding-top:.3rem} .card details.plain[open] summary{display:none} .print-only{display:block;border-bottom:1px solid #000;margin:0 0 .6rem;padding:0 0 .4rem;font-size:10.5pt} .print-only p{margin:.15rem 0}
+  .ask-ptr{font-size:var(--fs-1);color:var(--ink-2);margin:.9rem 0;max-width:75ch}
+  @media print{form.f,.help .sub,.ask-ptr,.btn,.nav,.more-btn,header.site .hdr-links,footer.site,.about-est,.page-head p,#foot,.summary p,.card details:not([open]){display:none} .print-note{display:block;font-size:9.5pt;border-top:1px solid #000;padding-top:.3rem} .card details.plain[open] summary{display:none} .print-only{display:block;border-bottom:1px solid #000;margin:0 0 .6rem;padding:0 0 .4rem;font-size:10.5pt} .print-only p{margin:.15rem 0}
     body{font-size:10.5pt;background:#fff} .summary{background:none;border:0;padding:0;margin:0 0 .4rem} .card{break-inside:avoid;box-shadow:none;border:0;border-top:1px solid #ccc;border-radius:0;padding:.35rem 0;margin:0} .card h2{font-size:10.5pt;margin:0 0 .1rem} .card h2 a::after{content:" (" attr(href) ")";font-weight:400;font-size:8.5pt;color:#444} .card .meta{margin:0} .card .site,.card .sub{margin:.1rem 0;font-size:9.5pt} .wrap{max-width:none;padding:0}
     .page-head{padding:0;border:0;background:none} .page-head h1{font-size:14pt;margin:0}}
 </style>
@@ -99,6 +100,7 @@
   <ul id="help-list"></ul>
   <p class="sub">Listed because they help people find and understand trials at no cost. These are not endorsements, and no group pays to appear here.</p>
 </section>
+<p class="ask-ptr" id="ask-ptr">Want to know how your area compares? <a href="map.html">Ask the map a question</a>, such as how far the nearest cancer center is from your county. Please don't type personal or medical details: questions are saved, without your name, to improve the site (<a href="about.html#privacy">what this site records</a>).</p>
 <div id="foot"></div>
 </div>
 <p class="about-est" style="max-width:1040px;margin:0 auto 1rem;padding:.6rem var(--gutter);font-size:var(--fs-0);color:var(--ink-2)"><b>About these estimates:</b> This tool uses public data to explore geographic availability of cancer clinical trials. Trial listings may be incomplete or outdated, and distances use approximate locations. A listed trial does not establish patient eligibility, current enrollment availability, or access to treatment. See <a href="methods.html#limits">Methods &amp; data</a> for sources, assumptions, and validation status.</p>

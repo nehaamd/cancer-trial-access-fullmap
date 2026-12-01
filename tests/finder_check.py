@@ -89,7 +89,7 @@ def main():
         if not XT["title"][k].strip(): fails["an added trial has no title"].append(XT["id"][k])
     # 6. the page
     ui = (DOCS / "find.html").read_text(encoding="utf-8")
-    for phrase in ("What kind of cancer?", "Your ZIP code", "How far can you travel?", "People who can help", "For information only", "decided by each study team", "stays in your browser", "1-800-4-CANCER", "not endorsements"):
+    for phrase in ("What kind of cancer?", "Your ZIP code", "How far can you travel?", "People who can help", "For information only", "decided by each study team", "stays in your browser", "1-800-4-CANCER", "not endorsements", "Please don't type personal or medical details"):
         if phrase not in ui: fails["the page lost a phrase it must carry"].append(phrase)
     if fails:
         for k, v in sorted(fails.items()): print(f"FAIL {k}: {'; '.join(str(x) for x in v[:6])}")

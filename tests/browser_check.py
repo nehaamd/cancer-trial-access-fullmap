@@ -288,6 +288,8 @@ async def main(base):
         check("patient page: for a blood cancer the blood-cancer navigator is listed first", "Blood Cancer United" in await pp.locator("#help-list li").first.inner_text())
         bad_links = await pp.evaluate("[...document.querySelectorAll('#help a[target=_blank]')].filter(a => a.protocol !== 'https:' || a.rel.indexOf('noopener') < 0).length")
         check("patient page: every outside help link is https and opens safely", bad_links == 0)
+        ap = await pp.inner_text("#ask-ptr")
+        check("patient page: the pointer to the question box asks for no personal or medical details and says questions are saved", "Ask the map a question" in ap and "personal or medical details" in ap and "questions are saved" in ap and await pp.locator('#ask-ptr a[href="map.html"]').count() == 1)
         ph2 = await new_page(390, 800); await ph2.goto(base + f"find.html?zip={z}&type=breast"); await ph2.wait_for_selector("#help:not([hidden])", timeout=60000)
         check("patient page: fits a phone without sideways scrolling", await ph2.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
         await pp.goto(base + "index.html"); menu = [x.strip() for x in await pp.locator("header.site details.hdr-group").first.locator("a").all_text_contents()]
