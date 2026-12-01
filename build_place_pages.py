@@ -194,6 +194,59 @@ def position_text(code, bill, url):
             "cosponsor": f"is a cosponsor of the Clinical Trial Modernization Act ({link})"}.get(code, f"has not cosponsored the Clinical Trial Modernization Act ({link})")
 
 
+# Who lives here, and access by group (the API's `demographics` field, from build_demographics.py). "Two or more races" is in the API
+# but not shown: since the 2020 change in how race answers are coded it overlaps heavily with Hispanic or Latino and reads as an error.
+GROUP_LABEL = [("hispanic", "Hispanic or Latino"), ("white_nh", "White, not Hispanic or Latino"), ("black", "Black or African American"), ("asian", "Asian"),
+               ("aian", "American Indian and Alaska Native"), ("nhpi", "Native Hawaiian and Other Pacific Islander")]
+ACCESS_ROWS = [("all", "All residents 55 and older")] + GROUP_LABEL + [("income_q1", "Lowest-income fifth of neighborhoods"), ("income_q5", "Highest-income fifth of neighborhoods")]
+
+
+def money(x):
+    return "$" + num(x)
+
+
+def who_lives(r, compare):
+    """compare: [(label, record)] for the income comparison, the place first."""
+    d = r.get("demographics")
+    if not d: return ""
+    g = d["residents_55_plus_by_group"]
+    shown = [(k, lab) for k, lab in GROUP_LABEL if not g[k].get("too_few")]; few = [lab for k, lab in GROUP_LABEL if g[k].get("too_few")]
+    shown.sort(key=lambda kl: -g[kl[0]]["people"])
+    rows = "".join(f'<tr data-group="{k}"><th scope="row">{esc(lab)}</th><td>{num(g[k]["people"])}</td><td>{pct(g[k]["pct"])}</td><td class="bar"><span style="width:{max(1, round(g[k]["pct"]))}%"></span></td></tr>\n      ' for k, lab in shown)
+    s = '  <section data-block="who">\n    <h2>Who lives here</h2>\n'
+    if shown:
+        s += f"""    <div class="tbl"><table class="who">
+      <caption>Residents aged 55 and older, by race and ethnicity</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">People</th><th scope="col">Share</th><th scope="col"><span class="sr">Share as a bar</span></th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+"""
+    if few: s += f'    <p class="fine" data-fig="too-few">Too few residents to estimate reliably: {esc(", ".join(few))}.</p>\n'
+    s += '    <p class="fine">Hispanic or Latino residents can be of any race, and the race groups include them, so the groups overlap and do not add to 100%.</p>\n'
+    inc = [(lab, x["demographics"]["median_household_income"]) for lab, x in compare if x.get("demographics") and x["demographics"].get("median_household_income") is not None]
+    if inc and inc[0][0] == compare[0][0]:
+        s += '    <dl class="figs three" data-fig="income">\n' + "".join(f"      <div><dt>{money(v)}</dt><dd>median household income, {esc(lab)}</dd></div>\n" for lab, v in inc) + "    </dl>\n"
+    elif d.get("median_household_income") is None:
+        s += '    <p class="fine" data-fig="income">The Census Bureau publishes no median household income for this county (Connecticut’s former counties).</p>\n'
+    a = d.get("access_by_group")
+    if a:
+        body = ""
+        for k, lab in ACCESS_ROWS:
+            v = a.get(k)
+            if not v or v.get("too_few"): continue
+            body += f'<tr data-group="{k}"><th scope="row">{esc(lab)}</th><td>{pct(v["pct_zero_trials_within_60rdmi"])}</td><td>{num(v["median_trials_within_60rdmi"])}</td><td>{pct(v["pct_gt60rdmi_nci"])}</td></tr>\n      '
+        s += f"""    <h3>Access by group</h3>
+    <div class="tbl"><table class="cmp" data-fig="access-by-group">
+      <caption>Residents aged 55 and older in each group</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">No recruiting trial within 60 road-miles</th><th scope="col">Typical number of trials within 60 road-miles</th><th scope="col">More than 60 road-miles from an NCI-designated center</th></tr></thead>
+      <tbody>{body}</tbody>
+    </table></div>
+    <p class="fine">The typical number is the median: half of the group’s residents have more trials within reach and half have fewer. Neighborhoods are census tracts, ranked nationally by median household income. Groups with too few residents to estimate are left out.</p>
+"""
+    s += f'    <p class="fine">These figures describe who lives near trials, not who enrolls in them. Source: {esc(d["source"])}; calculated by this site from census-tract counts.</p>\n  </section>\n'
+    return s
+
+
 def reach_sentence(r, who):
     """The lead sentence of a district or state page: plain words when nobody, or everybody, is without a trial within reach."""
     z, l20 = r["people_zero_trials_within_60rdmi"], pct(r["pct_lt20_trials_within_60rdmi"])
@@ -235,7 +288,7 @@ def county_page(c, st, nat, D, paths, frame, data_date):
             mi = c["road_mi_broad_menu_from_center"]
             if mi == 0: s += f"    <p data-fig=\"broad\">{esc(short)} itself has 100 or more recruiting trials.</p>\n"
             else: s += f"    <p data-fig=\"broad\">The nearest county with 100 or more recruiting trials is <b>{num(mi)} road-miles</b> from the population center. The one nearest to most residents is {esc(c['nearest_broad_menu'])}.</p>\n"
-    body += s + "  </section>\n"
+    body += s + "  </section>\n" + who_lives(c, [(short, c), (st["name"], st), ("United States", nat)])
 
     # burden and care
     s = "  <section>\n    <h2>Cancer burden and cancer care</h2>\n    <ul class=\"facts\">\n"
@@ -282,7 +335,7 @@ def district_page(d, st, nat, C, paths, frame, data_date):
     if d["median_road_mi_nci"] is not None: extra.append(f"The median resident lives <b>{num(d['median_road_mi_nci'])} road-miles</b> from the nearest NCI-designated cancer center; the center nearest to most residents is {esc(d['nearest_nci'])}.")
     extra.append(f"{num(d['trials_listed_here'])} recruiting {plural(d['trials_listed_here'], 'trial lists', 'trials list')} a site in a county that overlaps the district.")
     extra.append(f"{pct(d['nonmetro_pct'])} of residents 55+ live in nonmetro counties.")
-    body += "    <p data-fig=\"extra\">" + " ".join(extra) + "</p>\n  </section>\n" + type_table(d)
+    body += "    <p data-fig=\"extra\">" + " ".join(extra) + "</p>\n  </section>\n" + who_lives(d, [(d["name"], d), (st["name"], st), ("United States", nat)]) + type_table(d)
     o = d["oncologists"]
     body += f"  <section>\n    <h2>Cancer burden and cancer care</h2>\n    <ul class=\"facts\">\n      <li data-fig=\"inc\"><b>{rate(d['incidence_all_sites'])}</b> new cancer cases per 100,000 residents a year (age-adjusted; the mean of county rates weighted by residents 55+), about {num(d['incidence_all_sites_cases_per_year'])} cases a year.</li>\n"
     body += f"      <li data-fig=\"onc\"><b>{num(o['count'])}</b> medical {plural(o['count'], 'oncologist or hematologist', 'oncologists and hematologists')} with a Medicare practice location in the district’s counties. {pct(o['pct_pop55_in_counties_with_oncologists_no_trials'])} of residents 55+ live in a county where oncologists practice and no listed trial recruits.</li>\n    </ul>\n    <h3>Household context</h3>\n" + context_list(d["context"]) + "  </section>\n"
@@ -320,7 +373,7 @@ def state_page(st, nat, C, D, paths, frame, data_date):
     </table></div>
   </section>
 """
-    body += type_table(st)
+    body += who_lives(st, [(name, st), ("United States", nat)]) + type_table(st)
     o, ip = st["oncologists"], st.get("incidence_published") or {}
     body += "  <section>\n    <h2>Cancer burden and cancer care</h2>\n    <ul class=\"facts\">\n"
     if ip.get("all") is not None: body += f"      <li data-fig=\"inc\"><b>{rate(ip['all'])}</b> new cancer cases per 100,000 residents a year (age-adjusted, all ages, {esc(ip.get('period', ''))}), about {num(ip['cases_per_year'])} cases a year.</li>\n"
@@ -360,7 +413,7 @@ def index_page(nat, S, paths, frame, data_date):
     prefix = "../"
     body = f'  <p class="lede">{pct(nat["pct_zero_trials_within_60rdmi"])} of Americans aged 55 and older, {num(nat["people_zero_trials_within_60rdmi"])} people, have no recruiting cancer treatment trial within 60 road-miles of home. Choose a state for its counties and congressional districts.</p>\n'
     body += actions(prefix, [("Open the map", "map.html"), ("Find trials near a ZIP code", "find.html"), ("Key findings", "findings.html")])
-    body += "  <section>\n    <h2>The United States</h2>\n" + figures(access_rows(nat)) + "  </section>\n"
+    body += "  <section>\n    <h2>The United States</h2>\n" + figures(access_rows(nat)) + "  </section>\n" + who_lives(nat, [("United States", nat)])
     rows = "".join(f'<tr><th scope="row"><a href="{esc(paths[s["id"]].split("/", 1)[1].replace("index.html", ""))}">{esc(s["name"])}</a></th><td>{num(s["pop55"])}</td><td>{num(s["trials_listed_here"])}</td><td>{pct(s["pct_zero_trials_within_60rdmi"])}</td><td>{pct(s["pct_lt20_trials_within_60rdmi"])}</td></tr>\n      ' for s in sorted(S.values(), key=lambda s: s["name"]))
     body += f"""  <section>
     <h2>States</h2>

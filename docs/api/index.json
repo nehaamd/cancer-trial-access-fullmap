@@ -1,6 +1,6 @@
 {
  "name": "Cancer Clinical Trial Access Map data API",
- "built": "2026-12-01",
+ "built": "2026-11-30",
  "data_as_of": "2026-11-30",
  "base_url": "https://cancertrialaccess.org/api/",
  "docs": "https://cancertrialaccess.org/api.html",
@@ -74,6 +74,7 @@
   "incidence_all_sites": "Districts, states and the nation: all-sites age-adjusted incidence per 100,000, as the map's incidence layer paints it: the residents-55+-weighted mean of county rates (incidence_all_sites_cases_per_year = the matching annual cases, county counts shared out by residents 55+).",
   "incidence_all_sites_cases_per_year": "Districts, states and the nation: average annual new cases, all sites, behind incidence_all_sites (county counts shared out by residents 55+, so 'about').",
   "incidence_published": "States and the nation: the published state/national rates from State Cancer Profiles, all = all-sites rate, cases_per_year, by_site = rate per site key (the figure the state card leads with; districts have only the county-weighted mean).",
+  "demographics": "Who lives in the place, from the Census Bureau's American Community Survey 5-year estimates (build_demographics.py; county, state and national counts are summed from census tracts and controlled to pop55; a district's are the Census Bureau's published district row, with pct its share of that row's residents 55+). residents_55_plus_by_group: for each group, people (residents aged 55 and older) and pct (share of pop55), or too_few: true when the estimate's coefficient of variation is above 30% and no figure is given. Groups: hispanic (Hispanic or Latino, of any race), white_nh (White alone, not Hispanic or Latino), black, asian, aian (American Indian and Alaska Native), nhpi (Native Hawaiian and Other Pacific Islander), multi (Two or more races); the race groups are 'alone' and include Hispanic or Latino people, so groups overlap and do not add to 100%. median_household_income: the published ACS median (table B19013) in dollars, with its margin of error; null for Connecticut's former counties. Districts, states and the nation also carry access_by_group: for all residents 55+, each group, and each fifth of census tracts ranked nationally by median household income (income_q1 lowest to income_q5 highest), people, pct_zero_trials_within_60rdmi, median_trials_within_60rdmi (the weighted median number of recruiting trials within 60 road-miles) and pct_gt60rdmi_nci, or too_few: true. These describe who lives near trials, not who enrolls in them.",
   "senators": "States only: the two senators (name, party) and, as s4440, each one's position on the Senate Clinical Trial Modernization Act (S. 4440): sponsor, original (original cosponsor), cosponsor, or none; bill and bill_url name the bill. Empty for DC."
  },
  "definitions": "https://cancertrialaccess.org/methods.html#terms",
