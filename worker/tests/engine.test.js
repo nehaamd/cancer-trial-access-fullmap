@@ -425,6 +425,33 @@ section('other tables');
 eq('nci_centers in CA', await cnt([{ field: 'state', op: '=', value: 'California' }], 'nci_centers'), E.states.ca_nci);
 eq('facilities unresolved', await cnt([{ field: 'unresolved', op: '=', value: true }], 'facilities'), E.counts.facilities_unresolved);
 eq('facilities in Hidalgo', await cnt([{ field: 'county_id', op: '=', value: '48215' }], 'facilities'), E.hidalgo.facilities);
+// ---------------------------------------------------------------- who lives here (demographics.*): against build_demographics.py's own output
+section('who lives here');
+{ const BP = 'demographics.residents_55_plus_by_group.black.pct', D = E.demographics;
+  const top = await Q({ table: 'counties', where: [{ field: BP, op: 'not_null' }], order_by: [{ field: BP, dir: 'desc' }], limit: 5 });
+  eq('top-5 counties by Black share of residents 55+', top.rows.map(r => r.id), D.top5_black_pct_ids); eq('their shares', top.rows.map(r => r[BP]), D.top5_black_pct);
+  const all = await Q({ table: 'counties', order_by: [{ field: BP, dir: 'desc' }], limit: 1 });
+  eq('too few to estimate is null and counted, never "not loaded"', all.nulls[BP], D.black_pct_nulls); eq('nulls sort last', all.rows[0].id, D.top5_black_pct_ids[0]);
+  eq('counties where at least half of residents 55+ are Black', await cnt([{ field: BP, op: '>=', value: 50 }]), D.black_pct_ge_50);
+  const hs = await Q({ table: 'states', order_by: [{ field: 'demographics.residents_55_plus_by_group.hispanic.people', dir: 'desc' }], limit: 3 });
+  eq('top-3 states by Hispanic or Latino residents 55+', hs.rows.map(r => r.id), D.top3_hispanic_people_states); eq('their counts', hs.rows.map(r => r['demographics.residents_55_plus_by_group.hispanic.people']), D.top3_hispanic_people);
+  eq('median household income of a county', (await P('counties', '48201')).row.demographics.median_household_income, D.harris_income);
+  eq('counties with no published median household income', await cnt([{ field: 'demographics.median_household_income', op: 'is_null' }]), D.income_nulls);
+  const poor = await Q({ table: 'counties', where: [{ field: 'demographics.median_household_income', op: 'not_null' }], order_by: [{ field: 'demographics.median_household_income', dir: 'asc' }], limit: 3 });
+  eq('three lowest-income counties', poor.rows.map(r => r.id), D.poorest3_ids); eq('their incomes', poor.rows.map(r => r['demographics.median_household_income']), D.poorest3_income);
+  const us = (await P('national', 'US')).row.demographics;
+  eq('national access of American Indian and Alaska Native residents', ['people', 'pct_zero_trials_within_60rdmi', 'median_trials_within_60rdmi', 'pct_gt60rdmi_nci'].map(k => us.access_by_group.aian[k]), D.us_aian);
+  eq('national access by income fifth', [us.access_by_group.income_q1.pct_zero_trials_within_60rdmi, us.access_by_group.income_q5.pct_zero_trials_within_60rdmi], [D.us_q1_zero, D.us_q5_zero]);
+  eq('the all-residents row is the published national figure', [us.access_by_group.all.pct_zero_trials_within_60rdmi, D.us_all_zero], [D.us_pct_zero, D.us_pct_zero]);
+  const AZ = 'demographics.access_by_group.aian.pct_zero_trials_within_60rdmi';
+  const ad = await Q({ table: 'districts', order_by: [{ field: AZ, dir: 'desc' }], limit: 3 });
+  eq('districts by the share of American Indian and Alaska Native residents with no trial in reach', ad.rows.map(r => r.id), D.top3_aian_zero_districts); eq('districts where the group is too small to estimate', ad.nulls[AZ], D.aian_zero_district_nulls);
+  eq('a state share', (await P('states', 'MS')).row.demographics.residents_55_plus_by_group.black.pct, D.ms_black_pct); eq('two or more races is in the data', us.residents_55_plus_by_group.multi.pct, D.us_multi_pct);
+  const noCounty = await Q({ table: 'counties', order_by: [{ field: AZ, dir: 'desc' }], limit: 1 });
+  check('access by group is not a county field (the engine says so and names the fields)', !!noCounty.error && /unknown field/.test(noCounty.error), noCounty);
+  const bad = await Q({ table: 'states', order_by: [{ field: 'demographics.residents_55_plus_by_group.latino.pct', dir: 'desc' }], limit: 1 });
+  check('an unknown group is rejected', !!bad.error, bad); }
+
 eq('senators sponsoring S. 4440', (await Q({ table: 'senators', where: [{ field: 's4440', op: '=', value: 'sponsor' }] })).rows.map(r => r.id), E.senators.sponsor_s4440);
 eq('senators not none', await cnt([{ field: 's4440', op: '!=', value: 'none' }], 'senators'), E.senators.n_not_none);
 eq('senator cosponsor_date', (await Q({ table: 'senators', where: [{ field: 'id', op: '=', value: E.senators.sponsor_s4440[0] }] })).rows[0].cosponsor_date, E.senators.tim_scott_date);

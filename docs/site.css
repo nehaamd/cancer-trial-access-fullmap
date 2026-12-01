@@ -113,3 +113,8 @@ main[data-fold] section.folded{padding-top:1.1rem;padding-bottom:1.1rem} main[da
 main[data-fold] section[id] > h2:has(> .sec-btn){max-width:none}
 .fold-all{margin:1.2rem 0 0;font-size:var(--fs-0);text-align:right} .fold-all-btn{all:unset;cursor:pointer;color:var(--link);font-weight:600} .fold-all-btn:hover{text-decoration:underline} .fold-all-btn:focus-visible{outline:3px solid var(--gulf);outline-offset:3px;border-radius:3px}
 @media print{.fold-all{display:none} .sec-btn::after{content:none}}
+/* "Who lives here" (SITE.whoHTML): the map's side panel and Your community */
+.who-t{border-collapse:collapse;width:100%;font-size:var(--fs-0);margin:.2rem 0 .5rem;display:table} .who-t caption{text-align:left;font-weight:650;color:var(--ink-2);padding:.5rem 0 .25rem;font-size:var(--fs-0)}
+.who-t th,.who-t td{padding:.35rem .5rem .35rem 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top;font-weight:400} .who-t thead th{border-top:0;color:var(--ink-3);font-weight:600;font-size:var(--fs-00,.78rem);line-height:1.25;vertical-align:bottom}
+.who-t .n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:.5rem} .who-t tbody td.n{white-space:nowrap;font-weight:600} .who-t tbody th{color:var(--ink)}
+.who-fine{color:var(--ink-2);font-size:var(--fs-0);margin:.4rem 0 0;max-width:72ch}

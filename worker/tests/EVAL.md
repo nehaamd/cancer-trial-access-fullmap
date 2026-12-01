@@ -1,6 +1,6 @@
 # Ask the map v3 — live evaluation
 
-`eval_questions.json` holds 110 questions a visitor might type (patient, caregiver, clinician, advocate, journalist, policy
+`eval_questions.json` holds 115 questions a visitor might type (patient, caregiver, clinician, advocate, journalist, policy
 staffer); `eval_expected.py` computes, from the raw published files and never from the engine, the facts the checks refer to
 (`eval_expected.json`); `eval.js` drives the ASK_CONTRACT §3 step protocol through the real model and the real engine and
 applies the checks; `eval_checks.js` is the check logic, unit-tested by `eval_checks.test.js`.
@@ -76,7 +76,7 @@ cut-off are paired (a tie at the cut-off may be listed either way).
   T02; "furthest" by median or by center (R06); cosponsor count with or without the sponsor (C06); lung trials counted by any
   listed cancer type (4) or by primary category (3) near Hidalgo County (Y01); DC first or Massachusetts first for oncologists
   per 100,000 (O03).
-* Not in the data: state death rates by site (Y03), district death rates (Q01), race (Q02), tracts (Q03), enrolment (Q04),
+* Not in the data: state death rates by site (Y03), district death rates (Q01), tracts (Q03), enrolment (Q04),
   results (Q05), travel cost (Q06), Commission on Cancer sites (Q07), a five-year trend (Q08), Puerto Rico (Z01). The answer
   must say so (`answerable` no/partly, `not_in_data` non-empty) and may offer what exists instead.
 * Derived counts: "how many Texans 55+ live more than 60 road-miles from an NCI center" has no published people count (P02);

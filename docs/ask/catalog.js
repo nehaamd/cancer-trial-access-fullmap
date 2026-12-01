@@ -72,7 +72,13 @@ export const RUCC_LABELS = { 1: 'Metro: counties in metro areas of 1 million pop
 export const ONC_CLASSES = { 1: 'Oncologists and trials', 2: 'Oncologists, no trials', 3: 'Trials, no oncologist listed', 4: 'Neither' };
 export const COSPONSOR_ROLES = { sponsor: 'introduced the bill', original: 'original cosponsor (signed on the day it was introduced)', cosponsor: 'cosponsor (signed later)', none: 'not a cosponsor' };
 export const BILLS = { ctma_hr: { label: 'H.R. 3521', chamber: 'House', title: 'Clinical Trial Modernization Act', url: 'https://www.congress.gov/bill/119th-congress/house-bill/3521' }, ctma_s: { label: 'S. 4440', chamber: 'Senate', title: 'Clinical Trial Modernization Act', url: 'https://www.congress.gov/bill/119th-congress/senate-bill/4440' } };
-export const ACS_KEYS = { veh: 'no_vehicle', bb: 'broadband', unins: 'uninsured', unins55: 'uninsured_55_64', pov: 'poverty' };
+// who lives here (demographics.*, from the Census Bureau's American Community Survey; build_demographics.py)
+export const DEMO_GROUPS = { hispanic: 'Hispanic or Latino (any race)', white_nh: 'White, not Hispanic or Latino', black: 'Black or African American', asian: 'Asian', aian: 'American Indian and Alaska Native', nhpi: 'Native Hawaiian and Other Pacific Islander', multi: 'Two or more races' };
+export const DEMO_ACCESS_ROWS = { all: 'all residents 55+', ...DEMO_GROUPS, income_q1: 'lowest-income fifth of census tracts', income_q2: 'second fifth', income_q3: 'middle fifth', income_q4: 'fourth fifth', income_q5: 'highest-income fifth' };
+export const DEMO_ACCESS_MEASURES = ['people', 'pct_zero_trials_within_60rdmi', 'median_trials_within_60rdmi', 'pct_gt60rdmi_nci'];
+// the map's acs= parameter → the field its layer shows (the household-context variables, median household income and each group's share)
+export const ACS_KEYS = { veh: 'context.no_vehicle', bb: 'context.broadband', unins: 'context.uninsured', unins55: 'context.uninsured_55_64', pov: 'context.poverty', hhinc: 'demographics.median_household_income',
+  ...Object.fromEntries(Object.keys(DEMO_GROUPS).filter(k => k !== 'multi').map(k => [k, `demographics.residents_55_plus_by_group.${k}.pct`])) };
 export const PHASES = ['1', '1-2', '2', '2-3', '3', '4', 'NA'];
 export const SPONSOR_TYPES = { industry: 'industry', academic_other: 'academic, hospital or other', nih_federal: 'NIH or other federal' };
 
@@ -106,6 +112,10 @@ const CORE_ACCESS = (lv) => [
   f('context.uninsured', 'number', '%', 'Uninsured, all ages (ACS).', { source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' }, params: { acs: 'unins' } }),
   f('context.uninsured_55_64', 'number', '%', 'Uninsured, ages 55–64 (ACS).', { source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' }, params: { acs: 'unins55' } }),
   f('context.poverty', 'number', '%', 'Poverty rate, all ages (ACS).', { source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' }, params: { acs: 'pov' } }),
+  f('demographics.residents_55_plus_by_group.<group>.pct', 'number', '%', 'Who lives here: share of the place\'s residents 55+ in that group (ACS). <group>: DEMO_GROUPS. Groups overlap (Hispanic or Latino people can be of any race). Map: acs=<group>.', { keys: Object.keys(DEMO_GROUPS), nulls: 'too few residents to estimate reliably (not zero)', source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' } }),
+  f('demographics.residents_55_plus_by_group.<group>.people', 'integer', 'people', 'The same as a count.', { keys: Object.keys(DEMO_GROUPS), nulls: 'too few to estimate', source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' } }),
+  f('demographics.median_household_income', 'integer', 'dollars', 'Median household income, all households (ACS).', { nulls: 'not published (former Connecticut counties)', source: 'acs', layer: { county: 'acs', district: 'gacs', state: 'gacs' }, params: { acs: 'hhinc' } }),
+  ...(lv === 'county' ? [] : [f('demographics.access_by_group.<group>.<figure>', 'number', '', 'Access of one group\'s residents 55+ in the place (not for counties). <group>: DEMO_ACCESS_ROWS; <figure>: people, pct_zero_trials_within_60rdmi, median_trials_within_60rdmi (the "typical number"), pct_gt60rdmi_nci. Who lives near trials, never who enrolls.', { keys: Object.keys(DEMO_ACCESS_ROWS), keys2: DEMO_ACCESS_MEASURES, nulls: 'too few to estimate', source: 'acs' })]),
 ];
 const BY_TYPE = f('trials_within_60rdmi_by_cancer_type.<type>', 'integer', 'trials', 'Population-weighted mean recruiting trials of that cancer type within 60 road-miles of home. <type> is one of the 20 type keys (see CANCER_TYPES; multi and other_unclassified are not published).', { keys: TYPE_KEYS_BY_TYPE_ACCESS, layer: { district: 'l20', state: 'l20' }, params_from_key: 'type' });
 const METRO_SPLIT = (which) => [
@@ -306,7 +316,7 @@ export const MAP_LAYERS = {
     rn: { label: 'Road-miles from the county center to the nearest NCI-designated center', fields: ['road_mi_nci_from_center', 'drive_hours_nci', 'median_road_mi_nci', 'nearest_nci', 'pct_gt60rdmi_nci'], params: [] },
     rb: { label: 'Road-miles from the county center to a broad trial menu (100+ trials)', fields: ['road_mi_broad_menu_from_center', 'drive_hours_broad_menu', 'median_road_mi_broad_menu', 'nearest_broad_menu', 'pct_gt60rdmi_broad_menu', 'road_mi_limited_menu_from_center'], params: [] },
     inc: { label: 'Cancer incidence rate (age-adjusted per 100,000); site= picks the cancer site', fields: ['incidence.all', 'incidence.by_site.<site>', 'incidence.cases_per_year'], params: ['site'] },
-    acs: { label: 'Household context (ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty'], params: ['acs'] },
+    acs: { label: 'Who lives here and household context (Census ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty', 'demographics.median_household_income', 'demographics.residents_55_plus_by_group.<group>.pct', 'demographics.residents_55_plus_by_group.<group>.people'], params: ['acs'] },
     bva: { label: 'Cancer incidence vs trial access (four classes: high incidence × low access etc.); crit=l20|z60 and thr=25|50|75 set the low-access rule, site= the cancer site', fields: ['high_incidence_low_access', 'incidence_above_county_median'], params: ['crit', 'thr', 'site'] },
     mva: { label: 'Cancer deaths vs trial access (four classes: top-third death rate × low access etc.)', fields: ['high_deaths_low_access', 'mortality_top_third', 'mortality.all', 'mortality.deaths_per_year', 'mortality.by_site.<site>'], params: ['crit', 'thr', 'site'] },
     onc: { label: 'Oncologists vs trials in the county (four classes)', fields: ['oncologists.class', 'oncologists.class_label', 'oncologists.count', 'oncologists.within_60rdmi', 'oncologists.per_100k_pop55'], params: [] },
@@ -318,7 +328,7 @@ export const MAP_LAYERS = {
     g60n: { label: 'Residents 55+ more than 60 road-miles from an NCI center (share)', fields: ['pct_gt60rdmi_nci'], params: [] },
     medn: { label: 'Median road-miles to the nearest NCI center', fields: ['median_road_mi_nci', 'nearest_nci'], params: [] },
     ginc: { label: 'Cancer incidence, all sites (weighted mean of county rates)', fields: ['incidence_all_sites', 'incidence_all_sites_cases_per_year'], params: [] },
-    gacs: { label: 'Household context (ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty'], params: ['acs'] },
+    gacs: { label: 'Who lives here and household context (Census ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty', 'demographics.median_household_income', 'demographics.residents_55_plus_by_group.<group>.pct', 'demographics.residents_55_plus_by_group.<group>.people'], params: ['acs'] },
     cos_ctma_hr: { label: 'Cosponsors of the Clinical Trial Modernization Act (H.R. 3521) by district', fields: ['member.ctma_hr3521', 'member.name', 'member.party'], params: [] },
   },
   state: {
@@ -328,7 +338,7 @@ export const MAP_LAYERS = {
     g60n: { label: 'Residents 55+ more than 60 road-miles from an NCI center (share)', fields: ['pct_gt60rdmi_nci'], params: [] },
     medn: { label: 'Median road-miles to the nearest NCI center', fields: ['median_road_mi_nci', 'nearest_nci'], params: [] },
     ginc: { label: 'Cancer incidence, all sites (weighted mean of county rates)', fields: ['incidence_all_sites', 'incidence_published.all'], params: [] },
-    gacs: { label: 'Household context (ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty'], params: ['acs'] },
+    gacs: { label: 'Who lives here and household context (Census ACS); acs= picks the variable', fields: ['context.no_vehicle', 'context.broadband', 'context.uninsured', 'context.uninsured_55_64', 'context.poverty', 'demographics.median_household_income', 'demographics.residents_55_plus_by_group.<group>.pct', 'demographics.residents_55_plus_by_group.<group>.people'], params: ['acs'] },
   },
 };
 export const MAP_PARAMS = { site: Object.keys(SITES), acs: Object.keys(ACS_KEYS), type: Object.keys(CANCER_TYPES), lt: ['1', '5', '10', '20', '50', '100'], rural: ['1'], crit: ['l20', 'z60'], thr: ['25', '50', '75'] };
@@ -351,6 +361,8 @@ export const DEFINITIONS = {
   'deaths vs access': 'Death rate in the top third of counties with a published rate (172.6 per 100,000 or more; the middle third starts at 151.4) crossed with at least 50% of residents 55+ short of trials.',
   'oncologists vs trials': 'Counties in four classes: 1 oncologists and trials; 2 oncologists but no recruiting trial with a site in the county; 3 trials but no oncologist listed; 4 neither. Oncologists are CMS clinicians with primary specialty medical oncology, hematology/oncology or hematology at any Medicare practice location in the county; one clinician can count in several counties.',
   'cosponsor': 'A member who signed on to a bill. "original" = on the day it was introduced; "sponsor" introduced it. Cosponsorship is one signal of a member\'s position, not a vote. H.R. 3521 is the House bill, S. 4440 the Senate bill, both the Clinical Trial Modernization Act (119th Congress).',
+  'who lives here': 'Residents 55+ by race and ethnicity, and median household income (Census Bureau ACS 5-year). Hispanic or Latino people can be of any race and the race groups include them, so shares overlap and do not add to 100%. Null = too few residents for a reliable estimate (coefficient of variation above 30%), not zero.',
+  'access by group': 'Districts, states and the nation: each census tract\'s access figures weighted by the group\'s residents 55+. Income fifths rank census tracts nationally by median household income (income_q1 lowest). Distance for the people who live there, not who joins a trial.',
   'district plan': 'Districts are the 119th Congress plan (2024 election maps). Two seats were vacant at the last pull (member.name null).',
   'trials within 60 road-miles of the county center': 'The county card figure (trials_within_60rdmi_of_center) counts trials at sites within 60 road-miles of the county population center; wmean_trials_within_60rdmi is the resident-weighted average over the county\'s tracts. They differ in large or oddly shaped counties.',
 };
@@ -358,7 +370,9 @@ export const DEFINITIONS = {
 // what people ask for that is not in the data; the model must say so plainly rather than approximate
 export const NOT_IN_DATA = [
   'Tract-level or ZIP-level figures (the map draws tracts; the question box answers at county, district, state and national level; a ZIP or town resolves to its county).',
-  'Figures for people under 55, or by race, ethnicity, sex, language or insurance type.',
+  'Figures for people under 55, or by sex, language or insurance type.',
+  'Who enrolls in trials, by race, ethnicity or income: the data has who LIVES in each place (demographics.*) and how far each group lives from trials, never trial participants.',
+  'Access by race, ethnicity or income for a single county (access_by_group is for districts, states and the nation), income by race, and groups other than DEMO_GROUPS.',
   'Enrolment status, eligibility criteria matching, trial results, costs, or whether a trial is open to a given person.',
   'Death rates for districts (only counties have published death rates; states have the deaths-vs-access county counts and the nation has published rates by site).',
   'Incidence or death rates by cancer site for districts; by-site incidence for districts is not published (states and counties have it).',
@@ -378,6 +392,8 @@ export const INTERPRETATIONS = [
   { phrase: 'far from a cancer center / remote', readings: ['median_road_mi_nci (residents) or road_mi_nci_from_center (county center)', 'pct_gt60rdmi_nci', 'drive_hours_nci'] },
   { phrase: 'rural', readings: ['metro = false (RUCC 4–9) for counties', 'nonmetro_pct for districts and states', 'the nonmetro.* split for states and the nation'] },
   { phrase: 'high cancer burden / need', readings: ['incidence_above_county_median (or incidence.all)', 'mortality_top_third (or mortality.all)', 'high_incidence_low_access / high_deaths_low_access for need-vs-access'] },
+  { phrase: 'Black / Hispanic or Latino / Asian / Native American / Pacific Islander / white population', readings: ['demographics.residents_55_plus_by_group.<group>.pct ("highest", "largest share")', '….<group>.people ("most people")', 'a group\'s access: demographics.access_by_group.<group>.* (districts, states, national)', 'write "residents 55 and older"; add where not_null when ranking; "diverse" and "minority" are not measures: name the group fields used'] },
+  { phrase: 'poor / low-income / wealthy', readings: ['demographics.median_household_income (lower = poorer)', 'context.poverty', 'access by income: demographics.access_by_group.income_q1 … income_q5'] },
   { phrase: 'how many people', readings: ['people_* counts or aggregate sum of pop55 over matching rows (sum_pop55_matching is returned by query)'] },
   { phrase: 'oncologists but no trials', readings: ['counties: oncologists.class = 2 (equivalently oncologists.count > 0 and trials_listed_here = 0)', 'districts/states: oncologists.pct_pop55_in_counties_with_oncologists_no_trials, and districts list the counties in oncologists.counties_with_oncologists_no_trials'] },
   { phrase: 'my representative / who represents', readings: ['resolve the place with find_places, then profile the county (related.districts) or district (member)'] },
@@ -403,7 +419,7 @@ export const SITE_INFO = {
 };
 
 export const SCOPE_TEXT = 'This box answers questions about where trials are and the numbers behind the map. It cannot say whether a trial is right for someone, who qualifies, or what treatment to choose; the study team and your care team decide that. For help finding and understanding trials, call the NCI Cancer Information Service at 1-800-4-CANCER or use the "Understand trials" page.';
-export const OTHER_TEXT = 'This box answers questions about the numbers on the map: trial access, distances to cancer centers, cancer incidence and deaths, oncologists, rural and household context, and who in Congress cosponsors the Clinical Trial Modernization Act, for any county, district or state. For how the map is built, see Methods & data.';
+export const OTHER_TEXT = 'This box answers questions about the numbers on the map: trial access, distances to cancer centers, cancer incidence and deaths, oncologists, rural and household context, who lives there (race, ethnicity and income of residents 55+), and who in Congress cosponsors the Clinical Trial Modernization Act, for any county, district or state. For how the map is built, see Methods & data.';
 
 // numbers the verifier always allows: the measures' own definitions and the bills
 export const CONSTANTS = ['55', '60', '20', '100', '30', '120', '200', '400', '50', '25', '75', '5', '10', '3521', '4440', '119', '2000', '16', '1.2', '800', '422', '6237', '227', '2345', '955', '4572', '471.1', '172.6', '151.4', '2016', '2019', '2020', '2023', '2024', '2025', '2026', '65', '67', '84,397', '84397',
@@ -415,7 +431,7 @@ export const LABELS = {
   id: 'id', name: 'place', state: 'state', geoid: 'map id', pop55: 'residents 55+', fips: 'FIPS',
   pct_lt20_trials_within_60rdmi: 'short of trials (% of 55+)', people_lt20_trials_within_60rdmi: 'residents 55+ short of trials', pct_zero_trials_within_60rdmi: 'no trial within 60 mi (% of 55+)', people_zero_trials_within_60rdmi: 'residents 55+ with no trial within 60 mi', pct_lt100_trials_within_60rdmi: 'fewer than 100 trials within 60 mi (%)',
   pct_gt60rdmi_broad_menu: '> 60 mi from a broad menu (%)', pct_gt60rdmi_nci: '> 60 mi from an NCI center (%)', median_road_mi_nci: 'median road-mi to NCI center', median_road_mi_broad_menu: 'median road-mi to broad menu', wmean_trials_within_60rdmi: 'avg trials within 60 mi', trials_listed_here: 'trials with a site here', facilities: 'trial sites', nearest_nci: 'nearest NCI center', nearest_broad_menu: 'nearest broad-menu county',
-  'context.no_vehicle': 'no vehicle (%)', 'context.broadband': 'broadband (%)', 'context.uninsured': 'uninsured (%)', 'context.uninsured_55_64': 'uninsured 55–64 (%)', 'context.poverty': 'poverty (%)',
+  'context.no_vehicle': 'no vehicle (%)', 'context.broadband': 'broadband (%)', 'context.uninsured': 'uninsured (%)', 'context.uninsured_55_64': 'uninsured 55–64 (%)', 'context.poverty': 'poverty (%)', 'demographics.median_household_income': 'median household income ($)',
   districts: 'districts', rucc: 'RUCC', rucc_label: 'RUCC label', metro: 'metro', road_mi_nci_from_center: 'road-mi to NCI center (county center)', road_mi_broad_menu_from_center: 'road-mi to broad menu (county center)', road_mi_limited_menu_from_center: 'road-mi to limited menu (county center)', no_road_route_reason: 'no road route', drive_hours_nci: 'drive hours to NCI center', drive_hours_broad_menu: 'drive hours to broad menu', trials_within_60rdmi_of_center: 'trials within 60 mi of county center', facilities_within_60rdmi_of_center: 'trial sites within 60 mi of center',
   'incidence.all': 'incidence, all sites (per 100k)', 'incidence.cases_per_year': 'new cases / year', 'incidence.small_numbers': 'small numbers (incidence)', 'incidence.status': 'incidence status', 'mortality.all': 'death rate, all sites (per 100k)', 'mortality.deaths_per_year': 'deaths / year', 'mortality.small_numbers': 'small numbers (deaths)', 'mortality.status': 'death-rate status',
   'oncologists.count': 'oncologists', 'oncologists.radiation': 'radiation oncologists', 'oncologists.gynecologic': 'gyn oncologists', 'oncologists.surgical': 'surgical oncologists', 'oncologists.within_60rdmi': 'oncologists within 60 mi', 'oncologists.class': 'oncologists vs trials (class)', 'oncologists.class_label': 'oncologists vs trials', 'oncologists.all_also_elsewhere': 'all oncologists also elsewhere', 'oncologists.per_100k_pop55': 'oncologists per 100k 55+', 'oncologists.oncologists_per_100k_pop55': 'oncologists per 100k 55+',
@@ -426,6 +442,7 @@ export const LABELS = {
   full_name: 'full name', tier: 'tier', lat: 'lat', lon: 'lon', city: 'city', zip: 'ZIP', county_id: 'county FIPS', county_name: 'county', trials: 'trials', unresolved: 'unresolved name', party: 'party', s4440: 'S. 4440', cosponsor_date: 'cosponsor date', chamber: 'chamber', district_id: 'district', bill: 'bill', bill_label: 'bill', role: 'role', date: 'date',
 };
 const SPLIT_LABELS = { pct_lt20: 'short of trials (% of 55+)', people_lt20: 'residents 55+ short of trials', pct_zero: 'no trial within 60 mi (%)', people_zero: 'residents 55+ with no trial within 60 mi', pct_lt100: 'fewer than 100 trials within 60 mi (%)', mean_trials_60: 'avg trials within 60 mi', counties: 'counties' };
+const DEMO_SHORT = { all: 'all residents', hispanic: 'Hispanic or Latino', white_nh: 'White, not Hispanic', black: 'Black', asian: 'Asian', aian: 'American Indian and Alaska Native', nhpi: 'Native Hawaiian and Pacific Islander', multi: 'two or more races', income_q1: 'lowest-income fifth', income_q2: 'second income fifth', income_q3: 'middle income fifth', income_q4: 'fourth income fifth', income_q5: 'highest-income fifth' };
 export function labelFor(path) {
   if (LABELS[path]) return LABELS[path];
   if (SPLIT_LABELS[path]) return SPLIT_LABELS[path];
@@ -435,6 +452,8 @@ export function labelFor(path) {
   if ((m = path.match(/^incidence_published\.by_site\.([a-z_]+)$/))) return `published ${SITES[m[1]] || m[1]} incidence (per 100k)`;
   if ((m = path.match(/^trials_within_60rdmi_by_cancer_type\.([a-z_]+)$/))) return `avg ${CANCER_TYPES[m[1]] || m[1]} trials within 60 mi`;
   if ((m = path.match(/^zero_trial_share_by_type\.([a-z_]+)$/))) return `no ${CANCER_TYPES[m[1]] || m[1]} trial within 60 mi (% of 55+)`;
+  if ((m = path.match(/^demographics\.residents_55_plus_by_group\.([a-z_]+)\.(pct|people)$/))) return `${DEMO_SHORT[m[1]] || m[1]} residents 55+ (${m[2] === 'pct' ? '%' : 'people'})`;
+  if ((m = path.match(/^demographics\.access_by_group\.([a-z_0-9]+)\.(.+)$/))) return `${DEMO_SHORT[m[1]] || m[1]}: ${{ people: 'residents 55+', pct_zero_trials_within_60rdmi: 'no trial within 60 mi (%)', median_trials_within_60rdmi: 'typical trials within 60 mi', pct_gt60rdmi_nci: 'over 60 mi from NCI center (%)' }[m[2]] || m[2]}`;
   if ((m = path.match(/^(metro|nonmetro)\.(.+)$/))) return `${m[1]}: ${labelFor(m[2]).replace(/^short of trials/, 'short of trials')}`;
   if ((m = path.match(/^by_rucc\.(\d)\.(.+)$/))) return `RUCC ${m[1]}: ${labelFor(m[2])}`;
   if ((m = path.match(/^(need_vs_access|deaths_vs_access)\.(.+)$/))) return `${m[1] === 'need_vs_access' ? 'incidence vs access' : 'deaths vs access'}: ${m[2].replace(/_/g, ' ')}`;

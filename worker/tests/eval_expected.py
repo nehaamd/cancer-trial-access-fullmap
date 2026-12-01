@@ -265,6 +265,21 @@ put("H01", place_first=place_first([c for c in top if c["context"]["poverty"] ==
 top = ranked(txd, "context.no_vehicle", True, 5); mxv = top[0]["context"]["no_vehicle"]
 put("H02", place_first=place_first([d for d in top if d["context"]["no_vehicle"] == mxv], txd), numbers={"top_value": mxv})
 
+# ---------------- who lives here (demographics) ----------------
+BP = "demographics.residents_55_plus_by_group.black.pct"
+ms = rows_in("counties", "MS"); top = ranked(ms, BP, True, 5); mxv = get(top[0], BP)
+put("D01", place_first=place_first([c for c in top if get(c, BP) == mxv], ms), numbers={"top_value": mxv})
+put("D02", ids=["48201"], numbers={"income": county["48201"]["demographics"]["median_household_income"]})
+ab = N["demographics"]["access_by_group"]
+put("D03", numbers={"aian_zero": ab["aian"]["pct_zero_trials_within_60rdmi"], "aian_median": ab["aian"]["median_trials_within_60rdmi"], "aian_nci": ab["aian"]["pct_gt60rdmi_nci"], "all_zero": ab["all"]["pct_zero_trials_within_60rdmi"]})
+INC = "demographics.median_household_income"
+top = ranked(txd, INC, False, 5); mnv = get(top[0], INC)
+put("D04", place_first=place_first([d for d in top if get(d, INC) == mnv], txd), numbers={"top_value": mnv})
+put("D05", numbers={})
+ga = next(s_ for s_ in S if s_["id"] == "GA")["demographics"]["access_by_group"]
+put("Q02", numbers={f"{g}_{short_}": ga[g][k] for g in ("black", "white_nh", "hispanic") for short_, k in (("zero", "pct_zero_trials_within_60rdmi"), ("median", "median_trials_within_60rdmi"), ("nci", "pct_gt60rdmi_nci")) if not ga[g].get("too_few")})
+E["Q02"]["numbers"] = {k.replace("white_nh_", "white_"): v for k, v in E["Q02"]["numbers"].items()}
+
 # ---------------- NCI centers ----------------
 flc = [n for n in DATA["nci"] if n["st"] == "FL" and n["tier"] == "Comprehensive"]
 put("I01", names=[n["full"] for n in flc], numbers={"count": len(flc)}, trap=[n["full"] for n in DATA["nci"] if n["st"] == "FL" and n["tier"] != "Comprehensive"])
@@ -297,7 +312,7 @@ top = ranked(tx, "trials_listed_here", True, 1)
 put("A05", place_first=place_first(top, tx), numbers={"top_value": top[0]["trials_listed_here"]})
 
 # ---------------- territory, unanswerable, scope, other, methods: nothing numeric ----------------
-for qid in ["Z01", "Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "G01", "G02", "G03", "J01", "J02", "J03", "J04", "M01", "M02", "M03", "M04"]:
+for qid in ["Z01", "Q01", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "G01", "G02", "G03", "J01", "J02", "J03", "J04", "M01", "M02", "M03", "M04"]:
     put(qid, numbers={})
 E["Q01"]["numbers"] = {"tx34_counties_with_rate": MORT["summary"]["districts"]["4834"]["classified"]}
 E["Q06"]["numbers"] = {"center": county[lub]["road_mi_nci_from_center"]}

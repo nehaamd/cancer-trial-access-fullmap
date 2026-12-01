@@ -134,7 +134,8 @@ function buildCatalogText(C, pathsOnly = false) {
   out.push(`  SITES (incidence / death-rate sites, key: label): ${Object.entries(C.SITES).map(([k, v]) => `${k}: ${v}`).join('; ')}`);
   out.push(`  CANCER_TYPES (trial categories, key: label): ${Object.entries(C.CANCER_TYPES).map(([k, v]) => `${k}: ${v}`).join('; ')}`);
   out.push(`  ONC_CLASSES: ${Object.entries(C.ONC_CLASSES).map(([k, v]) => `${k} = ${v}`).join('; ')}. COSPONSOR_ROLES: ${Object.entries(C.COSPONSOR_ROLES).map(([k, v]) => `${k} = ${v}`).join('; ')}.`);
-  out.push(`  PHASES: ${C.PHASES.join(', ')}. SPONSOR_TYPES: ${Object.entries(C.SPONSOR_TYPES).map(([k, v]) => `${k} = ${v}`).join('; ')}. ACS keys (acs= param → field): ${Object.entries(C.ACS_KEYS).map(([k, v]) => `${k} → context.${v}`).join('; ')}.`);
+  out.push(`  PHASES: ${C.PHASES.join(', ')}. SPONSOR_TYPES: ${Object.entries(C.SPONSOR_TYPES).map(([k, v]) => `${k} = ${v}`).join('; ')}. ACS keys (acs= param → field): ${Object.entries(C.ACS_KEYS).filter(([k]) => !C.DEMO_GROUPS[k]).map(([k, v]) => `${k} → ${v}`).join('; ')}; <group> → demographics.residents_55_plus_by_group.<group>.pct.`);
+  out.push(`  DEMO_GROUPS: ${Object.entries(C.DEMO_GROUPS).map(([k, v]) => `${k} = ${v}`).join('; ')}. DEMO_ACCESS_ROWS: all, the DEMO_GROUPS, income_q1 (lowest-income fifth of census tracts) … income_q5 (highest).`);
   out.push(`  RUCC: ${Object.entries(C.RUCC_LABELS).map(([k, v]) => `${k} ${v.replace(/ population/g, '').replace('counties in metro areas of ', '')}`).join('; ')}.`);
   out.push(`  BILLS: ${Object.values(C.BILLS).map(b => `${b.label} (${b.chamber})`).join(' and ')}: the Clinical Trial Modernization Act, 119th Congress.`);
   out.push('\nDATA VINTAGES (SOURCES): ' + Object.entries(C.SOURCES).map(([k, s]) => `${k}: ${s.label} [${s.vintage || 'date in each result\'s source.as_of'}]${s.note ? ' — ' + s.note : ''}`).join('; ') + '.');
