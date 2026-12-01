@@ -138,10 +138,7 @@ window.SITE = (function () {
   const ASK_URL = 'https://trial-map-ask.nehaamd.workers.dev/ask';
   // Anonymous use counts (worker/src/events.js): an event's name and a few short fields, nothing about the visitor. Sent from the
   // published site only; on localhost, localStorage countUrl can point it at a stub. A failed or blocked send is ignored.
-  // Counting can be switched off in one browser: open any page with ?count=off (and ?count=on to switch it back). The choice is kept
-  // in that browser only. With it off the page sends no counts, loads no page-view counter and asks the helper not to save questions.
-  const NO_COUNT = (() => { try { const v = new URLSearchParams(location.search).get('count'); if (v === 'off') localStorage.setItem('noCount', '1'); else if (v === 'on') localStorage.removeItem('noCount'); return localStorage.getItem('noCount') === '1'; } catch (e) { return false; } })();
-  const COUNT_URL = (() => { try { if (NO_COUNT) return ''; const h = location.hostname; if (h === 'localhost' || h === '127.0.0.1') return localStorage.getItem('countUrl') || ''; return (h === 'cancertrialaccess.org' || h === 'www.cancertrialaccess.org') && ASK_URL ? new URL(ASK_URL).origin + '/event' : ''; } catch (e) { return ''; } })();
+  const COUNT_URL = (() => { try { const h = location.hostname; if (h === 'localhost' || h === '127.0.0.1') return localStorage.getItem('countUrl') || ''; return (h === 'cancertrialaccess.org' || h === 'www.cancertrialaccess.org') && ASK_URL ? new URL(ASK_URL).origin + '/event' : ''; } catch (e) { return ''; } })();
   const PAGE = (() => { try { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; } catch (e) { return ''; } })();
   // what the page is showing, added to a link followed from it (the ZIP finder sets its search's county, distance and cancer type)
   let COUNT_CTX = {}; const setContext = o => { COUNT_CTX = o && typeof o === 'object' ? o : {}; }, getContext = () => COUNT_CTX;
@@ -215,7 +212,7 @@ window.SITE = (function () {
     + '@media (prefers-reduced-motion:reduce){.ask .ask-ex{scroll-behavior:auto}}';
   function askStyles() { if (document.getElementById('ask-css')) return; const st = document.createElement('style'); st.id = 'ask-css'; st.textContent = ASK_CSS; document.head.appendChild(st); }
 
-  return { count, setContext, getContext, PAGE, noCount: NO_COUNT, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
+  return { count, setContext, getContext, PAGE, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
 })();
 
 /* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
@@ -223,11 +220,6 @@ window.SITE = (function () {
    also sets a referrer policy of "origin" so the next page's count cannot see the finder's address. Described on about.html#privacy. */
 (function () {
   const TOKEN = 'c1c090202fb4480896b6caa3bc78583a';
-  if (window.SITE && SITE.noCount) {   // counting is off in this browser: say so in the footer, with the way back
-    const say = () => { const f = document.querySelector('footer.site'); if (!f) return; const p = document.createElement('p'); p.className = 'foot-disc'; p.id = 'count-off'; p.innerHTML = 'Visits from this browser are not counted. <a href="?count=on">Count this browser again</a>'; f.appendChild(p); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', say); else say();
-    return;
-  }
   if (!['cancertrialaccess.org', 'www.cancertrialaccess.org'].includes(location.hostname)) return;
   if (/\/find(\.html)?$/.test(location.pathname)) return;
   const s = document.createElement('script');

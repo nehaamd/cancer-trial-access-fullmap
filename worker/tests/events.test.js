@@ -97,7 +97,7 @@ await test('a model failure writes an ask_error row and the worker still answers
   eq((await handle(post('/event', { name: 'page', props: { page: 'map' } }), bare, null, undefined)).status, 204, 'no database, no ctx: still 204');
 });
 
-await test('test questions, switched-off browsers, local copies and calls with no Origin are not counted', async () => {
+await test('test questions, local copies and calls with no Origin are not counted', async () => {
   const env = baseEnv(), c = ctx(); const Q = 'How many trials recruit in Harris County, Texas?';
   const model = async () => ({ content: [{ type: 'tool_use', id: 'toolu_1', name: 'final_answer', input: { answer: catalog.OTHER_TEXT, answerable: 'no', interpretation: 'x', not_in_data: ['y'] } }], stop_reason: 'tool_use', usage: {}, model: 'claude-sonnet-5-5' });
   const log = console.log; console.log = () => {};

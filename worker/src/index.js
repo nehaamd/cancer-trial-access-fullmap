@@ -22,7 +22,7 @@ export async function handle(request, env, callModel, ctx) {
   // a use-count row is written after the reply has gone (ctx.waitUntil), so it never slows an answer; record() cannot throw
   const later = p => { if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p); };
   // Only calls from the published pages are counted: not a local copy, not a call with no Origin, and not a request that says
-  // "do not count" (client.nc: the automated test questions, and a browser where the visitor has switched counting off).
+  // "do not count" (client.nc: the automated test questions).
   const live = isLive(origin, env);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   const url = new URL(request.url);

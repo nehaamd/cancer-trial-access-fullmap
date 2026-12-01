@@ -197,11 +197,6 @@ async def main(base):
         mv = [e["props"] for e in events() if e.get("name") == "map_view"]
         check("use counts: a change of map view is counted with its layer, unit and filter", any(v.get("type") == "breast" and v.get("unit") == "county" and v.get("place_kind") == "us" and v.get("layer") for v in mv), json.dumps(mv[-1:])[:160])
         check("use counts: every post is small and carries only a name and short fields", all(len(x) < 600 and set(json.loads(x)) == {"v", "name", "props"} for x in sent if x), f"{len(sent)} posts")
-        sent.clear(); await c.goto(base + "about.html?count=off"); await c.wait_for_timeout(1200); await c.goto(base + "find.html"); await c.wait_for_function("window.__findReady", timeout=60000)
-        await c.fill("#zip", z); await c.click("#go"); await c.wait_for_selector(".card", timeout=60000); await c.wait_for_timeout(800)
-        check("use counts: ?count=off stops this browser being counted and the footer says so", not sent and await c.locator("#count-off").count() == 1, f"{len(sent)} posts")
-        await c.goto(base + "about.html?count=on"); await c.wait_for_timeout(1200)
-        check("use counts: ?count=on switches counting back", len(sent) == 1 and await c.locator("#count-off").count() == 0, f"{len(sent)} posts")
         await cctx.close()
 
         # the question box: with its server unreachable the visitor gets a sentence, never a raw error
