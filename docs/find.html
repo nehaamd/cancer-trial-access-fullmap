@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="origin">
 <title>Find cancer clinical trials near a ZIP code — Cancer Clinical Trial Access Map</title>
-<meta name="description" content="Find recruiting cancer clinical trials near a US ZIP code: treatment trials on ClinicalTrials.gov ranked by distance, with links to the study records and to free trial-navigation services from the National Cancer Institute, the American Cancer Society and Blood Cancer United. Information only; nothing you enter leaves your browser.">
+<meta name="description" content="Find recruiting cancer clinical trials near a US ZIP code: treatment trials on ClinicalTrials.gov ranked by distance, with links to the study records and to free trial-navigation services from the National Cancer Institute, the American Cancer Society and Blood Cancer United. Information only; your ZIP code never leaves your browser.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-sans-3-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-sans-3-latin-600-normal.woff2">
 <link rel="stylesheet" href="site.css">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cancer Clinical Trial Access Map">
 <meta property="og:title" content="Find cancer clinical trials near a ZIP code — Cancer Clinical Trial Access Map">
-<meta property="og:description" content="Recruiting cancer treatment trials ranked by driving distance from any US ZIP code, with links to the study records and free trial-navigation services. Nothing you enter leaves your browser.">
+<meta property="og:description" content="Recruiting cancer treatment trials ranked by driving distance from any US ZIP code, with links to the study records and free trial-navigation services. Your ZIP code never leaves your browser.">
 <meta property="og:url" content="https://cancertrialaccess.org/find.html">
 <meta property="og:image" content="https://cancertrialaccess.org/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Map of US counties with a circle sized by the number of residents 55 and older who have no recruiting cancer trial within 60 road-miles of home, and the national total">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find cancer clinical trials near a ZIP code — Cancer Clinical Trial Access Map">
-<meta name="twitter:description" content="Recruiting cancer treatment trials ranked by driving distance from any US ZIP code, with links to the study records and free trial-navigation services. Nothing you enter leaves your browser.">
+<meta name="twitter:description" content="Recruiting cancer treatment trials ranked by driving distance from any US ZIP code, with links to the study records and free trial-navigation services. Your ZIP code never leaves your browser.">
 <meta name="twitter:image" content="https://cancertrialaccess.org/assets/og-image.png">
 <style>
   *{box-sizing:border-box} html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -65,7 +65,7 @@
   <p class="kicker">For patients, families and navigators</p>
   <h1>Find cancer clinical trials near a ZIP code</h1>
   <p>Recruiting cancer <em>treatment</em> trials listed on ClinicalTrials.gov, ranked by estimated driving distance<span id="rf-head"></span> from a US ZIP code. Trials are listed, not matched: whether you qualify is decided by each study team after screening. <b>For information only.</b></p>
-  <p style="font-size:var(--fs-0)">Your ZIP code stays in your browser — this page has no server, accounts or tracking.</p>
+  <p style="font-size:var(--fs-0)">Your ZIP code stays in your browser. This page has no accounts; each search is counted by county, distance and cancer type only, with nothing that identifies you (<a href="about.html#privacy">what this site records</a>).</p>
 </div></div>
 <div class="wrap">
 <form class="f" id="f" autocomplete="off" onsubmit="return !!window.__findReady">
@@ -108,7 +108,7 @@
   const R = 3958.8, rad = x => x * Math.PI / 180;
   function miles(a, b) { const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
   const ageTxt = j => (T.amin[j] === null && T.amax[j] === null) ? 'age not stated' : `ages ${T.amin[j] === null ? 'any' : T.amin[j]}–${T.amax[j] === null ? 'no cap' : T.amax[j]}`;
-  let show = 50, last = null; const radSel = document.getElementById('rad'); const TXT = [];
+  let show = 50, last = null, lastCount = ''; const radSel = document.getElementById('rad'); const TXT = [];
   function run(e) { if (e) e.preventDefault(); const zip = document.getElementById('zip').value.trim(); const z = F.zcta[zip];
     if (!/^\d{5}$/.test(zip)) { out.innerHTML = '<div class="empty err">Enter a five-digit ZIP code.</div>'; status('Enter a five-digit ZIP code.'); return; }
     const type = typeSel.value, age = parseInt(document.getElementById('age').value) || null, radius = +radSel.value || 60;
@@ -119,6 +119,8 @@
       status(terr ? `ZIP ${zip} is in a US territory, which this page does not cover.` : `ZIP ${zip} has no Census area. Search by city or town instead.`);
       // a ZIP the county table knows (its residents live in a county) but with no Census population center: offer the county's road-network figures
       fetch('zip_county.json').then(r => r.json()).then(j => { const cf = Object.keys(j).find(k => j[k].includes(zip)); if (cf && C[cf] && document.getElementById('zip').value.trim() === zip) out.insertAdjacentHTML('beforeend', `<p class="note">This ZIP code is in ${esc(SITE.countyLabel(C[cf], cf))}: <a href="map.html?c=${cf}&lt=1">road-network figures for the county →</a></p>`); }).catch(() => {}); return; }
+    // one anonymous count per search (SITE.count): the ZIP's county, the distance and the cancer type. The ZIP code, the age and the search words are not sent.
+    if (z[2]) { const k = z[2] + '|' + radius + '|' + type; if (k !== lastCount) { lastCount = k; SITE.count('finder_search', { county: String(z[2]), state: FIPS2USPS[String(z[2]).slice(0, 2)] || '', radius, ...(type ? { type } : {}) }); } }
     const ti = type ? T.types.findIndex(t => t[0] === type) : -1, bucket = type === 'multi' || type === 'other_unclassified';
     // free-text terms, all of which must appear in the title, the interventions or the registry's conditions and keywords
     // The words of a trial's NCT number, title, interventions and the registry's conditions and keywords. A typed term of four or more

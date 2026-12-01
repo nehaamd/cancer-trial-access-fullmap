@@ -18,5 +18,22 @@ MAX_STEPS = "8"                      # model calls per question; the last is for
 PER_MINUTE = "12"                    # questions per visitor per minute (best effort, per worker instance; the first step of a question counts; later steps have their own budget of MAX_STEPS × this)
 DAILY_CAP = "3000"                   # questions per day across visitors (best effort); the spending limit on the key is the hard stop
 
+EVENTS_PER_MINUTE = "60"             # use-count posts per visitor per minute (best effort); EVENTS_DAILY_CAP caps the day
+EVENTS_DAILY_CAP = "20000"
+
+# Use counts (src/events.js): questions asked, their outcome, feedback, and anonymous counts from the pages (POST /event).
+# The database was created in the Cloudflare dashboard on 30 Nov 2026 (Storage & databases -> D1 -> trial-map-usage); the worker
+# creates its one table on first use. The deploy token needs the "D1: Edit" permission.
+[[d1_databases]]
+binding = "USAGE"
+database_name = "trial-map-usage"
+database_id = "d9eb91c7-ef97-4aae-acb3-3877e74cd16d"
+
 [observability]
 enabled = true                       # question text, step, kind, model, verification result and token usage appear in the dashboard logs (no visitor identifiers are logged)
+
+# Cloudflare's own per-request "invocation logs" record the visitor's address and browser for every call. They are switched off
+# so that the statement above stays true; the worker's own log lines (above) are kept.
+[observability.logs]
+enabled = true
+invocation_logs = false

@@ -136,6 +136,11 @@ window.SITE = (function () {
   // The homepage shows the same box and hands the question to map.html?ask=. ASK_URL is the helper's address; while it is empty every
   // question box stays hidden and the site works exactly as before. ASK_TIMEOUT_S is the client's wait per step (ASK_CONTRACT.md §3).
   const ASK_URL = 'https://trial-map-ask.nehaamd.workers.dev/ask';
+  // Anonymous use counts (worker/src/events.js): an event's name and a few short fields, nothing about the visitor. Sent from the
+  // published site only; on localhost, localStorage countUrl can point it at a stub. A failed or blocked send is ignored.
+  const COUNT_URL = (() => { try { const h = location.hostname; if (h === 'localhost' || h === '127.0.0.1') return localStorage.getItem('countUrl') || ''; return (h === 'cancertrialaccess.org' || h === 'www.cancertrialaccess.org') && ASK_URL ? new URL(ASK_URL).origin + '/event' : ''; } catch (e) { return ''; } })();
+  const PAGE = (() => { try { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; } catch (e) { return ''; } })();
+  function count(name, props) { try { if (!COUNT_URL) return; fetch(COUNT_URL, { method: 'POST', body: JSON.stringify({ v: 1, name, props: { page: PAGE, ...(props || {}) } }), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) { /* counting is best effort */ } }
   const ASK_TIMEOUT_S = 120;
   const escA = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Example questions showing the breadth of what the box reads: deaths vs access, oncologists vs trials across two units, cosponsors,
@@ -205,7 +210,7 @@ window.SITE = (function () {
     + '@media (prefers-reduced-motion:reduce){.ask .ask-ex{scroll-behavior:auto}}';
   function askStyles() { if (document.getElementById('ask-css')) return; const st = document.createElement('style'); st.id = 'ask-css'; st.textContent = ASK_CSS; document.head.appendChild(st); }
 
-  return { ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
+  return { count, PAGE, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
 })();
 
 /* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
@@ -219,4 +224,24 @@ window.SITE = (function () {
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: TOKEN }));
   document.head.appendChild(s);
+})();
+
+/* Use counts sent to the site's own helper (SITE.count): one for the page opened, one for a link followed off the site (the host,
+   and the study number when the link is a study record), one when a page is printed. From the address only the place (c, d, s) and
+   the cancer type are read; a ZIP code, an age and a question are never read or sent here. Described on about.html#privacy. */
+(function () {
+  if (!window.SITE || !SITE.count) return;
+  try {
+    let from = ''; try { const h = document.referrer ? new URL(document.referrer).hostname : ''; if (h && h !== location.hostname) from = h.replace(/^www\./, ''); } catch (e) { /* no referrer */ }
+    const p = new URLSearchParams(location.search), place = p.get('d') ? ['district', p.get('d')] : p.get('c') ? ['county', p.get('c')] : p.get('s') ? ['state', p.get('s')] : null;
+    SITE.count('page', { ...(from ? { from } : {}), ...(place ? { place_kind: place[0], place: place[1] } : {}), ...(p.get('type') ? { type: p.get('type') } : {}) });
+    document.addEventListener('click', e => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+      if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname) return;
+      const nct = (u.pathname.match(/NCT\d{8}/) || [])[0];
+      SITE.count('outbound', { to: u.hostname.replace(/^www\./, ''), ...(nct ? { nct } : {}) });
+    }, true);
+    window.addEventListener('beforeprint', () => SITE.count('print', {}));
+  } catch (e) { /* counting is best effort */ }
 })();

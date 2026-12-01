@@ -63,7 +63,7 @@ jobs:
       - name: Offline suites (engine, loop, claims, methods, client, eval checks)
         run: |
           set -e
-          for f in worker/tests/engine.test.js worker/tests/loop.test.js worker/tests/claims.test.js worker/tests/methods.test.js worker/tests/client.test.js worker/tests/eval_checks.test.js; do
+          for f in worker/tests/engine.test.js worker/tests/loop.test.js worker/tests/events.test.js worker/tests/claims.test.js worker/tests/methods.test.js worker/tests/client.test.js worker/tests/eval_checks.test.js; do
             if [ -f "$f" ]; then echo "== $f"; node "$f"; else echo "== $f not present, skipped"; fi
           done
       - name: Expected facts from the raw files (independent of the engine)
