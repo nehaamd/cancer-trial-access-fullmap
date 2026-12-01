@@ -175,6 +175,43 @@ async def main(base):
             b = [f"{await e.get_attribute('data-f')}={(await e.text_content()).strip()}" for e in await off.locator("[data-f]").all()]
             check(f"{name}: the figures are the same with JavaScript off", a == b and len(a) > 5, f"{len(a)} figures" + ("" if a == b else f"; first difference: {next((x, y) for x, y in zip(a, b) if x != y) if len(a) == len(b) else (len(a), len(b))}"))
 
+        # ------------------------------------------------------------------ the homepage: headline figures, the rural and metro bars, the ZIP search
+        # Expectations are worked out here from findings.js and zip_county.json, not read back from the page's own script.
+        h = await new_page(); await h.goto(base + "index.html"); await h.wait_for_timeout(1500)
+        F = await h.evaluate("({ nat: FINDINGS.nat, rural: FINDINGS.rural })"); nm, me = F["rural"]["nonmetro"], F["rural"]["metro"]
+        shown = dict(await h.evaluate("[...document.querySelectorAll('.hero-stats [data-f]')].map(e => [e.getAttribute('data-f'), e.textContent.trim()])"))
+        want = {"people_z60_m": f"{int(F['nat']['people_z60'] / 1e5 + 0.5) / 10:.1f}", "z60": f"{F['nat']['z60']:.1f}", "nm_ratio": str(int(nm["z60"] / me["z60"] + 0.5)), "nm_z60_1": f"{nm['z60']:.1f}", "m_z60_1": f"{me['z60']:.1f}"}
+        check("homepage: the headline figures are the ones in findings.js", all(shown.get(k) == v for k, v in want.items()), f"{len(want)} figures" + ("" if all(shown.get(k) == v for k, v in want.items()) else f"; shown {shown}, expected {want}"))
+        px = await h.evaluate("[...document.querySelectorAll('.bars .bar-row')].map(r => [r.getAttribute('data-fv'), r.querySelector('.bar').getBoundingClientRect().width])")
+        wpx = dict(px); track = await h.evaluate("document.querySelector('.bars .track').getBoundingClientRect().width")
+        share = {k: 100 * wpx[k] / track for k in wpx} if track else {}
+        check("homepage: the rural and metro bars are each filled to the group's share", len(px) == 2 and abs(share["v_nm"] - nm["z60"]) < 0.4 and abs(share["v_m"] - me["z60"]) < 0.4, f"rural {share.get('v_nm', 0):.1f}% of its track (data {nm['z60']}), metro {share.get('v_m', 0):.1f}% (data {me['z60']})")
+        hoff = await new_page(js=False); await hoff.goto(base + "index.html"); await hoff.wait_for_timeout(600)
+        bars = "[...document.querySelectorAll('[data-fv]')].map(e => e.getAttribute('data-fv') + '=' + e.style.getPropertyValue('--v').trim())"
+        b_on = await h.evaluate(bars); b_off = [f"{await e.get_attribute('data-fv')}={(await e.get_attribute('style')).split('--v:')[1].strip()}" for e in await hoff.locator("[data-fv]").all()]
+        check("homepage: the bars are the same length with JavaScript off", b_on == b_off and len(b_on) == 2, f"{b_on} / {b_off}" if b_on != b_off else f"{len(b_on)} lengths")
+        # the ZIP search: a ZIP code with a leading zero opens its county on Your community; the ZIP code is never in an address or in a count
+        zc = json.loads((DOCS / "zip_county.json").read_text()); zhome, chome = next((zz, cf) for cf, zs in sorted(zc.items()) for zz in zs if zz.startswith("0"))
+        hsent, hurls = [], []
+        hctx = await browser.new_context(viewport={"width": 1280, "height": 900})
+        await hctx.add_init_script("try { localStorage.setItem('countUrl', 'https://count.test/event'); } catch (e) {}")
+
+        async def hgrab(route):
+            hsent.append(route.request.post_data or ""); await route.fulfill(status=204, headers={"access-control-allow-origin": "*"})
+        await hctx.route(re.compile(r"count\.test"), hgrab); await hctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+        z1 = await hctx.new_page(); z1.on("pageerror", lambda e: errors.append(f"homepage ZIP search: {str(e)[:160]}")); z1.on("request", lambda r: hurls.append(r.url))
+        await z1.goto(base + "index.html"); await z1.wait_for_timeout(800)
+        for bad in ("1234", "abcde", ""):
+            await z1.fill("#zip", bad); await z1.press("#zip", "Enter"); await z1.wait_for_timeout(300)
+            check(f"homepage ZIP search: {bad!r} is refused with a message", z1.url.endswith("index.html") and "five-digit" in await z1.inner_text("#zip-msg") and await z1.get_attribute("#zip", "aria-invalid") == "true")
+        await z1.fill("#zip", "00000"); await z1.click("#zipb"); await z1.wait_for_timeout(1500)
+        check("homepage ZIP search: a ZIP code that matches no county stays on the page with a message", z1.url.endswith("index.html") and "No county found" in await z1.inner_text("#zip-msg"))
+        await z1.fill("#zip", zhome); await z1.press("#zip", "Enter"); await z1.wait_for_url(re.compile(r"community\.html"), timeout=30000); await z1.wait_for_timeout(1800)
+        cname = await z1.evaluate(f"(EXPLORE.county('{chome}') || {{}}).n || ''")
+        check("homepage ZIP search: a ZIP code with a leading zero opens its county on Your community", z1.url.endswith(f"community.html?c={chome}") and bool(cname) and cname in await z1.inner_text("#out"), f"{zhome} to {chome} ({cname})")
+        check("homepage ZIP search: the ZIP code is never in an address or in a count", zhome != chome and all(zhome not in u for u in hurls) and all(zhome not in x and '"zip"' not in x for x in hsent) and any('"place":"' + chome + '"' in x for x in hsent), f"{len(hurls)} requests, {len(hsent)} counts read")
+        await hctx.close()
+
         # ------------------------------------------------------------------ use counts: what the pages send to the site's helper
         # A local copy sends nothing unless localStorage countUrl is set. Here it points at an address this check intercepts, so the
         # test reads exactly what a page would send: the ZIP finder must send the county and never the ZIP code or the age.
