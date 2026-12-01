@@ -530,6 +530,11 @@ def cross_page(D, CO, FI, tr, seed, port, ncounty=8, ndist=3, nstate=2):
     def grab(pg, url, sel):
         pg.goto(f"{BASE}/{url}", wait_until="networkidle"); pg.wait_for_timeout(1500)
         return pg.inner_text(sel) if pg.locator(sel).count() else pg.inner_text("body")
+    # Your community leads with the share with no trial within reach (since December 2026) and gives the fewer-than-20 share as its
+    # second figure: "19.6% (1.5 million) have fewer than 20." or "No one here has fewer than 20."
+    def community_l20(t):
+        m = re.search(r"(\d{1,3}\.\d)\s*%\s*\([^)]*\)\s*have fewer than 20", t)
+        return float(m.group(1)) if m else 0.0 if "No one here has fewer than 20" in t else None
     mism = []; checked = 0
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900})
@@ -539,13 +544,13 @@ def cross_page(D, CO, FI, tr, seed, port, ncounty=8, ndist=3, nstate=2):
             t = grab(pg, f"map.html?c={k}&lt=20", "#pane"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55\+ in the county", t); got["index.l20"] = float(m.group(1)) if m else None
             m = re.search(r"(\d[\d,]*)\s*trials?\s*with a recruiting site in the county", t); got["index.t"] = int(m.group(1).replace(",", "")) if m else None
             m = re.search(r"(\d[\d,]*)\s*road-miles\s*from the county population center to the nearest NCI", t); got["index.rn"] = int(m.group(1).replace(",", "")) if m else noroute(t)
-            t = grab(pg, f"community.html?c={k}", "main"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55 and older in", t); got["community.l20"] = float(m.group(1)) if m else None
+            t = grab(pg, f"community.html?c={k}", "main"); got["community.l20"] = community_l20(t)
             m = re.search(r"(\d[\d,]*)\s*trials?\s*(?:has|have|No listed trial has) a recruiting site in the county", t); got["community.t"] = int(m.group(1).replace(",", "")) if m else None
             m = re.search(r"(\d[\d,]*)\s*road-miles\s*from the county.s population center to the nearest NCI", t) or re.search(r"the nearest NCI-designated center is .+?, (\d[\d,]*) road-miles", t); got["community.rn"] = int(m.group(1).replace(",", "")) if m else noroute(t)
             t = grab(pg, f"brief.html?c={k}", "body")   # the county brief carries the trial count and the NCI distance, not the share
             m = re.search(r"(\d[\d,]*)\s*recruiting trials?\s*with a site in the county", t); got["brief.t"] = int(m.group(1).replace(",", "")) if m else None
             m = re.search(r"(\d[\d,]*)\s*road-mi\s*to the nearest NCI", t); got["brief.rn"] = int(m.group(1).replace(",", "")) if m else noroute(t)
-            t = grab(pg, f"act.html?c={k}", "main"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55", t); got["act.l20"] = float(m.group(1)) if m else None
+            t = grab(pg, f"act.html?c={k}", "main"); got["act.l20"] = community_l20(t)   # What could help shows the same summary as Your community
             checked += 1
             for key, v in got.items():
                 base = key.split(".")[1]; e = exp[base]
@@ -554,14 +559,14 @@ def cross_page(D, CO, FI, tr, seed, port, ncounty=8, ndist=3, nstate=2):
                 if not (abs(v - e) <= tol): mism.append((k, key, v, e))
         for k in sample_d:
             t = grab(pg, f"map.html?d={k}&lt=20", "#pane"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55\+ have fewer than 20", t); a = float(m.group(1)) if m else None
-            t2 = grab(pg, f"community.html?d={k}", "main"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55 and older in", t2); bb = float(m.group(1)) if m else None
+            t2 = grab(pg, f"community.html?d={k}", "main"); bb = community_l20(t2)
             t3 = grab(pg, f"brief.html?d={k}", "body"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55\+ have fewer than 20", t3); c = float(m.group(1)) if m else None
             e = float(dist_l20.get(k, float("nan"))); checked += 1
             for name, v in (("index", a), ("community", bb), ("brief", c)):
                 if v is None or e is None or abs(v - e) > 0.051: mism.append((k, name + ".l20", v, e))
         for k in sample_s:
             t = grab(pg, f"map.html?s={k}&lt=20", "#pane"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55\+ have fewer than 20", t); a = float(m.group(1)) if m else None
-            t2 = grab(pg, f"community.html?s={k}", "main"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55 and older in", t2); bb = float(m.group(1)) if m else None
+            t2 = grab(pg, f"community.html?s={k}", "main"); bb = community_l20(t2)
             t3 = grab(pg, f"brief.html?s={k}", "body"); m = re.search(r"(\d{1,3}\.\d)\s*%\s*of residents 55\+ have fewer than 20", t3); c = float(m.group(1)) if m else None
             e = float(state_l20.get(fips_of.get(k), float("nan"))); checked += 1
             for name, v in (("index", a), ("community", bb), ("brief", c)):

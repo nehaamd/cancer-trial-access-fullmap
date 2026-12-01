@@ -37,13 +37,13 @@
 | Published district cancer-case counts equal the apportioned counts in district_metrics_v3.csv | 0 districts differ | ✓ |
 | Every page's data file is from this pull (data.js, changes.js, findings.js, community.js, find_data.js) | pull 2026-11-30 23:56 UTC; all agree; changes.js compares with the pull of 2026-11-23 | ✓ |
 | Compressed tract files (tracts60.bin.gz, tract_county.bin.gz) decompress to the plain files, whose lengths match data.js and rucc.js | both match | ✓ |
-| Question-box eval expectations rebuilt from the refreshed files (eval_expected.py) | wrote eval_expected.json: 110 questions, data as of 2026-11-30 | ✓ |
-| Question-box engine expectations rebuilt from the refreshed files (expected.py) | wrote /home/runner/work/cancer-trial-access-fullmap/cancer-trial-access-fullmap/worker/tests/expected.json: 166 expectations in 19 groups | ✓ |
-| Question-box engine suite (worker/tests/engine.test.js) | 432 passed, 0 failed  (load 278 ms) | ✓ |
-| Question-box loop suite (worker/tests/loop.test.js) | 37 passed, 0 failed | ✓ |
+| Question-box eval expectations rebuilt from the refreshed files (eval_expected.py) | wrote eval_expected.json: 131 questions, data as of 2026-11-30 | ✓ |
+| Question-box engine expectations rebuilt from the refreshed files (expected.py) | wrote /home/claude/cancer-trial-access-fullmap/worker/tests/expected.json: 185 expectations in 20 groups | ✓ |
+| Question-box engine suite (worker/tests/engine.test.js) | 452 passed, 0 failed  (load 350 ms) | ✓ |
+| Question-box loop suite (worker/tests/loop.test.js) | 39 passed, 0 failed | ✓ |
 | Question-box claims (per-place attribution) suite (worker/tests/claims.test.js) | false-rejection check: 41/41 realistic correct answers verified; 16/16 wrong attributions rejected | ✓ |
 | Question-box standard methods suite (worker/tests/methods.test.js) | 37 passed, 0 failed | ✓ |
-| Question-box client suite (worker/tests/client.test.js) | 34 passed, 0 failed | ✓ |
-| Question-box eval checks suite (worker/tests/eval_checks.test.js) | 108/108 eval_checks tests pass | ✓ |
-| Key findings: the figures written into the page are this refresh's (prerender_findings.js --check) | prerender_findings: 15 figures in docs/index.html match docs/findings.js | ✓ |
+| Question-box client suite (worker/tests/client.test.js) | 39 passed, 0 failed | ✓ |
+| Question-box eval checks suite (worker/tests/eval_checks.test.js) | 123/123 eval_checks tests pass | ✓ |
+| Key findings: the figures written into the page are this refresh's (prerender_findings.js --check) | prerender_findings: 21 figures in docs/index.html match docs/findings.js | ✓ |
 | Newer yearly sources (information only) | ACS: could not check; incidence 2019-2023 is the newest | ✓ |

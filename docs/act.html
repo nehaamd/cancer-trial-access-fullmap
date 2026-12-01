@@ -65,7 +65,7 @@
 <body>
 <header class="site">
   <div class="brand"><span class="wm-row"><a class="wordmark" href="index.html">Cancer Clinical Trial Access Map</a><span class="beta-tag" title="This site is in beta: methods and figures are reviewed weekly and may change">Beta</span></span><span class="tagline">How far are Americans from a cancer clinical trial?</span></div>
-  <nav class="hdr-links" aria-label="Pages"><a href="map.html">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group on"><summary>Advocates &amp; Congress</summary><div><a href="act.html" aria-current="page">What could help</a><a href="brief.html" id="brief-link">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
+  <nav class="hdr-links" aria-label="Pages"><a href="map.html">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group on"><summary>Policymakers &amp; advocates</summary><div><a href="act.html" aria-current="page">What could help</a><a href="brief.html" id="brief-link">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
 </header>
 <main>
 <noscript><p style="max-width:68ch;margin:1rem auto;padding:.6rem .8rem;border:1px solid #E6D08A;background:#FFF7DF;border-radius:6px">The figures for your state or district on this page need JavaScript. The <a href="findings.html">key findings</a> page can be read without it.</p></noscript>
@@ -111,7 +111,7 @@
     // ---- Part 1 ----
     const F = E.facts(pl);
     document.getElementById('findings-body').innerHTML = `<h2>What the data shows for ${esc(where)}</h2>
-      <p class="small">Registry data as of ${SITE.nice(E.dataDate())}. The same data as the map and the printable brief${place ? '. For a place this page leads with the share of residents who have fewer than 20 trials within reach; the map opens on the share with none' : ''}. ${place ? `<a href="${L.community}">Your community</a> explains each measure; ` : ''}<a href="learn.html#measure">What this map measures</a>.</p>
+      <p class="small">Registry data as of ${SITE.nice(E.dataDate())}. The same data as the map and the printable brief${place ? '. Like the map, this page leads with the share of residents who have no trial within reach; the printable brief for a place leads with the share who have fewer than 20' : ''}. ${place ? `<a href="${L.community}">Your community</a> explains each measure; ` : ''}<a href="learn.html#measure">What this map measures</a>.</p>
       <div class="card"><ul class="facts">${F.map(f => `<li class="${f.hot ? 'hot' : ''}"><div class="num">${f.num}<small>${f.unit}</small></div><div><p>${f.text}</p>${f.cmp ? `<p class="cmp">${f.cmp}</p>` : ''}</div></li>`).join('')}</ul></div>
       <div class="two"><div><h3 class="h4">Sources</h3><ul class="small">
         <li>ClinicalTrials.gov (NIH/NLM), registry data of ${SITE.nice(E.dataDate())}: recruiting interventional treatment trials with a US site, open to some adults 55+.</li>
@@ -195,7 +195,7 @@
           <li><b>Share this page.</b> <button class="btn" type="button" id="copy">Copy link</button> <span id="copied" class="small"></span></li>
           <li><b>Report something that looks wrong.</b> A trial that has closed, a site in the wrong county, a sentence that misleads: <a href="https://github.com/nehaamd/cancer-trial-access-fullmap/issues/new?title=${encodeURIComponent('Possible error: ' + (place ? pl.label : 'general'))}" target="_blank" rel="noopener">open an issue</a>. Corrections change the data for everyone.</li></ul></div>
         <div class="card"><h3>Patients and families</h3><ul>
-          <li>Ask your care team whether a trial might fit, and whether they refer to one. Bring NCT numbers from the <a href="find.html">ZIP finder</a>.</li>
+          <li>Ask your care team whether a trial might fit, and whether they refer to one. Bring NCT numbers from <a href="find.html">Find a trial near you</a>.</li>
           <li>Call the NCI Cancer Information Service, <a href="tel:1-800-422-6237">1-800-4-CANCER</a> (option 2), for a free trial search tailored to the diagnosis, to discuss with the care team.</li>
           <li>Ask a study team about travel, lodging and telehealth support before deciding; many trials and foundations help with costs.</li></ul></div>
         <div class="card"><h3>Clinicians and practices</h3><ul>

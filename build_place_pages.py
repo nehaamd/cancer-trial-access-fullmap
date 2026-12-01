@@ -3,7 +3,7 @@
 
 The map draws its figures with JavaScript, which search engines read poorly, so a person searching "cancer clinical trials Hidalgo
 County" could not land on that county's figures. These pages state the same figures in ordinary sentences and tables, with no script
-needed to read them, and link into the map, the trial list, the ZIP finder and the printable brief.
+needed to read them, and link into the map, the trial list, Find a trial near you and the printable brief.
 
     docs/places/index.html                      the nation and the list of states
     docs/places/texas/index.html                one per state and DC
@@ -271,7 +271,7 @@ def county_page(c, st, nat, D, paths, frame, data_date):
         if t60 == 0: lede += " No recruiting trial has a site within 60 road-miles of the county’s population center."
         else: lede += f" Within 60 road-miles of the county’s population center there {plural(t60, 'is', 'are')} {num(t60)} {plural(t60, 'trial')} at {num(f60)} {plural(f60, 'site')}."
     body = f'  <p class="lede">{esc(lede)}</p>\n'
-    body += actions(prefix, [("See the trials", f"trials.html?county={fips}"), ("Open on the map", f"map.html?c={fips}"), ("Find trials near a ZIP code", "find.html"), ("Printable brief", f"brief.html?c={fips}")])
+    body += actions(prefix, [("See the trials", f"trials.html?county={fips}"), ("Open on the map", f"map.html?c={fips}"), ("Find a trial near you", "find.html"), ("Printable brief", f"brief.html?c={fips}")])
     body += "  <section>\n    <h2>How far residents are from trials</h2>\n" + figures(access_rows(c)) + compare_table([(short, c), (st["name"], st), ("United States", nat)]) + "  </section>\n"
 
     # nearest centers
@@ -355,7 +355,7 @@ def district_page(d, st, nat, C, paths, frame, data_date):
 def state_page(st, nat, C, D, paths, frame, data_date):
     prefix = "../../"; name = st["name"]; the = "the " + name if st["id"] == "DC" else name
     body = f'  <p class="lede">{esc(reach_sentence(st, "residents aged 55 and older in " + the))} {num(st["trials_listed_here"])} recruiting {plural(st["trials_listed_here"], "trial lists", "trials list")} a site in {esc(the)}.</p>\n'
-    body += actions(prefix, [("Open on the map", f"map.html?s={st['id']}"), ("Find trials near a ZIP code", "find.html"), ("Printable brief", f"brief.html?s={st['id']}")])
+    body += actions(prefix, [("Open on the map", f"map.html?s={st['id']}"), ("Find a trial near you", "find.html"), ("Printable brief", f"brief.html?s={st['id']}")])
     body += "  <section>\n    <h2>How far residents are from trials</h2>\n" + figures(access_rows(st)) + compare_table([(name, st), ("United States", nat)])
     if st["median_road_mi_nci"] is not None: body += f"    <p data-fig=\"extra\">The median resident lives <b>{num(st['median_road_mi_nci'])} road-miles</b> from the nearest NCI-designated cancer center; the center nearest to most residents is {esc(st['nearest_nci'])}.</p>\n"
     body += "  </section>\n"
@@ -412,7 +412,7 @@ def state_page(st, nat, C, D, paths, frame, data_date):
 def index_page(nat, S, paths, frame, data_date):
     prefix = "../"
     body = f'  <p class="lede">{pct(nat["pct_zero_trials_within_60rdmi"])} of Americans aged 55 and older, {num(nat["people_zero_trials_within_60rdmi"])} people, have no recruiting cancer treatment trial within 60 road-miles of home. Choose a state for its counties and congressional districts.</p>\n'
-    body += actions(prefix, [("Open the map", "map.html"), ("Find trials near a ZIP code", "find.html"), ("Key findings", "findings.html")])
+    body += actions(prefix, [("Open the map", "map.html"), ("Find a trial near you", "find.html"), ("Key findings", "findings.html")])
     body += "  <section>\n    <h2>The United States</h2>\n" + figures(access_rows(nat)) + "  </section>\n" + who_lives(nat, [("United States", nat)])
     rows = "".join(f'<tr><th scope="row"><a href="{esc(paths[s["id"]].split("/", 1)[1].replace("index.html", ""))}">{esc(s["name"])}</a></th><td>{num(s["pop55"])}</td><td>{num(s["trials_listed_here"])}</td><td>{pct(s["pct_zero_trials_within_60rdmi"])}</td><td>{pct(s["pct_lt20_trials_within_60rdmi"])}</td></tr>\n      ' for s in sorted(S.values(), key=lambda s: s["name"]))
     body += f"""  <section>

@@ -241,12 +241,17 @@ window.SITE = (function () {
 })();
 
 /* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
-   so local copies and the page tests send nothing. Never loaded on the ZIP finder, whose address can carry a ZIP code: that page
-   also sets a referrer policy of "origin" so the next page's count cannot see the finder's address. Described on about.html#privacy. */
+   so local copies and the page tests send nothing. Never loaded where the address can hold something a visitor typed:
+   - Find a trial near you (find.html), whose address can carry a ZIP code, and the printable brief (brief.html), whose address holds the
+     name and the ask typed into it. Both pages also set a referrer policy of "origin", so the next page's count cannot see their address.
+   - any page opened with zip=, from= or ask= in its address (community.html?zip= from an old link, map.html?ask= from the homepage's
+     question box). Those pages rewrite the address at once; the page view is simply not counted.
+   The site's own use counts (SITE.count, below) never carry an address. Described on about.html#privacy. */
 (function () {
   const TOKEN = 'c1c090202fb4480896b6caa3bc78583a';
   if (!['cancertrialaccess.org', 'www.cancertrialaccess.org'].includes(location.hostname)) return;
-  if (/\/find(\.html)?$/.test(location.pathname)) return;
+  if (/\/(find|brief)(\.html)?$/.test(location.pathname)) return;
+  if (/[?&](zip|from|ask)=/i.test(location.search)) return;
   const s = document.createElement('script');
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: TOKEN }));
