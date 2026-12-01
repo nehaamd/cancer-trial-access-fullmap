@@ -143,6 +143,8 @@ window.SITE = (function () {
   const NO_COUNT = (() => { try { const v = new URLSearchParams(location.search).get('count'); if (v === 'off') localStorage.setItem('noCount', '1'); else if (v === 'on') localStorage.removeItem('noCount'); return localStorage.getItem('noCount') === '1'; } catch (e) { return false; } })();
   const COUNT_URL = (() => { try { if (NO_COUNT) return ''; const h = location.hostname; if (h === 'localhost' || h === '127.0.0.1') return localStorage.getItem('countUrl') || ''; return (h === 'cancertrialaccess.org' || h === 'www.cancertrialaccess.org') && ASK_URL ? new URL(ASK_URL).origin + '/event' : ''; } catch (e) { return ''; } })();
   const PAGE = (() => { try { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; } catch (e) { return ''; } })();
+  // what the page is showing, added to a link followed from it (the ZIP finder sets its search's county, distance and cancer type)
+  let COUNT_CTX = {}; const setContext = o => { COUNT_CTX = o && typeof o === 'object' ? o : {}; }, getContext = () => COUNT_CTX;
   function count(name, props) { try { if (!COUNT_URL) return; fetch(COUNT_URL, { method: 'POST', body: JSON.stringify({ v: 1, name, props: { page: PAGE, ...(props || {}) } }), headers: { 'content-type': 'text/plain' }, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) { /* counting is best effort */ } }
   const ASK_TIMEOUT_S = 120;
   const escA = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -213,7 +215,7 @@ window.SITE = (function () {
     + '@media (prefers-reduced-motion:reduce){.ask .ask-ex{scroll-behavior:auto}}';
   function askStyles() { if (document.getElementById('ask-css')) return; const st = document.createElement('style'); st.id = 'ask-css'; st.textContent = ASK_CSS; document.head.appendChild(st); }
 
-  return { count, PAGE, noCount: NO_COUNT, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
+  return { count, setContext, getContext, PAGE, noCount: NO_COUNT, ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
 })();
 
 /* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
@@ -248,7 +250,7 @@ window.SITE = (function () {
       let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
       if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname) return;
       const nct = (u.pathname.match(/NCT\d{8}/) || [])[0];
-      SITE.count('outbound', { to: u.hostname.replace(/^www\./, ''), ...(nct ? { nct } : {}) });
+      SITE.count('outbound', { ...SITE.getContext(), to: u.hostname.replace(/^www\./, ''), ...(nct ? { nct } : {}) });
     }, true);
     window.addEventListener('beforeprint', () => SITE.count('print', {}));
   } catch (e) { /* counting is best effort */ }

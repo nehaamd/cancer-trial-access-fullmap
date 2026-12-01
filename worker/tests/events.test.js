@@ -30,6 +30,8 @@ await test('cleanProps keeps listed fields only, as short plain values', () => {
   eq(cleanProps({ county: '7703', state: 'tx', radius: 9999, nct: 'NCT1', to: '<script>' }), {}, 'malformed values are dropped');
   eq(cleanProps({ nct: 'NCT06326411', to: 'clinicaltrials.gov' }), { to: 'clinicaltrials.gov', nct: 'NCT06326411' });
   eq(cleanProps({ page: 'x'.repeat(200) }).page.length, 16, 'long values are cut');
+  eq(cleanProps({ words: 'Pembrolizumab nct06326411 77030 KRAS' }).words, 'pembrolizumab nct06326411 kras', 'search words: lower case, no bare numbers');
+  eq(cleanProps({ words: 'a b c d e f g h' }).words, 'a b c d e', 'at most five words'); eq(cleanProps({ words: '77030 2026' }), {}, 'numbers only: dropped');
   eq(cleanProps(null), {}); eq(cleanProps('map'), {}); eq(cleanProps([1, 2]), {});
 });
 

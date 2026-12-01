@@ -133,8 +133,8 @@ browser details, cookie or other identifier is stored, and a ZIP code is never a
 | `feedback` | the worker, on "Was this right?" | `q`, `verdict`, `verified`, `method` |
 | `page` | every page (`site.js`) | `page`, `from` (the referring site's host), and from the address only `place_kind`, `place`, `type` |
 | `map_view` | the map, once per settled view | `unit`, `layer`, `place_kind`, `place`, `tab`, `type`, `rural`, `ph`, `sp` |
-| `finder_search` | the ZIP finder | `county`, `state`, `radius`, `type`. Never the ZIP code, the age or the search words |
-| `outbound` | a link followed off the site | `to` (host), `nct` when the link is a study record |
+| `finder_search` | the ZIP finder | `county`, `state`, `radius`, `type`, and `words`: only the typed words that match a word in some trial's record (study number, drug, keyword), never a bare number. Never the ZIP code or the age |
+| `outbound` | a link followed off the site | `to` (host), `nct` when the link is a study record; from the ZIP finder also the current search's `county`, `state`, `radius`, `type` |
 | `print` | a page printed | `page` |
 
 `POST /event` takes `{"v":1,"name":…,"props":{…}}` as `text/plain` (no preflight) from an allowed origin, keeps only the listed

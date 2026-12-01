@@ -12,7 +12,7 @@ export const CLIENT_EVENTS = ['page', 'map_view', 'finder_search', 'outbound', '
 export const SERVER_EVENTS = ['ask', 'answer', 'ask_error', 'feedback'];
 
 // field → the longest value kept. A field that is not listed is dropped.
-const TEXT_FIELDS = { page: 16, from: 60, unit: 10, layer: 12, place_kind: 10, place: 8, tab: 12, type: 32, ph: 40, sp: 60, acs: 12, site: 24, guide: 16, county: 5, state: 2, to: 60, nct: 11 };
+const TEXT_FIELDS = { page: 16, from: 60, unit: 10, layer: 12, place_kind: 10, place: 8, tab: 12, type: 32, ph: 40, sp: 60, acs: 12, site: 24, guide: 16, county: 5, state: 2, to: 60, nct: 11, words: 160 };
 const NUMBER_FIELDS = { radius: [0, 500], rural: [0, 1], n: [0, 100000] };
 const SAFE = /^[A-Za-z0-9 _.,:&()+\/-]*$/;
 
@@ -31,6 +31,7 @@ export function cleanProps(input) {
   if (out.county && !/^\d{5}$/.test(out.county)) delete out.county;
   if (out.state && !/^[A-Z]{2}$/.test(out.state)) delete out.state;
   if (out.nct && !/^NCT\d{8}$/.test(out.nct)) delete out.nct;
+  if (out.words) { const w = out.words.toLowerCase().split(/[^a-z0-9]+/).filter(t => t && !/^\d+$/.test(t) && t.length <= 30).slice(0, 5).join(' '); if (w) out.words = w; else delete out.words; }   // finder search words: a few plain words, never a bare number
   return out;
 }
 

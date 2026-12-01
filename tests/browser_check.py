@@ -184,10 +184,14 @@ async def main(base):
         fs = [e for e in events() if e.get("name") == "finder_search"]
         check("use counts: opening a page is counted once, by page name", [e["props"].get("page") for e in events() if e.get("name") == "page"] == ["find"])
         check("use counts: a ZIP search is counted by county, distance and cancer type", len(fs) == 1 and fs[0]["props"].get("county") == county and fs[0]["props"].get("radius") == 60 and set(fs[0]["props"]) <= {"page", "county", "state", "radius", "type"}, json.dumps(fs[:1])[:160])
+        await c.fill("#q", f"{nct} xqzvjkw {z}"); await c.click("#go"); await c.wait_for_timeout(1500)
+        fs = [e for e in events() if e.get("name") == "finder_search"]
+        check("use counts: a search word is sent only when it matches the trial list", len(fs) == 2 and fs[1]["props"].get("words") == nct.lower(), json.dumps(fs[1:2])[:200])
         check("use counts: the ZIP code and the age are never sent", z != county and all(z not in x and '"age"' not in x and '"zip"' not in x and '"q"' not in x for x in sent), f"{len(sent)} posts read")
+        await c.fill("#q", nct); await c.click("#go"); await c.wait_for_selector(".card", timeout=60000); await c.wait_for_timeout(500)   # one result again, so there is a study link to follow
         await c.evaluate("(() => { const a = document.querySelector(\".card a[href*='clinicaltrials.gov']\"); a.addEventListener('click', e => e.preventDefault()); a.click(); })()"); await c.wait_for_timeout(500)
         ob = [e for e in events() if e.get("name") == "outbound"]
-        check("use counts: a link to a study record is counted by its host and study number", len(ob) == 1 and ob[0]["props"].get("to") == "clinicaltrials.gov" and re.fullmatch(r"NCT\d{8}", ob[0]["props"].get("nct", "")) is not None, json.dumps(ob[:1])[:160])
+        check("use counts: a link to a study record is counted by its host and study number, with the search's county", len(ob) == 1 and ob[0]["props"].get("to") == "clinicaltrials.gov" and re.fullmatch(r"NCT\d{8}", ob[0]["props"].get("nct", "")) is not None and ob[0]["props"].get("county") == county, json.dumps(ob[:1])[:200])
         sent.clear(); await c.goto(base + "map.html?lt=1"); await c.wait_for_function("window.DATA && document.querySelectorAll('#map path').length > 3000", timeout=60000); await c.wait_for_timeout(2000)
         await c.evaluate("(() => { const s = document.getElementById('f-type'); s.value = 'breast'; s.dispatchEvent(new Event('change', { bubbles: true })); })()"); await c.wait_for_timeout(2500)
         mv = [e["props"] for e in events() if e.get("name") == "map_view"]

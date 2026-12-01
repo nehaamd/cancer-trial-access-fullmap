@@ -65,7 +65,7 @@
   <p class="kicker">For patients, families and navigators</p>
   <h1>Find cancer clinical trials near a ZIP code</h1>
   <p>Recruiting cancer <em>treatment</em> trials listed on ClinicalTrials.gov, ranked by estimated driving distance<span id="rf-head"></span> from a US ZIP code. Trials are listed, not matched: whether you qualify is decided by each study team after screening. <b>For information only.</b></p>
-  <p style="font-size:var(--fs-0)">Your ZIP code stays in your browser. This page has no accounts; each search is counted by county, distance and cancer type only, with nothing that identifies you (<a href="about.html#privacy">what this site records</a>).</p>
+  <p style="font-size:var(--fs-0)">Your ZIP code stays in your browser. This page has no accounts; each search is counted by county, distance, cancer type and any search word that matches the trial list, with nothing that identifies you (<a href="about.html#privacy">what this site records</a>).</p>
 </div></div>
 <div class="wrap">
 <form class="f" id="f" autocomplete="off" onsubmit="return !!window.__findReady">
@@ -119,8 +119,6 @@
       status(terr ? `ZIP ${zip} is in a US territory, which this page does not cover.` : `ZIP ${zip} has no Census area. Search by city or town instead.`);
       // a ZIP the county table knows (its residents live in a county) but with no Census population center: offer the county's road-network figures
       fetch('zip_county.json').then(r => r.json()).then(j => { const cf = Object.keys(j).find(k => j[k].includes(zip)); if (cf && C[cf] && document.getElementById('zip').value.trim() === zip) out.insertAdjacentHTML('beforeend', `<p class="note">This ZIP code is in ${esc(SITE.countyLabel(C[cf], cf))}: <a href="map.html?c=${cf}&lt=1">road-network figures for the county →</a></p>`); }).catch(() => {}); return; }
-    // one anonymous count per search (SITE.count): the ZIP's county, the distance and the cancer type. The ZIP code, the age and the search words are not sent.
-    if (z[2]) { const k = z[2] + '|' + radius + '|' + type; if (k !== lastCount) { lastCount = k; SITE.count('finder_search', { county: String(z[2]), state: FIPS2USPS[String(z[2]).slice(0, 2)] || '', radius, ...(type ? { type } : {}) }); } }
     const ti = type ? T.types.findIndex(t => t[0] === type) : -1, bucket = type === 'multi' || type === 'other_unclassified';
     // free-text terms, all of which must appear in the title, the interventions or the registry's conditions and keywords
     // The words of a trial's NCT number, title, interventions and the registry's conditions and keywords. A typed term of four or more
@@ -129,6 +127,14 @@
     const wordsOf = j => TXT[j] || (TXT[j] = [...new Set((T.id[j] + ' ' + T.title[j] + ' ' + (T.iv[j] || '') + ' ' + ((T.kw && T.kw[j]) || '')).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))]);
     const termsOk = j => !terms.length || (w => terms.every(t => t.length >= 4 ? w.some(x => x.startsWith(t)) : w.includes(t)))(wordsOf(j));
     const pass = j => phase.has(T.phases[T.ph[j]]) && sponsor.has(T.sponsors[T.sp[j]][0]) && (ti < 0 || (bucket ? T.ct[j] === ti : T.cats[j].includes(ti))) && (age === null || ((T.amin[j] === null || T.amin[j] <= age) && (T.amax[j] === null || T.amax[j] >= age))) && termsOk(j);
+    // One anonymous count per search (SITE.count): the ZIP's county, the distance, the cancer type, and those search words that match
+    // a word in some trial's record (a study number, a drug, a keyword), by the same rule the search itself uses. A word that matches
+    // no trial, and any all-digit word, is not sent; neither is the ZIP code or the age. A click on a study then carries the search's
+    // county, distance and cancer type (SITE.setContext), which links "searched here" to "opened this study" without following anyone.
+    if (z[2]) { const VOC = F.__voc || (F.__voc = (() => { const v = new Set(); for (let j = 0; j < T.id.length; j++) wordsOf(j).forEach(w => v.add(w)); return [...v]; })());
+      const words = [...new Set(terms)].filter(t => !/^\d+$/.test(t) && t.length <= 30 && (t.length >= 4 ? VOC.some(x => x.startsWith(t)) : VOC.includes(t))).slice(0, 5).join(' ');
+      const where = { county: String(z[2]), state: FIPS2USPS[String(z[2]).slice(0, 2)] || '', radius, ...(type ? { type } : {}) }; SITE.setContext(where);
+      const k = JSON.stringify([where, words]); if (k !== lastCount) { lastCount = k; SITE.count('finder_search', { ...where, ...(words ? { words } : {}) }); } }
     const near = []; F.sp.forEach((p, s) => { const mi = Math.round(miles(z, p) * F.meta.road_factor); if (mi <= radius) near.push([s, mi]); }); near.sort((a, b) => a[1] - b[1]);
     // trials with a matching site in range, and the facilities that actually run one of them (not every facility that shares a location)
     const rows = new Map(), facs = new Set();
