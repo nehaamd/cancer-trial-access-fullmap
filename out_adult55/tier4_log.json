@@ -4,7 +4,7 @@
   "method": "Candidate universe. Existing facilities capable of hosting a trial, from the supplied candidates file (intended: Commission on Cancer-accredited programs plus NCORP affiliates; the stand-in used when those were unreachable is every US facility that hosted an interventional oncology treatment trial started 2016 or later on ClinicalTrials.gov). Candidates are excluded if (a) their county already hosts a limited menu (20 or more listed trials) or (b) the facility itself already hosts a listed trial today. A facility is one institution at one ZIP code, as on the map: a candidate spelled differently from a recruiting site of the same institution at the same ZIP is that site, and spellings of one candidate are ranked once. An entry that is a telemedicine service rather than a place, or is listed under a mistyped ZIP code, is not a candidate. Candidates are located by ZIP-code centroid (city centroid for a ZIP larger than 100 square miles, or as fallback) and joined to the highway network like every other point in this project.\n\nObjective (primary). Residents aged 55+ who today have no listed cancer treatment trial within 60 road-miles of their census tract's population center, and who would have one if a trial opened at the candidate (i.e. the candidate is within 60 road-miles of their tract). Secondary view: the same, for residents who today have fewer than 20 such trials within 60 road-miles.\n\nOutput. Every candidate ranked by the population 55+ it would newly cover (primary objective), and a greedy sequence: the best candidate is chosen, the residents it covers are removed, and the next best is chosen, for up to 25 steps, with the cumulative coverage curve. Marginal population is measured on the same road graph and tract data as the rest of the map.\n\nThis is not a recommendation to build anything. It identifies which existing, trial-capable facilities sit nearest to the largest currently uncovered older populations.",
   "uncovered_pop55": {
     "zero_trials_within_60rdmi": 4250565,
-    "lt20_trials_within_60rdmi": 11776727
+    "lt20_trials_within_60rdmi": 11768609
   },
   "candidates_read": 23667,
   "excluded_not_a_place_or_mistyped_zip": 138,
@@ -16,12 +16,12 @@
     "city_large_zip": 144,
     "city": 51
   },
-  "candidates_evaluated": 1286,
-  "excluded_unlocated_or_far": 42,
+  "candidates_evaluated": 1288,
+  "excluded_unlocated_or_far": 40,
   "excluded_unlocated_or_far_detail": {
     "not_geocoded": 0,
     "more_than_30_mi_from_a_road": 3,
-    "more_than_70_mi_from_an_underserved_tract": 39
+    "more_than_70_mi_from_an_underserved_tract": 37
   },
   "greedy": [
     {
@@ -432,5 +432,5 @@
       "pop55_newly_covered_lt20": 74975
     }
   ],
-  "seconds": 39
+  "seconds": 37
 }

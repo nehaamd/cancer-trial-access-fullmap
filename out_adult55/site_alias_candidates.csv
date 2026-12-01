@@ -17,6 +17,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 06037,90703,the oncology institute of hope and innovation,the oncology institute of hope and innovation corporate office,the oncology institute of hope and innovation corporate office
 06037,90806,long beach memorial medical center,long beach memorial medical center todd cancer institute,long beach memorial medical center todd cancer institute
 06037,91010,investigational,dren investigational site,dren investigational site
+06037,91203,opn healthcare,oncology physicians network opn los alamitos opn healthcare,oncology physicians network opn los alamitos opn healthcare
 06057,96161,tahoe forest cancer center,gene upshaw memorial tahoe forest cancer center,gene upshaw memorial tahoe forest cancer center
 06059,92868,children s hospital of orange county,children s hospital of orange county rady children s health,children s hospital of orange county rady children s health
 06067,95817,ascentage,ascentage investigative site,ascentage investigative site
@@ -173,7 +174,6 @@ county_fips,zip,shorter,longer,suggested_canonical
 39049,43210,clinical study site,clinical study sites,clinical study sites
 39049,43219,the mark h zangmeister center,the mark h zangmeister center mid ohio oncology hematology inc,the mark h zangmeister center mid ohio oncology hematology inc
 39049,43230,central ohio urology group,017 central ohio urology group,017 central ohio urology group
-39061,45212,the urology group,solaris health the urology group,solaris health the urology group
 39061,45212,the urology group,tristate urologic services psc inc dba the urology group,tristate urologic services psc inc dba the urology group
 39061,45219,the christ hospital cancer center,carl edyth lindner center for research education at the christ hospital and the christ hospital cancer center,carl edyth lindner center for research education at the christ hospital and the christ hospital cancer center
 39061,45242,oncology hematology care,uso oncology hematology care,uso oncology hematology care
@@ -186,12 +186,12 @@ county_fips,zip,shorter,longer,suggested_canonical
 42003,15232,ascentage,ascentage investigative site,ascentage investigative site
 42015,18840,guthrie medical group,guthrie medical group pc robert packer hospital,guthrie medical group pc robert packer hospital
 42029,19380,chester county hospital,penn medicine chester county hospital,penn medicine chester county hospital
-42091,19044,alliance cancer specialists,alliance cancer specialists abington hematology oncology associates horsham,alliance cancer specialists abington hematology oncology associates horsham
 42091,19046,redeemer health,redeemer health holy redeemer hospital,redeemer health holy redeemer hospital
 42091,19096,lankenau medical center,lankenau medical center mainline medical center,lankenau medical center mainline medical center
 42101,19104,children s hospital of philadelphia,children s hospital of philadelphia center for childhood cancer research,children s hospital of philadelphia center for childhood cancer research
 42101,19104,children s hospital of philadelphia,the children s hospital of philadelphia oncology division blood marrow transplant section pediatrics,the children s hospital of philadelphia oncology division blood marrow transplant section pediatrics
 42101,19140,temple university hospital,temple university hospital at broad street,temple university hospital at broad street
+44007,02905,women and infants hospital,w ih of ri breast health center of women and infants hospital of rhode island,w ih of ri breast health center of women and infants hospital of rhode island
 45019,29425,research,research site,research site
 45045,29607,research,research site,research site
 45051,29572,carolina urologic research center,006 carolina urologic research center,006 carolina urologic research center
@@ -218,6 +218,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 48201,77027,houston metro urology,houston metro urology hmu southwest location,houston metro urology hmu southwest location
 48201,77027,houston metro urology,houston metro urology memorial city,houston metro urology memorial city
 48201,77030,ascentage,ascentage investigative site,ascentage investigative site
+48201,77030,clinical trial,clinical trial site,clinical trial site
 48201,77030,university of texas,the university of texas health science center at houston,the university of texas health science center at houston
 48201,77054,harris health system,harris health system smith clinic,harris health system smith clinic
 48251,76028,the center for cancer and blood disorders,oner the center for cancer and blood disorders texas cancer care,oner the center for cancer and blood disorders texas cancer care

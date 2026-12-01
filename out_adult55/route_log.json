@@ -123,7 +123,7 @@
   "tracts": 84397,
   "tract_no_road_route": {
     "broad": 649,
-    "limited": 194,
+    "limited": 193,
     "nci": 321,
     "pop55_no_route_to_broad": 668701
   },
@@ -160,5 +160,5 @@
     "counties_where_x1_2_underestimated": 1273,
     "counties_compared": 3024
   },
-  "seconds": 204
+  "seconds": 185
 }

@@ -27,13 +27,13 @@
   "cosponsor_rows": 39,
   "counties": 3143,
   "districts": 436,
-  "facilities": 5016,
-  "facilities_unresolved": 1166,
-  "history": 13,
+  "facilities": 5026,
+  "facilities_unresolved": 1173,
+  "history": 14,
   "nci": 67,
   "senators": 100,
   "states": 51,
-  "trials": 4031
+  "trials": 4030
  },
  "districts": {
   "cosponsoring": 37,
@@ -128,8 +128,8 @@
     "3": 1007
    },
    "tertile_low_access": {
-    "1": 437,
-    "2": 335,
+    "1": 436,
+    "2": 336,
     "3": 473
    },
    "top": [
@@ -246,7 +246,7 @@
    "trials": 3919,
    "z60": 4.6
   },
-  "history_len": 13,
+  "history_len": 14,
   "metro_pct_lt20": 6.0,
   "mortality_all": {
    "deaths": 609828.0,
@@ -258,15 +258,15 @@
   },
   "need": {
    "cells": {
-    "hb_la": 481,
-    "hb_ok": 1041,
-    "lb_la": 810,
-    "lb_ok": 798
+    "hb_la": 482,
+    "hb_ok": 1040,
+    "lb_la": 809,
+    "lb_ok": 799
    },
    "counties_classified": 3130,
-   "hb_la_cases": 87457,
-   "hb_la_counties": 481,
-   "hb_la_pop55": 4244359,
+   "hb_la_cases": 88041,
+   "hb_la_counties": 482,
+   "hb_la_pop55": 4273562,
    "hb_la_small_numbers": 23,
    "top": [
     "12073",
@@ -301,7 +301,7 @@
    "West Virginia",
    "Wyoming"
   ],
-  "trials_listed_here": 4031
+  "trials_listed_here": 4030
  },
  "oh_by_metro": {
   "metro": {
@@ -575,7 +575,7 @@
   "tx_nonmetro_pct_lt100": 87.4,
   "tx_pct_lt20": 19.6,
   "tx_sum_county_pop55": 7398511,
-  "tx_trials_distinct": 1460,
+  "tx_trials_distinct": 1456,
   "va_cosponsoring": 1
  },
  "tie_break": {
@@ -584,16 +584,16 @@
    "01089",
    "48061"
   ],
-  "n": 1062
+  "n": 1061
  },
  "trials": {
-  "national": 4031,
-  "national_lung": 555,
+  "national": 4030,
+  "national_lung": 554,
   "national_min_age_at_most_18": 3893,
   "national_phase3": 385,
-  "tx_distinct": 1460,
-  "tx_keyword_pembrolizumab": 175,
-  "tx_state_data": 1460
+  "tx_distinct": 1456,
+  "tx_keyword_pembrolizumab": 174,
+  "tx_state_data": 1456
  },
  "tx_agg": {
   "count": 254,

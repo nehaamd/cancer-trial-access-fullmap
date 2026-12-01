@@ -3,6 +3,7 @@ county_fips,zip,kept,merged,rows,rule
 01003,36526,Southern Cancer Center Pc,Southern Cancer Center,2,same-words
 01003,36526,Southern Cancer Center Pc,"Southern Cancer Center, P.C.",1,same-words
 01003,36526,Southern Cancer Center Pc,Southern Cancer Center (SCC) ( Site 8000),1,same-words
+01069,36303,Dothan Hematology & Oncology,Dothan Hematology and Oncology,1,same-words
 01073,35233,Children's Hospital of Alabama,Childrens of Alabama,1,same-name
 01073,35294,University of Alabama at Birmingham,O'Neal Comprehensive Cancer Center at UAB,3,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35294,University of Alabama at Birmingham,O'Neal Comprehensive Cancer Center at University of Alabama-Birmingham,1,family: UAB / O'Neal Comprehensive Cancer Center
@@ -12,7 +13,6 @@ county_fips,zip,kept,merged,rows,rule
 01073,35294,University of Alabama at Birmingham,The University of Alabama,1,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35233,University of Alabama at Birmingham,The University of Alabama at Birmingham,9,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35249,University of Alabama at Birmingham,The University of Alabama at Birmingham Clinical Research Unit (CRU),1,family: UAB / O'Neal Comprehensive Cancer Center
-01073,35249,University of Alabama at Birmingham,The University of Alabama at Birmingham Hospital,1,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35249,University of Alabama at Birmingham,The University of Alabama at Birmingham Investigation Drug Services Pharmacy,1,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35233,University of Alabama at Birmingham,The University of Alabama at Birmingham O'Neal Comprehensive Cancer Center,1,family: UAB / O'Neal Comprehensive Cancer Center
 01073,35233,University of Alabama at Birmingham,UAB Comprehensive Cancer Center,2,family: UAB / O'Neal Comprehensive Cancer Center
@@ -89,7 +89,7 @@ county_fips,zip,kept,merged,rows,rule
 04013,85258,HonorHealth Research Institute,HonorHealth Research Institiute,1,family: HonorHealth Research Institute
 04013,85258,HonorHealth Research Institute,HonorHealth Research Institute (#600),1,family: HonorHealth Research Institute
 04013,85259,Mayo Clinic in Arizona,Mayo Clinic Hospital Scottsdale /ID# 278349,1,family: Mayo Clinic Arizona
-04013,85259,Mayo Clinic in Arizona,Mayo Clinic Scottsdale,4,family: Mayo Clinic Arizona
+04013,85259,Mayo Clinic in Arizona,Mayo Clinic - Scottsdale,5,family: Mayo Clinic Arizona
 04013,85259,Mayo Clinic in Arizona,Mayo Foundation for Medical Education and Research - Mayo Cl,1,family: Mayo Clinic Arizona
 04013,85304,Palo Verde Hematology Oncology,Palo Verde Cancer Specialists ( Site 0105),1,same-name
 04013,85304,Palo Verde Hematology Oncology,"Palo Verde Hematology/ Oncology Center, Ltd. ( Site 0175)",1,same-name
@@ -99,14 +99,13 @@ county_fips,zip,kept,merged,rows,rule
 04013,85338,City of Hope Phoenix,City of Hope Cancer Center Phoenix,4,family: City of Hope (with the former Cancer Treatment Centers of America)
 04013,85338,City of Hope Phoenix,City of Hope Phoenix Cancer Center,3,family: City of Hope (with the former Cancer Treatment Centers of America)
 04013,85338,City of Hope Phoenix,CTCA at Western Regional Medical Center,7,family: City of Hope (with the former Cancer Treatment Centers of America)
-04013,85338,City of Hope Phoenix,Western Regional Medical Center - City of Hope Phoenix Goodyear,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 04015,86442,Pioneer Research Center,"Pioneer Research Center, LLC",1,same-words
 04019,85711,Arizona Oncology Associates,USOR Arizona Oncology Associates,1,same-name (through another spelling)
 04019,85719,Arizona Cancer Center at UMC North ( Site 0018),Arizona Cancer Center at UMC North/University Medical Center,1,same-name
 04019,85719,University of Arizona Cancer Center-North Campus,Arizona Cancer Center at University of Arizona,1,family: University of Arizona Cancer Center
 04019,85719,University of Arizona Cancer Center-North Campus,Banner University Medical Center - Tucson,27,family: University of Arizona Cancer Center
 04019,85719,University of Arizona Cancer Center-North Campus,The University of Arizona Cancer Center,10,family: University of Arizona Cancer Center
-04019,85719,University of Arizona Cancer Center-North Campus,The University of Arizona Cancer Center - North Campus,11,family: University of Arizona Cancer Center
+04019,85719,University of Arizona Cancer Center-North Campus,The University of Arizona Cancer Center - North Campus,10,family: University of Arizona Cancer Center
 04019,85719,University of Arizona Cancer Center-North Campus,University of Arizona Cancer Center,24,family: University of Arizona Cancer Center
 04019,85719,University of Arizona Cancer Center-North Campus,University of Arizona Cancer Center-University of Arizona Cancer Center ( Site 4927),3,family: University of Arizona Cancer Center
 04019,85723,Southern Arizona VA Health Care System,Southern Arizona VA Health Care System (SAVAHCS),1,family: Veterans Affairs medical centers
@@ -114,7 +113,7 @@ county_fips,zip,kept,merged,rows,rule
 04019,85724,University of Arizona,University of Arizona Cancer Center - Tucson /ID# 262698,1,family: University of Arizona Cancer Center
 04021,85140,East Valley Urology Center of Arizona,East Valley Urology Center,1,same-words
 05007,72758,Highlands Oncology Group - Rogers,Highlands Oncology Group,6,same-words
-05007,72758,Highlands Oncology Group - Rogers,"Highlands Oncology Group, PA",6,same-words
+05007,72758,Highlands Oncology Group - Rogers,"Highlands Oncology Group, PA",7,same-words
 05031,72401,St. Bernard's Medical Center,St. Bernards Healthcare,1,same-name
 05031,72401,St. Bernard's Medical Center,St Bernards Medical Center,1,same-words
 05045,72034,"Central Arkansas Radiation Therapy Institute, dba CARTI","Central Arkansas Radiation Therapy Institute, d.b.a CARTI",1,same-words
@@ -125,7 +124,7 @@ county_fips,zip,kept,merged,rows,rule
 05125,72022,"Central Arkansas Radiation Therapy Institute, dba CARTI","Central Arkansas Radiation Therapy Institute, d.b.a CARTI",1,same-words
 05131,72903,Mercy Hospital Fort Smith,Mercy Cancer Center,1,same-name
 05143,72703,Highlands Oncology Group - Fayetteville,Highlands Oncology Group (Hog) - Fayetteville,1,same-words
-05143,72762,Highlands Oncology Group,"Highlands Oncology Group, PA",14,same-words
+05143,72762,Highlands Oncology Group,"Highlands Oncology Group, PA",16,same-words
 05143,72762,Highlands Oncology Group,Highlands Oncology Group-Research Department ( Site 0062),1,same-name
 05143,72762,Highlands Oncology Group,Highlands Oncology Group - Springdale,5,same-words
 06001,94538,Palo Alto Medical Foundation-Fremont,Palo Alto Medical Foundation - Fremont Center,1,same-name
@@ -145,7 +144,7 @@ county_fips,zip,kept,merged,rows,rule
 06013,94598,John Muir Medical Center-Walnut Creek,John Muir Medical Center - Walnut Creek Campus,1,same-name
 06019,93611,Community Cancer Institute,Community Cancer Institute (CCI),6,same-words
 06019,93611,UCSF Fresno,UCSF FRESNO/Community Cancer Institute /ID# 270874,1,family: UCSF
-06019,93720,Kaiser Permanente Fresno Orchard Plaza,Kaiser Permanente-Fresno,21,family: Kaiser Permanente
+06019,93720,Kaiser Permanente Fresno Orchard Plaza,Kaiser Permanente-Fresno,20,family: Kaiser Permanente
 06019,93720,Urology Associates of Central California,Urology Associates of Central California Medical Group,1,same-name (through another spelling)
 06029,93309,CBCC Global Research,CBCC Global Research - Comprehensive Blood & Cancer Center,1,same-name
 06029,93309,CBCC Global Research,"CBCC Global Research, Inc. ( Site 0123)",1,same-words
@@ -164,6 +163,7 @@ county_fips,zip,kept,merged,rows,rule
 06037,90025,The Angeles Clinic and Research Institute - West Los Angeles Office,The Angeles Clinic and Research Institute- West Los Angeles,1,family: The Angeles Clinic
 06037,90025,The Angeles Clinic and Research Institute - West Los Angeles Office,The Angeles Clinic at Cedars Sinai,1,family: The Angeles Clinic
 06037,90025,START Los Angeles,South Texas Accelerated Research Therapeutics START LLC,1,family: START (South Texas Accelerated Research Therapeutics)
+06037,90025,START Los Angeles,START,1,family: START (South Texas Accelerated Research Therapeutics)
 06037,90025,START Los Angeles,Start Cal,1,family: START (South Texas Accelerated Research Therapeutics)
 06037,90025,START Los Angeles,Start Cala,1,family: START (South Texas Accelerated Research Therapeutics)
 06037,90025,START Los Angeles,START Center for Cancer Research,1,family: START (South Texas Accelerated Research Therapeutics)
@@ -184,7 +184,7 @@ county_fips,zip,kept,merged,rows,rule
 06037,90033,USC / Norris Comprehensive Cancer Center,University of Southern California Cancer Center,1,family: USC Norris Comprehensive Cancer Center
 06037,90033,USC / Norris Comprehensive Cancer Center,University of Southern California - Norris Cancer Center,1,family: USC Norris Comprehensive Cancer Center
 06037,90033,USC / Norris Comprehensive Cancer Center,University of Southern California Norris Comprehensive,2,family: USC Norris Comprehensive Cancer Center
-06037,90033,USC / Norris Comprehensive Cancer Center,"University of Southern California, Norris Comprehensive Cancer Center",1,family: USC Norris Comprehensive Cancer Center
+06037,90033,USC / Norris Comprehensive Cancer Center,University of Southern California Norris Comprehensive Cancer Center,2,family: USC Norris Comprehensive Cancer Center
 06037,90033,USC / Norris Comprehensive Cancer Center,USC,1,family: USC Norris Comprehensive Cancer Center
 06037,90033,USC / Norris Comprehensive Cancer Center,USC Keck School of Medicine,1,family: USC Norris Comprehensive Cancer Center
 06037,90033,USC / Norris Comprehensive Cancer Center,USC Norris Cancer Hospital,1,family: USC Norris Comprehensive Cancer Center
@@ -198,7 +198,7 @@ county_fips,zip,kept,merged,rows,rule
 06037,90048,Cedars-Sinai Medical Center,Cedar Sinai - Samuel Oschin Cancer Center,1,family: Cedars-Sinai
 06037,90048,Cedars-Sinai Medical Center,Cedars-Sanai Medical Center,1,family: Cedars-Sinai
 06037,90048,Cedars-Sinai Medical Center,Cedars-Sanai Medical Center - Samuel Oschin Comprehensive Cancer,1,family: Cedars-Sinai
-06037,90048,Cedars-Sinai Medical Center,Cedars Sinai,3,family: Cedars-Sinai
+06037,90048,Cedars-Sinai Medical Center,Cedars Sinai,4,family: Cedars-Sinai
 06037,90048,Cedars-Sinai Medical Center,Cedars-Sinai Breast Health Services Building,1,family: Cedars-Sinai
 06037,90048,Cedars-Sinai Medical Center,Cedars-Sinai Cancer at Beverly Hills,1,family: Cedars-Sinai
 06037,90048,Cedars-Sinai Medical Center,Cedars-Sinai Cancer at Cedars-Sinai Medical Center,6,family: Cedars-Sinai
@@ -217,9 +217,9 @@ county_fips,zip,kept,merged,rows,rule
 06037,90067,Valkyrie Clinical Trials,Valkyrie Clinical Trials (contact for more locations),1,same-words
 06037,90067,Valkyrie Clinical Trials,"Valkyrie Clinical Trials, Inc",2,same-words
 06037,90067,Valkyrie Clinical Trials,Valkyrie Clinical Trials - Los Angeles,2,same-words
-06037,90073,VA Greater Los Angeles Healthcare System,VA Greater LA Healthcare System,3,family: Veterans Affairs medical centers
-06037,90073,VA Greater Los Angeles Healthcare System,"VA Greater Los Angeles Healthcare System, West Los Angeles, CA",3,family: Veterans Affairs medical centers
-06037,90073,VA Greater Los Angeles Healthcare System,VA West Los Angeles Medical Center - (CRS) - NAVREF - PPDS,1,family: Veterans Affairs medical centers
+06037,90073,"VA Greater Los Angeles Healthcare System, West Los Angeles, CA",VA Greater LA Healthcare System,3,family: Veterans Affairs medical centers
+06037,90073,"VA Greater Los Angeles Healthcare System, West Los Angeles, CA",VA Greater Los Angeles Healthcare System,2,family: Veterans Affairs medical centers
+06037,90073,"VA Greater Los Angeles Healthcare System, West Los Angeles, CA",VA West Los Angeles Medical Center - (CRS) - NAVREF - PPDS,1,family: Veterans Affairs medical centers
 06037,90089,USC/Norris Cancer Center,Usc Norris Comprehensive Cancer Center (Nccc),3,family: USC Norris Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,Administrative Address: UCLA Hematology/Oncology,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,David Geffen School of Medicine at the University of California at Los Angeles,1,family: UCLA / Jonsson Comprehensive Cancer Center
@@ -229,10 +229,9 @@ county_fips,zip,kept,merged,rows,rule
 06037,90095,University of California Los Angeles,Ronald Reagan UCLA Medical Center,5,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,"Ronald Reagan UCLA Medical Center, Drug Information Center",3,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,"Ronald Reagan UCLA Medical Center, Drug Information Center, Department of Pharmaceutical Services",1,family: UCLA / Jonsson Comprehensive Cancer Center
-06037,90095,University of California Los Angeles,UCLA,27,family: UCLA / Jonsson Comprehensive Cancer Center
+06037,90095,University of California Los Angeles,UCLA,28,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA - Bowyer Oncology Center,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Cardiovascular Center,1,family: UCLA / Jonsson Comprehensive Cancer Center
-06037,90095,University of California Los Angeles,UCLA Clark Urology Center,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Clinical & Translational Research Center (CTRC) ( Site 0033),1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Department of Medicine,3,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Department of Medicine - Hematology/Oncology,12,family: UCLA / Jonsson Comprehensive Cancer Center
@@ -255,6 +254,7 @@ county_fips,zip,kept,merged,rows,rule
 06037,90095,University of California Los Angeles,UCLA Medical Center,7,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Medical Center of Hematology/Oncology,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Ronald Reagan Medical Center,3,family: UCLA / Jonsson Comprehensive Cancer Center
+06037,90095,University of California Los Angeles,UCLA UCLA Hem/Onc - Clinical Research Unit,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA - University of California Los Angeles Medical Center /ID# 274566,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,UCLA Westwood Specialty Care,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90095,University of California Los Angeles,ULCA,1,family: UCLA / Jonsson Comprehensive Cancer Center
@@ -297,7 +297,7 @@ county_fips,zip,kept,merged,rows,rule
 06037,90404,UCLA Hematology/Oncology - Santa Monica,"UCLA David Geffen School of Medicine, Division of Hematology/Oncology",1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA-Department of Medicine Hematology/Oncology-Parkside,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90404,UCLA Hematology/Oncology - Santa Monica,"UCLA Health, Jonsson Comprehensive Cancer Center",1,family: UCLA / Jonsson Comprehensive Cancer Center
-06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA Health - Santa Monica Cancer Care,4,family: UCLA / Jonsson Comprehensive Cancer Center
+06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA Health - Santa Monica Cancer Care,3,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA Health-Santa Monica Cancer Care (Cancer Care - Santa Monica),1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA Healthcare Hematology-Oncology,1,family: UCLA / Jonsson Comprehensive Cancer Center
 06037,90404,UCLA Hematology/Oncology - Santa Monica,UCLA Hematology Oncology - Parkside,2,family: UCLA / Jonsson Comprehensive Cancer Center
@@ -342,22 +342,22 @@ county_fips,zip,kept,merged,rows,rule
 06037,91010,City of Hope,City of Hope Center Medical Center,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,"City of Hope (City of Hope National Medical Center, City of Hope Medical Center)",7,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Comprehensive Cancer Cente,1,family: City of Hope (with the former Cancer Treatment Centers of America)
-06037,91010,City of Hope,City of Hope Comprehensive Cancer Center,62,family: City of Hope (with the former Cancer Treatment Centers of America)
+06037,91010,City of Hope,City of Hope Comprehensive Cancer Center,64,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Comprehensive Cancer Center - Duarte,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Duarte,10,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope-Duarte-56419,2,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope - Duarte Cancer Center,5,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope - Duarte Main Site,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Investigational Drug Services (IDS),2,family: City of Hope (with the former Cancer Treatment Centers of America)
-06037,91010,City of Hope,City of Hope Medical Center,95,family: City of Hope (with the former Cancer Treatment Centers of America)
+06037,91010,City of Hope,City of Hope Medical Center,94,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Medical Foundation,1,family: City of Hope (with the former Cancer Treatment Centers of America)
-06037,91010,City of Hope,City of Hope National Medical Center,48,family: City of Hope (with the former Cancer Treatment Centers of America)
+06037,91010,City of Hope,City of Hope National Medical Center,47,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,City of Hope Orange County Lennar Foundation Cancer Center,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,IP Address: City of Hope Investigational Drug Services(IDS),1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91010,City of Hope,The City of Hope National Medical Center,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 06037,91105,Oncura Health - Pasadena,Los Angeles Cancer Network_Pasadena,1,family: Los Angeles Cancer Network
 06037,91105,UCLA Hematology/Oncology - Pasadena,UCLA Health Primary Care in Pasadena,1,family: UCLA / Jonsson Comprehensive Cancer Center
-06037,91203,"OPN Healthcare, Inc.",OPN Healthcare,2,same-words
+06037,91203,OPN Healthcare,"OPN Healthcare, Inc.",3,same-words
 06037,91204,Oncura Health - Corporate (Central IDS & Regulatory Only),Los Angeles Cancer Network (LACN),2,family: Los Angeles Cancer Network
 06037,91204,Oncura Health - Corporate (Central IDS & Regulatory Only),Oncura Health,2,family: Los Angeles Cancer Network
 06037,91204,Oncura Health - Corporate (Central IDS & Regulatory Only),Oncura Health d.b.a.Los Angeles Cancer Network,1,family: Los Angeles Cancer Network
@@ -389,8 +389,8 @@ county_fips,zip,kept,merged,rows,rule
 06059,90720,Cancer and Blood Specialty Clinic,Cancer and Blood Specialty Clinic (CBSC),1,same-words
 06059,90720,Cancer and Blood Specialty Clinic,"Cancer and Blood Specialty Clinic, Los Alamitos",1,same-words
 06059,90720,Cancer and Blood Specialty Clinic,Cancer Blood and Specialty Clinic,2,same-words
-06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,Chao Family Comprehensive Cancer Center and Ambulatory Care,8,family: UC Irvine / Chao Family Comprehensive Cancer Center
-06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,Chao Family Comprehensive Cancer Center and Ambulatory Care (CIACC) - Irvine,1,family: UC Irvine / Chao Family Comprehensive Cancer Center
+06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,Chao Family Comprehensive Cancer Center and Ambulatory Care,10,family: UC Irvine / Chao Family Comprehensive Cancer Center
+06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,Chao Family Comprehensive Cancer Center and Ambulatory Care (CIACC) - Irvine,2,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,UC Irvine Health Chao Family Comprehensive Cancer Center and Ambulatory Care,1,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,UCI Health-Chao Family Comp CC and Ambulatory Care,1,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92612,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care,UCI Health - Chao Family Comprehensive Cancer Center and Ambulatory Care building,1,family: UC Irvine / Chao Family Comprehensive Cancer Center
@@ -472,8 +472,9 @@ county_fips,zip,kept,merged,rows,rule
 06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,University of California at Irvine (Site 101),1,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California, Irvine",29,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California, Irvine Health",1,family: UC Irvine / Chao Family Comprehensive Cancer Center
-06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,University of California Irvine Medical Center,13,family: UC Irvine / Chao Family Comprehensive Cancer Center
-06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California, Irvine (UCI) Health - UC Irvine Medical Center",11,family: UC Irvine / Chao Family Comprehensive Cancer Center
+06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,University of California Irvine Medical Center,14,family: UC Irvine / Chao Family Comprehensive Cancer Center
+06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California, Irvine Medical Center - Hematology/Oncology",1,family: UC Irvine / Chao Family Comprehensive Cancer Center
+06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California, Irvine (UCI) Health - UC Irvine Medical Center",13,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92868,UC Irvine Health/Chao Family Comprehensive Cancer Center,"University of California Irvine, UCI Medical Center",1,family: UC Irvine / Chao Family Comprehensive Cancer Center
 06059,92868,Saint Joseph Hospital - Orange,Providence St. Joseph Hospital,2,same-name (through another spelling)
 06059,92868,Saint Joseph Hospital - Orange,St. Joseph Hospital,1,same-words
@@ -532,7 +533,7 @@ county_fips,zip,kept,merged,rows,rule
 06073,92056,Profound Research LLC,"Profound Research, Dermatology Medical Group - Oceanside",1,same-name
 06073,92078,Kaiser Permanente-San Marcos,Kaiser Permanente San Marcos Medical Offices,3,family: Kaiser Permanente
 06073,92081,UC San Diego Medical Center - Vista,UCSD Medical Center - Vista,1,family: UC San Diego / Moores Cancer Center
-06073,92093,UC San Diego Moores Cancer Center,Moores Cancer Center,5,family: UC San Diego / Moores Cancer Center
+06073,92093,UC San Diego Moores Cancer Center,Moores Cancer Center,6,family: UC San Diego / Moores Cancer Center
 06073,92093,UC San Diego Moores Cancer Center,Moores Cancer Center at UC San Diego /ID# 230157,1,family: UC San Diego / Moores Cancer Center
 06073,92037,UC San Diego Moores Cancer Center,Moores Cancer Center at UC San Diego Health,2,family: UC San Diego / Moores Cancer Center
 06073,92093,UC San Diego Moores Cancer Center,Moores Cancer Center-Clinical Trials Office - Gynecological Oncology ( Site 5000),1,family: UC San Diego / Moores Cancer Center
@@ -574,7 +575,6 @@ county_fips,zip,kept,merged,rows,rule
 06073,92123,Om Research,Om Research LLC,1,same-words
 06073,92123,Sharp Memorial Hospital,Sharp Center for Research,1,same-name
 06073,92123,Sharp Memorial Hospital,SHARP Healthcare,2,same-name
-06073,92123,Sharp Memorial Hospital,Sharp HealthCare - Sharp Memorial Hospital,1,same-name
 06073,92127,UC San Diego Medical Center - Rancho Bernardo,UCSD Medical Center - Rancho Bernardo,1,family: UC San Diego / Moores Cancer Center
 06075,94115,California Pacific Medical Center-Pacific Campus,California Pacific Medical Center,1,same-name (through another spelling)
 06075,94115,California Pacific Medical Center-Pacific Campus,California Pacific Medical Center Research Institute,1,same-name (through another spelling)
@@ -615,7 +615,7 @@ county_fips,zip,kept,merged,rows,rule
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Helen Diller Family CCC,2,family: UCSF
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Investigational Drugs Pharmacy,2,family: UCSF
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Medical Center,3,family: UCSF
-06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Medical Center at Mission Bay,10,family: UCSF
+06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Medical Center at Mission Bay,11,family: UCSF
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Medical Center at Mount Zion,1,family: UCSF
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Medical Center-Mission Bay,8,family: UCSF
 06075,94158,UCSF Helen Diller Family Comprehensive Cancer Center,UCSF Mount Zion Medical Ctr,1,family: UCSF
@@ -686,7 +686,7 @@ county_fips,zip,kept,merged,rows,rule
 06097,95403,Providence Medical Foundation - Santa Rosa,Providence Medical Group Oncology Santa Rosa,1,family: Providence
 06097,95403,Providence Medical Foundation - Santa Rosa,Providence Medical Group - Santa Rosa,1,family: Providence
 06097,95403,Sutter Pacific Medical Foundation,Sutter Santa Rosa,1,family: Sutter
-06099,95356,Kaiser Permanente- Modesto MOB II,Kaiser Permanente-Modesto,19,family: Kaiser Permanente
+06099,95356,Kaiser Permanente- Modesto MOB II,Kaiser Permanente-Modesto,18,family: Kaiser Permanente
 06111,93003,UCLA Hematology/Oncology - Ventura,UCLA Ventura Cardiology,1,family: UCLA / Jonsson Comprehensive Cancer Center
 08001,80045,UCHealth University of Colorado Hospital,Anschutz Cancer Pavilion,3,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,Anschutz Health Sciences Building,1,family: University of Colorado / UCHealth
@@ -708,7 +708,7 @@ county_fips,zip,kept,merged,rows,rule
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado Anschutz Medical Campus,20,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado Anschutz Medical campus (CU AMC),1,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado - Aurora Cancer Center,1,family: University of Colorado / UCHealth
-08001,80045,UCHealth University of Colorado Hospital,University of Colorado Cancer Center,31,family: University of Colorado / UCHealth
+08001,80045,UCHealth University of Colorado Hospital,University of Colorado Cancer Center,30,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado Cancer Center - Anschutz Cancer Pavilion,1,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado-Cancer Center-PPDS,1,family: University of Colorado / UCHealth
 08001,80045,UCHealth University of Colorado Hospital,University of Colorado Cancer Center (UCCC) - Anschutz Medical Campus (Site#0121),1,family: University of Colorado / UCHealth
@@ -795,12 +795,12 @@ county_fips,zip,kept,merged,rows,rule
 08031,80218,Intermountain Health Cancer Center Saint Joseph,Intermountain Health Saint Joseph Hospital,1,same-name
 08031,80218,Intermountain Health Cancer Center Saint Joseph,Intermountain Health Saint Joseph Hospital - Research Office,1,same-name
 08031,80218,Presbyterian/St. Luke's Medical Center,Presbyterian/St Lukes Medical Center,1,same-words
-08031,80218,Rocky Mountain Cancer Centers,Rocky Mountain Cancer Center,3,family: Rocky Mountain Cancer Centers
+08031,80218,Rocky Mountain Cancer Centers,Rocky Mountain Cancer Center,4,family: Rocky Mountain Cancer Centers
 08031,80218,Rocky Mountain Cancer Centers,Rocky Mountain Cancer Center - Primary,1,family: Rocky Mountain Cancer Centers
 08031,80218,Rocky Mountain Cancer Centers,"Rocky Mountain Cancer Centers, LLP",11,family: Rocky Mountain Cancer Centers
 08031,80218,Rocky Mountain Cancer Centers,Rocky Mountain Cancer Centers-Midtown,2,family: Rocky Mountain Cancer Centers
 08031,80220,Rocky Mountain Cancer Centers-Rose,Rocky Mountain Cancer Centers (RMCC) ( Site 8006),1,family: Rocky Mountain Cancer Centers
-08035,80124,"Rocky Mountain Cancer Centers, LLP",Rocky Mountain Cancer Centers,6,family: Rocky Mountain Cancer Centers
+08035,80124,"Rocky Mountain Cancer Centers, LLP",Rocky Mountain Cancer Centers,7,family: Rocky Mountain Cancer Centers
 08035,80124,"Rocky Mountain Cancer Centers, LLP","Rocky Mountain Cancer Centers, LLP- Aurora",1,family: Rocky Mountain Cancer Centers
 08035,80124,"Rocky Mountain Cancer Centers, LLP","Rocky Mountain Cancer Centers, LLP - Oncology",1,family: Rocky Mountain Cancer Centers
 08035,80124,"Rocky Mountain Cancer Centers, LLP","Rocky Mountain Cancer Centers, Llp(Us Oncology Research)",1,family: Rocky Mountain Cancer Centers
@@ -874,7 +874,6 @@ county_fips,zip,kept,merged,rows,rule
 09009,06473,Yale-New Haven Hospital North Haven Medical Center,Smilow Cancer Hospital - North Haven,4,family: Yale / Smilow Cancer Hospital
 09009,06473,Yale-New Haven Hospital North Haven Medical Center,Yale School of Medicine - Yale Cancer Center - Smilow Cancer Hospital Care Centers - North Haven,1,family: Yale / Smilow Cancer Hospital
 09009,06520,Yale University,"#1012, Yale",1,family: Yale / Smilow Cancer Hospital
-09009,06519,Yale University,New Haven Hospital - Yale Cancer Center,1,family: Yale / Smilow Cancer Hospital
 09009,06519,Yale University,Smilow Cancer Center,1,family: Yale / Smilow Cancer Hospital
 09009,06511,Yale University,Smilow Cancer Center At Yale-New Haven /ID# 279780,2,family: Yale / Smilow Cancer Hospital
 09009,06520,Yale University,Smilow Cancer Center at Yale New Haven Hospital,1,family: Yale / Smilow Cancer Hospital
@@ -887,7 +886,7 @@ county_fips,zip,kept,merged,rows,rule
 09009,06510,Yale University,Smilow Cancer Hospital - Yale New Haven Health,7,family: Yale / Smilow Cancer Hospital
 09009,06511,Yale University,Smilow Cancer Hospital (Yale University),1,family: Yale / Smilow Cancer Hospital
 09009,06520,Yale University,Yale,3,family: Yale / Smilow Cancer Hospital
-09009,06510,Yale University,Yale Cancer Center,58,family: Yale / Smilow Cancer Hospital
+09009,06510,Yale University,Yale Cancer Center,57,family: Yale / Smilow Cancer Hospital
 09009,06510,Yale University,Yale Cancer Center and Smilow Cancer Hospital,1,family: Yale / Smilow Cancer Hospital
 09009,06520,Yale University,Yale Cancer Center at Yale University School of Medicine,1,family: Yale / Smilow Cancer Hospital
 09009,06519,Yale University,Yale Cancer Center Clinical Trials Office,3,family: Yale / Smilow Cancer Hospital
@@ -972,6 +971,7 @@ county_fips,zip,kept,merged,rows,rule
 11001,20016,Sibley Memorial Hospital,Sibley Memorial Hospital Johns Hopkins Medicine,1,family: Sibley Memorial Hospital (Johns Hopkins)
 11001,20016,Sibley Memorial Hospital,Sibley Memorial Hospital Pharmacy Department,1,family: Sibley Memorial Hospital (Johns Hopkins)
 11001,20016,Sibley Memorial Hospital,The Sidney Kimmel Comprehensive Cancer Center (Johns Hopkins),1,family: Sibley Memorial Hospital (Johns Hopkins)
+11001,20037,George Washington University Medical Center,George Washington Cancer Center,1,family: George Washington University
 11001,20037,George Washington University Medical Center,George Washington-Medical Faculty Associates,1,family: George Washington University
 11001,20037,George Washington University Medical Center,George Washington University,2,family: George Washington University
 11001,20037,George Washington University Medical Center,George Washington University Medical Faculty Associates,1,family: George Washington University
@@ -987,7 +987,7 @@ county_fips,zip,kept,merged,rows,rule
 12001,32608,UF Health Cancer Institute - Gainesville,UF Health Davis Cancer Pavilion and Shands Med Plaza ( Site 6026),1,family: University of Florida Health
 12001,32608,UF Health Cancer Institute - Gainesville,UF Health Shands Hospital,1,family: University of Florida Health
 12001,32610,UF Health Cancer Institute - Gainesville,Univ of Florida Health Science Ctr - Gainesville,1,family: University of Florida Health
-12001,32608,UF Health Cancer Institute - Gainesville,University of Florida,22,family: University of Florida Health
+12001,32608,UF Health Cancer Institute - Gainesville,University of Florida,23,family: University of Florida Health
 12001,32610,UF Health Cancer Institute - Gainesville,University of Florida College of Medicine /ID# 277496,3,family: University of Florida Health
 12001,32610,UF Health Cancer Institute - Gainesville,"University of Florida, Davis Cancer Center",1,family: University of Florida Health
 12001,32610,UF Health Cancer Institute - Gainesville,University of Florida Gainesville,1,family: University of Florida Health
@@ -1058,13 +1058,13 @@ county_fips,zip,kept,merged,rows,rule
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Cancer Center,4,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,"Mayo Clinic, Clinical Trials Referral Office",1,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Comprehensive Cancer Center,2,family: Mayo Clinic Florida
-12031,32224,Mayo Clinic in Florida,Mayo Clinic Florida,31,family: Mayo Clinic Florida
+12031,32224,Mayo Clinic in Florida,Mayo Clinic Florida,32,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Florida-Comprehensive Cancer Center,1,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Hospital,2,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Hospital - Florida,1,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Hospital Jacksonville /ID# 274472,2,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic in Florida-Mayo Clinic Comprehensive Cancer Center ( Site 0077),2,family: Mayo Clinic Florida
-12031,32224,Mayo Clinic in Florida,Mayo Clinic Jacksonville,30,family: Mayo Clinic Florida
+12031,32224,Mayo Clinic in Florida,Mayo Clinic Jacksonville,32,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic - Jacksonville FL,2,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Jacksonville - PPDS,1,family: Mayo Clinic Florida
 12031,32224,Mayo Clinic in Florida,Mayo Clinic Pharmacy,4,family: Mayo Clinic Florida
@@ -1077,9 +1077,9 @@ county_fips,zip,kept,merged,rows,rule
 12057,33570,Moffitt Cancer Center at SouthShore,Moffitt Cancer Center - SouthShore,1,family: Moffitt Cancer Center
 12057,33606,Tampa General Hospital,Tampa General Hospital Cancer Institute,2,same-name (through another spelling)
 12057,33612,Moffitt Cancer Center,H. Lee Moffit Cancer center and research institute,1,family: Moffitt Cancer Center
-12057,33612,Moffitt Cancer Center,H. Lee Moffitt Cancer Center,5,family: Moffitt Cancer Center
+12057,33612,Moffitt Cancer Center,H. Lee Moffitt Cancer Center,4,family: Moffitt Cancer Center
 12057,33612,Moffitt Cancer Center,H. Lee Moffitt Cancer Center and Research Center,1,family: Moffitt Cancer Center
-12057,33612,Moffitt Cancer Center,H Lee Moffitt Cancer Center and Research Institute,8,family: Moffitt Cancer Center
+12057,33612,Moffitt Cancer Center,H Lee Moffitt Cancer Center and Research Institute,9,family: Moffitt Cancer Center
 12057,33612,Moffitt Cancer Center,H. Lee Moffitt Cancer Center and Research Institute Hospital,1,family: Moffitt Cancer Center
 12057,33612,Moffitt Cancer Center,"H. Lee Moffitt Cancer Center and Research Institute Hospital, Inc.",3,family: Moffitt Cancer Center
 12057,33612,Moffitt Cancer Center,"H. Lee Moffitt Cancer Center and Research Institute, Inc",2,family: Moffitt Cancer Center
@@ -1120,7 +1120,6 @@ county_fips,zip,kept,merged,rows,rule
 12083,34474,Ocala Oncology Center PL DBA Florida Cancer Affiliates - Ocala,Ocala Oncology Center PL DBA Florida Cancer Affiliates,1,same-words
 12085,34994,Cleveland Clinic Florida - Martin North Hospital,Cleveland Clinic Martin Health,1,family: Cleveland Clinic Florida
 12085,34994,Cleveland Clinic Florida - Martin North Hospital,Cleveland Clinic Martin North Hospital ( Site 0114),1,family: Cleveland Clinic Florida
-12086,33013,Bioresearch Partner,Bioresearch Partner - Hialeah,1,same-words
 12086,33013,Bioresearch Partner,Bioresearch Partner - Hialeah Hospital,3,same-name
 12086,33013,Bioresearch Partner,Bioresearch Partners,3,misspelling
 12086,33125,"Miami VA Healthcare System, Miami, FL",Miami Veterans Affairs Healthcare System,1,family: Veterans Affairs medical centers
@@ -1148,7 +1147,7 @@ county_fips,zip,kept,merged,rows,rule
 12086,33136,University of Miami,"University of Miami Hospital and Clinics, Sylvester Cancer Center",7,family: Sylvester Comprehensive Cancer Center (University of Miami)
 12086,33136,University of Miami,University of Miami Hospital and Clinics Sylvester Comprehensive Cancer Center,3,family: Sylvester Comprehensive Cancer Center (University of Miami)
 12086,33136,University of Miami,University of Miami Miller School of Medicine,2,family: Sylvester Comprehensive Cancer Center (University of Miami)
-12086,33136,University of Miami,University of Miami Miller School of Medicine-Sylvester Cancer Center,45,family: Sylvester Comprehensive Cancer Center (University of Miami)
+12086,33136,University of Miami,University of Miami Miller School of Medicine-Sylvester Cancer Center,46,family: Sylvester Comprehensive Cancer Center (University of Miami)
 12086,33136,University of Miami,University of Miami Miller School of Medicine-Sylvester Cancer Centre,1,family: Sylvester Comprehensive Cancer Center (University of Miami)
 12086,33136,University of Miami,University Of Miami-SCCC-Miami,1,family: Sylvester Comprehensive Cancer Center (University of Miami)
 12086,33136,University of Miami,University of Miami School of Medicine,2,family: Sylvester Comprehensive Cancer Center (University of Miami)
@@ -1256,10 +1255,11 @@ county_fips,zip,kept,merged,rows,rule
 12101,34638,Moffitt Cancer Center at Speros,Moffitt Cancer Center- Speros,1,family: Moffitt Cancer Center
 12101,34655,Comprehensive Hematology Oncology,Comprehensive Hematology Oncology - Trinity Clinic,1,same-name (through another spelling)
 12103,33701,Florida Cancer Specialists,Florida Cancer Specialists North Region,3,family: Florida Cancer Specialists
+12103,33701,Florida Cancer Specialists,Florida Cancer Specialists - NORTH - SCRI - PPDS,2,family: Florida Cancer Specialists
+12103,33701,Florida Cancer Specialists,Florida Cancer Specialists & Research Institute,1,family: Florida Cancer Specialists
 12103,33701,Florida Cancer Specialists,Florida Cancer Specialists- St. Petersburg,1,family: Florida Cancer Specialists
 12103,33701,Florida Cancer Specialists,Florida Cancer Specialists - St. Petersburg Bayfront,1,family: Florida Cancer Specialists
 12103,33705,Florida Cancer Specialists - North,Florida Cancer Specialist - North,1,family: Florida Cancer Specialists
-12103,33705,Florida Cancer Specialists - North,Florida Cancer Specialists - NORTH - SCRI - PPDS,2,family: Florida Cancer Specialists
 12103,33705,Florida Cancer Specialists - North,Florida Cancer Specialists Research North,1,family: Florida Cancer Specialists
 12103,33705,Saint Anthony's Hospital Cancer Care Center,St. Anthony's Hospital,1,same-name
 12103,33709,Comprehensive Hematology Oncology,"Comprehensive Hematology Oncology, LLC",1,same-words
@@ -1288,6 +1288,7 @@ county_fips,zip,kept,merged,rows,rule
 12115,34239,Florida Cancer Specialists - Sarasota Downtown,Florida Cancer Specialists Sarasota Memorial Hospital (SAD),1,family: Florida Cancer Specialists
 12115,34239,Florida Cancer Specialists - Sarasota Downtown,Florida Cancer Specialists - South,2,family: Florida Cancer Specialists
 12115,34239,Sarasota Memorial Healthcare System,Sarasota Memorial Health Care System,1,same-words
+12117,32701,AdventHealth Altamonte,Advent Health (Florida Hospital) - Altamonte Springs,1,family: AdventHealth
 12117,32701,AdventHealth Altamonte,Advent Health Orlando,1,family: AdventHealth
 12117,32701,AdventHealth Altamonte,AdventHealth,1,family: AdventHealth
 12117,32701,AdventHealth Altamonte,AdventHealth Altamonte Springs ( Site 0021),2,family: AdventHealth
@@ -1319,7 +1320,7 @@ county_fips,zip,kept,merged,rows,rule
 13077,30265,City of Hope Atlanta,"City of Hope National Medical Center, Atlanta Cancer Center",2,family: City of Hope (with the former Cancer Treatment Centers of America)
 13077,30265,City of Hope Atlanta,CTCA at Southeastern Regional Medical Center,7,family: City of Hope (with the former Cancer Treatment Centers of America)
 13077,30265,City of Hope Atlanta,Southeastern Regional Medical Center,3,family: City of Hope (with the former Cancer Treatment Centers of America)
-13077,30265,City of Hope Atlanta,"Southeastern Regional Medical Center, Inc. dba City of Hope Atlanta",1,family: City of Hope (with the former Cancer Treatment Centers of America)
+13077,30265,City of Hope Atlanta,"Southeastern Regional Medical Center, Inc. dba City of Hope Atlanta",2,family: City of Hope (with the former Cancer Treatment Centers of America)
 13089,30033,Atlanta VA Medical Center,"Atlanta VA Medical and Rehab Center, Decatur, GA",1,family: Veterans Affairs medical centers
 13089,30033,Emory Decatur Hospital,Emory Winship Cancer Inst./Emory Decatur Hospital,1,family: Winship Cancer Institute (Emory)
 13089,30322,Children's Healthcare of Atlanta,Children's Healthcare of Atlanta (Data Collection and Specimen Analysis),1,same-words
@@ -1328,12 +1329,12 @@ county_fips,zip,kept,merged,rows,rule
 13089,30322,"Winship Cancer Institute, Emory University",Emory University,42,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University (Data Collection Only),3,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University Hospital,23,family: Winship Cancer Institute (Emory)
-13089,30322,"Winship Cancer Institute, Emory University",Emory University Hospital/Winship Cancer Institute,89,family: Winship Cancer Institute (Emory)
+13089,30322,"Winship Cancer Institute, Emory University",Emory University Hospital/Winship Cancer Institute,86,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University School of Medicine,2,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University School of Medicine-Phase I ( Site 0056),1,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University School of Medicine - Winship Cancer Institute,1,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University Winship Cancer Center,2,family: Winship Cancer Institute (Emory)
-13089,30322,"Winship Cancer Institute, Emory University",Emory University Winship Cancer Institute,17,family: Winship Cancer Institute (Emory)
+13089,30322,"Winship Cancer Institute, Emory University",Emory University Winship Cancer Institute,16,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory University - Winship Cancer Institute (WCI),1,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory Winchip Cancer Center,1,family: Winship Cancer Institute (Emory)
 13089,30322,"Winship Cancer Institute, Emory University",Emory Winship,1,family: Winship Cancer Institute (Emory)
@@ -1389,7 +1390,7 @@ county_fips,zip,kept,merged,rows,rule
 15003,96701,Pali Momi Medical Center,The Cancer Center of Hawaii-Pali Momi,2,same-name
 15003,96813,Hawaii Cancer Care Inc - Waterfront Plaza,Hawaii Cancer Care,2,family: Hawaii Cancer Care
 15003,96813,Hawaii Cancer Care Inc - Waterfront Plaza,Hawaii Cancer Care - Honolulu,1,family: Hawaii Cancer Care
-15003,96813,Queen's Medical Center,Queen's Cancer Cenrer - POB I,18,family: The Queen's Medical Center
+15003,96813,Queen's Medical Center,Queen's Cancer Cenrer - POB I,17,family: The Queen's Medical Center
 15003,96813,Queen's Medical Center,The Queen's Medical Center,1,family: The Queen's Medical Center
 15003,96813,Queen's Medical Center,The Queen's Medical Center - POB I,1,family: The Queen's Medical Center
 15003,96813,Queen's Medical Center,The Queen's Medical Center - Punchbowl,1,family: The Queen's Medical Center
@@ -1429,7 +1430,7 @@ county_fips,zip,kept,merged,rows,rule
 17031,60201,NorthShore University HealthSystem-Evanston Hospital,Kellogg Cancer Center,1,family: Endeavor Health / NorthShore
 17031,60201,NorthShore University HealthSystem-Evanston Hospital,North Shore University Health System ( Site 4014),1,family: Endeavor Health / NorthShore
 17031,60201,NorthShore University HealthSystem-Evanston Hospital,NorthShore University Health System - Evanston Hospital,1,family: Endeavor Health / NorthShore
-17031,60201,NorthShore University HealthSystem-Evanston Hospital,NorthShore University HealthSystem,3,family: Endeavor Health / NorthShore
+17031,60201,NorthShore University HealthSystem-Evanston Hospital,NorthShore University HealthSystem,2,family: Endeavor Health / NorthShore
 17031,60415,Associated Urological Specialists,Associated Urological Specialists - Chicago Ridge,2,same-words
 17031,60453,Advocate Christ Medical Center,Advocate Outpatient Center - Oak Lawn,11,family: Advocate
 17031,60462,University of Chicago Medicine-Orland Park,The University of Chicago Medicine Center for Advanced Care Orland Park,2,family: University of Chicago
@@ -1442,11 +1443,12 @@ county_fips,zip,kept,merged,rows,rule
 17031,60611,"City of Hope, Chicago",City of Hope at Illinois Chicago Downtown,1,family: City of Hope (with the former Cancer Treatment Centers of America)
 17031,60611,Northwestern University,North Western University Robert H. Lurie Comprehensive Cancer Center RHLCCC,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern,4,family: Northwestern / Lurie Comprehensive Cancer Center
+17031,60611,Northwestern University,Northwestern Feinberg Scholl of Medicine Prentice Women's Hospital,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern Medicine,4,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern Medicine Cancer Center,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern Medicine - Northwestern Memorial Hospital /ID# 257378,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern Medicine - Northwestern Memorial Hospital Galter Pavilion,2,family: Northwestern / Lurie Comprehensive Cancer Center
-17031,60611,Northwestern University,Northwestern Memorial Hospital,15,family: Northwestern / Lurie Comprehensive Cancer Center
+17031,60611,Northwestern University,Northwestern Memorial Hospital,16,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern Univerity,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern University Department of Dermatology,1,family: Northwestern / Lurie Comprehensive Cancer Center
 17031,60611,Northwestern University,Northwestern University - Feinberg School of Medicine,6,family: Northwestern / Lurie Comprehensive Cancer Center
@@ -1463,14 +1465,13 @@ county_fips,zip,kept,merged,rows,rule
 17031,60612,University of Illinois,University of Illinois at Chicago Cancer Center,1,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois at Chicago MBCCOP,1,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois at Chicago-University of Illinois Cancer Center ( Site 0063),1,family: University of Illinois Chicago
-17031,60612,University of Illinois,University of Illinois Cancer Center,20,family: University of Illinois Chicago
+17031,60612,University of Illinois,University of Illinois Cancer Center,21,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois Chicago,6,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois College of Medicine - UIC Cancer Center,1,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois Hospital and Health Sciences System,4,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois Hospital and Health Sciences System (Outpatient Cancer Center),2,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois Hospital and Health Sciences Systems,1,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illinois Hospital & Health Sciences System,3,family: University of Illinois Chicago
-17031,60612,University of Illinois,University of Illinois Hospital - Outpatient Cancer Care Center,1,family: University of Illinois Chicago
 17031,60612,University of Illinois,University Of Illinois Medical Center,2,family: University of Illinois Chicago
 17031,60612,University of Illinois,University of Illnois at Chicago,1,misspelling (through another spelling)
 17031,60637,University of Chicago Medical Center,Site 02-012 - University of Chicago,1,family: University of Chicago
@@ -1488,12 +1489,13 @@ county_fips,zip,kept,merged,rows,rule
 17031,60637,University of Chicago Medical Center,UChicago Medicine Comprehensive Cancer Center,2,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University Chicago Medicine,1,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University of Chicago,37,family: University of Chicago
+17031,60637,University of Chicago Medical Center,University of Chicago-5841 S Maryland Ave,1,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University of Chicago Cancer Research Center,1,family: University of Chicago
-17031,60637,University of Chicago Medical Center,University of Chicago Comprehensive Cancer Center,55,family: University of Chicago
+17031,60637,University of Chicago Medical Center,University of Chicago Comprehensive Cancer Center,54,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University of Chicago (Data Collection Only),1,family: University of Chicago
 17031,60637,University of Chicago Medical Center,"University of Chicago, Duchossois Center for Advanced Medicine (DCAM)",1,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University of Chicago Hospital,3,family: University of Chicago
-17031,60637,University of Chicago Medical Center,University of Chicago Medicine,7,family: University of Chicago
+17031,60637,University of Chicago Medical Center,University of Chicago Medicine,6,family: University of Chicago
 17031,60637,University of Chicago Medical Center,University of Chicago Medicine Comprehensive Cancer Center,14,family: University of Chicago
 17031,60714,Illinois Cancer Specialists (Niles) Usor,USOR - Illinois Cancer Specialists - Niles,1,same-words
 17037,60115,Northwestern Medicine Cancer Center Kishwaukee,Northwestern Medicine: Kishwaukee,1,family: Northwestern / Lurie Comprehensive Cancer Center
@@ -1525,7 +1527,7 @@ county_fips,zip,kept,merged,rows,rule
 17097,60099,City of Hope Chicago,Midwestern Regional Medical Center,9,family: City of Hope (with the former Cancer Treatment Centers of America)
 17097,60099,City of Hope Chicago,"Midwestern Regional Medical Center, City of Hope Chicago",1,family: City of Hope (with the former Cancer Treatment Centers of America)
 17097,60099,City of Hope Chicago,Midwestern Regional Medical Center dba City of Hope Chicago,2,family: City of Hope (with the former Cancer Treatment Centers of America)
-17097,60099,City of Hope Chicago,"Midwestern Regional Medical Center, Inc. dba City of Hope Chicago",1,family: City of Hope (with the former Cancer Treatment Centers of America)
+17097,60099,City of Hope Chicago,Midwestern Regional Medical Center Inc. dba City of Hope Chicago,2,family: City of Hope (with the former Cancer Treatment Centers of America)
 17115,62526,Cancer Care Specialists of Illinois - Decatur,Cancer Care Specialists,1,same-words
 17115,62526,Cancer Care Specialists of Illinois - Decatur,Cancer Care Specialists of Illinois,3,same-words
 17143,61615,Illinois Cancer Care,"Illinois Cancer Care, P.C.",1,same-words
@@ -1631,7 +1633,7 @@ county_fips,zip,kept,merged,rows,rule
 19103,52242,University of Iowa/Holden Comprehensive Cancer Center,University of Iowa Hospitals & Clinics- Holden Comprehensive Cancer Center,1,family: University of Iowa / Holden Comprehensive Cancer Center
 19103,52242,University of Iowa/Holden Comprehensive Cancer Center,University of Iowa Hospitals & Clinics PARENT,1,family: University of Iowa / Holden Comprehensive Cancer Center
 19113,52403,Mercy Hospital,Mercy Medical Center,2,same-name
-19113,52403,Mercy Hospital,Oncology Associates at Mercy Medical Center,37,same-name
+19113,52403,Mercy Hospital,Oncology Associates at Mercy Medical Center,36,same-name
 19153,50023,UI Health Care Mission Cancer and Blood - Ankeny Clinic,Mission Cancer and Blood - Ankeny,1,family: University of Iowa / Holden Comprehensive Cancer Center
 19153,50309,UI Health Care Mission Cancer and Blood - Des Moines Clinic,Mission Cancer and Blood,1,family: University of Iowa / Holden Comprehensive Cancer Center
 19153,50309,UI Health Care Mission Cancer and Blood - Des Moines Clinic,Mission Cancer + Blood (Exigent Network),1,family: University of Iowa / Holden Comprehensive Cancer Center
@@ -1768,7 +1770,6 @@ county_fips,zip,kept,merged,rows,rule
 22051,70121,Ochsner Medical Center Jefferson,Ochsner,1,family: Ochsner
 22051,70121,Ochsner Medical Center Jefferson,Ochsner Clinic Foundation,11,family: Ochsner
 22051,70121,Ochsner Medical Center Jefferson,Ochsner Health,2,family: Ochsner
-22051,70121,Ochsner Medical Center Jefferson,Ochsner Health - Ochsner Medical Center - New Orleans,1,family: Ochsner
 22051,70121,Ochsner Medical Center Jefferson,Ochsner Main Campus,1,family: Ochsner
 22051,70121,Ochsner Medical Center Jefferson,Ochsner MD Anderson Cancer Center,2,family: Ochsner
 22051,70121,Ochsner Medical Center Jefferson,Ochsner Medical Center,2,family: Ochsner
@@ -1806,6 +1807,7 @@ county_fips,zip,kept,merged,rows,rule
 24003,21401,"Maryland Oncology Hematology, P.A.",Maryland Oncology Hematology - Annapolis,1,family: Maryland Oncology Hematology
 24003,21401,"Velocity Clinical Research, Annapolis",Velocity Clinical Research,1,same-words
 24005,21204,Chesapeake Urology,Chesapeake Urology Research Associates,2,same-name
+24005,21237,Harry and Jeanette Weinberg Cancer Institute at Franklin Square ( Site 0160),Harry and Jeannette Weinberg Cancer Institute at Franklin Square,1,misspelling
 24005,21237,MedStar Franklin Square Medical Center,Medstar Franklin Square,1,same-name
 24021,21702,Frederick Health Hospital- James M Stockman Cancer Institute,James M Stockman Cancer Institute,3,same-name
 24027,21044,Maryland Oncology,Maryland Oncology-Columbia,1,same-words
@@ -1891,7 +1893,7 @@ county_fips,zip,kept,merged,rows,rule
 24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins Medical Institutions,1,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
 24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins Medicine - The Sidney Kimmel Comprehensive Cancer Center,2,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
 24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins Outpatient Center,1,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
-24510,21205,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins School of Medicine,1,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
+24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins School of Medicine,2,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
 24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins Sidney Kimmel Cancer Center - Baltimore,1,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
 24510,21287,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins Sidney Kimmel Comprehensive Cancer Center,10,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
 24510,21231,Johns Hopkins University/Sidney Kimmel Cancer Center,Johns Hopkins SKCCC,2,family: Johns Hopkins / Sidney Kimmel Comprehensive Cancer Center
@@ -1952,7 +1954,7 @@ county_fips,zip,kept,merged,rows,rule
 25025,02114,Massachusetts General Hospital,Mass General Cancer Center,2,family: Massachusetts General Hospital
 25025,02114,Massachusetts General Hospital,Mass General Hospital,4,family: Massachusetts General Hospital
 25025,02114,Massachusetts General Hospital,Massachusetts General,1,family: Massachusetts General Hospital
-25025,02114,Massachusetts General Hospital,Massachusetts General Hospital Cancer Center,27,family: Massachusetts General Hospital
+25025,02114,Massachusetts General Hospital,Massachusetts General Hospital Cancer Center,26,family: Massachusetts General Hospital
 25025,02114,Massachusetts General Hospital,Massachusetts General Hospital Cancer Institute,1,family: Massachusetts General Hospital
 25025,02114,Massachusetts General Hospital,Massachusetts General Hospital (Data Collection Only),3,family: Massachusetts General Hospital
 25025,02114,Massachusetts General Hospital,Massachusetts General Hospital (MG),1,family: Massachusetts General Hospital
@@ -1993,6 +1995,7 @@ county_fips,zip,kept,merged,rows,rule
 25025,02215,Beth Israel Deaconess Medical Center,Beth Israel Deaconess Medical Center (Data Collection Only),1,family: Beth Israel Deaconess Medical Center
 25025,02215,Beth Israel Deaconess Medical Center,Beth Israel Deaconess Medical Center - Division of Hematology/Oncology,1,family: Beth Israel Deaconess Medical Center
 25025,02215,Beth Israel Deaconess Medical Center,"Beth Israel Deaconess Medical Center,East Campus Research Pharmacy",1,family: Beth Israel Deaconess Medical Center
+25025,02215,Beth Israel Deaconess Medical Center,Beth Israel Deaconess Medical Center - Research,1,family: Beth Israel Deaconess Medical Center
 25025,02215,Beth Israel Deaconess Medical Center,Beth Isreal Deaconess Medical Center,1,family: Beth Israel Deaconess Medical Center
 25025,02215,Beth Israel Deaconess Medical Center,BIDMC Research Pharmacy,1,family: Beth Israel Deaconess Medical Center
 25025,02215,Beth Israel Deaconess Medical Center,Harvard Medical School - Beth Israel Deaconess Medical Center,1,family: Beth Israel Deaconess Medical Center
@@ -2042,7 +2045,7 @@ county_fips,zip,kept,merged,rows,rule
 26081,49503,Corewell Health Grand Rapids Hospitals - Butterworth Hospital,Corewell Health - Research Specimen Processing Area,1,family: Corewell Health
 26081,49503,Corewell Health Grand Rapids Hospitals - Butterworth Hospital,Corewell Health the Michigan Cancer Consortium,1,family: Corewell Health
 26081,49503,Corewell Health Grand Rapids Hospitals - Butterworth Hospital,Spectrum Health at Butterworth Campus,6,family: Corewell Health
-26081,49503,The Cancer & Hematology Centers,The Cancer and Hematology Centers,8,same-words
+26081,49503,The Cancer & Hematology Centers,The Cancer and Hematology Centers,7,same-words
 26081,49546,START Midwest,Cancer and Hematology Centers of Western Michigan-Start Midwest,1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,"South Texas Accelerated Research Therapeutics, LLC (START)",1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,South Texas Accelerated Research Therapeutics (START),1,family: START (South Texas Accelerated Research Therapeutics)
@@ -2053,7 +2056,7 @@ county_fips,zip,kept,merged,rows,rule
 26081,49546,START Midwest,Start Midwest Cancer Research,1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,START - Midwest Cancer Research Center,1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,START - Midwest - EDOS,1,family: START (South Texas Accelerated Research Therapeutics)
-26081,49546,START Midwest,"START Midwest, LLC",9,family: START (South Texas Accelerated Research Therapeutics)
+26081,49546,START Midwest,"START Midwest, LLC",10,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,"START Midwest Michigan, PC",1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,START Midwest - Oncology,1,family: START (South Texas Accelerated Research Therapeutics)
 26081,49546,START Midwest,The START Center for Cancer Care - Midwest,2,family: START (South Texas Accelerated Research Therapeutics)
@@ -2105,7 +2108,7 @@ county_fips,zip,kept,merged,rows,rule
 26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Center,2,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Hospital,1,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Hospital dba Karmanos Cancer Center,1,family: Karmanos Cancer Institute
-26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Institute,11,family: Karmanos Cancer Institute
+26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Institute,12,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Institute - Detroit,1,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Barbara Ann Karmanos Cancer Institute Wayne State University,1,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Karmanos,1,family: Karmanos Cancer Institute
@@ -2116,7 +2119,7 @@ county_fips,zip,kept,merged,rows,rule
 26163,48201,Karmanos Cancer Institute,The Barbara Ann Karmanos Cancer Institute,1,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Wayne State University,1,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Wayne State University - Barbara Ann Karmanos Cancer Institute,1,family: Karmanos Cancer Institute
-26163,48201,Karmanos Cancer Institute,Wayne State University/Karmanos Cancer Institute,25,family: Karmanos Cancer Institute
+26163,48201,Karmanos Cancer Institute,Wayne State University/Karmanos Cancer Institute,24,family: Karmanos Cancer Institute
 26163,48201,Karmanos Cancer Institute,Wayne State University School of Medicine,1,family: Karmanos Cancer Institute
 26163,48202,Henry Ford Hospital,Henry Ford Cancer Center,3,family: Henry Ford Health
 26163,48202,Henry Ford Hospital,Henry Ford Cancer- Detroit,7,family: Henry Ford Health
@@ -2169,7 +2172,7 @@ county_fips,zip,kept,merged,rows,rule
 27053,55435,Minnesota Oncology - Edina,"Minnesota Oncology Hematology, P.A.",14,family: Minnesota Oncology
 27053,55435,Minnesota Oncology - Edina,Minnesota Oncology Hematology PA,9,family: Minnesota Oncology
 27053,55435,Minnesota Oncology - Edina,USOR - Minnesota Oncology/Edina Clinic,2,family: Minnesota Oncology
-27053,55455,University of Minnesota/Masonic Cancer Center,M Health Fairview Clinics and Surgery Center,2,family: University of Minnesota / Masonic Cancer Center
+27053,55455,University of Minnesota/Masonic Cancer Center,M Health Fairview Clinics and Surgery Center,3,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,M Health Fairview University of Minnesota Medical Center,3,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,M Health Fairview University of Minnesota Medical Center - East Bank /ID# 276200,1,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,M Health Fairview University of Minnesota Medical Center-East Bank Hospital,2,family: University of Minnesota / Masonic Cancer Center
@@ -2178,7 +2181,7 @@ county_fips,zip,kept,merged,rows,rule
 27053,55455,University of Minnesota/Masonic Cancer Center,"Masonic Cancer Center, University of Minnesota",5,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,Regents of the University of Minnesota,1,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,Univeristy of Minnesota,1,misspelling (through another spelling)
-27053,55455,University of Minnesota/Masonic Cancer Center,University of Minnesota,26,family: University of Minnesota / Masonic Cancer Center
+27053,55455,University of Minnesota/Masonic Cancer Center,University of Minnesota,27,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,University of Minnesota-Clinical Research Unit,1,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,University of Minnesota Medical Center,6,family: University of Minnesota / Masonic Cancer Center
 27053,55455,University of Minnesota/Masonic Cancer Center,University of Minnesota Medical Center Fairview,2,family: University of Minnesota / Masonic Cancer Center
@@ -2189,14 +2192,14 @@ county_fips,zip,kept,merged,rows,rule
 27105,56187,Sanford Cancer Center Worthington,Sanford Worthington Medical Center,1,family: Sanford
 27109,55902,Mayo Clinic in Rochester,"#1016, Mayo Clinic",1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,May Clinic Rochester,1,family: Mayo Clinic
-27109,55905,Mayo Clinic in Rochester,Mayo Clinic,65,family: Mayo Clinic
+27109,55905,Mayo Clinic in Rochester,Mayo Clinic,67,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Cancer Center,7,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Cancer Center Outpatient Pharmacy,4,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Cancer Center - Rochester (Site #0146),1,family: Mayo Clinic
+27109,55905,Mayo Clinic in Rochester,Mayo Clinic - Cancer Center - Rochester - PPDS,1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,"Mayo Clinic, Clinical Trials Referral Office",1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Comprehensive Cancer Center,3,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic-Comprehensive Cancer Center-Breast Clinic,1,family: Mayo Clinic
-27109,55905,Mayo Clinic in Rochester,Mayo Clinic (Data Collection Only),1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Hospital,1,family: Mayo Clinic
 27109,55902,Mayo Clinic in Rochester,"Mayo Clinic Hospital, Methodist Campus, Research Pharmacy",2,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic Hospital Rochester /ID# 277886,2,family: Mayo Clinic
@@ -2207,7 +2210,7 @@ county_fips,zip,kept,merged,rows,rule
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic- Minnesota,5,family: Mayo Clinic
 27109,55902,Mayo Clinic in Rochester,Mayo Clinic Pharmacy,1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic - PPDS,2,family: Mayo Clinic
-27109,55905,Mayo Clinic in Rochester,Mayo Clinic Rochester,55,family: Mayo Clinic
+27109,55905,Mayo Clinic in Rochester,Mayo Clinic Rochester,57,family: Mayo Clinic
 27109,55902,Mayo Clinic in Rochester,Mayo Clinic - Rochester I,1,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,Mayo Clinic - Rochester Minnesota,2,family: Mayo Clinic
 27109,55905,Mayo Clinic in Rochester,"Mayo Clinic - Rochester, Mn",1,family: Mayo Clinic
@@ -2257,7 +2260,7 @@ county_fips,zip,kept,merged,rows,rule
 29095,64064,University of Kansas Cancer Center - Lee's Summit,"The University of Kansas Cancer Center, Lee's Summit Clinic",1,family: University of Kansas Cancer Center
 29095,64086,Saint Luke's East - Lee's Summit,Saint Luke's East Hospital,2,same-name
 29095,64108,University Health Truman Medical Center,Truman Medical Center ( Site 0122),2,same-name
-29095,64111,Saint Luke's Hospital of Kansas City,Saint Luke's Cancer Institute,12,same-name
+29095,64111,Saint Luke's Hospital of Kansas City,Saint Luke's Cancer Institute,13,same-name
 29095,64111,Saint Luke's Hospital of Kansas City,Saint Lukes Hospital of Kansas City /ID# 267270,3,same-words
 29095,64111,Saint Luke's Hospital of Kansas City,St. Lukes Hosp. of Kansas City /ID# 259940,1,same-words
 29095,64111,Saint Luke's Hospital of Kansas City,St. Lukes Hospital of Kansas City,1,same-words
@@ -2332,11 +2335,11 @@ county_fips,zip,kept,merged,rows,rule
 29510,63110,Washington University School of Medicine,Washington University School of Medicine at St Louis,1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine - Center for advanced Medicine,1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine in Saint Louis,1,family: Siteman Cancer Center (Washington University)
-29510,63110,Washington University School of Medicine,Washington University School of Medicine in St. Louis,9,family: Siteman Cancer Center (Washington University)
+29510,63110,Washington University School of Medicine,Washington University School of Medicine in St. Louis,10,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine-Internal Medicine/Oncology ( Site 0062),1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine Obstetrics and Gynecology,1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine - Oncology Hospital - Public,1,family: Siteman Cancer Center (Washington University)
-29510,63110,Washington University School of Medicine,Washington University School of Medicine - Siteman Cancer Center,16,family: Siteman Cancer Center (Washington University)
+29510,63110,Washington University School of Medicine,Washington University School of Medicine - Siteman Cancer Center,17,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School Of Medicine-Siteman Cancer Ctr,1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine-Sitemen Cancer Center,1,family: Siteman Cancer Center (Washington University)
 29510,63110,Washington University School of Medicine,Washington University School of Medicine St. Louis,2,family: Siteman Cancer Center (Washington University)
@@ -2366,7 +2369,6 @@ county_fips,zip,kept,merged,rows,rule
 31055,68130,Nebraska Cancer Specialists,Nebraska Cancer Specialists - Methodist Estabrook Cancer Center,1,family: Nebraska Cancer Specialists
 31055,68130,Nebraska Cancer Specialists,Nebraska Cancer Specialists Midwest Cancer Center,1,family: Nebraska Cancer Specialists
 31055,68130,Nebraska Cancer Specialists,Nebraska Cancer Specialists - Midwest Cancer Center - Legacy,4,family: Nebraska Cancer Specialists
-31055,68130,Nebraska Cancer Specialists,Nebraska Cancer Specialists (NCS),1,family: Nebraska Cancer Specialists
 31055,68130,Nebraska Cancer Specialists,Nebraska Cancer Specialists - Omaha - Wright Street /ID# 247399,4,family: Nebraska Cancer Specialists
 31055,68130,Nebraska Cancer Specialists,Oncology Hematology West P.C. dba Nebraska Cancer Specialists,7,family: Nebraska Cancer Specialists
 31055,68130,Nebraska Cancer Specialists,"Oncology Hematology West, PC dba Nebraska Cancer Specialists",7,family: Nebraska Cancer Specialists
@@ -2411,7 +2413,7 @@ county_fips,zip,kept,merged,rows,rule
 32031,89511,The Center of Hope,The Center of Hope Reno,1,same-words
 33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Cancer Center,4,family: Dartmouth Cancer Center
 33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Cancer Center/Dartmouth-Hitchcock Medical Center,1,family: Dartmouth Cancer Center
-33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Hitchcock,2,family: Dartmouth Cancer Center
+33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Hitchcock,1,family: Dartmouth Cancer Center
 33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Hitchcock Cancer Center,1,family: Dartmouth Cancer Center
 33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth Hitchcock Medical,1,family: Dartmouth Cancer Center
 33009,03756,Dartmouth Hitchcock Medical Center/Dartmouth Cancer Center,Dartmouth-Hitchcock Medical Center,28,family: Dartmouth Cancer Center
@@ -2430,16 +2432,17 @@ county_fips,zip,kept,merged,rows,rule
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,Hackensack Meridian John Theurer Cancer Center,1,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,Hackensack Univ Medical Center (HUMC) ( Site 0007),1,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,Hackensack University Medical Center,44,family: Hackensack / John Theurer Cancer Center
-34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,Hackensack University Medical Center/John Theurer Cancer Center,2,family: Hackensack / John Theurer Cancer Center
+34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,Hackensack University Medical Center John Theurer Cancer Center,3,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,HMH-Hackensack University Medical Center,1,family: Hackensack / John Theurer Cancer Center
-34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center,11,family: Hackensack / John Theurer Cancer Center
+34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center,10,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center at Hackensack UMC,6,family: Hackensack / John Theurer Cancer Center
+34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center at Hackensack University Medical,1,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center-Hackensack,1,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center / Hackensack University,1,family: Hackensack / John Theurer Cancer Center
-34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center Hackensack University Medical Center,8,family: Hackensack / John Theurer Cancer Center
+34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,John Theurer Cancer Center Hackensack University Medical Center,7,family: Hackensack / John Theurer Cancer Center
 34003,07601,John Theurer Cancer Center at Hackensack University Medical Center,The John Theurer Cancer Center at Hackensack University Medical Center,1,family: Hackensack / John Theurer Cancer Center
 34003,07631,Englewood Hospital and Medical Center,Englewood Hospital,1,same-name (through another spelling)
-34003,07645,Memorial Sloan Kettering Bergen (Limited Protocol Activities),Memorial Sloan Kettering at Bergen (Limited Protocol Activities),7,family: Memorial Sloan Kettering Cancer Center
+34003,07645,Memorial Sloan Kettering Bergen (Limited Protocol Activities),Memorial Sloan Kettering at Bergen (Limited Protocol Activities),8,family: Memorial Sloan Kettering Cancer Center
 34003,07645,Memorial Sloan Kettering Bergen (Limited Protocol Activities),Memorial Sloan Kettering Bergen,60,family: Memorial Sloan Kettering Cancer Center
 34003,07645,Memorial Sloan Kettering Bergen (Limited Protocol Activities),Memorial Sloan Kettering Bergen (All Protocol Activities),34,family: Memorial Sloan Kettering Cancer Center
 34003,07645,Memorial Sloan Kettering Bergen (Limited Protocol Activities),Memorial Sloan Kettering Bergen (Consent Only),8,family: Memorial Sloan Kettering Cancer Center
@@ -2455,6 +2458,7 @@ county_fips,zip,kept,merged,rows,rule
 34007,08103,Cooper Hospital University Medical Center,Cooper Health System MD Anderson Cancer Center at Cooper,1,family: MD Anderson Cancer Center at Cooper
 34007,08103,Cooper Hospital University Medical Center,Cooper Hospital UNIV MED CTR.,1,family: MD Anderson Cancer Center at Cooper
 34007,08103,Cooper Hospital University Medical Center,"Cooper Hospital Univ Med Ctr, MD Anderson at Cooper Voorhees",1,family: MD Anderson Cancer Center at Cooper
+34007,08103,Cooper Hospital University Medical Center,Cooper MD Anderson,1,family: MD Anderson Cancer Center at Cooper
 34007,08103,Cooper Hospital University Medical Center,Cooper University Health Care,1,family: MD Anderson Cancer Center at Cooper
 34007,08103,Cooper Hospital University Medical Center,Cooper University HealthCare,1,family: MD Anderson Cancer Center at Cooper
 34007,08103,Cooper Hospital University Medical Center,Cooper University Hospital,1,family: MD Anderson Cancer Center at Cooper
@@ -2498,7 +2502,7 @@ county_fips,zip,kept,merged,rows,rule
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memoral Sloan Kettering Monmouth (Consent only),1,family: Memorial Sloan Kettering Cancer Center
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering at Monmouth (Limited Protocol Activities),7,family: Memorial Sloan Kettering Cancer Center
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center Monmouth,4,family: Memorial Sloan Kettering Cancer Center
-34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering Monmouth,56,family: Memorial Sloan Kettering Cancer Center
+34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering Monmouth,57,family: Memorial Sloan Kettering Cancer Center
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering Monmouth (All Protocol Activities),36,family: Memorial Sloan Kettering Cancer Center
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),Memorial Sloan Kettering Monmouth (Consent Only),6,family: Memorial Sloan Kettering Cancer Center
 34025,07748,Memorial Sloan Kettering Monmouth (Limited Protocol Activities),MSK Monmouth,8,family: Memorial Sloan Kettering Cancer Center
@@ -2516,11 +2520,11 @@ county_fips,zip,kept,merged,rows,rule
 34027,07960,Morristown Medical Center,Morristown Medical Center - Atlantic Health System,2,family: Atlantic Health
 34027,07960,Morristown Medical Center,Morristown Memorial Hospital ( Site 0795),1,family: Atlantic Health
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memoral Sloan Kettering at Basking Ridge (Limited Protocol Activities),2,family: Memorial Sloan Kettering Cancer Center
-34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge,1,family: Memorial Sloan Kettering Cancer Center
+34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge,2,family: Memorial Sloan Kettering Cancer Center
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge (All Protocol Activities),10,family: Memorial Sloan Kettering Cancer Center
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge (Consent only),4,family: Memorial Sloan Kettering Cancer Center
-34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge (Limited Protocol Activities),28,family: Memorial Sloan Kettering Cancer Center
-34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering Basking Ridge,56,family: Memorial Sloan Kettering Cancer Center
+34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering at Basking Ridge (Limited Protocol Activities),29,family: Memorial Sloan Kettering Cancer Center
+34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering Basking Ridge,55,family: Memorial Sloan Kettering Cancer Center
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering Basking Ridge (All Protocol Activites),2,family: Memorial Sloan Kettering Cancer Center
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering Basking Ridge (All Protocol Activities),25,family: Memorial Sloan Kettering Cancer Center
 34035,07920,Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities),Memorial Sloan Kettering Basking Ridge (Consent Only),3,family: Memorial Sloan Kettering Cancer Center
@@ -2543,7 +2547,7 @@ county_fips,zip,kept,merged,rows,rule
 34039,07901,Overlook Medical Center,Atlantic Health System ( Site 0093),1,family (through another spelling)
 34039,07901,Overlook Medical Center,Atlantic Health System / Overlook Medical Center,3,family (through another spelling)
 35001,87106,University of New Mexico Cancer Center,University of New Mexico,7,family: UNM Comprehensive Cancer Center
-35001,87109,"New Mexico Oncology Hematology Consultants, Ltd",New Mexico Oncology Hematology Consultants,3,same-words
+35001,87109,"New Mexico Oncology Hematology Consultants, Ltd",New Mexico Oncology Hematology Consultants,2,same-words
 35001,87131,University of New Mexico Comprehensive Cancer Center,The University of New Mexico,1,family: UNM Comprehensive Cancer Center
 35001,87131,University of New Mexico Comprehensive Cancer Center,The University of New Mexico Comprehensive Cancer Center,2,family: UNM Comprehensive Cancer Center
 35001,87131,University of New Mexico Comprehensive Cancer Center,"University of New Mexico, School of Medicine",1,family: UNM Comprehensive Cancer Center
@@ -2560,6 +2564,7 @@ county_fips,zip,kept,merged,rows,rule
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore,3,family: Montefiore Einstein
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore Cancer Center,2,family: Montefiore Einstein
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore Einstein Cancer Center,7,family: Montefiore Einstein
+36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore-Einstein Center for Cancer Care,1,family: Montefiore Einstein
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore Einstein Comprehensive Cancer Center,11,family: Montefiore Einstein
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore Einstein Comprehensive Cancer Center (MECCC),1,family: Montefiore Einstein
 36005,10461,Montefiore Medical Center-Einstein Campus,Montefiore Medical Cancer Center,1,family: Montefiore Einstein
@@ -2641,6 +2646,7 @@ county_fips,zip,kept,merged,rows,rule
 36059,11042,New York Cancer & Blood Specialists - New Hyde Park,Paradigm New York Cancer and Blood Specialists,1,family: New York Cancer and Blood Specialists
 36059,11042,START New York-Long Island,START,1,family: START (South Texas Accelerated Research Therapeutics)
 36059,11042,START New York-Long Island,START Cancer Research New York-Long Island,1,family: START (South Texas Accelerated Research Therapeutics)
+36059,11042,START New York-Long Island,START Center for Cancer Research - Lake Success,1,family: START (South Texas Accelerated Research Therapeutics)
 36059,11042,START New York-Long Island,START Center for Cancer Research - Long Island New York,1,family: START (South Texas Accelerated Research Therapeutics)
 36059,11042,START New York-Long Island,START New York,8,family: START (South Texas Accelerated Research Therapeutics)
 36059,11042,START New York-Long Island,"Start New York, LLC",1,family: START (South Texas Accelerated Research Therapeutics)
@@ -2669,11 +2675,11 @@ county_fips,zip,kept,merged,rows,rule
 36059,11501,NYU Langone Hospital - Long Island,Perlmutter Cancer Center at NYU Long Island,2,family: NYU Langone / Perlmutter Cancer Center
 36059,11501,NYU Langone Hospital - Long Island,Perlmutter CC NYU Langone LI,1,family: NYU Langone / Perlmutter Cancer Center
 36059,11548,The Cancer Institute at Saint Francis Hospital,The Cancer Institute at St. Francis Hospital,1,same-words
-36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering at Nassau (Limited Protocol Activities),7,family: Memorial Sloan Kettering Cancer Center
+36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering at Nassau (Limited Protocol Activities),8,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center Nassau,2,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Nassau (Consent only),2,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Nassau (Limited Protocol Activities),2,family: Memorial Sloan Kettering Cancer Center
-36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Nassau,57,family: Memorial Sloan Kettering Cancer Center
+36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Nassau,58,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Nassau (All Protocol Activities),36,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Nassau (Consent Only),7,family: Memorial Sloan Kettering Cancer Center
 36059,11553,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Memorial Sloan Kettering Nassau (Limited Protocol Activites),10,family: Memorial Sloan Kettering Cancer Center
@@ -2736,12 +2742,11 @@ county_fips,zip,kept,merged,rows,rule
 36061,10016,NYU Langone Health,NYU Langone Heath,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Hospital Manhattan,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Long Island Clinical Research Associates,1,family: NYU Langone / Perlmutter Cancer Center
-36061,10016,NYU Langone Health,NYU Langone Medical Center,3,family: NYU Langone / Perlmutter Cancer Center
+36061,10016,NYU Langone Health,NYU Langone Medical Center,2,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Medical Center NYU Hematology Associates,2,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Medical Center - NYU Medical Oncology Associates,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Medical Center - Perlmutter Cancer Center (NYU Cancer Institute),2,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Medical Center (Tisch Hospital),1,family: NYU Langone / Perlmutter Cancer Center
-36061,10016,NYU Langone Health,NYU Langone - NYU Grossman School of Medicine,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone perimutter Cancer Center,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone Perlmutter Cancer Center,1,family: NYU Langone / Perlmutter Cancer Center
 36061,10016,NYU Langone Health,NYU Langone's Perlmutter Cancer Center,2,family: NYU Langone / Perlmutter Cancer Center
@@ -2812,13 +2817,13 @@ county_fips,zip,kept,merged,rows,rule
 36061,10032,Columbia University Irving Medical Center,Herbert Irving Comprehensive Cancer Center Columbia University Medical Center,3,family: Columbia / Herbert Irving Comprehensive Cancer Center
 36061,10032,Columbia University Irving Medical Center,New York-Presbyterian - Columbia University Irving Medical Center,1,family: Columbia / Herbert Irving Comprehensive Cancer Center
 36061,10032,Columbia University Irving Medical Center,New York Presbyterian Hospital Columbia University Medical Center,1,family: Columbia / Herbert Irving Comprehensive Cancer Center
-36061,10032,Columbia University Irving Medical Center,NYP/Columbia University Medical Center/Herbert Irving Comprehensive Cancer Center,22,family: Columbia / Herbert Irving Comprehensive Cancer Center
+36061,10032,Columbia University Irving Medical Center,NYP/Columbia University Medical Center/Herbert Irving Comprehensive Cancer Center,21,family: Columbia / Herbert Irving Comprehensive Cancer Center
 36061,10035,New York Proton Center,The New York Proton Center,1,same-words
 36061,10065,Memorial Sloan Kettering Cancer Center,"#1004, Memorial Sloan Kettering Cancer Institute",1,family: Memorial Sloan Kettering Cancer Center
-36061,10065,Memorial Sloan Kettering Cancer Center,David H. Koch Center for Cancer Care at Memorial Sloan Kettering Cancer Center,13,family: Memorial Sloan Kettering Cancer Center
+36061,10065,Memorial Sloan Kettering Cancer Center,David H. Koch Center for Cancer Care at Memorial Sloan Kettering Cancer Center,14,family: Memorial Sloan Kettering Cancer Center
 36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering,11,family: Memorial Sloan Kettering Cancer Center
 36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center (All Protocol Activites),22,family: Memorial Sloan Kettering Cancer Center
-36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center (All Protocol Activities),95,family: Memorial Sloan Kettering Cancer Center
+36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center (All Protocol Activities),96,family: Memorial Sloan Kettering Cancer Center
 36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center - Bergen,1,family: Memorial Sloan Kettering Cancer Center
 36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center-Genitourinary Oncology ( Site 0109),1,family: Memorial Sloan Kettering Cancer Center
 36061,10065,Memorial Sloan Kettering Cancer Center,Memorial Sloan Kettering Cancer Center Head Neck Services,1,family: Memorial Sloan Kettering Cancer Center
@@ -2846,7 +2851,7 @@ county_fips,zip,kept,merged,rows,rule
 36061,10065,NYP/Weill Cornell Medical Center,Cornell,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Cornell University - NewYork-Presbyterian/Weill Cornell Medical Center,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,New York Presbyterian - Weill Cornell,1,family: Weill Cornell Medicine
-36061,10021,NYP/Weill Cornell Medical Center,New York Presbyterian/Weill Cornell Medical Center,4,family: Weill Cornell Medicine
+36061,10021,NYP/Weill Cornell Medical Center,New York Presbyterian/Weill Cornell Medical Center,5,family: Weill Cornell Medicine
 36061,10021,NYP/Weill Cornell Medical Center,New York - Presbyterian / Weill Cornell Medicine,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,NewYork-Presbyterian/Weill Cornell Medical Center,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell,2,family: Weill Cornell Medicine
@@ -2855,7 +2860,7 @@ county_fips,zip,kept,merged,rows,rule
 36061,10021,NYP/Weill Cornell Medical Center,Weill Cornell Medical College - New York - Presbyterian Hospital,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medical College Newyork Presbyterian Hospital,5,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medical College-NY Presbyterian Hospital,1,family: Weill Cornell Medicine
-36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medicine,13,family: Weill Cornell Medicine
+36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medicine,12,family: Weill Cornell Medicine
 36061,10021,NYP/Weill Cornell Medical Center,Weill Cornell Medicine at New York-Presbyterian,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,"Weill Cornell Medicine, Cornell University (site 126)",1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medicine Myeloma Center /ID# 278216,1,family: Weill Cornell Medicine
@@ -2863,6 +2868,7 @@ county_fips,zip,kept,merged,rows,rule
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medicine - New York Presbyterian Hospital,6,family: Weill Cornell Medicine
 36061,10021,NYP/Weill Cornell Medical Center,Weill Cornell Medicine NewYork-Presbyterian,1,family: Weill Cornell Medicine
 36061,10065,NYP/Weill Cornell Medical Center,Weill Cornell Medicine/NewYork-Presbyterian Hospital,4,family: Weill Cornell Medicine
+36061,10065,NYP/Weill Cornell Medical Center,Weill Medical College of Cornell University - Weill Greenberg Center,1,family: Weill Cornell Medicine
 36061,10065,Evelyn H. Lauder Breast and Imaging Center (BAIC),Evelyn H. Lauder Breast and Imaging Centre (BAIC),1,same-words
 36061,10065,Manhattan Eye Ear and Throat Hospital,"Manhattan Eye, Ear, and Throat Hospital (MEETH)",1,same-words
 36061,10065,Manhattan Eye Ear and Throat Hospital,"Manhattan Eye, Ear & Throat Hospital",1,same-words
@@ -2906,10 +2912,10 @@ county_fips,zip,kept,merged,rows,rule
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center Suffolk - Commack (All Protocol Activities),6,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (Consent only),3,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (Limited protocol activities),17,family: Memorial Sloan Kettering Cancer Center
-36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (Limited protocol activity),2,family: Memorial Sloan Kettering Cancer Center
+36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (Limited protocol activity),3,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Commack - Suffolk (Limited Protocol Activities),3,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Cancer Suffolk-Commack (Limited Protocol Activities),1,family: Memorial Sloan Kettering Cancer Center
-36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Commack,53,family: Memorial Sloan Kettering Cancer Center
+36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Commack,54,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Commack (All protocol activities),3,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Commack (Limited Protocol Activities),12,family: Memorial Sloan Kettering Cancer Center
 36103,11725,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activities),Memorial Sloan Kettering Suffolk - Commack,5,family: Memorial Sloan Kettering Cancer Center
@@ -2948,7 +2954,7 @@ county_fips,zip,kept,merged,rows,rule
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering at Westchester (Limited Protocol Activities),8,family: Memorial Sloan Kettering Cancer Center
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Cancer Center Westchester,2,family: Memorial Sloan Kettering Cancer Center
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering West Harrison (Limited Protocol Activities),4,family: Memorial Sloan Kettering Cancer Center
-36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Westchester,61,family: Memorial Sloan Kettering Cancer Center
+36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Westchester,62,family: Memorial Sloan Kettering Cancer Center
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Westchester (All Protocol Activities),43,family: Memorial Sloan Kettering Cancer Center
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Westchester (Consent Only),6,family: Memorial Sloan Kettering Cancer Center
 36119,10604,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Memorial Sloan Kettering Westchester (Limited Protocol Activites),1,family: Memorial Sloan Kettering Cancer Center
@@ -2975,7 +2981,7 @@ county_fips,zip,kept,merged,rows,rule
 37063,27705,Duke University Medical Center,Duke Cancer Center/ DUMC,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke Cancer Center Durham,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke Cancer Center - Investigational Chemotherapy Service,2,family: Duke Cancer Institute
-37063,27710,Duke University Medical Center,Duke Cancer Institute,31,family: Duke Cancer Institute
+37063,27710,Duke University Medical Center,Duke Cancer Institute,32,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke Cancer Institute (Adults and Pediatrics),1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke Comprehensive Cancer Center,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke Health,1,family: Duke Cancer Institute
@@ -2991,7 +2997,7 @@ county_fips,zip,kept,merged,rows,rule
 37063,27710,Duke University Medical Center,Duke University Hospital - Vascular Interventional Radiology,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke University - Main Hospital and Clinics,1,family: Duke Cancer Institute
 37063,27705,Duke University Medical Center,Duke University Medical Center - Division of Hematologic Malignancies,1,family: Duke Cancer Institute
-37063,27710,Duke University Medical Center,Duke University Medical Center - Duke Cancer Center,10,family: Duke Cancer Institute
+37063,27710,Duke University Medical Center,Duke University Medical Center - Duke Cancer Center,9,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke University Medical Center - Duke Cancer Centre,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke University Medical Center - Duke Cancer Institute,1,family: Duke Cancer Institute
 37063,27710,Duke University Medical Center,Duke University Medical Center - Duke University Hospital (location of scans),2,family: Duke Cancer Institute
@@ -3046,7 +3052,7 @@ county_fips,zip,kept,merged,rows,rule
 37119,28204,Levine Cancer Institute,Levine Cancer Institute - Charlotte,1,family: Levine Cancer Institute (Atrium Health)
 37119,28204,Levine Cancer Institute,Levine Cancer Institute (LCI)- Atrium Health,1,family: Levine Cancer Institute (Atrium Health)
 37119,28204,Novant Health Presbyterian Medical Center,Novant Health,2,family: Novant Health
-37119,28204,Novant Health Presbyterian Medical Center,Novant Health Cancer Institute,7,family: Novant Health
+37119,28204,Novant Health Presbyterian Medical Center,Novant Health Cancer Institute,8,family: Novant Health
 37119,28204,Novant Health Presbyterian Medical Center,Novant Health Cancer Institute - Elizabeth (Breast),1,family: Novant Health
 37119,28204,Novant Health Presbyterian Medical Center,Novant Health Cancer Institute- Hematology,1,family: Novant Health
 37119,28204,Novant Health Presbyterian Medical Center,Novant Health Charlotte,1,family: Novant Health
@@ -3122,9 +3128,9 @@ county_fips,zip,kept,merged,rows,rule
 38015,58501,Sanford Bismarck Medical Center,Sanford Health- Bismarck,1,family: Sanford
 38015,58501,Sanford Bismarck Medical Center,Sanford Medical Center,1,family: Sanford
 38017,58103,Sanford South University Medical Center,Southpointe-Sanford Medical Center Fargo,6,family: Sanford
-38017,58122,Sanford Roger Maris Cancer Center,Sanford Broadway Medical Center,46,family: Sanford
+38017,58122,Sanford Roger Maris Cancer Center,Sanford Broadway Medical Center,45,family: Sanford
 38017,58102,Sanford Roger Maris Cancer Center,Sanford Broadway Medical Centre,1,family: Sanford
-38017,58102,Sanford Roger Maris Cancer Center,Sanford Fargo Medical Center,6,family: Sanford
+38017,58102,Sanford Roger Maris Cancer Center,Sanford Fargo Medical Center,7,family: Sanford
 38017,58102,Sanford Roger Maris Cancer Center,Sanford Fargo Medical Center - Fargo /ID# 275489,1,family: Sanford
 38017,58102,Sanford Roger Maris Cancer Center,Sanford Fargo Medical Center-Roger Maris Cancer Center ( Site 0056),2,family: Sanford
 38017,58122,Sanford Roger Maris Cancer Center,Sanford Health- Fargo,1,family: Sanford
@@ -3192,7 +3198,7 @@ county_fips,zip,kept,merged,rows,rule
 39035,44195,Cleveland Clinic,"Cleveland Clinic, Case Comprehensive Cancer Center",2,family: Cleveland Clinic
 39035,44195,Cleveland Clinic,Cleveland Clinic - Cleveland,4,family: Cleveland Clinic
 39035,44195,Cleveland Clinic,"Cleveland Clinic, Cole Eye Institute",1,family: Cleveland Clinic
-39035,44195,Cleveland Clinic,Cleveland Clinic Foundation,33,family: Cleveland Clinic
+39035,44195,Cleveland Clinic,Cleveland Clinic Foundation,32,family: Cleveland Clinic
 39035,44195,Cleveland Clinic,Cleveland Clinic Foundation (Adults and Pediatrics),1,family: Cleveland Clinic
 39035,44195,Cleveland Clinic,Cleveland Clinic Glickman Urological and Kidney Institute,1,family: Cleveland Clinic
 39035,44195,Cleveland Clinic,Cleveland Clinic Main ( Site 0101),1,family: Cleveland Clinic
@@ -3279,7 +3285,7 @@ county_fips,zip,kept,merged,rows,rule
 39061,45212,The Urology Group,The Urology Group (Solaris),1,same-words
 39061,45219,The Christ Hospital Cancer Center,Christ Hospital Cancer Center,1,same-words
 39061,45219,The Christ Hospital Cancer Center,The Christ Hospital,6,same-name
-39061,45219,University of Cincinnati Medical Center,University of Cincinnati,21,family: University of Cincinnati
+39061,45219,University of Cincinnati Medical Center,University of Cincinnati,20,family: University of Cincinnati
 39061,45267,University of Cincinnati Medical Center,University of Cincinnati Cancer Center,8,family: University of Cincinnati
 39061,45219,University of Cincinnati Medical Center,University of Cincinnati Cancer Center-UC Medical Center,32,family: University of Cincinnati
 39061,45219,University of Cincinnati Medical Center,University of Cincinnati Cancer Institute,2,family: University of Cincinnati
@@ -3289,7 +3295,7 @@ county_fips,zip,kept,merged,rows,rule
 39061,45267,University of Cincinnati Medical Center,University of Cincinnati (UC),1,family: University of Cincinnati
 39061,45267,University of Cincinnati Medical Center,"University of Cincinnati (UC) Physicians Company, LLC",1,family: University of Cincinnati
 39061,45219,University of Cincinnati Medical Center,University of Cincinnati Vontz Center for Molecular Studies,1,family: University of Cincinnati
-39061,45219,University of Cincinnati Medical Center,University of Cincinnatti Medical Center,1,misspelling
+39061,45219,University of Cincinnati Medical Center,University of Cincinnatti Medical Center,1,same-words
 39061,45220,Good Samaritan Hospital - Cincinnati,Good Samaritan Hospital,1,same-words
 39061,45220,TriHealth Cancer Institute-Good Samaritan Hospital,Good Samaritan Hospital-TriHealth Cancer institute ( Site 0027),1,same-words
 39061,45229,Cincinnati Children's Hospital Medical Center,Cincinnati Children's Hospital Medical Center (Data collection only),1,same-words
@@ -3477,7 +3483,7 @@ county_fips,zip,kept,merged,rows,rule
 42003,15224,West Penn Hospital,West Penn Hospital of Allegheny Health Network,1,family: Allegheny Health Network
 42003,15224,West Penn Hospital,Western Pennsylvania Hospital,1,family: Allegheny Health Network
 42003,15232,UPMC Hillman Cancer Center,Hillman Cancer Center,2,family: UPMC Hillman Cancer Center
-42003,15232,UPMC Hillman Cancer Center,UMPC Hillman Cancer Center,2,family: UPMC Hillman Cancer Center
+42003,15232,UPMC Hillman Cancer Center,UMPC Hillman Cancer Center,3,family: UPMC Hillman Cancer Center
 42003,15232,UPMC Hillman Cancer Center,University of Pittsburg Medical Center _UPMC Hillman Cancer Center,1,family: UPMC Hillman Cancer Center
 42003,15232,UPMC Hillman Cancer Center,University of Pittsburgh Cancer Institute,1,family: UPMC Hillman Cancer Center
 42003,15232,UPMC Hillman Cancer Center,University of Pittsburgh Cancer Institute (UPCI),9,family: UPMC Hillman Cancer Center
@@ -3538,8 +3544,8 @@ county_fips,zip,kept,merged,rows,rule
 42077,18104,Saint Luke's Cancer Center - Allentown,St. Luke's University Health Network - Allentown Cancer Center,1,family: St. Luke's University Health Network
 42091,19004,MidLantic Urology,MidLantic Urology LLC,1,same-words
 42091,19004,MidLantic Urology,Midlantic Urology (Solaris),1,same-words
-42091,19044,Alliance Cancer Specialists,Alliance Cancer Specialists (ACS) ( Site 8001),2,same-words
-42091,19044,Alliance Cancer Specialists,"USO - Alliance Cancer Specialists, PC",1,same-name (through another spelling)
+42091,19044,Alliance Cancer Specialists (ACS) ( Site 8001),Alliance Cancer Specialists,2,same-words
+42091,19044,Alliance Cancer Specialists (ACS) ( Site 8001),"USO - Alliance Cancer Specialists, PC",1,same-name (through another spelling)
 42091,19090,Asplundh Cancer Pavilion,Asplundh Cancer Pavilion at Jefferson Health,1,same-words (through another spelling)
 42091,19090,Asplundh Cancer Pavilion,Asplundh Cancer Pavilion | Jefferson Health,1,same-words (through another spelling)
 42091,19090,Asplundh Cancer Pavilion,Asplundh Cancer Pavillion,1,misspelling
@@ -3571,12 +3577,12 @@ county_fips,zip,kept,merged,rows,rule
 42101,19104,University of Pennsylvania/Abramson Cancer Center,Penn Medicine - Abramson Cancer Center Perelman,1,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"Penn Medicine, Perelman Center For Advanced Medicine",2,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,Penn Medicine University of Pennsylvania Health System,3,family: Abramson Cancer Center (Penn Medicine)
-42101,19104,University of Pennsylvania/Abramson Cancer Center,Perelman Center for Advanced Medicine,4,family: Abramson Cancer Center (Penn Medicine)
+42101,19104,University of Pennsylvania/Abramson Cancer Center,Perelman Center for Advanced Medicine,5,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,Perelman School of Medicine at the University of Pennsylvania,2,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"The University of Pennsylvania, Department of Radiation Oncology",1,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"Univ of Pennsylvania, Abramson Cancer Center",1,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"University of Pennsylania, Perelman School of Medicine",1,family: Abramson Cancer Center (Penn Medicine)
-42101,19104,University of Pennsylvania/Abramson Cancer Center,University of Pennsylvania,44,family: Abramson Cancer Center (Penn Medicine)
+42101,19104,University of Pennsylvania/Abramson Cancer Center,University of Pennsylvania,45,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"University of Pennsylvania, Abramson Cancer Center, Perelman Center for Advanced Medicine",1,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,University of Pennsylvania Division of Hematology Oncology Perelman Center for Advanced Medicine,1,family: Abramson Cancer Center (Penn Medicine)
 42101,19104,University of Pennsylvania/Abramson Cancer Center,"University of Pennsylvania Health System, Perelman Center for Advanced Medicine",2,family: Abramson Cancer Center (Penn Medicine)
@@ -3601,7 +3607,7 @@ county_fips,zip,kept,merged,rows,rule
 42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center,5,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center at Jefferson ( Site 0049),1,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center at Jefferson Health,1,family: Sidney Kimmel Cancer Center (Jefferson)
-42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center at Thomas Jefferson University,6,family: Sidney Kimmel Cancer Center (Jefferson)
+42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center at Thomas Jefferson University,7,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center at Thomas Jefferson University Hospital,1,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,Sidney Kimmel Cancer Center - Jefferson Health,4,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,"Sidney Kimmel Cancer Center, Thomas Jefferson University Hospital",1,family: Sidney Kimmel Cancer Center (Jefferson)
@@ -3623,7 +3629,7 @@ county_fips,zip,kept,merged,rows,rule
 42101,19107,Thomas Jefferson University Hospital,Thomas Jefferson University Research Facility,1,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Cancer Center",11,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Cancer Center, Clinical Research Organization",1,family: Sidney Kimmel Cancer Center (Jefferson)
-42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Cancer Center - Clinical Trials Office",3,family: Sidney Kimmel Cancer Center (Jefferson)
+42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Cancer Center, Clinical Trials Office",4,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Comprehensive Cancer Center",3,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19107,Thomas Jefferson University Hospital,"Thomas Jefferson University, Sidney Kimmel Comprensive Cancer Center, Clinical Trials Office",1,family: Sidney Kimmel Cancer Center (Jefferson)
 42101,19111,Fox Chase Cancer Center,Fox Chase Cancer Center 333 Cottman Avenue,1,family: Fox Chase Cancer Center
@@ -3636,7 +3642,7 @@ county_fips,zip,kept,merged,rows,rule
 44007,02903,Rhode Island Hospital,"#1007, Rhode Island Hospital",1,family: Rhode Island Hospital / Lifespan
 44007,02903,Rhode Island Hospital,Brown University,2,same-name (through another spelling)
 44007,02903,Rhode Island Hospital,Brown University Health,2,family: Rhode Island Hospital / Lifespan
-44007,02903,Rhode Island Hospital,Brown University Health Cancer Institute,2,family: Rhode Island Hospital / Lifespan
+44007,02903,Rhode Island Hospital,Brown University Health Cancer Institute,1,family: Rhode Island Hospital / Lifespan
 44007,02903,Rhode Island Hospital,Brown University Health Rhode Island Hospital,2,family: Rhode Island Hospital / Lifespan
 44007,02903,Rhode Island Hospital,Lifespan Cancer Insitute,1,family: Rhode Island Hospital / Lifespan
 44007,02903,Rhode Island Hospital,Lifespan Cancer Institute,7,family: Rhode Island Hospital / Lifespan
@@ -3671,7 +3677,7 @@ county_fips,zip,kept,merged,rows,rule
 45019,29425,Medical University of South Carolina,Hollings Cancer Center,2,family: MUSC Hollings Cancer Center
 45019,29425,Medical University of South Carolina,Hollings Cancer Center at Medical University of South Carolina,4,family: MUSC Hollings Cancer Center
 45019,29425,Medical University of South Carolina,Hollings Cancer Center - MUSC,1,family: MUSC Hollings Cancer Center
-45019,29425,Medical University of South Carolina,Medical University of South Carolina Hollings Cancer Center,11,family: MUSC Hollings Cancer Center
+45019,29425,Medical University of South Carolina,Medical University of South Carolina Hollings Cancer Center,12,family: MUSC Hollings Cancer Center
 45019,29425,Medical University of South Carolina,Medical University of South Carolina (MUSC),9,family: MUSC Hollings Cancer Center
 45019,29425,Medical University of South Carolina,Medical University of South Carolina (MUSC) - Hollings Cancer Center,1,family: MUSC Hollings Cancer Center
 45019,29425,Medical University of South Carolina,Medical University of South Carolina (MUSC) - Hollings CC,1,family: MUSC Hollings Cancer Center
@@ -3728,12 +3734,12 @@ county_fips,zip,kept,merged,rows,rule
 47037,37203,Tennessee Oncology,Greco-Hainsworth Centers for Research/Tennessee Oncology,1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,One Oncology - Tennessee Oncology ( Site 0098),1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Sarah Cannon Research Institute at Tennessee Oncology,1,family: Tennessee Oncology
-47037,37203,Tennessee Oncology,Sarah Cannon Research Institute-Tennessee Oncology,2,family: Tennessee Oncology
+47037,37203,Tennessee Oncology,Sarah Cannon Research Institute-Tennessee Oncology,3,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Sarah Cannon Tennessee Oncology,2,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Tennesse Oncology,1,misspelling
 47037,37203,Tennessee Oncology,Tennessee Oncology Elliston Place Plaza,1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,"Tennessee Oncology, Greco-Hainsworth Center for Research",1,family: Tennessee Oncology
-47037,37203,Tennessee Oncology,Tennessee Oncology Nashville,2,family: Tennessee Oncology
+47037,37203,Tennessee Oncology,Tennessee Oncology Nashville,1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Tennessee Oncology - Nashville Centennial Clinic,1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Tennessee Oncology - Nashville - Centennial Clinic - Medical Oncology,1,family: Tennessee Oncology
 47037,37203,Tennessee Oncology,Tennessee Oncology - Nashville / Sarah Cannon Research Institute,1,family: Tennessee Oncology
@@ -3780,7 +3786,7 @@ county_fips,zip,kept,merged,rows,rule
 47037,37203,Tristar BMT,Sarah Cannon Research Institute at TriStar Centennial Medical Center,1,family: TriStar Centennial Medical Center
 47037,37203,Tristar BMT,Tri-Star Centennial Medical Center,1,family: TriStar Centennial Medical Center
 47037,37203,Tristar BMT,Tristar Bmt/Tcto,1,family: TriStar Centennial Medical Center
-47037,37203,Tristar BMT,TriStar Bone Marrow Transplant,3,family: TriStar Centennial Medical Center
+47037,37203,Tristar BMT,TriStar Bone Marrow Transplant,2,family: TriStar Centennial Medical Center
 47037,37203,Tristar BMT,TriStar Bone Marrow Transplant / Sarah Cannon Transplant & Cellular Therapy,1,family: TriStar Centennial Medical Center
 47037,37203,Tristar BMT,TriStar Centennial Medical Center,3,family: TriStar Centennial Medical Center
 47037,37203,SCRI Oncology Partners,Sarah Cannon Research Institute Oncology Partners,13,family: SCRI Oncology Partners (a physician practice)
@@ -3790,6 +3796,7 @@ county_fips,zip,kept,merged,rows,rule
 47037,37203,SCRI Oncology Partners,Sarah Canon Research Institute (SCRI) Oncology Partners,1,family: SCRI Oncology Partners (a physician practice)
 47037,37203,SCRI Oncology Partners,SCRI Oncology Partners and Tristar Centennial Hospital,1,family: SCRI Oncology Partners (a physician practice)
 47037,37203,SCRI Oncology Partners,SCRI Oncology Partners Group,1,family: SCRI Oncology Partners (a physician practice)
+47037,37203,SCRI Oncology Partners,SCRI Oncology Partners - Nashville,1,family: SCRI Oncology Partners (a physician practice)
 47037,37203,SCRI Oncology Partners,SCRI Oncology Partners - PPDS,2,family: SCRI Oncology Partners (a physician practice)
 47037,37203,US Oncology Research LLC,USO - US Oncology Research Network,1,same-name (through another spelling)
 47037,37204,Vanderbilt Breast Center at One Hundred Oaks,Vanderbilt Health One Hundred Oaks Diagnostic ( Site 0060),1,family: Vanderbilt-Ingram Cancer Center
@@ -3801,18 +3808,18 @@ county_fips,zip,kept,merged,rows,rule
 47037,37209,"Urology Associates, P.C.",Urology Associates of Nashville,1,same-words
 47037,37209,"Urology Associates, P.C.",Urology Associates PC,4,same-words
 47037,37211,"Tennessee Oncology, PLLC- Southern Hills","Tennessee Oncology, PLLC - Nashville Southern Hills",1,family: Tennessee Oncology
-47037,37232,Vanderbilt University/Ingram Cancer Center,Henry-Joyce Cancer Clinic,11,family: Vanderbilt-Ingram Cancer Center
+47037,37232,Vanderbilt University/Ingram Cancer Center,Henry-Joyce Cancer Clinic,10,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt Bill Wilkerson Center,1,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt Cancer Center,2,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt Digestive Center,1,family: Vanderbilt-Ingram Cancer Center
-47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt-Ingram Cancer Center,32,family: Vanderbilt-Ingram Cancer Center
+47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt-Ingram Cancer Center,31,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt-Ingram Cancer Center/Henry-Joyce Cancer Clinic,2,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,"Vanderbilt-Ingram Cancer Center, Vanderbilt University Medical Center",1,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt-Ingram Cancer Institute,1,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt Medical Center,2,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt Univerity Medical Center,1,family: Vanderbilt-Ingram Cancer Center
-47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University,6,family: Vanderbilt-Ingram Cancer Center
-47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University Medical Center,50,family: Vanderbilt-Ingram Cancer Center
+47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University,5,family: Vanderbilt-Ingram Cancer Center
+47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University Medical Center,51,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University Medical Center Henry-Joyce Cancer Clinic (Adults and Pediatrics),1,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University Medical Center-Vanderbilt-Ingram Cancer Center ( Site 0015),1,family: Vanderbilt-Ingram Cancer Center
 47037,37232,Vanderbilt University/Ingram Cancer Center,Vanderbilt University School of Medicine,1,family: Vanderbilt-Ingram Cancer Center
@@ -3888,7 +3895,7 @@ county_fips,zip,kept,merged,rows,rule
 48029,78229,University of Texas Health Science Center at San Antonio,University of Texas Health Science Center San Antonio,3,family: Mays Cancer Center (UT Health San Antonio)
 48029,78229,University of Texas Health Science Center at San Antonio,University of Texas Health Science Center San Antonio at the Cancer Therapy and Research Center,2,family: Mays Cancer Center (UT Health San Antonio)
 48029,78229,University of Texas Health Science Center at San Antonio,UT Health Mays Cancer Center,1,family: Mays Cancer Center (UT Health San Antonio)
-48029,78229,University of Texas Health Science Center at San Antonio,UT Health San Antonio,3,family: Mays Cancer Center (UT Health San Antonio)
+48029,78229,University of Texas Health Science Center at San Antonio,UT Health San Antonio,4,family: Mays Cancer Center (UT Health San Antonio)
 48029,78229,University of Texas Health Science Center at San Antonio,UT Health San Antonio Mays Cancer Center,3,family: Mays Cancer Center (UT Health San Antonio)
 48029,78229,University of Texas Health Science Center at San Antonio,UT Health San Antonio MD Anderson Cancer Center,3,family: Mays Cancer Center (UT Health San Antonio)
 48029,78229,University of Texas Health Science Center at San Antonio,UT Health San Antonio's Mays Cancer Center,1,family: Mays Cancer Center (UT Health San Antonio)
@@ -3897,6 +3904,7 @@ county_fips,zip,kept,merged,rows,rule
 48029,78229,NEXT Oncology,New Experimental Therapeutics of San Antonio LLC,2,same-name (through another spelling)
 48029,78229,NEXT Oncology,New Experimental Therapeutics of San Antonio - NEXT Oncology,1,family: NEXT Oncology
 48029,78229,NEXT Oncology,NEXT,1,family: NEXT Oncology
+48029,78229,NEXT Oncology,Next Oncology- CHRISTUS Santa Rosa Hospital - Medical Center,1,family: NEXT Oncology
 48029,78229,NEXT Oncology,Next Oncology-Oncology,2,family: NEXT Oncology
 48029,78229,NEXT Oncology,NEXT Oncology San Antonio,12,family: NEXT Oncology
 48029,78229,NEXT Oncology,NEXT San Antonio,8,family: NEXT Oncology
@@ -3904,7 +3912,7 @@ county_fips,zip,kept,merged,rows,rule
 48029,78229,NEXT Oncology,"NEXT Virginia, LLC",1,family: NEXT Oncology
 48029,78229,START San Antonio,South Texas Accelerated Research Therapeutics,7,family: START (South Texas Accelerated Research Therapeutics)
 48029,78229,START San Antonio,"South Texas Accelerated Research Therapeutics, LLC",4,family: START (South Texas Accelerated Research Therapeutics)
-48029,78229,START San Antonio,"South Texas Accelerated Research Therapeutics, LLC (START)",3,family: START (South Texas Accelerated Research Therapeutics)
+48029,78229,START San Antonio,"South Texas Accelerated Research Therapeutics, LLC (START)",2,family: START (South Texas Accelerated Research Therapeutics)
 48029,78229,START San Antonio,South Texas Accelerated Research Therapeutics (START),4,family: START (South Texas Accelerated Research Therapeutics)
 48029,78229,START San Antonio,"South Texas Accelerated Research Therapeutics (START), LLC",2,family: START (South Texas Accelerated Research Therapeutics)
 48029,78229,START San Antonio,South Texas Accelerated Research Therapeutics (START) San Antonio,3,family: START (South Texas Accelerated Research Therapeutics)
@@ -3950,7 +3958,7 @@ county_fips,zip,kept,merged,rows,rule
 48113,75230,Mary Crowley Cancer Research,Mary Crowley Cancer Research/Sarah Cannon Research Institute,1,family: Mary Crowley Cancer Research
 48113,75230,Mary Crowley Cancer Research,Mary Crowley Medical Research Center,1,family: Mary Crowley Cancer Research
 48113,75230,Mary Crowley Cancer Research,Mary Crowley Research Center US Oncology,1,family: Mary Crowley Cancer Research
-48113,75230,Mary Crowley Cancer Research,Sarah Cannon Research Institute at Mary Crowley,5,family: Mary Crowley Cancer Research
+48113,75230,Mary Crowley Cancer Research,Sarah Cannon Research Institute at Mary Crowley,6,family: Mary Crowley Cancer Research
 48113,75230,Mary Crowley Cancer Research,SCRI at Mary Crowley,5,family: Mary Crowley Cancer Research
 48113,75230,Mary Crowley Cancer Research,SCRI - Mary Crowley Cancer Research,1,family: Mary Crowley Cancer Research
 48113,75230,Texas Oncology - Medical City,Texas Oncology Dallas Medical City,1,family: Texas Oncology
@@ -3978,7 +3986,7 @@ county_fips,zip,kept,merged,rows,rule
 48113,75246,Baylor University Medical Center,"Baylor University Medical Center, Investigational Drug Services, Department of Pharmacy",1,family: Baylor University Medical Center / Sammons Cancer Center
 48113,75246,Texas Oncology - DFW,Baylor Scott & White Research Institute -Texas Oncology,2,family: Texas Oncology
 48113,75246,Texas Oncology - DFW,Texas Oncology,10,family: Texas Oncology
-48113,75246,Texas Oncology - DFW,Texas Oncology-Baylor Charles A. Sammons Cancer Center,12,family: Texas Oncology
+48113,75246,Texas Oncology - DFW,Texas Oncology - Baylor Charles A. Sammons Cancer Center,13,family: Texas Oncology
 48113,75246,Texas Oncology - DFW,Texas Oncology - Baylor Sammons Cancer Center,2,family: Texas Oncology
 48113,75246,Texas Oncology - DFW,Texas Oncology Baylor University Medical Center,1,family: Texas Oncology
 48113,75246,Texas Oncology - DFW,Texas Oncology - Dallas Fort Worth (DFW) - Baylor Charles A. Sammons Cancer Center,1,family: Texas Oncology
@@ -4050,7 +4058,7 @@ county_fips,zip,kept,merged,rows,rule
 48201,77026,Lyndon Baines Johnson General Hospital,Lyndon Baines Johnson General,1,same-name
 48201,77027,Houston Metro Urology,Houston Metro Urology (HMU),1,same-words
 48201,77030,MD Anderson Cancer Center,"#1001, The University of Texas M.D. Anderson Cancer Center",1,family: MD Anderson Cancer Center
-48201,77030,MD Anderson Cancer Center,M D Anderson Cancer Center,124,family: MD Anderson Cancer Center
+48201,77030,MD Anderson Cancer Center,M D Anderson Cancer Center,123,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,M. D. Anderson Cancer Center at University of Texas,1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,"M.D. Anderson Cancer Center, Department of Leukemia",1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,M.D. Anderson Cancer Center (Melanoma/NSCLC),1,family: MD Anderson Cancer Center
@@ -4060,6 +4068,7 @@ county_fips,zip,kept,merged,rows,rule
 48201,77030,MD Anderson Cancer Center,"MD Anderson Cancer Center, GI Medical Oncology Dept",1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center (MDACC),1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center (Pediatrics and Adult),1,family: MD Anderson Cancer Center
+48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center Texas,1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center - U of Texas,1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center Uni of Te,1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,MD Anderson Cancer Center - University of Texas,3,family: MD Anderson Cancer Center
@@ -4078,7 +4087,7 @@ county_fips,zip,kept,merged,rows,rule
 48201,77030,MD Anderson Cancer Center,"The University of Texas, MD Anderson Cancer Center- Interventional Radiology",2,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,The University of Texas MD Anderson Cancer Center Investigational Pharmacy Services,2,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,The University of Texas-MD Anderson Cancer Center - Leukemia Center,1,family: MD Anderson Cancer Center
-48201,77030,MD Anderson Cancer Center,The University of Texas MD Anderson Cancer Center - Texas Medical Center,2,family: MD Anderson Cancer Center
+48201,77030,MD Anderson Cancer Center,The University of Texas MD Anderson Cancer Center - Texas Medical Center,1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,U.T. MD Anderson Cancer Center,4,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,"U.T. MD Anderson Cancer Center, Division of Cancer Medicine",1,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,"U.T. MD Anderson Cancer Center, Investigational Pharmacy Services",1,family: MD Anderson Cancer Center
@@ -4089,13 +4098,13 @@ county_fips,zip,kept,merged,rows,rule
 48201,77030,MD Anderson Cancer Center,University of Texas-MD Anderson,2,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,University of Texas MD Anderson Cancer Center,79,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,UT M.D Anderson Cancer Center,1,family: MD Anderson Cancer Center
-48201,77030,MD Anderson Cancer Center,UT MD Anderson,13,family: MD Anderson Cancer Center
+48201,77030,MD Anderson Cancer Center,UT MD Anderson,14,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,UT MD Anderson Cancer Center,44,family: MD Anderson Cancer Center
 48201,77030,MD Anderson Cancer Center,UT MD Anderson Cancer Center - Houston,1,family: MD Anderson Cancer Center
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine,16,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine (Houston),1,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine- McNair Campus,1,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
-48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine Medical Center,3,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
+48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine Medical Center,4,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor College of Medicine Medical Center - McNair Campus,1,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Baylor Medicine,1,same-name (through another spelling)
 48201,77030,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Dan L. Duncan Cancer Center at Baylor College of Medicine,1,family: Baylor College of Medicine / Dan L Duncan Comprehensive Cancer Center
@@ -4122,7 +4131,7 @@ county_fips,zip,kept,merged,rows,rule
 48201,77030,Memorial Hermann Texas Medical Center,Memorial Hermann Hospital,1,family: Memorial Hermann
 48201,77030,Memorial Hermann Texas Medical Center,Memorial Hermann Hospital-TMC (IP Storage),1,family: Memorial Hermann
 48201,77030,Michael E DeBakey VA Medical Center,"Michael E. DeBakey VA Medical Center, Houston, TX",6,family: Veterans Affairs medical centers
-48201,77030,Oncology Consultants P.A.,Oncology Consultants,11,family: Oncology Consultants (Houston)
+48201,77030,Oncology Consultants P.A.,Oncology Consultants,10,family: Oncology Consultants (Houston)
 48201,77030,Oncology Consultants P.A.,Oncology Consultants - Memorial City Location,1,family: Oncology Consultants (Houston)
 48201,77030,Oncology Consultants P.A.,Oncology Consultants (OC) - Texas Medical Center - Cancer Center,1,family: Oncology Consultants (Houston)
 48201,77030,Oncology Consultants P.A.,Oncology Consultants (P1 Trials -Exigent Network),1,family: Oncology Consultants (Houston)
@@ -4202,6 +4211,7 @@ county_fips,zip,kept,merged,rows,rule
 48439,76104,JPS Health Network,JPS Oncology and Infusion Center ( Site 0019),2,family: JPS Health Network
 48439,76104,JPS Health Network,Tarrant County Hospital District/JPS Health Network,2,family: JPS Health Network
 48439,76104,START Dallas Fort Worth,"Start Ccbd, Llc",1,family: START (South Texas Accelerated Research Therapeutics)
+48439,76104,START Dallas Fort Worth,START Center for Cancer Research - Fort Worth,1,family: START (South Texas Accelerated Research Therapeutics)
 48439,76104,START Dallas Fort Worth,START Center for Cancer Research - Texas,1,family: START (South Texas Accelerated Research Therapeutics)
 48439,76104,START Dallas Fort Worth,START Center for Clinical Research,1,family: START (South Texas Accelerated Research Therapeutics)
 48439,76104,START Dallas Fort Worth,START Dallas,3,family: START (South Texas Accelerated Research Therapeutics)
@@ -4277,7 +4287,7 @@ county_fips,zip,kept,merged,rows,rule
 49035,84112,Huntsman Cancer Institute/University of Utah,"Huntsman Cancer Institute and Hospital, University of Utah",1,family: Huntsman Cancer Institute (University of Utah)
 49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute and University of Utah,1,family: Huntsman Cancer Institute (University of Utah)
 49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute at the University of Utah,5,family: Huntsman Cancer Institute (University of Utah)
-49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute at University of Utah,18,family: Huntsman Cancer Institute (University of Utah)
+49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute at University of Utah,19,family: Huntsman Cancer Institute (University of Utah)
 49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute - Oncology Division,1,family: Huntsman Cancer Institute (University of Utah)
 49035,84112,Huntsman Cancer Institute/University of Utah,Huntsman Cancer Institute (The University of Utah),1,family: Huntsman Cancer Institute (University of Utah)
 49035,84112,Huntsman Cancer Institute/University of Utah,"Huntsman Cancer Institute, University of Utah 2000 Circle of Hope",1,family: Huntsman Cancer Institute (University of Utah)
@@ -4328,7 +4338,7 @@ county_fips,zip,kept,merged,rows,rule
 51059,22031,Inova Schar Cancer Institute,Inova Schar Cancer Institute Dept of Fairfax Hospital,1,family: Inova Schar Cancer Institute
 51059,22031,Inova Schar Cancer Institute,Inova Schar Cancer Institute - Fairfax - Innovation Park Drive /ID# 262771,3,family: Inova Schar Cancer Institute
 51059,22031,NEXT Virginia,NEXT,3,family: NEXT Oncology
-51059,22031,NEXT Virginia,NEXT Oncology,25,family: NEXT Oncology
+51059,22031,NEXT Virginia,NEXT Oncology,26,family: NEXT Oncology
 51059,22031,NEXT Virginia,NEXT Oncology Virginia,40,family: NEXT Oncology
 51059,22031,NEXT Virginia,Next Oncology Virginia Cancer Specialist,1,family: NEXT Oncology
 51059,22031,NEXT Virginia,NEXT Oncology - Virginia Cancer Specialists,5,family: NEXT Oncology
@@ -4346,7 +4356,7 @@ county_fips,zip,kept,merged,rows,rule
 51059,22031,Virginia Cancer Specialists,Virginia Cancer Specialists (NEXT Virginia),1,family: Virginia Cancer Specialists
 51059,22031,Virginia Cancer Specialists,"Virginia Cancer Specialists, P.C.",1,family: Virginia Cancer Specialists
 51059,22031,Virginia Cancer Specialists,"Virginia Cancer Specialists, P.C. - Fairfax",1,family: Virginia Cancer Specialists
-51059,22031,Virginia Cancer Specialists,"Virginia Cancer Specialists, PC",21,family: Virginia Cancer Specialists
+51059,22031,Virginia Cancer Specialists,"Virginia Cancer Specialists, PC",22,family: Virginia Cancer Specialists
 51059,22031,Virginia Cancer Specialists,Virginia Cancer Specialists Research Institute,1,family: Virginia Cancer Specialists
 51059,22031,Virginia Cancer Specialists,Virginia Cancer Specialists (VCS) ( Site 0408),5,family: Virginia Cancer Specialists
 51059,22033,Inova Fair Oaks Hospital,Inova Schar Cancer Institute - Fair Oaks,1,family: Inova Schar Cancer Institute
@@ -4375,7 +4385,7 @@ county_fips,zip,kept,merged,rows,rule
 51540,22908,University of Virginia Cancer Center,Emily Couric Clinical Cancer Center,1,family: University of Virginia
 51540,22908,University of Virginia Cancer Center,The University of Virgina,1,family: University of Virginia
 51540,22908,University of Virginia Cancer Center,University of Virginia,44,family: University of Virginia
-51540,22903,University of Virginia Cancer Center,University of Virginia Comprehensive Cancer Center,11,family: University of Virginia
+51540,22903,University of Virginia Cancer Center,University of Virginia Comprehensive Cancer Center,10,family: University of Virginia
 51540,22908,University of Virginia Cancer Center,University of Virginia Emily Couric Clinical Cancer Center,1,family: University of Virginia
 51540,22908,University of Virginia Cancer Center,University of Virginia Health,2,family: University of Virginia
 51540,22908,University of Virginia Cancer Center,University of Virginia Health System,19,family: University of Virginia
@@ -4508,7 +4518,7 @@ county_fips,zip,kept,merged,rows,rule
 53053,98405,MultiCare Regional Cancer Center - Tacoma,MultiCare Health System,1,same-name
 53053,98405,"Northwest Medical Specialties, PLLC",Northwest Medical Specialties,19,same-words
 53053,98405,"Northwest Medical Specialties, PLLC",Northwest Medical Specialties PLLC (NWMS),1,same-words
-53053,98405,"Northwest Medical Specialties, PLLC","Northwest Medical Specialties, PLLC - Tacoma",2,same-words
+53053,98405,"Northwest Medical Specialties, PLLC","Northwest Medical Specialties, PLLC - Tacoma",1,same-words
 53053,98405,"Northwest Medical Specialties, PLLC",Northwest Medical Specialties - Tacoma,6,same-words
 53061,98026,Swedish Cancer Institute-Edmonds,Swedish Cancer Institute,3,family: Swedish Cancer Institute
 53061,98026,Swedish Cancer Institute-Edmonds,Swedish Cancer Institute - Edmonds Campus,6,family: Swedish Cancer Institute
@@ -4550,9 +4560,10 @@ county_fips,zip,kept,merged,rows,rule
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,Univ of Wisconsin-Madison,1,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University Hospital and UW Health Clinics,3,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University Hospital and UW Health Clinics-Carbone Cancer Center ( Site 0040),2,family: UW Carbone Cancer Center
+55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of WI - Carbone Cancer Center (Phase II only),1,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin,24,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin at Madison,1,family: UW Carbone Cancer Center
-55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin Carbone Cancer Center,26,family: UW Carbone Cancer Center
+55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin Carbone Cancer Center,27,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin Carbone Cancer Center (UWCCC) - Cancer Connect,1,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin Clinical Science Center,3,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin Health,1,family: UW Carbone Cancer Center
@@ -4563,7 +4574,7 @@ county_fips,zip,kept,merged,rows,rule
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,University of Wisconsin- Madison,3,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Carbone Cancer Center,5,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Health,1,family: UW Carbone Cancer Center
-55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Health Carbone Cancer Center,2,family: UW Carbone Cancer Center
+55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Health Carbone Cancer Center,1,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Health - University Hospital,1,family: UW Carbone Cancer Center
 55025,53792,University of Wisconsin Carbone Cancer Center - University Hospital,UW Hospital and Clinics,1,family: UW Carbone Cancer Center
 55035,54701,Mayo Clinic Health System-Eau Claire Clinic,Mayo Clinic Health System-Eau Claire,1,family: Mayo Clinic
