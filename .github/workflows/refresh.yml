@@ -70,6 +70,11 @@ jobs:
           test -f refresh.log || exit 0
           { echo '### The refresh stopped here — nothing was published'; echo; echo '```'; tail -n 60 refresh.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "::error title=Refresh chain failed (last lines of its output)::$(tail -n 25 refresh.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-3500)"
+      # The patient page (docs/find.html, "People who can help") sends people to other organizations' pages. This tries each link and
+      # warns on this run's page when one stops opening. It never stops the run. tests/help_links_check.py; result in out/help_links.json.
+      - name: Do the patient page's outside help links still open? (a warning only)
+        continue-on-error: true
+        run: python tests/help_links_check.py
       - name: Redraw the link-preview image and the findings-page map from the new data (a failure here does not stop the refresh)
         continue-on-error: true
         run: |

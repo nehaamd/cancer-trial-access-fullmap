@@ -173,13 +173,15 @@
   // group per cancer type (type key -> [name, what they offer, link, phone or '']). The list was approved by Neha Agrawal on 1 Dec 2026;
   // each entry's wording, link and phone number are as that group's own page gave them when it was opened that day (tests/help_groups.md
   // has the notes). A description starts with the part of the cancer type the group serves when it does not serve all of it.
-  // Leukemia has no entry: Blood Cancer United, below, is its group. Gastric and esophageal, and sarcoma, have none yet: their groups'
-  // pages could not be opened on 1 Dec 2026.
+  // Leukemia has no entry: Blood Cancer United, below, is its group. Two entries, gastric_esophageal and sarcoma, are written from
+  // search results of 1 Dec 2026 (other sites' descriptions of the group), at Neha's instruction: their own pages were not opened.
+  // tests/help_links_check.py tries every link here each week and warns on the refresh's run page when one stops opening.
   const BLOOD = ['leukemia', 'lymphoma', 'myeloma', 'mds_mpn'], HELP_BY_TYPE = {
     bladder_urothelial: ['Bladder Cancer Advocacy Network (BCAN)', 'A trial search by stage of bladder cancer and by state, and a support line.', 'https://bcan.org/clinicaltrials/', '1-833-275-4222'],
     brain_cns: ['National Brain Tumor Society', 'Clinical Trial Finder: answer questions about the diagnosis and get a short list of matching trials.', 'https://braintumor.org/brain-tumors/diagnosis-treatment/stages-of-treatment/clinical-trial-finder/', ''],
     breast: ['Susan G. Komen', 'Navigators help you decide about, search for and compare breast cancer trials.', 'https://komen.org/clinical-trials/', '1-877-465-6636'],
     colorectal: ['Fight Colorectal Cancer', 'Explains colorectal cancer trials and how to find one. Its own trial finder is being rebuilt, and there is no phone line.', 'https://fightcolorectalcancer.org/patient-caregivers/education-resources/clinical-trials/', ''],
+    gastric_esophageal: ["Debbie's Dream Foundation: Curing Stomach Cancer", 'Stomach cancer only. A free mentor program that covers treatment options and clinical trials, and a helpline run with CancerCare.', 'https://debbiesdream.org/patient-resource-education-program', '1-877-646-5864'],
     gynecologic: ['Ovarian Cancer Research Alliance (OCRA)', 'Ovarian cancer only. Clinical Trial Navigator: search online or ask to speak with a specialist.', 'https://ocrahope.org/resources-support/clinical-trial-navigator/', ''],
     head_neck: ['Head and Neck Cancer Alliance', 'Clinical Trial Finder: a short questionnaire, with trial navigators by phone.', 'https://www.headandneck.org/hnc-resources/clinical-trials/clinical-trial-finder/', '1-866-914-6994'],
     kidney: ['Kidney Cancer Association', 'Clinical Trial Finder and a Patient Navigator Program.', 'https://www.kidneycancer.org/clinical-trials-finder/', '1-800-850-9132'],
@@ -191,7 +193,8 @@
     myeloma: ['Multiple Myeloma Research Foundation', 'Nurse navigators help you find trials, Monday–Friday 9 a.m.–7 p.m. ET.', 'https://themmrf.org/support/patient-navigation-center/', '1-888-841-6673'],
     neuroendocrine_endocrine: ['Neuroendocrine Tumor Research Foundation', 'Neuroendocrine tumors only. Explains trials and questions to ask, and helps you find a specialist. It has no trial-matching service.', 'https://netrf.org/for-patients/nets-info/net-treatments/clinical-trials', ''],
     pancreatic: ['Pancreatic Cancer Action Network (PanCAN)', 'Clinical Trial Finder gives you a personal list of trials, and case managers answer questions.', 'https://pancan.org/facing-pancreatic-cancer/patient-services/', '1-877-272-6226'],
-    prostate: ['ZERO Prostate Cancer', 'A trial search for prostate cancer and an explanation of trials.', 'https://zerocancer.org/help-and-support/find-clinical-trial', ''] };
+    prostate: ['ZERO Prostate Cancer', 'A trial search for prostate cancer and an explanation of trials.', 'https://zerocancer.org/help-and-support/find-clinical-trial', ''],
+    sarcoma: ['Sarcoma Foundation of America', 'Information for patients about sarcoma, its treatment and clinical trials.', 'https://www.curesarcoma.org/', ''] };
   function helpList(type) { const tel = n => `<a href="tel:${n}">${n}</a>`, ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
     const rows = (HELP_BY_TYPE[type] ? [HELP_BY_TYPE[type]] : []).map(([name, what, url, phone]) => `<li data-help="type"><b>${ext(url, esc(name))}</b>${phone ? ' · ' + tel(phone) : ''}<p>${esc(what)}</p></li>`);
     if (!type || type === 'multi' || type === 'other_unclassified' || BLOOD.includes(type)) rows.push(`<li data-help="blood"><b>${ext('https://bloodcancerunited.org/resources/patients/clinical-trial-support-center-ctsc', 'Clinical Trial Support Center at Blood Cancer United')}</b> · ${tel('1-800-955-4572')}<p>${BLOOD.includes(type) ? 'P' : 'For blood cancers: p'}airs you with a nurse navigator. Formerly The Leukemia &amp; Lymphoma Society.</p></li>`);

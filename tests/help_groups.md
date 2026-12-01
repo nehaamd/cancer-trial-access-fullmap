@@ -5,7 +5,8 @@ understand trials at no cost; these are not endorsements, and no group pays to a
 
 Each row below is what the group's own page said when it was opened on 1 December 2026. No phone number was called, and no group was
 asked whether it wants to be listed. Re-open each page before changing a row, and at least once a year: `tests/finder_check.py` checks
-the form of each entry (key, sentence, https link, phone format), not whether the page still exists.
+the form of each entry (key, sentence, https link, phone format). `tests/help_links_check.py` tries every link in each refresh and warns on
+the run page when one stops opening (latest result: `out/help_links.json`); it cannot tell whether a page still says what the row says.
 
 | Cancer type (key) | Group | Page linked | Phone on that page | Notes |
 |---|---|---|---|---|
@@ -13,7 +14,7 @@ the form of each entry (key, sentence, https link, phone format), not whether th
 | brain_cns | National Brain Tumor Society | https://braintumor.org/brain-tumors/diagnosis-treatment/stages-of-treatment/clinical-trial-finder/ | none for trial help | "Contact NBTS" on a trial reaches its Patient Support & Navigation team |
 | breast | Susan G. Komen | https://komen.org/clinical-trials/ | 1-877-465-6636 | Patient Care Center navigators; hours not on that page |
 | colorectal | Fight Colorectal Cancer | https://fightcolorectalcancer.org/patient-caregivers/education-resources/clinical-trials/ | none | Neha's choice over the Colorectal Cancer Alliance. Its Clinical Trial Finder page said "under construction" on 1 Dec 2026, so the explainer page is linked: change the link and the sentence when the finder returns |
-| gastric_esophageal | none yet | | | Approved group: Debbie's Dream Foundation (stomach cancer). Its page could not be opened on 1 Dec 2026 |
+| gastric_esophageal | Debbie's Dream Foundation: Curing Stomach Cancer | https://debbiesdream.org/patient-resource-education-program | 877-646-5864 (Stomach Cancer Helpline, run with CancerCare) | **From search results, at Neha's instruction; the group's own page was not opened.** The mentor program (PREP) is as two 211 directories and a 2021 release describe it; the helpline is as cancercare.org's stomach cancer page gives it. Stomach cancer only: nothing listed for esophageal cancer |
 | gynecologic | Ovarian Cancer Research Alliance | https://ocrahope.org/resources-support/clinical-trial-navigator/ | none on the page | Ovarian only; nothing listed for uterine or cervical cancer |
 | head_neck | Head and Neck Cancer Alliance | https://www.headandneck.org/hnc-resources/clinical-trials/clinical-trial-finder/ | (866) 914-6994 (trial navigators, through Carebox) | The page also shows sponsors' featured trials |
 | kidney | Kidney Cancer Association | https://www.kidneycancer.org/clinical-trials-finder/ | 1-800-850-9132 | A different number, 1-800-544-3522, appears in search results for its Patient Navigator Program; the number on the page is the one used |
@@ -27,5 +28,5 @@ the form of each entry (key, sentence, https link, phone format), not whether th
 | neuroendocrine_endocrine | Neuroendocrine Tumor Research Foundation | https://netrf.org/for-patients/nets-info/net-treatments/clinical-trials | none for trial help | Explains trials; its only trial search link is ClinicalTrials.gov. The page's own canonical address contains "old-for-patients", so it may be moved. Nothing listed for thyroid cancer |
 | pancreatic | Pancreatic Cancer Action Network | https://pancan.org/facing-pancreatic-cancer/patient-services/ | (877) 272-6226 | Hours not on the page |
 | prostate | ZERO Prostate Cancer | https://zerocancer.org/help-and-support/find-clinical-trial | none for trial help | The page featured two sponsors' trials and says ZERO endorses no specific trial |
-| sarcoma | none yet | | | Approved group: Sarcoma Foundation of America. Its page could not be opened on 1 Dec 2026 |
+| sarcoma | Sarcoma Foundation of America | https://www.curesarcoma.org/ | none used | **From search results, at Neha's instruction; the group's own page was not opened.** AACR's listing says the site has patient information about sarcoma, treatment and clinical trials. A trial-navigating line, 800-536-8718, appears only in an old forum post and is not used. The home page is linked because no trials page address was confirmed |
 | other_named, multi, other_unclassified | none | | | The national helplines only |

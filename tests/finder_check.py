@@ -94,9 +94,10 @@ def main():
     # 7. the group listed for each cancer type under "People who can help": a key the dropdown has, a name, a sentence, an https link, and
     #    a phone number written the way the page's tel: links need it. A group that serves only part of its dropdown item must say which part.
     block = re.search(r"HELP_BY_TYPE = \{(.*?)\};", ui, re.S)
-    groups = re.findall(r"^\s*(\w+): \['((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)', '([^']*)'\],?", block.group(1) if block else "", re.M)
-    if len(groups) < 16: fails["the help list has fewer cancer-type groups than were approved"].append(len(groups))
-    part = {"gynecologic": "Ovarian cancer only", "liver_biliary": "Bile duct cancer only", "mds_mpn": "MDS only", "melanoma_skin": "Melanoma only", "neuroendocrine_endocrine": "Neuroendocrine tumors only"}
+    groups = re.findall(r"^\s*(\w+): \[(?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\"), '((?:[^'\\]|\\.)*)', '([^']*)', '([^']*)'\],?", block.group(1) if block else "", re.M)
+    groups = [(k, a or b, what, url, phone) for k, a, b, what, url, phone in groups]
+    if len(groups) < 18: fails["the help list has fewer cancer-type groups than were approved"].append(len(groups))
+    part = {"gastric_esophageal": "Stomach cancer only", "gynecologic": "Ovarian cancer only", "liver_biliary": "Bile duct cancer only", "mds_mpn": "MDS only", "melanoma_skin": "Melanoma only", "neuroendocrine_endocrine": "Neuroendocrine tumors only"}
     for key, name, what, url, phone in groups:
         if key not in {t[0] for t in T["types"]}: fails["a help group is listed for a cancer type the dropdown does not have"].append(key)
         if key in ("leukemia", "multi", "other_unclassified", "other_named"): fails["a help group is listed where none was approved"].append(key)
