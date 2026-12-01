@@ -461,6 +461,8 @@ def site_locations(D, GEO, F, seed, nsample):
 # ---------------------------------------------------------------- 6. ZIP finder ----------------------------------------------------------------
 def zip_finder(D, F, tr, seed, nzips, port, browser):
     T = D["T"]; SP = D["SP"]; rng = random.Random(seed)
+    XP = F.get("extra") or {"pts": [], "at": []}; XAT = {}
+    for e in XP["at"]: XAT.setdefault(e[0], set()).update(len(T["id"]) + k for k in e[6])
     zc = [z for z in F["zcta"] if F["zcta"][z][2]]; sample = rng.sample(zc, nzips)
     cty = tr.groupby("county_fips").apply(lambda g: float((g.trials_within_60rdmi * g.pop55).sum() / max(g.pop55.sum(), 1)))
     # the road-network figure at the same place: the census tract (with residents 55+) whose population center is nearest the ZIP center, in the ZIP's county
@@ -478,8 +480,13 @@ def zip_finder(D, F, tr, seed, nzips, port, browser):
         near = [(s, mi) for s, mi in near if mi <= 60]
         trials = set();
         for s, mi in near: trials.update(SP[s])
+        # the page also lists the trials for adults under 55 (FIND.extra, build_find_data.py), at the map's site points and at its own
+        shown = set(trials)
+        for s, mi in near: shown.update(XAT.get(s, ()))
+        for k, p in enumerate(XP["pts"]):
+            if math.floor(miles((zz[0], zz[1]), (p[0], p[1])) * F["meta"]["road_factor"] + 0.5) <= 60: shown.update(XAT.get(len(F["sp"]) + k, ()))
         tt, tv, td = nearest_tract(zz)
-        rows.append({"zip": z, "county": zz[2], "python": len(trials), "county_road_t60": round(float(cty.get(zz[2], float("nan"))), 1), "tract": tt, "tract_road_t60": tv, "tract_mi": td})
+        rows.append({"zip": z, "county": zz[2], "python": len(trials), "python_page": len(shown), "county_road_t60": round(float(cty.get(zz[2], float("nan"))), 1), "tract": tt, "tract_road_t60": tv, "tract_mi": td})
     if browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -492,7 +499,7 @@ def zip_finder(D, F, tr, seed, nzips, port, browser):
                 txt = pg.inner_text("#out") if pg.locator("#out").count() else pg.inner_text("body")
                 m = re.search(r"([\d,]+) recruiting .*?trial", txt); r["page"] = int(m.group(1).replace(",", "")) if m else ("none" if "No matching" in txt else None)
             b.close()
-        bad = [r for r in rows if r["page"] not in (r["python"], ("none" if r["python"] == 0 else r["python"]))]
+        bad = [r for r in rows if r["page"] not in (r["python_page"], ("none" if r["python_page"] == 0 else r["python_page"]))]
         rec("zipfinder", f"find.html result equals the method recomputed in Python for {len(rows)} ZIP codes", f"{len(rows) - len(bad)} of {len(rows)} agree", len(bad) == 0, str(bad[:10]) if bad else None)
     ratio = [r["python"] / r["county_road_t60"] for r in rows if r["county_road_t60"] and r["county_road_t60"] > 0]
     rec("zipfinder", "ZIP estimate (straight-line × 1.2) vs the county's road-network trials-within-60 (informational; different methods)", f"ratio median {np.median(ratio):.2f}, p10 {np.quantile(ratio, .1):.2f}, p90 {np.quantile(ratio, .9):.2f} over {len(ratio)} ZIPs" if ratio else "n/a", None, "; ".join(f"{r['zip']}:{r['python']}/{r['county_road_t60']}" for r in rows[:12]))

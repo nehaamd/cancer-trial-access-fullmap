@@ -89,6 +89,11 @@ jobs:
         run: |
           test -f browser.log || exit 0
           { echo '### Page check on the rebuilt data'; echo; echo '```'; grep -E "^FAIL|^browser check:" browser.log | cut -c1-400; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # The patient page (docs/find.html, "People who can help") sends people to other organizations' pages. This tries each link and
+      # warns on this run's page (the practice run tries them too, so a new link is tried before it is merged) when one stops opening. It never stops the run. tests/help_links_check.py; result in out/help_links.json.
+      - name: Do the patient page's outside help links still open? (a warning only)
+        continue-on-error: true
+        run: python tests/help_links_check.py
       - name: What a real refresh would change on this registry pull
         if: success()
         shell: bash

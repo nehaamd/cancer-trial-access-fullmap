@@ -226,6 +226,7 @@ async def main(base):
         events = lambda: [json.loads(x) for x in sent if x]
         await c.goto(base + "find.html"); await c.wait_for_function("window.__findReady", timeout=60000)
         county = await c.evaluate(f"String(FIND.zcta['{z}'][2])")
+        await c.locator("details.more summary").click()   # age and the search words are under "More options" on the patient page
         await c.fill("#zip", z); await c.fill("#age", "63"); await c.click("#go"); await c.wait_for_selector(".card", timeout=60000); await c.wait_for_timeout(800)
         fs = [e for e in events() if e.get("name") == "finder_search"]
         check("use counts: opening a page is counted once, by page name", [e["props"].get("page") for e in events() if e.get("name") == "page"] == ["find"])
@@ -292,6 +293,52 @@ async def main(base):
             check("who lives here: the chart's table view carries every row and all three measures", all(r["label"] in tt and f"{r['med']:,}" in tt and f"{r['g60n']:.1f}%" in tt for r in FR), f"{len(FR)} rows")
             await w.goto(base + "methods.html#m-demographics"); await w.wait_for_timeout(800)
             check("who lives here: Methods explains the source, the categories and the reliability rule", await w.locator("#m-demographics").count() == 1 and "coefficient of variation" in await w.inner_text("#m-demographics"))
+
+        # ------------------------------------------------------------------ the patient page: three questions, trials for every adult age, help links
+        # The expected lists are recounted here from data.js and find_data.js (straight-line miles x the page's factor, the trial's age range).
+        pp = await new_page(1280, 900); await pp.goto(base + "find.html"); await pp.wait_for_function("window.__findReady", timeout=60000)
+        qs = [" ".join(x.split()) for x in await pp.locator("form.f label.q > span:first-child").all_text_contents()]
+        check("patient page: three questions (cancer type, ZIP code, distance) and one button", [re.sub(r"^\d\s*", "", q) for q in qs] == ["What kind of cancer?", "Your ZIP code", "How far can you travel?"] and (await pp.inner_text("#go")).strip() == "Show trials", " | ".join(qs))
+        check("patient page: age, drug or gene, phase and sponsor are under More options, closed until asked for", not await pp.evaluate("document.querySelector('details.more').open") and not await pp.locator("#age").is_visible() and not await pp.locator("#q").is_visible())
+        FX = await pp.evaluate("(() => { const X = FIND.extra; if (!X) return null; return { n: X.T.id.length, ids: X.T.id, amin: X.T.amin, amax: X.T.amax, pts: X.pts, at: X.at.map(e => [e[0], e[4], e[6]]), nb: DATA.T.id.length - X.T.id.length, bmin: DATA.T.amin.slice(0, DATA.T.id.length - X.T.id.length), bmax: DATA.T.amax.slice(0, DATA.T.id.length - X.T.id.length), SP: DATA.SP.slice(0, FIND.sp.length - X.pts.length).map((a, s) => a.filter(j => j < DATA.T.id.length - X.T.id.length)), sp: FIND.sp, rf: FIND.meta.road_factor, zcta: null }; })()")
+        check("patient page: the trials for adults under 55 are loaded", bool(FX and FX["n"] > 0), f"{FX['n'] if FX else 0} added to {FX['nb'] if FX else '?'}")
+        if FX and FX["n"]:
+            import math as _m
+            def _mi(a, b): r = _m.radians; h = _m.sin(r(b[0] - a[0]) / 2) ** 2 + _m.cos(r(a[0])) * _m.cos(r(b[0])) * _m.sin(r(b[1] - a[1]) / 2) ** 2; return 2 * 3958.8 * _m.asin(_m.sqrt(h))
+            nb = FX["nb"]; amin = FX["bmin"] + FX["amin"]; amax = FX["bmax"] + FX["amax"]; at = [set(a) for a in FX["SP"]] + [set() for _ in FX["pts"]]
+            for s_, z_, ks in FX["at"]: at[s_] |= {nb + k for k in ks}
+            def expect(center, radius, age): return {j for s_, pt in enumerate(FX["sp"]) if _m.floor(_mi(center, pt) * FX["rf"] + 0.5) <= radius for j in at[s_] if (amin[j] is None or amin[j] <= age) and (amax[j] is None or amax[j] >= age)}
+            # a ZIP code where an added trial recruits, searched at an age that only an added trial's range can decide
+            ez = next((z_ for s_, z_, ks in FX["at"] if z_), None); zc = await pp.evaluate(f"FIND.zcta['{ez}'] || null") if ez else None
+            if zc:
+                for age in (20, 34, 60):
+                    await pp.goto(base + f"find.html?zip={ez}&mi=30&age={age}"); await pp.wait_for_function("window.__findReady", timeout=60000); await pp.wait_for_timeout(1500)
+                    t = await pp.inner_text("#out"); mm = re.search(r"([\d,]+) recruiting", t); shown = int(mm.group(1).replace(",", "")) if mm else 0; e = expect(zc, 30, age); added = len([j for j in e if j >= nb])
+                    check(f"patient page: at age {age} the list is every trial open at that age within reach, recounted from the data", shown == len(e) and (added == 0) == (age >= 55) and "only covers trials open to at least one patient aged 55" not in t, f"ZIP {ez}: {shown} shown, {len(e)} expected, {added} of them for adults under 55")
+                    if age == 20:
+                        ids_on = set(re.findall(r"NCT\d{8}", t)); check("patient page: a trial for younger adults is on the list with its age range and its site", bool(ids_on & set(FX["ids"])) and bool(re.search(r"ages (any|[\d.]+)–\d", t)), f"{len(ids_on & set(FX['ids']))} of the first {len(ids_on)} cards")
+                check("patient page: an age came with the link, so More options is open and shows it", await pp.evaluate("document.querySelector('details.more').open") and await pp.input_value("#age") == "60")
+        await pp.goto(base + "find.html"); await pp.wait_for_function("window.__findReady", timeout=60000)
+        await pp.select_option("#type", "breast"); await pp.fill("#zip", z); await pp.click("#go"); await pp.wait_for_selector("#help:not([hidden])", timeout=30000); ht = await pp.inner_text("#help")
+        check("patient page: People who can help follows the results, with the national helplines and the stated rule", "1-800-422-6237" in ht and "ACS ACTS" in ht and "not endorsements" in ht and "Blood Cancer United" not in ht)
+        first = pp.locator("#help-list li").first
+        check("patient page: the group for the chosen cancer type is listed first, with its phone number as a link", await first.get_attribute("data-help") == "type" and "Susan G. Komen" in await first.inner_text() and await first.locator('a[href="tel:1-877-465-6636"]').count() == 1 and await pp.locator('#help-list li[data-help="type"]').count() == 1, (await first.inner_text())[:80])
+        await pp.select_option("#type", "lymphoma"); await pp.click("#go"); await pp.wait_for_timeout(800); hl = [x.strip().split("\n")[0] for x in await pp.locator("#help-list li").all_inner_texts()]
+        check("patient page: lymphoma lists its own group first and the blood-cancer navigator second", len(hl) > 1 and "Lymphoma Research Foundation" in hl[0] and "Blood Cancer United" in hl[1], " | ".join(hl[:2]))
+        await pp.select_option("#type", "gynecologic"); await pp.click("#go"); await pp.wait_for_timeout(800)
+        check("patient page: a group that serves part of a cancer type says which part", "Ovarian cancer only" in await pp.locator('#help-list li[data-help="type"]').inner_text())
+        await pp.select_option("#type", "other_named"); await pp.click("#go"); await pp.wait_for_timeout(800)
+        check("patient page: a cancer type with no group shows the national helplines only", await pp.locator('#help-list li[data-help="type"]').count() == 0 and await pp.locator('#help-list li[data-help="nci"]').count() == 1)
+        await pp.select_option("#type", "leukemia"); await pp.click("#go"); await pp.wait_for_timeout(800)
+        check("patient page: for a blood cancer the blood-cancer navigator is listed first", "Blood Cancer United" in await pp.locator("#help-list li").first.inner_text())
+        bad_links = await pp.evaluate("[...document.querySelectorAll('#help a[target=_blank]')].filter(a => a.protocol !== 'https:' || a.rel.indexOf('noopener') < 0).length")
+        check("patient page: every outside help link is https and opens safely", bad_links == 0)
+        ap = await pp.inner_text("#ask-ptr")
+        check("patient page: the pointer to the question box asks for no personal or medical details and says questions are saved", "Ask the map a question" in ap and "personal or medical details" in ap and "questions are saved" in ap and await pp.locator('#ask-ptr a[href="map.html"]').count() == 1)
+        ph2 = await new_page(390, 800); await ph2.goto(base + f"find.html?zip={z}&type=breast"); await ph2.wait_for_selector("#help:not([hidden])", timeout=60000)
+        check("patient page: fits a phone without sideways scrolling", await ph2.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        await pp.goto(base + "index.html"); menu = [x.strip() for x in await pp.locator("header.site details.hdr-group").first.locator("a").all_text_contents()]
+        check("patient page: it is first in the Patients and families menu, by its new name", menu[:1] == ["Find a trial near you"], " | ".join(menu))
 
         # the question box: with its server unreachable the visitor gets a sentence, never a raw error
         qb = await new_page(1280, 900); await qb.goto(base + "map.html"); await qb.wait_for_function("window.DATA", timeout=60000); await qb.wait_for_timeout(2500)

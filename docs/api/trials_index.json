@@ -1,8 +1,8 @@
 {
  "built": "2026-12-01",
- "listed_trials": 4030,
+ "listed_trials": 4266,
  "with_summary": 1763,
- "generated_this_run": 595,
+ "generated_this_run": 0,
  "skipped_this_run": 0,
  "model": "claude-haiku-5-5",
  "version": "1",

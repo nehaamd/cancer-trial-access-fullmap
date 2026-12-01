@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plain-language summaries and tags for each listed trial, generated once per record by an AI model, offline, in the weekly refresh.
 
-For every trial in the published set (docs/data.js, T.id) the script sends the registry text (title, official title, conditions, keywords,
+For every trial in the published set (docs/data.js, T.id, and the finder's trials for adults under 55, docs/find_data.js extra.T.id) the script sends the registry text (title, official title, conditions, keywords,
 interventions and their descriptions, arm descriptions, brief summary, eligibility criteria when the pull carries them, ages, phase, sponsor)
 to the model and asks for one JSON object: a three-sentence summary in English and in Spanish, "who the study team says it is for" and
 "who it is not for" as short paraphrases of the stated criteria, and tags (cancer types, biomarkers, route of the study drug). The model is
@@ -107,7 +107,12 @@ def parse_json(s):
     return out
 
 def main():
-    D = load_js("data.js"); ids = D["T"]["id"]; upd = D["T"]["upd"]
+    D = load_js("data.js"); ids = list(D["T"]["id"]); upd = list(D["T"]["upd"])
+    # the trial finder also lists the trials for adults under 55 (FIND.extra, build_find_data.py): they get a summary too
+    try:
+        X = (load_js("find_data.js").get("extra") or {}).get("T")
+        if X: ids += X["id"]; upd += X["upd"]
+    except FileNotFoundError: pass
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     # registry text: the raw pull when present (brief summary, arms, eligibility), else trials.csv
     raw = {}
