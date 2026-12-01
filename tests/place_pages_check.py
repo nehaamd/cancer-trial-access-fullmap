@@ -86,6 +86,32 @@ def main():
             if got != exp: bad(f"figure {key}", f"{p['path']}: page {got!r}, API {exp!r}")
             if people is not None and f"({commas(people)} " not in dd: bad(f"people {key}", f"{p['path']}: {commas(people)} not in {dd[:80]!r}")
 
+        # who lives here, and access by group (the API's demographics field)
+        dm = r.get("demographics")
+        if dm:
+            who = re.search(r'<section data-block="who">(.*?)</section>', text, re.S)
+            if not who: bad("who lives here missing", p["path"])
+            else:
+                w = who.group(1); shown = dict(re.findall(r'<tr data-group="(\w+)"><th scope="row">[^<]*</th><td>([\d,]+)</td><td>[\d.]+%</td>', w))
+                for k, v in dm["residents_55_plus_by_group"].items():
+                    if k == "multi": continue
+                    if v.get("too_few"):
+                        if k in shown: bad("who: a too-few group is shown", f"{p['path']} {k}")
+                    elif shown.get(k) != commas(v["people"]): bad("who: people", f"{p['path']} {k}: page {shown.get(k)!r}, API {commas(v['people'])!r}")
+                if "multi" in shown: bad("who: two or more races shown", p["path"])
+                inc = dm.get("median_household_income")
+                if inc is not None and f"<dt>${commas(inc)}</dt>" not in w: bad("who: median income", f"{p['path']}: ${commas(inc)}")
+                ab = dm.get("access_by_group"); tb = re.search(r'data-fig="access-by-group">(.*?)</table>', w, re.S)
+                if bool(ab) != bool(tb): bad("access by group present/absent", p["path"])
+                if ab and tb:
+                    rows = {k: (a, b, c) for k, a, b, c in re.findall(r'<tr data-group="(\w+)"><th scope="row">[^<]*</th><td>([\d.]+%)</td><td>([\d,]+)</td><td>([\d.]+%)</td>', tb.group(1))}
+                    for k in ("all", "hispanic", "white_nh", "black", "asian", "aian", "nhpi", "income_q1", "income_q5"):
+                        v = ab[k]
+                        if v.get("too_few"):
+                            if k in rows: bad("access: a too-few group is shown", f"{p['path']} {k}")
+                        elif rows.get(k) != (share(v["pct_zero_trials_within_60rdmi"]), commas(v["median_trials_within_60rdmi"]), share(v["pct_gt60rdmi_nci"])): bad("access by group figures", f"{p['path']} {k}: {rows.get(k)}")
+                if "not who enrolls" not in w: bad("who: the 'not who enrolls' sentence", p["path"])
+
         if p["level"] == "county":
             n = r["trials_listed_here"]; lede = html.unescape(re.search(r'<p class="lede">(.*?)</p>', text, re.S).group(1))
             if (n == 0 and not lede.startswith("No recruiting")) or (n > 0 and not lede.startswith(commas(n) + " recruiting")): bad("county trials", f"{p['path']}: {lede[:60]!r} for {n}")

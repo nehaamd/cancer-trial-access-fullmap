@@ -76,6 +76,7 @@ FIELDS = {
     "incidence_all_sites": "Districts, states and the nation: all-sites age-adjusted incidence per 100,000, as the map's incidence layer paints it: the residents-55+-weighted mean of county rates (incidence_all_sites_cases_per_year = the matching annual cases, county counts shared out by residents 55+).",
     "incidence_all_sites_cases_per_year": "Districts, states and the nation: average annual new cases, all sites, behind incidence_all_sites (county counts shared out by residents 55+, so 'about').",
     "incidence_published": "States and the nation: the published state/national rates from State Cancer Profiles, all = all-sites rate, cases_per_year, by_site = rate per site key (the figure the state card leads with; districts have only the county-weighted mean).",
+    "demographics": "Who lives in the place, from the Census Bureau's American Community Survey 5-year estimates (build_demographics.py; county, state and national counts are summed from census tracts and controlled to pop55; a district's are the Census Bureau's published district row, with pct its share of that row's residents 55+). residents_55_plus_by_group: for each group, people (residents aged 55 and older) and pct (share of pop55), or too_few: true when the estimate's coefficient of variation is above 30% and no figure is given. Groups: hispanic (Hispanic or Latino, of any race), white_nh (White alone, not Hispanic or Latino), black, asian, aian (American Indian and Alaska Native), nhpi (Native Hawaiian and Other Pacific Islander), multi (Two or more races); the race groups are 'alone' and include Hispanic or Latino people, so groups overlap and do not add to 100%. median_household_income: the published ACS median (table B19013) in dollars, with its margin of error; null for Connecticut's former counties. Districts, states and the nation also carry access_by_group: for all residents 55+, each group, and each fifth of census tracts ranked nationally by median household income (income_q1 lowest to income_q5 highest), people, pct_zero_trials_within_60rdmi, median_trials_within_60rdmi (the weighted median number of recruiting trials within 60 road-miles) and pct_gt60rdmi_nci, or too_few: true. These describe who lives near trials, not who enrolls in them.",
     "senators": "States only: the two senators (name, party) and, as s4440, each one's position on the Senate Clinical Trial Modernization Act (S. 4440): sponsor, original (original cosponsor), cosponsor, or none; bill and bill_url name the bill. Empty for DC.",
 }
 
@@ -168,6 +169,18 @@ def main():
     mort_cut = (MO["meta"]["tertiles"].get("all") or [None, None])[1] if MO else None          # "high mortality": rate at or above the upper tertile (map: rate >= cut)
     onc_fields = ON["meta"]["fields"] if ON else []; onc_labels = ON["meta"]["categories"] if ON else {}
     rucc_labels = (RU["meta"].get("labels") or {}) if RU else {}
+    # who lives here and access by group (build_demographics.py); optional, so an older checkout still builds
+    dp = ROOT / "out_adult55" / "demographics.json"; DEMO = json.loads(dp.read_text(encoding="utf-8")) if dp.exists() else None
+    def demo_of(level, key):
+        r = DEMO[level].get(key) if DEMO else None
+        if not r: return None
+        grp = {k: ({"people": v["people"], "pct": v["pct"]} if v["reliable"] else {"people": None, "pct": None, "too_few": True}) for k, v in r["groups"].items()}
+        inc = r["median_household_income"]
+        out = {"residents_55_plus_by_group": grp, "median_household_income": inc["value"] if inc else None, "median_household_income_moe": inc["moe"] if inc else None}
+        if level != "county":
+            out["access_by_group"] = {k: ({f: v[f] for f in ("people", "pct_zero_trials_within_60rdmi", "median_trials_within_60rdmi", "pct_gt60rdmi_nci")} if v and v.get("reliable") else {"too_few": True}) for k, v in r["access"].items()}
+        out["source"] = DEMO["meta"]["source"]
+        return out
 
     def published_inc(binc):   # a state's / the nation's published State Cancer Profiles rates (data.js binc: site -> [rate, cases, status])
         if not binc: return None
@@ -229,7 +242,7 @@ def main():
                 "nonmetro_pct": nonmetro_pct_of(RU["nat"] if RU else None), **split_of(RU["nat"] if RU else None),
                 "incidence_all_sites": clean(nat_ctx.get("inc")), "incidence_all_sites_cases_per_year": clean(nat_ctx.get("cases")),
                 "incidence_published": published_inc(meta.get("nat_binc")),
-                "oncologists": onc_summary(ON["nat"] if ON else None, "national"),
+                "oncologists": onc_summary(ON["nat"] if ON else None, "national"), "demographics": demo_of("national", "US"),
                 "links": {"map": SITE + "map.html", "findings": SITE + "findings.html"}, **common}
 
     # ---- states ----
@@ -255,7 +268,7 @@ def main():
                         "nonmetro_pct": nonmetro_pct_of(ru), **split_of(ru),
                         "incidence_all_sites": clean(sctx.get("inc")), "incidence_all_sites_cases_per_year": clean(sctx.get("cases")),
                         "incidence_published": published_inc(sd.get("binc")),
-                        "oncologists": onc_summary(ON["states"].get(usps) if ON else None, "state"),
+                        "oncologists": onc_summary(ON["states"].get(usps) if ON else None, "state"), "demographics": demo_of("state", fips),
                         "senators": senators_of(usps),
                         "links": {"map": SITE + f"map.html?s={usps}", "brief": SITE + f"brief.html?s={usps}", "community": SITE + f"community.html?s={usps}"}, **common}
 
@@ -288,7 +301,7 @@ def main():
                           "counties": dd.get("counties", []),
                           "nonmetro_pct": clean((RU["districts"].get(key) or {}).get("nonmetro_pct")) if RU else None,
                           "incidence_all_sites": clean((dd.get("ctx") or {}).get("inc")), "incidence_all_sites_cases_per_year": clean((dd.get("ctx") or {}).get("cases")),
-                          "oncologists": onc_summary(ON["districts"].get(key) if ON else None, "district"),
+                          "oncologists": onc_summary(ON["districts"].get(key) if ON else None, "district"), "demographics": demo_of("district", key),
                           "links": {"map": SITE + f"map.html?d={key}", "brief": SITE + f"brief.html?d={key}", "community": SITE + f"community.html?d={key}"}, **common}
 
     # ---- counties: shares from the tract table, population-weighted ----
@@ -359,7 +372,7 @@ def main():
                           "nearest_nci": c.get("nn") or None, "nearest_broad_menu": c.get("nbm") or None,
                           "context": ctx_of(c.get("acs")),
                           "districts": sorted(districts_of_county.get(fips, [])),   # the districts whose `counties` list names this county
-                          **county_layers(fips, c),
+                          **county_layers(fips, c), "demographics": demo_of("county", fips),
                           "links": {"map": SITE + f"map.html?c={fips}", "brief": SITE + f"brief.html?c={fips}", "community": SITE + f"community.html?c={fips}", "trials": SITE + f"trials.html?county={fips}"},
                           **common}
 
