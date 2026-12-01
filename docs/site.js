@@ -207,3 +207,16 @@ window.SITE = (function () {
 
   return { ASK_URL, ASK_TIMEOUT_S, ASK_EXAMPLES, ASK_HINT, ASK_HINT_SHORT, askBoxHTML, mountAskBox, wireAskBox, askStyles, escA, idKind, placeHref, foldOnPhone, teach, TRIPS, USPS, countyName, countyLabel, placeDoubt, placeDoubtAll, dataDate, nice, today, daysOld, stampText, isStale, STALE_DAYS, phaseLabel, namedCancers, cancerLine, plural, listJoin, ordinal, nearestFor, driveTime, rate, period };
 })();
+
+/* Page-view counting (Cloudflare Web Analytics): no cookies and nothing that identifies a visitor. Loaded on the published site only,
+   so local copies and the page tests send nothing. Never loaded on the ZIP finder, whose address can carry a ZIP code: that page
+   also sets a referrer policy of "origin" so the next page's count cannot see the finder's address. Described on about.html#privacy. */
+(function () {
+  const TOKEN = 'c1c090202fb4480896b6caa3bc78583a';
+  if (!['cancertrialaccess.org', 'www.cancertrialaccess.org'].includes(location.hostname)) return;
+  if (/\/find(\.html)?$/.test(location.pathname)) return;
+  const s = document.createElement('script');
+  s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: TOKEN }));
+  document.head.appendChild(s);
+})();
