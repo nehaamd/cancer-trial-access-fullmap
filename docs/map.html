@@ -1917,7 +1917,10 @@
   document.getElementById('btn-reset').addEventListener('click', () => { q.value = ''; chosen = null; clr.hidden = true; });
   const focusQuiet = () => { quiet = true; q.focus({ preventScroll: true }); setTimeout(() => { quiet = false; }, 0); };   // the focus given back (after an answer is closed) does not open the list
   // the box as the question box sees it (ask/ask.js): it asks through ASK.run when the rule above says so, and writes its progress into the status line
-  window.__askHooks.askBox = () => ({ form: qf, input: q, btn: qgo, status: document.getElementById('ask-status'), focus: focusQuiet, phFollow: 'Ask a follow-up, or search a place…',
+  // set(text): the box shows a question that was asked from elsewhere (an example, an "Or ask" link, the homepage), with its list closed
+  // and no earlier row left to act on; a follow-up typed into an answer never comes here: the box keeps what was last typed into it
+  window.__askHooks.askBox = () => ({ form: qf, input: q, btn: qgo, status: document.getElementById('ask-status'), focus: focusQuiet,
+    set: text => { clearTimeout(lookupTimer); q.value = chosen = String(text == null ? '' : text); clr.hidden = !q.value; openList(false); },
     enable: () => { document.body.classList.add('has-ask'); q.placeholder = 'Search a place or ask a question'; q.setAttribute('aria-label', 'Search a place (city, ZIP code, county, district, state or member of Congress), or ask the map a question'); qgo.setAttribute('aria-label', 'Search or ask'); } });
 
   // ---- the menus in the bar (Layer, Explore, more): a button that opens a panel; Escape or a click elsewhere closes it and the focus returns ----

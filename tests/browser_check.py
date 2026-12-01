@@ -13,7 +13,7 @@ registry refresh cannot make it fail by moving a number. The question box's serv
     python3 tests/browser_check.py http://host/    # or checks a site that is already being served
 Exit code 1 if any check fails. Needs: pip install playwright; playwright install chromium (or set CHROME to a browser's path).
 """
-import asyncio, functools, http.server, json, os, re, socket, sys, threading
+import asyncio, http.server, json, os, re, socket, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -27,7 +27,9 @@ def check(name, ok, detail=""):
 
 def serve():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DOCS)); handler.log_message = lambda *a, **k: None
+    class handler(http.server.SimpleHTTPRequestHandler):   # serves docs/ and keeps its request log out of the output
+        def __init__(self, *a, **k): super().__init__(*a, directory=str(DOCS), **k)
+        def log_message(self, *a, **k): pass
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{port}/"
 
@@ -214,66 +216,125 @@ async def main(base):
 
         # ------------------------------------------------------------------ the question box: a follow-up typed into the answer card
         # The question box's server is played here (two steps: one lookup the page runs itself, then an answer about its result), so the
-        # check reads exactly what the page sends with a follow-up and what the card shows. No model is called.
+        # check reads exactly what the page sends with a follow-up and what the card shows. No model is called. Words in a question
+        # steer the played server: "father" the fixed scope text, "fail" a server error, "limit" a rate-limit reply, "slow" a late answer.
         asked = []
 
         async def play(route):
             if route.request.method != "POST": return await route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"})
-            b = json.loads(route.request.post_data or "{}"); turns = b.get("turns") or []; q = b.get("q", "")
+            b = json.loads(route.request.post_data or "{}"); turns = b.get("turns") or []; q = b.get("q", ""); cors = {"access-control-allow-origin": "*"}
             if not turns: asked.append(b)
+            if "slow" in q and not turns: await asyncio.sleep(2.5)
+            if "fail" in q: return await route.fulfill(status=502, content_type="application/json", headers=cors, body=json.dumps({"error": "The model did not answer.", "detail": "played failure"}))
+            if "limit" in q: return await route.fulfill(status=429, content_type="application/json", headers=cors, body=json.dumps({"error": "Too many questions from this address in a minute.", "retry_after_s": 4}))
             if re.search(r"father", q): body = {"v": 3, "kind": "answer", "step": 1, "assistant": [], "sig": "x", "answer": {"answer": SCOPE, "answerable": "no", "not_in_data": ["Eligibility is not in the data."]}, "verification": {"ok": True, "issues": []}, "model": "played"}
             elif not turns:
                 where = [{"field": "state", "op": "=", "value": "TX"}, {"field": "oncologists.count", "op": ">", "value": 0}, {"field": "trials_listed_here", "op": "=", "value": 0}] + ([{"field": "metro", "op": "=", "value": False}] if "rural" in q else [])
-                call = {"id": "toolu_1", "name": "query", "input": {"table": "counties", "where": where, "order_by": [{"field": "pop55", "dir": "desc"}], "limit": 50}}
+                call = {"id": f"toolu_{len(asked)}", "name": "query", "input": {"table": "counties", "where": where, "order_by": [{"field": "pop55", "dir": "desc"}], "limit": 50}}   # a new id for every question, as the real server gives
                 body = {"v": 3, "kind": "tools", "step": 1, "assistant": [{"type": "tool_use", **call}], "sig": "x", "calls": [call]}
             else:
-                n = json.loads(turns[-1]["results"][0]["content"]).get("count")
+                res = turns[-1]["results"][0]; n = json.loads(res["content"]).get("count"); cid = res["tool_use_id"]
                 body = {"v": 3, "kind": "answer", "step": 2, "assistant": [], "sig": "x", "model": "played", "verification": {"ok": True, "issues": []},
                         "answer": {"answer": f"{n} Texas counties match.", "answerable": "yes", "interpretation": "Counties in Texas with oncologists and no recruiting trial" + (" that are rural." if "rural" in q else "."),
-                                   "map": {"unit": "county", "layer": "onc", "state": "TX", "highlight": {"from_call": "toolu_1"}, "highlight_label": "Matching counties"}, "table": {"from_call": "toolu_1"}, "sources": ["counties"], "follow_ups": ["Which of them are rural?"]}}
-            await route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=json.dumps(body))
-        fctx = await browser.new_context(viewport={"width": 1440, "height": 900})
-        await fctx.add_init_script("try { localStorage.setItem('askUrl', 'https://ask.test/ask'); } catch (e) {}")
-        await fctx.route(re.compile(r"ask\.test"), play); await fctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+                                   "map": {"unit": "county", "layer": "onc", "state": "TX", "highlight": {"from_call": cid}, "highlight_label": "Matching counties"}, "table": {"from_call": cid}, "sources": ["counties"], "follow_ups": ["Which of them are rural?"]}}
+            await route.fulfill(status=200, content_type="application/json", headers=cors, body=json.dumps(body))
+
+        async def ask_context(width, height):
+            c_ = await browser.new_context(viewport={"width": width, "height": height})
+            await c_.add_init_script("try { localStorage.setItem('askUrl', 'https://ask.test/ask'); } catch (e) {}")
+            await c_.route(re.compile(r"ask\.test"), play); await c_.route(re.compile(r"workers\.dev"), lambda r: r.abort()); return c_
+        fctx = await ask_context(1440, 900)
         fq = await fctx.new_page(); fq.on("pageerror", lambda e: errors.append(f"follow-up: {str(e)[:160]}"))
         Q1, Q2, Q3 = "Which Texas counties have oncologists but no trials?", "Which of those are rural?", "How many is that?"
-        ANSWERED = "(q => { const c = document.querySelector('#ask-card:not(.busy):not(.err)'); return !!c && c.querySelector('.ask-q').textContent === q; })"
+        ON_CARD = "(q => { const c = document.querySelector('#ask-card:not(.busy):not(.err)'); return !!c && c.querySelector('.ask-q').textContent === q; })"
+        MAPREADY_ASK = "window.DATA && window.ASK && document.querySelectorAll('#map path').length > 3000"
 
-        async def answered(q): await fq.wait_for_function(ANSWERED + f"({json.dumps(q)})", timeout=90000); await fq.wait_for_timeout(400)
-        await fq.goto(base + "map.html"); await fq.wait_for_function("window.DATA && window.ASK && document.querySelectorAll('#map path').length > 3000", timeout=60000)
+        async def answered(q, pg=None): pg = pg or fq; await pg.wait_for_function(ON_CARD + f"({json.dumps(q)})", timeout=90000); await pg.wait_for_timeout(400)
+
+        async def follow(q, key="Enter"):
+            await fq.fill("#ask-fui", q)
+            if key: await fq.press("#ask-fui", key)
+        sent = lambda: (len(asked[-1].get("prior") or []), (asked[-1].get("client") or {}).get("follow"))
+        on_card = lambda: fq.evaluate("(() => { const c = document.getElementById('ask-card'); return c ? { cls: c.className, q: (c.querySelector('.ask-q') || {}).textContent || '', prev: !!c.querySelector('.ask-prev'), field: !!c.querySelector('#ask-fui'), thread: c.querySelectorAll('.ask-thread li').length } : null; })()")
+        await fq.goto(base + "map.html"); await fq.wait_for_function(MAPREADY_ASK, timeout=60000)
         SCOPE = await fq.evaluate("import('./ask/catalog.js').then(m => m.SCOPE_TEXT)")
         await fq.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1)
         n1 = await fq.evaluate("window.__askState.table.count")
-        box = await fq.evaluate("(() => { const f = document.getElementById('ask-fuf'), i = document.getElementById('ask-fui'), r = f.getBoundingClientRect(); return { label: (document.querySelector('label[for=ask-fui]') || {}).textContent || '', button: !!f.querySelector('button[type=submit]'), top: r.top, bottom: r.bottom, vh: innerHeight, thread: !!document.querySelector('#ask-card .ask-thread'), card: document.getElementById('ask-card').getBoundingClientRect().height }; })()")
-        check("follow-up: the answer card ends with a labelled follow-up field, in view without scrolling", box["label"].startswith("Ask a follow-up") and box["button"] and 0 < box["top"] and box["bottom"] <= box["vh"] + 1 and not box["thread"], f"field at {box['top']:.0f} to {box['bottom']:.0f} px of {box['vh']}; the card is {box['card']:.0f} px tall")
-        await fq.fill("#ask-fui", Q2); await fq.press("#ask-fui", "Enter"); await answered(Q2)
+        box = await fq.evaluate("(() => { const f = document.getElementById('ask-fuf'), r = f.getBoundingClientRect(); return { label: (document.querySelector('label[for=ask-fui]') || {}).textContent || '', button: !!f.querySelector('button[type=submit]'), top: r.top, bottom: r.bottom, vh: innerHeight, thread: !!document.querySelector('#ask-card .ask-thread'), top_box: document.getElementById('q').value }; })()")
+        check("follow-up: the answer card ends with a labelled follow-up field, in view without scrolling", box["label"].startswith("Ask a follow-up") and box["button"] and 0 < box["top"] and box["bottom"] <= box["vh"] + 1 and not box["thread"], f"field at {box['top']:.0f} to {box['bottom']:.0f} px of {box['vh']}")
+        await follow("ab"); await fq.wait_for_timeout(300)
+        check("follow-up: a one-word scrap is not sent and the field says why", len(asked) == 1 and "few words" in await fq.inner_text("#ask-fuf-msg") and await fq.get_attribute("#ask-fui", "aria-invalid") == "true")
+        await follow("Which of those", "Escape"); await fq.wait_for_timeout(300); st = await on_card()
+        check("follow-up: Escape while typing keeps the answer and what was typed", bool(st) and st["q"] == Q1 and await fq.input_value("#ask-fui") == "Which of those")
+        await follow(Q2); await answered(Q2)
         b2 = asked[-1]; pr = b2.get("prior") or []
         check("follow-up: a typed follow-up is sent with the answer before it, how that was read and the lookup behind it", b2.get("q") == Q2 and len(pr) == 1 and pr[0].get("q") == Q1 and pr[0].get("answer") == f"{n1} Texas counties match." and "Read as: Counties in Texas with oncologists" in pr[0].get("how", "") and '"oncologists.count"' in pr[0].get("how", "") and f"Result: {n1} counties" in pr[0].get("how", "") and (b2.get("client") or {}).get("follow") == 1, json.dumps(pr)[:200])
         th = await fq.evaluate("(() => { const t = document.querySelector('#ask-card .ask-thread'); return t ? { summary: t.querySelector('summary').textContent, items: t.querySelectorAll('li').length, kick: document.querySelector('#ask-card .ask-kick').textContent } : null; })()")
         n2 = await fq.evaluate("window.__askState.table.count")
         check("follow-up: its card says which question it follows, and the map and table are the follow-up's own", bool(th) and Q1 in th["summary"] and th["items"] == 1 and "follow-up" in th["kick"] and 0 < n2 < n1, f"{n1} counties, then {n2} rural")
-        await fq.reload(); await fq.wait_for_function("window.DATA && window.ASK && document.querySelector('#ask-card .ask-q')", timeout=60000); await fq.wait_for_timeout(1200)
+        check("follow-up: the map's own box keeps the question that was asked through it", await fq.input_value("#q") == box["top_box"] == Q1)
+        # every control in the card can take keyboard focus without ending up under the field
+        COVERED = """(async () => { const card = document.getElementById('ask-card'), inClosed = e => { const d = e.closest('details:not([open])'); return !!d && !e.closest('summary'); };
+          const stops = [...card.querySelectorAll('a[href], button, input, summary, [tabindex="0"]')].filter(e => e.offsetParent !== null && !e.closest('#ask-fuf') && !inClosed(e)); const bad = [];
+          for (const e of stops) { e.focus(); await new Promise(r => setTimeout(r, 120)); const r = e.getBoundingClientRect(), f = document.getElementById('ask-fuf').getBoundingClientRect(); if (r.bottom > f.top + 1 && r.top < f.bottom) bad.push((e.textContent || e.id || e.tagName).trim().slice(0, 24)); }
+          return [stops.length, bad]; })()"""
+        covered = await fq.evaluate(COVERED)
+        check("follow-up: no control that takes keyboard focus is left under the field", covered[0] > 10 and not covered[1], f"{covered[0]} controls" + (f"; covered: {covered[1][:6]}" if covered[1] else ""))
+        await fq.reload(); await fq.wait_for_function(MAPREADY_ASK + " && document.querySelector('#ask-card .ask-q')", timeout=60000); await fq.wait_for_timeout(1200)
         await fq.fill("#ask-fui", Q3); await fq.click("#ask-fuf button[type=submit]"); await answered(Q3)
         check("follow-up: after a reload the conversation continues from the answer on screen", [p_.get("q") for p_ in asked[-1].get("prior") or []] == [Q1, Q2] and await fq.locator("#ask-card .ask-thread li").count() == 2)
-        await fq.go_back(); await fq.wait_for_function(ANSWERED + f"({json.dumps(Q2)})", timeout=20000); await fq.wait_for_timeout(600)
-        await fq.fill("#ask-fui", "Which trial should my father join?"); await fq.press("#ask-fui", "Enter"); await fq.wait_for_selector("#ask-card.plain", timeout=30000)
+        await fq.go_back(); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000); await fq.wait_for_timeout(600)
+        await follow("Which trial should my father join?"); await fq.wait_for_selector("#ask-card.plain", timeout=30000)
         plain = await fq.evaluate("({ field: !!document.getElementById('ask-fui'), back: !!document.querySelector('#ask-card .ask-prev'), text: document.querySelector('#ask-card .ask-a').textContent })")
         check("follow-up: Back returns to the earlier answer, and a follow-up from there leaves out what came after it", [p_.get("q") for p_ in asked[-1].get("prior") or []] == [Q1, Q2])
         check("follow-up: a question about a person's care gets the fixed scope text, no follow-up field, and a way back to the answer", plain["text"].strip() == SCOPE.strip() and not plain["field"] and plain["back"])
-        await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ANSWERED + f"({json.dumps(Q2)})", timeout=20000)
+        # the way back still works after the map has been used: a layer change rewrites the history entry
+        await fq.evaluate("document.querySelector('button[data-m=\"short\"]').click()"); await fq.wait_for_timeout(900)
+        await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000); st = await on_card()
+        check("follow-up: 'Back to the previous answer' works after the map's layer was changed, and focus goes to the answer", st["q"] == Q2 and st["field"] and await fq.evaluate("document.activeElement && document.activeElement.id") == "ask-card" and await fq.evaluate("!!(history.state && history.state.ask && history.state.ask.q)"))
+        await fq.click("#ask-card .ask-reset"); await fq.wait_for_timeout(600)
+        await follow("fail this one please"); await fq.wait_for_selector("#ask-card.err", timeout=30000); st = await on_card()
+        ok_err = st["prev"] and st["thread"] == 2; await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000)
+        check("follow-up: a failed follow-up after 'Reset map' still offers the way back, and it works", ok_err and (await on_card())["q"] == Q2)
+        await follow("limit reached now"); await fq.wait_for_selector("#ask-card.err", timeout=30000); await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000)
+        n_before = len(asked); await follow("And in the rural ones?"); await fq.wait_for_selector("#ask-card.err", timeout=10000); st = await on_card()
+        check("follow-up: asked again during a rate-limit wait, the card says to wait and keeps the way back", len(asked) == n_before and st["prev"] and st["thread"] == 2 and "wait" in (await fq.inner_text("#ask-card .ask-a")).lower())
+        await fq.click("#ask-card .ask-prev"); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000); await fq.wait_for_timeout(4300)   # the wait the played server asked for
+        # a running follow-up: closing it, or going Back, returns to an answer and the late reply changes nothing
+        await follow("slow rural question"); await fq.wait_for_selector("#ask-card.busy", timeout=5000); await fq.click("#ask-card .ask-x"); await fq.wait_for_timeout(300); st = await on_card()
+        ok_close = bool(st) and st["q"] == Q2 and st["field"]; await fq.wait_for_timeout(3500); st = await on_card()
+        check("follow-up: closing a follow-up while it runs returns to the answer it followed, and the late reply is dropped", ok_close and st["q"] == Q2 and "busy" not in st["cls"])
+        await follow("slow rural question two"); await fq.wait_for_selector("#ask-card.busy", timeout=5000); await fq.go_back(); await fq.wait_for_timeout(3800); st = await on_card()
+        check("follow-up: Back while a follow-up runs drops it", bool(st) and "busy" not in st["cls"] and st["q"] in (Q1, Q2), st and st["q"])
+        if st["q"] != Q2: await fq.go_forward(); await fq.wait_for_function(ON_CARD + f"({json.dumps(Q2)})", timeout=20000)
         await fq.click("#ask-card .ask-fuq"); await answered("Which of them are rural?")
-        check("follow-up: a suggested follow-up is asked in the same conversation", (asked[-1].get("client") or {}).get("follow") == 1 and len(asked[-1].get("prior") or []) == 2)
-        await fq.click("#ask-card .ask-new"); await fq.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1)
-        check("follow-up: 'Start a new question' ends the conversation", (asked[-1].get("prior") or []) == [] and "follow" not in (asked[-1].get("client") or {}) and await fq.locator("#ask-card .ask-thread").count() == 0)
+        check("follow-up: a suggested follow-up is asked in the same conversation", sent() == (2, 1))
+        # the map's own box, an "Or ask" link and an example start a new conversation
+        await fq.evaluate("document.getElementById('q').focus()"); await fq.fill("#q", "How many Texas counties have oncologists but no trials at all?"); await fq.press("#q", "Enter"); await answered("How many Texas counties have oncologists but no trials at all?")
+        check("follow-up: a question typed into the map's own box starts a new conversation", sent() == (0, None) and (await on_card())["thread"] == 0 and "follow-up" not in await fq.inner_text("#ask-card .ask-kick"))
+        await follow(Q2); await answered(Q2)
+        await fq.click("#ask-card .ask-new"); await fq.wait_for_timeout(400)
+        gone = await fq.evaluate("({ card: !!document.getElementById('ask-card'), box: document.getElementById('q').value, focus: document.activeElement && document.activeElement.id, state: !!(history.state && history.state.ask) })")
+        check("follow-up: 'Start a new question' closes the answer, empties the box and puts the cursor in it", not gone["card"] and gone["box"] == "" and gone["focus"] == "q" and not gone["state"], json.dumps(gone))
+        await fq.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1)
+        check("follow-up: the question after 'Start a new question' is asked alone", sent() == (0, None) and (await on_card())["thread"] == 0)
+        await fq.click("#ask-card .ask-x"); await fq.wait_for_timeout(300); await fq.evaluate(f"ASK.run({json.dumps(Q3)})"); await answered(Q3)
+        check("follow-up: closing the answer ends the conversation", sent() == (0, None))
         await fctx.close()
-        pctx = await browser.new_context(viewport={"width": 390, "height": 844}); await pctx.add_init_script("try { localStorage.setItem('askUrl', 'https://ask.test/ask'); } catch (e) {}")
-        await pctx.route(re.compile(r"ask\.test"), play); await pctx.route(re.compile(r"workers\.dev"), lambda r: r.abort())
+        pctx = await ask_context(390, 844)
         fp = await pctx.new_page(); fp.on("pageerror", lambda e: errors.append(f"follow-up (phone): {str(e)[:160]}"))
-        await fp.goto(base + "map.html"); await fp.wait_for_function("window.DATA && window.ASK && document.querySelectorAll('#map path').length > 3000", timeout=60000)
-        await fp.evaluate(f"ASK.run({json.dumps(Q1)})"); await fp.wait_for_function(ANSWERED + f"({json.dumps(Q1)})", timeout=90000); await fp.wait_for_timeout(1500)
+        await fp.goto(base + "map.html"); await fp.wait_for_function(MAPREADY_ASK, timeout=60000)
+        await fp.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1, fp); await fp.wait_for_timeout(1100)
         ph = await fp.evaluate("(() => { const i = document.getElementById('ask-fui').getBoundingClientRect(), b = document.querySelector('#ask-fuf button').getBoundingClientRect(); return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, ih: i.height, bh: b.height, right: b.right, vw: innerWidth, fs: parseFloat(getComputedStyle(document.getElementById('ask-fui')).fontSize) }; })()")
         check("follow-up: on a phone the field fits the screen, is large enough to tap and does not zoom the page when focused", ph["over"] <= 2 and ph["ih"] >= 40 and ph["bh"] >= 40 and ph["right"] <= ph["vw"] and ph["fs"] >= 16, json.dumps(ph))
+        covered = await fp.evaluate(COVERED)
+        check("follow-up: on a phone no control that takes keyboard focus is left under the field", covered[0] > 10 and not covered[1], f"{covered[0]} controls" + (f"; covered: {covered[1][:6]}" if covered[1] else ""))
         await pctx.close()
+        sctx = await ask_context(390, 540)   # a short phone: the field waits at the end of the card, so a new answer is not hidden behind it
+        fs_ = await sctx.new_page(); await fs_.goto(base + "map.html"); await fs_.wait_for_function(MAPREADY_ASK, timeout=60000)
+        await fs_.evaluate(f"ASK.run({json.dumps(Q1)})"); await answered(Q1, fs_)
+        check("follow-up: on a short screen the field is not pinned over the answer", await fs_.evaluate("getComputedStyle(document.getElementById('ask-fuf')).position") == "static")
+        await sctx.close()
 
         # ------------------------------------------------------------------ use counts: what the pages send to the site's helper
         # A local copy sends nothing unless localStorage countUrl is set. Here it points at an address this check intercepts, so the
@@ -417,4 +478,12 @@ async def main(base):
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else serve())))
+    # A check that waits for something that never comes ends in an exception, not a FAIL line. It is reported as one, with the
+    # checks that had passed, so the workflow's summary (which reads "FAIL" and "browser check:" lines) never comes out empty.
+    try: code = asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else serve()))
+    except Exception as e:
+        last = RESULTS[-1][0] if RESULTS else "nothing had run"
+        print(f"FAIL the check stopped after \"{last}\": {type(e).__name__}: {str(e).splitlines()[0][:300]}", flush=True)
+        print(f"\nbrowser check: stopped early; {sum(1 for r in RESULTS if r[1])} of {len(RESULTS)} run so far pass; FAILED: the check after \"{last}\"")
+        code = 1
+    sys.exit(code)
