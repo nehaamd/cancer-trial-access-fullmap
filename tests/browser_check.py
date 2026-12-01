@@ -233,6 +233,23 @@ async def main(base):
         cname = await z1.evaluate(f"(EXPLORE.county('{chome}') || {{}}).n || ''")
         check("homepage ZIP search: a ZIP code with a leading zero opens its county on Your community", z1.url.endswith(f"community.html?c={chome}") and bool(cname) and cname in await z1.inner_text("#out"), f"{zhome} to {chome} ({cname})")
         check("homepage ZIP search: the ZIP code is never in an address or in a count", zhome != chome and all(zhome not in u for u in hurls) and all(zhome not in x and '"zip"' not in x for x in hsent) and any('"place":"' + chome + '"' in x for x in hsent), f"{len(hurls)} requests, {len(hsent)} counts read")
+        # Your community leads with the same measure as the homepage and the map: residents with no trial within reach. Expected figures come
+        # from the data API's county file, not from the page's script. The fewer-than-20 share follows as a second figure.
+        crow = next(c for c in json.loads((DOCS / "api" / "all_counties.json").read_text()) if c["id"] == chome)
+        lead = await z1.evaluate("(() => { const li = document.querySelector('#out .facts li'); return [li.querySelector('.num').textContent.trim(), li.querySelector('.text').textContent]; })()")
+        l20_said = (f"{crow['pct_lt20_trials_within_60rdmi']:.1f}% (" in lead[1] and "have fewer than 20" in lead[1]) if crow["people_lt20_trials_within_60rdmi"] else "No one here has fewer than 20" in lead[1]
+        check("Your community: a county leads with the share of residents with no trial within reach", lead[0] == f"{crow['pct_zero_trials_within_60rdmi']:.1f}%" and "no recruiting cancer treatment trial within 60 road-miles" in lead[1] and l20_said, f"{lead[0]} for {cname}; {lead[1][:90]}")
+        some = next(c for c in json.loads((DOCS / "api" / "all_counties.json").read_text()) if 1 < c["pct_zero_trials_within_60rdmi"] < 99 and c["people_zero_trials_within_60rdmi"] > 1000)   # a county where some residents, not all, have no trial
+        zs = await hctx.new_page(); await zs.goto(base + f"community.html?c={some['id']}"); await zs.wait_for_selector("#out .facts li", timeout=30000)
+        lead2 = await zs.evaluate("(() => { const li = document.querySelector('#out .facts li'); return [li.querySelector('.num').textContent.trim(), li.querySelector('.text').textContent]; })()")
+        check("Your community: the lead gives the share and the number of residents with no trial within reach", lead2[0] == f"{some['pct_zero_trials_within_60rdmi']:.1f}%" and f"{some['people_zero_trials_within_60rdmi']:,} people" in lead2[1] and f"{some['pct_lt20_trials_within_60rdmi']:.1f}% (" in lead2[1], f"{some['name']}: {lead2[0]}; {lead2[1][:110]}")
+        await zs.close()
+        check("Your community: the map link opens the map on the same measure", "lt=1" in (await z1.get_attribute("#out .btns a.primary", "href") or ""))
+        await z1.goto(base + f"act.html?c={chome}"); await z1.wait_for_selector("#findings-body .facts li", timeout=30000)
+        check("What could help: a county leads with the same figure", (await z1.inner_text("#findings-body .facts li .num")).strip() == lead[0])
+        # an older link with a ZIP code in its address: the county opens, and the ZIP code is taken out of the address
+        await z1.goto(base + f"community.html?zip={zhome}"); await z1.wait_for_timeout(2500)
+        check("Your community: a ZIP code in the address is replaced by its county", z1.url.endswith(f"community.html?c={chome}") and cname in await z1.inner_text("#out"), z1.url.rsplit("/", 1)[-1])
         await hctx.close()
 
         # ------------------------------------------------------------------ the question box: a follow-up typed into the answer card
