@@ -284,6 +284,14 @@ async def main(base):
         await pp.goto(base + "find.html"); await pp.wait_for_function("window.__findReady", timeout=60000)
         await pp.select_option("#type", "breast"); await pp.fill("#zip", z); await pp.click("#go"); await pp.wait_for_selector("#help:not([hidden])", timeout=30000); ht = await pp.inner_text("#help")
         check("patient page: People who can help follows the results, with the national helplines and the stated rule", "1-800-422-6237" in ht and "ACS ACTS" in ht and "not endorsements" in ht and "Blood Cancer United" not in ht)
+        first = pp.locator("#help-list li").first
+        check("patient page: the group for the chosen cancer type is listed first, with its phone number as a link", await first.get_attribute("data-help") == "type" and "Susan G. Komen" in await first.inner_text() and await first.locator('a[href="tel:1-877-465-6636"]').count() == 1 and await pp.locator('#help-list li[data-help="type"]').count() == 1, (await first.inner_text())[:80])
+        await pp.select_option("#type", "lymphoma"); await pp.click("#go"); await pp.wait_for_timeout(800); hl = [x.strip().split("\n")[0] for x in await pp.locator("#help-list li").all_inner_texts()]
+        check("patient page: lymphoma lists its own group first and the blood-cancer navigator second", len(hl) > 1 and "Lymphoma Research Foundation" in hl[0] and "Blood Cancer United" in hl[1], " | ".join(hl[:2]))
+        await pp.select_option("#type", "gynecologic"); await pp.click("#go"); await pp.wait_for_timeout(800)
+        check("patient page: a group that serves part of a cancer type says which part", "Ovarian cancer only" in await pp.locator('#help-list li[data-help="type"]').inner_text())
+        await pp.select_option("#type", "other_named"); await pp.click("#go"); await pp.wait_for_timeout(800)
+        check("patient page: a cancer type with no group shows the national helplines only", await pp.locator('#help-list li[data-help="type"]').count() == 0 and await pp.locator('#help-list li[data-help="nci"]').count() == 1)
         await pp.select_option("#type", "leukemia"); await pp.click("#go"); await pp.wait_for_timeout(800)
         check("patient page: for a blood cancer the blood-cancer navigator is listed first", "Blood Cancer United" in await pp.locator("#help-list li").first.inner_text())
         bad_links = await pp.evaluate("[...document.querySelectorAll('#help a[target=_blank]')].filter(a => a.protocol !== 'https:' || a.rel.indexOf('noopener') < 0).length")

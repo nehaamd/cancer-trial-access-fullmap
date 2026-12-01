@@ -91,10 +91,24 @@ def main():
     ui = (DOCS / "find.html").read_text(encoding="utf-8")
     for phrase in ("What kind of cancer?", "Your ZIP code", "How far can you travel?", "People who can help", "For information only", "decided by each study team", "stays in your browser", "1-800-4-CANCER", "not endorsements", "Please don't type personal or medical details"):
         if phrase not in ui: fails["the page lost a phrase it must carry"].append(phrase)
+    # 7. the group listed for each cancer type under "People who can help": a key the dropdown has, a name, a sentence, an https link, and
+    #    a phone number written the way the page's tel: links need it. A group that serves only part of its dropdown item must say which part.
+    block = re.search(r"HELP_BY_TYPE = \{(.*?)\};", ui, re.S)
+    groups = re.findall(r"^\s*(\w+): \['((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)', '([^']*)'\],?", block.group(1) if block else "", re.M)
+    if len(groups) < 16: fails["the help list has fewer cancer-type groups than were approved"].append(len(groups))
+    part = {"gynecologic": "Ovarian cancer only", "liver_biliary": "Bile duct cancer only", "mds_mpn": "MDS only", "melanoma_skin": "Melanoma only", "neuroendocrine_endocrine": "Neuroendocrine tumors only"}
+    for key, name, what, url, phone in groups:
+        if key not in {t[0] for t in T["types"]}: fails["a help group is listed for a cancer type the dropdown does not have"].append(key)
+        if key in ("leukemia", "multi", "other_unclassified", "other_named"): fails["a help group is listed where none was approved"].append(key)
+        if not name.strip() or not (20 <= len(what) <= 170) or not what.endswith("."): fails["a help group's name or sentence is missing or too long"].append(key)
+        if not re.fullmatch(r"https://[a-z0-9.-]+\.org/[^\s'\"<>]*", url): fails["a help group's link is not an https link to its own site"].append(f"{key} {url}")
+        if phone and not re.fullmatch(r"1-8\d\d-\d{3}-\d{4}", phone): fails["a help group's phone number is not written as 1-8xx-xxx-xxxx"].append(f"{key} {phone}")
+        if key in part and not what.startswith(part[key]): fails["a group that serves part of a cancer type does not say which part"].append(key)
+    if len({g[0] for g in groups}) != len(groups): fails["a cancer type has two help groups"].append("duplicate key")
     if fails:
         for k, v in sorted(fails.items()): print(f"FAIL {k}: {'; '.join(str(x) for x in v[:6])}")
         print(f"finder check: {len(fails)} kinds of failure"); sys.exit(1)
-    print(f"finder check: {nb:,} trials on the map, {nx:,} added for adults under 55 ({len(kids)} for children only are not listed), {len(X['at']):,} site listings at {len({e[0] for e in X['at']}):,} locations ({len(X['pts'])} not on the map), {len(off)} trials with a state corrected: all pass")
+    print(f"finder check: {nb:,} trials on the map, {nx:,} added for adults under 55 ({len(kids)} for children only are not listed), {len(X['at']):,} site listings at {len({e[0] for e in X['at']}):,} locations ({len(X['pts'])} not on the map), {len(off)} trials with a state corrected: {len(groups)} cancer-type help groups: all pass")
 
 
 if __name__ == "__main__":

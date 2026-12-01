@@ -98,7 +98,7 @@
 <section class="help" id="help" hidden aria-labelledby="help-h">
   <h2 id="help-h">People who can help</h2>
   <ul id="help-list"></ul>
-  <p class="sub">Listed because they help people find and understand trials at no cost. These are not endorsements, and no group pays to appear here.</p>
+  <p class="sub">Listed because they help people find and understand trials at no cost. These are not endorsements, and no group pays to appear here. Some groups' own websites also feature trials from their sponsors.</p>
 </section>
 <p class="ask-ptr" id="ask-ptr">Want to know how your area compares? <a href="map.html">Ask the map a question</a>, such as how far the nearest cancer center is from your county. Please don't type personal or medical details: questions are saved, without your name, to improve the site (<a href="about.html#privacy">what this site records</a>).</p>
 <div id="foot"></div>
@@ -170,8 +170,28 @@
     const usps = FIPS2USPS[z[2].slice(0, 2)], tele = Object.entries(T.tele || {}).filter(([j, sts]) => sts.includes(usps) && pass(+j) && !rows.has(+j)).map(([j]) => +j);
     const list = [...rows.values()].sort((a, b) => a.mi - b.mi || a.sites.length - b.sites.length); last = { zip, z, list, radius, type, age, nsites: facs.size, tele, usps, qtxt }; show = 50; render(); document.getElementById('next').hidden = false; helpList(type); }
   // People who can help: the free navigation services, with any that serve the chosen cancer type first. HELP_BY_TYPE holds one
-  // group per cancer type once the list is approved (type key -> [name, what they offer, link, phone or '']); it is empty until then.
-  const BLOOD = ['leukemia', 'lymphoma', 'myeloma', 'mds_mpn'], HELP_BY_TYPE = {};
+  // group per cancer type (type key -> [name, what they offer, link, phone or '']). The list was approved by Neha Agrawal on 1 Dec 2026;
+  // each entry's wording, link and phone number are as that group's own page gave them when it was opened that day (tests/help_groups.md
+  // has the notes). A description starts with the part of the cancer type the group serves when it does not serve all of it.
+  // Leukemia has no entry: Blood Cancer United, below, is its group. Gastric and esophageal, and sarcoma, have none yet: their groups'
+  // pages could not be opened on 1 Dec 2026.
+  const BLOOD = ['leukemia', 'lymphoma', 'myeloma', 'mds_mpn'], HELP_BY_TYPE = {
+    bladder_urothelial: ['Bladder Cancer Advocacy Network (BCAN)', 'A trial search by stage of bladder cancer and by state, and a support line.', 'https://bcan.org/clinicaltrials/', '1-833-275-4222'],
+    brain_cns: ['National Brain Tumor Society', 'Clinical Trial Finder: answer questions about the diagnosis and get a short list of matching trials.', 'https://braintumor.org/brain-tumors/diagnosis-treatment/stages-of-treatment/clinical-trial-finder/', ''],
+    breast: ['Susan G. Komen', 'Navigators help you decide about, search for and compare breast cancer trials.', 'https://komen.org/clinical-trials/', '1-877-465-6636'],
+    colorectal: ['Fight Colorectal Cancer', 'Explains colorectal cancer trials and how to find one. Its own trial finder is being rebuilt, and there is no phone line.', 'https://fightcolorectalcancer.org/patient-caregivers/education-resources/clinical-trials/', ''],
+    gynecologic: ['Ovarian Cancer Research Alliance (OCRA)', 'Ovarian cancer only. Clinical Trial Navigator: search online or ask to speak with a specialist.', 'https://ocrahope.org/resources-support/clinical-trial-navigator/', ''],
+    head_neck: ['Head and Neck Cancer Alliance', 'Clinical Trial Finder: a short questionnaire, with trial navigators by phone.', 'https://www.headandneck.org/hnc-resources/clinical-trials/clinical-trial-finder/', '1-866-914-6994'],
+    kidney: ['Kidney Cancer Association', 'Clinical Trial Finder and a Patient Navigator Program.', 'https://www.kidneycancer.org/clinical-trials-finder/', '1-800-850-9132'],
+    liver_biliary: ['Cholangiocarcinoma Foundation', 'Bile duct cancer only. Free patient advocates: book a call on its website.', 'https://www.cholangiocarcinoma.org/connect-with-a-patient-advocate/', ''],
+    lung: ['LUNGevity', 'Lung Cancer HELPLine for patients and caregivers, Monday–Friday 9 a.m.–5 p.m. ET, and a guide to clinical trials.', 'https://www.lungevity.org/patients-care-partners/navigating-your-diagnosis', '1-833-797-5800'],
+    lymphoma: ['Lymphoma Research Foundation', 'Helpline staff give information about trials that may be an option.', 'https://lymphoma.org/resourcecenter/treatmentnavigation/', '1-800-500-9976'],
+    mds_mpn: ['MDS Foundation', 'MDS only. A trial-matching service, and a patient liaison by phone.', 'https://mds-foundation.org/learn/clinical-trials/find-a-trial', '1-800-637-0839'],
+    melanoma_skin: ['Melanoma Research Alliance', 'Melanoma only. Clinical Trial Navigator: a short questionnaire that returns matching trials.', 'https://www.curemelanoma.org/patient-eng/clinical-trial-locator/clinical-trial-faq', ''],
+    myeloma: ['Multiple Myeloma Research Foundation', 'Nurse navigators help you find trials, Monday–Friday 9 a.m.–7 p.m. ET.', 'https://themmrf.org/support/patient-navigation-center/', '1-888-841-6673'],
+    neuroendocrine_endocrine: ['Neuroendocrine Tumor Research Foundation', 'Neuroendocrine tumors only. Explains trials and questions to ask, and helps you find a specialist. It has no trial-matching service.', 'https://netrf.org/for-patients/nets-info/net-treatments/clinical-trials', ''],
+    pancreatic: ['Pancreatic Cancer Action Network (PanCAN)', 'Clinical Trial Finder gives you a personal list of trials, and case managers answer questions.', 'https://pancan.org/facing-pancreatic-cancer/patient-services/', '1-877-272-6226'],
+    prostate: ['ZERO Prostate Cancer', 'A trial search for prostate cancer and an explanation of trials.', 'https://zerocancer.org/help-and-support/find-clinical-trial', ''] };
   function helpList(type) { const tel = n => `<a href="tel:${n}">${n}</a>`, ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
     const rows = (HELP_BY_TYPE[type] ? [HELP_BY_TYPE[type]] : []).map(([name, what, url, phone]) => `<li data-help="type"><b>${ext(url, esc(name))}</b>${phone ? ' · ' + tel(phone) : ''}<p>${esc(what)}</p></li>`);
     if (!type || type === 'multi' || type === 'other_unclassified' || BLOOD.includes(type)) rows.push(`<li data-help="blood"><b>${ext('https://bloodcancerunited.org/resources/patients/clinical-trial-support-center-ctsc', 'Clinical Trial Support Center at Blood Cancer United')}</b> · ${tel('1-800-955-4572')}<p>${BLOOD.includes(type) ? 'P' : 'For blood cancers: p'}airs you with a nurse navigator. Formerly The Leukemia &amp; Lymphoma Society.</p></li>`);
