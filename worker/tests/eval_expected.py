@@ -69,7 +69,12 @@ def variants(row):
         return [row["name"], f"{st}-{nn}", f"{st}-{int(nn)}", f"{st}{nn}", f"{sname}'s {o}", f"{sname}’s {o}", f"{o} district of {sname}", f"{sname} {o} district", f"{o} congressional district of {sname}", f"{o} district", f"{o} congressional district"]
     return [row["name"]]
 def place_first(first_rows, among_rows):
-    return {"first": [r["id"] for r in first_rows], "among": {r["id"]: variants(r) for r in among_rows}}
+    # A name an accepted first place also goes by cannot point at another place ("Harris County" is in Texas and in Georgia; "2nd
+    # district" is in every state), so another place keeps only the names that are its own, and is not a candidate when none is left:
+    # before December 2026 "Harris County, Texas has the most" could be read as naming Georgia's and fail.
+    ok = {r["id"] for r in first_rows}; names = {v.lower() for r in first_rows for v in variants(r)}
+    among = {r["id"]: (variants(r) if r["id"] in ok else [v for v in variants(r) if v.lower() not in names]) for r in among_rows}
+    return {"first": [r["id"] for r in first_rows], "among": {k: v for k, v in among.items() if v}}
 
 def district_trials(d):   # ASK_CONTRACT §9.1: distinct recruiting trials with a site in any overlapping county
     u = set()
