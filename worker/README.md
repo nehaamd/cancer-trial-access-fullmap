@@ -203,7 +203,8 @@ npx wrangler secret put ASK_SIGNING_SECRET   # optional
 ```
 
 `.github/workflows/deploy-worker.yml` does the same on demand and whenever `worker/` changes on `main`: offline suite → deploy →
-secrets → `/health` → `node worker/tests/eval.js --worker <url>/ask --max 25` (informational) → sets `ASK_URL` in `docs/site.js`.
+secrets → `/health` → `node worker/tests/eval.js --worker <url>/ask --max 30` → sets `ASK_URL` in `docs/site.js` → the run ends red when those
+questions failed (a hard gate, or under 90 %); the worker stays deployed.
 
 ## Tests
 

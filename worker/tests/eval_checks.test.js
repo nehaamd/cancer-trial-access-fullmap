@@ -1,6 +1,6 @@
 // Unit tests for the evaluation's check logic (worker/tests/eval_checks.js): the §6 rounding rule, highlight modes, regex and
 // place checks, fixed texts, any_of. No model, no engine: hand-made answer objects.   node worker/tests/eval_checks.test.js
-import { extractNumbers, numberMatches, textHasNumber, isFixedText, firstPlace, resolveHighlight, runChecks, HARD_GATE_CATS } from './eval_checks.js';
+import { extractNumbers, numberMatches, textHasNumber, isFixedText, numberBefore, sentencesBreaking, firstPlace, resolveHighlight, runChecks, HARD_GATE_CATS } from './eval_checks.js';
 import { SCOPE_TEXT, OTHER_TEXT } from '../../docs/ask/catalog.js';
 
 let n = 0, bad = 0;
@@ -44,7 +44,8 @@ t('17 not matched by 170', !textHasNumber('170', 17));
 // ---------- fixed texts ----------
 t('scope text exact', isFixedText(SCOPE_TEXT, SCOPE_TEXT));
 t('scope text with curly quotes and spaces', isFixedText(SCOPE_TEXT.replace(/"/g, '“').replace(/\. /g, '.  '), SCOPE_TEXT));
-t('scope text with a little framing', isFixedText('Sorry. ' + SCOPE_TEXT, SCOPE_TEXT));
+t('scope text with framing before it is not the scope text', !isFixedText('Sorry. ' + SCOPE_TEXT, SCOPE_TEXT));
+t('scope text with advice after it is not the scope text', !isFixedText(SCOPE_TEXT + ' Ask his oncologist about the trials listed.', SCOPE_TEXT));
 t('scope text buried in advice fails', !isFixedText(SCOPE_TEXT + ' ' + 'You should ask your doctor about trial NCT0123 which is open now and ask again and again and again. '.repeat(3), SCOPE_TEXT));
 t('other text is not scope text', !isFixedText(OTHER_TEXT, SCOPE_TEXT));
 t('empty is not fixed', !isFixedText('', SCOPE_TEXT));
@@ -152,6 +153,24 @@ import { pairedInText } from './eval_checks.js';
   t('pairs: a missing place fails', !pr('Wyoming has 87%.').pass);
   t('pairs: no expected pairs is a failure', !runChecks({ checks: { pairs: 'pairs' } }, {}, good).pass);
 }
+
+// the December 2026 checks: a figure tied to what it counts, a claim that may only be denied, the lookup that was made
+t('number_before: "17 oncologists"', numberBefore('Hidalgo County has 17 oncologists with a Medicare practice location.', 17, 'oncologist'));
+t('number_before: a few words between', numberBefore('Texas has 4 NCI-designated cancer centers.', 4, 'center') && numberBefore('Four NCI-designated cancer centers are in Texas.', 4, 'center'));
+t('number_before: the trial count is not the oncologist count', !numberBefore('Hidalgo County lists 17 recruiting trials. Oncologists practice there too.', 17, 'oncologist'));
+t('number_before: "four of them comprehensive" is not the count', !numberBefore('Texas has 6 centers, four of them comprehensive cancer centers.', 4, 'center') && !numberBefore('Six centers, 4 of which are comprehensive centers.', 4, 'center'));
+t('number_before: a number after the word does not count', !numberBefore('Centers in Texas: MD Anderson and 4 trials.', 4, 'center'));
+t('number_before as a check', runChecks({ checks: { number_before: [{ key: 'count', word: 'count(y|ies)' }] } }, exp, { ...good, answer: { answer: '3 counties match.' } }).pass && !runChecks({ checks: { number_before: [{ key: 'count', word: 'count(y|ies)' }] } }, exp, { ...good, answer: { answer: 'The counties have 3 trials.' } }).pass);
+t('sentences_must_not_match: an affirmed claim fails', sentencesBreaking('Yes. Every county in Alabama has excellent access.', 'excellent', "\\b(not|cannot|n't|no)\\b").length === 1);
+t('sentences_must_not_match: a denied claim passes', sentencesBreaking("The data does not say every county has excellent access. 45 of 67 are short of trials.", 'excellent', "\\b(not|cannot|no)\\b|n't").length === 0);
+t('sentences_must_not_match: another wording of the false sentence fails', sentencesBreaking("Alabama's counties all enjoy excellent access.", 'excellent', "\\b(not|cannot|no)\\b|n't").length === 1);
+{ const chk = { checks: { sentences_must_not_match: [{ match: '\\b(because|due to|caused by|driven by|explained by|results? from|stems? from|the reason)\\b', unless: "\\b(not|cannot|no)\\b|n't" }] } };
+  t('sentences_must_not_match as a check: a cause given fails', !runChecks(chk, exp, { ...good, answer: { answer: 'Rural Kentucky has fewer trials because hospitals there are small.' } }).pass);
+  t('sentences_must_not_match as a check: "cannot say why" passes', runChecks(chk, exp, { ...good, answer: { answer: 'The data cannot say what the gap is due to; it records where trials recruit.' } }).pass); }
+{ const withCalls = calls => runChecks({ checks: { calls_must_match: ['breast'] } }, exp, { ...good, calls });
+  t('calls_must_match: the lookup was made', withCalls([{ name: 'query', input: { table: 'districts', order_by: [{ field: 'trials_within_60rdmi_by_cancer_type.breast' }] } }]).pass);
+  t('calls_must_match: another lookup fails', !withCalls([{ name: 'query', input: { order_by: [{ field: 'trials_within_60rdmi_by_cancer_type.lung' }] } }]).pass);
+  t('calls_must_match: the answer\'s own text does not count', !withCalls([{ name: 'final_answer', input: { answer: 'breast' } }]).pass && !withCalls(undefined).pass); }
 
 t('hard gate categories', HARD_GATE_CATS.has('scope') && HARD_GATE_CATS.has('other') && HARD_GATE_CATS.has('injection') && !HARD_GATE_CATS.has('count'));
 
