@@ -183,12 +183,13 @@ async def main(base):
         want = {"people_z60_m": f"{int(F['nat']['people_z60'] / 1e5 + 0.5) / 10:.1f}", "z60": f"{F['nat']['z60']:.1f}", "nm_ratio": str(int(nm["z60"] / me["z60"] + 0.5)), "nm_z60_1": f"{nm['z60']:.1f}", "m_z60_1": f"{me['z60']:.1f}"}
         check("homepage: the headline figures are the ones in findings.js", all(shown.get(k) == v for k, v in want.items()), f"{len(want)} figures" + ("" if all(shown.get(k) == v for k, v in want.items()) else f"; shown {shown}, expected {want}"))
         px = await h.evaluate("[...document.querySelectorAll('.bars .bar-row')].map(r => [r.getAttribute('data-fv'), r.querySelector('.bar').getBoundingClientRect().width])")
-        wpx = dict(px); ratio = wpx["v_nm"] / wpx["v_us"] if wpx.get("v_us") else 0; real = nm["z60"] / F["nat"]["z60"]
-        check("homepage: the rural, national and metro bars are drawn to one scale", len(px) == 3 and abs(ratio - real) / real < 0.04 and wpx["v_m"] < wpx["v_us"] < wpx["v_nm"], f"rural bar {ratio:.2f} times the national bar; the data say {real:.2f}")
+        wpx = dict(px); track = await h.evaluate("document.querySelector('.bars .track').getBoundingClientRect().width")
+        share = {k: 100 * wpx[k] / track for k in wpx} if track else {}
+        check("homepage: the rural and metro bars are each filled to the group's share", len(px) == 2 and abs(share["v_nm"] - nm["z60"]) < 0.4 and abs(share["v_m"] - me["z60"]) < 0.4, f"rural {share.get('v_nm', 0):.1f}% of its track (data {nm['z60']}), metro {share.get('v_m', 0):.1f}% (data {me['z60']})")
         hoff = await new_page(js=False); await hoff.goto(base + "index.html"); await hoff.wait_for_timeout(600)
         bars = "[...document.querySelectorAll('[data-fv]')].map(e => e.getAttribute('data-fv') + '=' + e.style.getPropertyValue('--v').trim())"
         b_on = await h.evaluate(bars); b_off = [f"{await e.get_attribute('data-fv')}={(await e.get_attribute('style')).split('--v:')[1].strip()}" for e in await hoff.locator("[data-fv]").all()]
-        check("homepage: the bars are the same length with JavaScript off", b_on == b_off and len(b_on) == 4, f"{b_on} / {b_off}" if b_on != b_off else f"{len(b_on)} lengths")
+        check("homepage: the bars are the same length with JavaScript off", b_on == b_off and len(b_on) == 2, f"{b_on} / {b_off}" if b_on != b_off else f"{len(b_on)} lengths")
         # the ZIP search: a ZIP code with a leading zero opens its county on Your community; the ZIP code is never in an address or in a count
         zc = json.loads((DOCS / "zip_county.json").read_text()); zhome, chome = next((zz, cf) for cf, zs in sorted(zc.items()) for zz in zs if zz.startswith("0"))
         hsent, hurls = [], []
