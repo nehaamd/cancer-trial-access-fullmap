@@ -4,11 +4,15 @@
 The page sends patients to other organizations' pages. Those pages move: a renamed address would leave a patient on an error page, and
 nothing on this site would show it. This script requests every outside link in the help list once and sorts the answers:
 
-    opens          the page answered (after any redirects)
+    opens          the page answered
     moved          it answered, but only after being sent to another address: worth a look, and the new address is given
     home page      it answered with the site's home page instead of the page asked for: the page was probably removed
     did not open   "not found" (404, 410), or the site's name no longer exists
     could not tell the site refused an automated request, or did not answer in time: a person has to open it
+
+Many of these sites refuse a plain automated request, and at least one answers "not found" to it while showing the page to a person
+(mds-foundation.org, 1 Dec 2026). So every link that does not simply open is tried a second time in a real browser (Chromium, through
+Playwright, when it is installed), and a "not found" counts only if the page shown says so or is nearly empty.
 
 It never stops a refresh. Links that did not open, or now land on a home page, are reported as a warning on the run's page and in its
 summary. Every result is written to out/help_links.json, which the refresh commits, so the latest result can be read in the repository.
@@ -66,13 +70,53 @@ def look(url):
     return "could not tell", last or "no answer", ""
 
 
+GONE = re.compile(r"not found|404|can.?t be found|cannot be found|doesn.?t exist|does not exist|no longer (available|exists)|page (is )?missing", re.I)
+WALL = re.compile(r"just a moment|attention required|access denied|are you a robot|verify you are human|security check", re.I)
+
+
+def browser_pass(rows):
+    """Second look, in a real browser, at the links a plain request could not settle. Changes the rows in place."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return "Playwright is not installed, so no link was tried in a browser"
+    with sync_playwright() as p:
+        b = p.chromium.launch(); ctx = b.new_context(user_agent=UA["User-Agent"], locale="en-US", viewport={"width": 1280, "height": 900})
+        for r in rows:
+            pg = ctx.new_page()
+            try:
+                resp = pg.goto(r["url"], wait_until="domcontentloaded", timeout=45000); pg.wait_for_timeout(3000)
+                code = resp.status if resp else 0; final = pg.url; title = " ".join((pg.title() or "").split())[:100]
+                h1 = pg.locator("h1").first.inner_text(timeout=2000) if pg.locator("h1").count() else ""; size = len(pg.inner_text("body", timeout=5000))
+            except Exception as e:
+                r["detail"] = f"{r.get('detail', '')}; in a browser: {type(e).__name__}".strip("; "); continue
+            finally:
+                pg.close()
+            r.pop("now_at", None)
+            if code in (404, 410):
+                if GONE.search(title) or GONE.search(h1) or size < 600: r["result"], r["detail"] = "did not open", f"status {code} in a browser too, page titled '{title}'"
+                else: r["result"], r["detail"] = "could not tell", f"answers 'not found' (status {code}) but shows a page titled '{title}': open it by hand"
+            elif code >= 400 or code == 0 or WALL.search(title):
+                r["result"], r["detail"] = "could not tell", f"status {code or 'none'} in a browser too" + (f", page titled '{title}'" if title else "")
+            else:
+                (h0, p0), (h1n, p1) = norm(r["url"]), norm(final)
+                if (h0, p0) == (h1n, p1): r["result"], r["detail"] = "opens", "in a browser; the site refuses a plain automated request"
+                elif p0 and not p1: r["result"], r["detail"], r["now_at"] = "home page", "sent to the site's home page", final
+                else: r["result"], r["detail"], r["now_at"] = "moved", "sent to another address", final
+        b.close()
+    return ""
+
+
 def main():
     todo = links()
     if len(todo) < 15: print(f"help links: only {len(todo)} links found in {PAGE.name}; the page's code changed and this check must be updated"); sys.exit(1 if "--strict" in sys.argv else 0)
     rows = []
     for key, url in todo:
         status, why, final = look(url); rows.append({"for": key, "url": url, "result": status, **({"detail": why} if why else {}), **({"now_at": final} if final else {})})
-        print(f"{status:14} {key:26} {url}" + (f"  ({why}{': ' + final if final else ''})" if why else ""), flush=True)
+    again = [r for r in rows if r["result"] in ("could not tell", "did not open") and "name was not found" not in r.get("detail", "")]
+    note = browser_pass(again) if again else ""
+    if note: print("help links: " + note)
+    for r in rows: print(f"{r['result']:14} {r['for']:26} {r['url']}" + (f"  ({r.get('detail', '')}{': ' + r['now_at'] if r.get('now_at') else ''})" if r.get("detail") else ""), flush=True)
     n = lambda k: sum(r["result"] == k for r in rows)
     bad = [r for r in rows if r["result"] in ("did not open", "home page")]; unsure = [r for r in rows if r["result"] == "could not tell"]; moved = [r for r in rows if r["result"] == "moved"]
     line = f"help links: {len(rows)} checked: {n('opens')} open, {len(moved)} moved, {len(bad)} did not open, {len(unsure)} could not be told"
