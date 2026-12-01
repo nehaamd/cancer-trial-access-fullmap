@@ -51,7 +51,8 @@
   .stamp-line{font-size:var(--fs-0);color:var(--sky-2);margin:1rem 0 0}
   /* the hero's right side is the product itself: the national map, with its key printed on the card so it reads without a click */
   .hero-map{margin:0;min-width:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(3,20,33,.35)}
-  .hero-map a{display:block;color:inherit;text-decoration:none}
+  .hero-map a{display:block;color:inherit;text-decoration:none;border-radius:12px}
+  .hero-map a:focus-visible{outline:3px solid var(--sand);outline-offset:-3px}   /* drawn inside the card: the card clips anything outside it */
   .hero-map img{width:100%;height:auto;display:block;background:#F7F5F0}
   .hero-map figcaption{display:grid;gap:.4rem;padding:.8rem 1rem .9rem;border-top:1px solid #E3E6EA;color:var(--ink);font-size:var(--fs-0);line-height:1.4}
   .hero-map .key-t{font-weight:700;font-size:var(--fs-1);color:var(--slate);margin:0}
@@ -107,6 +108,7 @@
   .zipf button{flex:0 0 auto;border:0;border-radius:8px;padding:.6rem 1.35rem;font:inherit;font-size:var(--fs-2);font-weight:700;background:var(--navy);color:#fff;cursor:pointer;min-height:46px}
   .zipf button:hover{background:var(--gulf)} .zipf button[disabled]{opacity:.65;cursor:progress}
   .zip-msg{margin:.5rem 0 0;font-size:var(--fs-0);font-weight:600;color:var(--rust);max-width:38ch} .zip-msg:empty{display:none} .zip-msg a{color:inherit}
+  .zip-msg.note{color:var(--ink-2)}   /* looking up, or the file did not load: nothing is wrong with the ZIP code */
   .zip-note{margin:.8rem 0 0;font-size:var(--fs-0);line-height:1.45;color:var(--ink-2);max-width:40ch}
   .explore[hidden],.ask-mount[hidden],form.ask[hidden]{display:none!important}
   .explore .ask-mount{margin:0;min-width:0}
@@ -148,12 +150,35 @@
   .how dl{margin:0;font-size:var(--fs-1)} .how dt{font-weight:650;display:inline} .how dd{display:inline;margin:0;color:var(--ink-2)} .how dd::after{content:"";display:block;margin-bottom:.45rem}
   .what .door{border:0;border-radius:0;padding:0;background:none} .what .door h3{font-family:inherit;font-size:var(--fs-1);font-weight:700;margin:0 0 .6rem} .what .door li:first-child a{border-top:0;padding-top:0}
   .cite{background:#fff;border-left:3px solid var(--sky-2);padding:.65rem .9rem;font-size:var(--fs-0);color:var(--ink-2);overflow-wrap:anywhere;margin:1rem 0 0}
+
+  /* ---- Windows High Contrast and other forced colours: backgrounds are dropped, so the bars and the buttons get edges and system colours ---- */
+  @media (forced-colors:active){
+    .bar-row .track{border:1px solid CanvasText;background:Canvas}
+    .bar-row .bar{forced-color-adjust:none;background:Highlight;box-shadow:none}
+    .btn,.hero .btn,.hero .btn.primary,.zipf button{border:1px solid ButtonText}
+    .hero-map,.door,.facts{border:1px solid CanvasText}
+    .hero-tag::before{background:CanvasText}
+    .hero-map .key .c i{forced-color-adjust:none;background:Highlight;border-color:CanvasText}
+  }
+  /* ---- print: the navy band is paper, its text is ink, and the bars keep their fill whether or not "background graphics" is ticked ---- */
+  @media print{
+    html,body{background:#fff}
+    .hero{background:none!important;color:#000}
+    .hero h1,.hero-stats h2,.stat .v,.stat.key .v{color:#000}
+    .lede,.hero-tag,.stamp-line,.stat p,.stat .s,.stat .v small,.hero-stats .nat-sub{color:#333}
+    .hero-stats{border-top:1px solid #999}
+    .hero .btn,.zipf,.ask-mount{display:none}
+    .hero-map{box-shadow:none;border:1px solid #999}
+    .bar-row .track,.bar-row .bar,.hero-map .key .c i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar-row .track{border:1px solid #777}
+    .gap,.doors-sec,.what{break-inside:avoid-page}
+  }
 </style>
 </head>
 <body>
 <header class="site">
   <div class="brand"><span class="wm-row"><a class="wordmark" href="index.html">Cancer Clinical Trial Access Map</a><span class="beta-tag" title="This site is in beta: methods and figures are reviewed weekly and may change">Beta</span></span><span class="tagline">How far are Americans from a cancer clinical trial?</span></div>
-  <nav class="hdr-links" aria-label="Pages"><a href="map.html">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group"><summary>Advocates &amp; Congress</summary><div><a href="act.html">What could help</a><a href="brief.html">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
+  <nav class="hdr-links" aria-label="Pages"><a href="map.html">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group"><summary>Policymakers &amp; advocates</summary><div><a href="act.html">What could help</a><a href="brief.html">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -169,7 +194,7 @@
            before choosing anything. The picture is assets/map-national.png (rewritten by make_assets.py after each refresh). -->
       <figure class="hero-map">
         <a href="map.html">
-          <img src="assets/map-national.png" width="1600" height="1000" alt="Map of US counties, each with a circle sized by the number of residents 55 and older who have no recruiting cancer treatment trial within 60 road-miles of home; NCI-designated cancer centers marked">
+          <img src="assets/map-national.png" width="1600" height="1000" alt="Map of US counties. A circle marks each county where residents 55 and older have no recruiting cancer treatment trial within 60 road-miles of home, sized by how many; NCI-designated cancer centers are marked">
           <figcaption>
             <p class="key-t">Each circle is a county's older adults with no cancer trial within reach</p>
             <ul class="key">
@@ -187,7 +212,7 @@
       <div class="nat-head"><h2 id="nat-h">Across the United States</h2><p class="nat-sub">Residents aged 55 and older. Distance is measured along the road network from where people live, not as counts per state.</p></div>
       <div class="stats">
         <div class="stat"><p class="v"><small class="pre">about</small><span data-f="t60_typ">250</span></p><p>recruiting cancer trials within 60 road-miles of home for the typical older American</p><p class="s">The median is <span data-f="t60_med">249</span>; a few very large metro areas pull the average up to <span data-f="t60">362</span></p></div>
-        <div class="stat key"><p class="v"><span data-f="people_z60_m">4.3</span><small>million</small></p><p>Americans 55 and older with no recruiting cancer trial within 60 road-miles of home</p><p class="s"><span data-f="z60">4.2</span>% of residents 55 and older</p></div>
+        <div class="stat key"><p class="v"><span data-f="people_z60_m">4.25</span><small>million</small></p><p>Americans 55 and older with no recruiting cancer trial within 60 road-miles of home</p><p class="s"><span data-f="z60">4.2</span>% of residents 55 and older</p></div>
         <div class="stat"><p class="v"><small class="pre">about</small><span data-f="nm_ratio">17</span><span aria-hidden="true">&times;</span><span class="sr-only"> times</span></p><p>as likely to have no trial within reach in rural counties as in metro counties</p><p class="s"><span data-f="nm_z60_1">20.4</span>% of rural residents 55 and older, <span data-f="m_z60_1">1.2</span>% of metro residents</p></div>
       </div>
     </div>
@@ -202,7 +227,7 @@
         <h2 id="gap-h">The geography of opportunity</h2>
         <p class="sub">Where someone lives can dramatically change their access to cancer clinical trials.</p>
         <p class="sub-2">About 1 in <span data-f="nm_1in">5</span> rural residents aged 55 and older has no recruiting cancer trial within 60 road-miles of home. In metropolitan counties it is about 1 in <span data-f="m_1in">85</span>. Rural counties hold <span data-f="nm_pop_pct">16</span>% of older Americans and <span data-f="nm_share_z60">76</span>% of those with no trial within reach.</p>
-        <p class="more"><a href="findings.html#rural">See every state and district in Key findings</a><a href="map.html?rural=1&amp;lt=1">Rural counties on the map</a></p>
+        <p class="more"><a href="findings.html#rural">Rural and metropolitan counties in Key findings</a><a href="map.html?rural=1&amp;lt=1">Rural counties on the map</a></p>
       </div>
       <figure class="bars">
         <div class="bar-row" data-fv="v_nm" style="--v:20.4"><div class="bar-head"><span class="who-l">Rural residents</span><span class="val"><span data-f="nm_z60_1">20.4</span>%</span></div><div class="track"><i class="bar" aria-hidden="true"></i></div></div>
@@ -214,7 +239,7 @@
 
   <!-- Explore: two ways in. Left, a ZIP code: it is matched to its county here in the browser (zip_county.json, the file the map's search and
        Your community use) and the visitor is taken to community.html?c=<county>, so the ZIP code itself is never put in an address or sent
-       anywhere. Right, "Ask the map": a question typed here opens map.html?ask=…, where the question box answers it from the map's own data files
+       anywhere (the field has no name, so that holds with scripts off too: the button then just opens Your community). Right, "Ask the map": a question typed here opens map.html?ask=…, where the question box answers it from the map's own data files
        and the map moves to the matching view. The box is written by SITE.mountAskBox (its examples and its hint live in site.js) once the helper
        is deployed (SITE.ASK_URL); until then the ZIP search stands alone. -->
   <section class="explore solo" id="explore" aria-labelledby="explore-h">
@@ -222,10 +247,10 @@
       <div>
         <h2 id="explore-h">Explore your community</h2>
         <p class="zip-why">Discover what cancer trial access looks like where you live.</p>
-        <form class="zipf" id="zipf" action="community.html" method="get" novalidate>
+        <form class="zipf" id="zipf" action="community.html" method="get" novalidate>   <!-- the field has no name: with scripts off the button opens Your community and the ZIP code goes nowhere -->
           <label for="zip" class="sr-only">ZIP code</label>
-          <div class="zip-row"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="Enter a ZIP code" aria-describedby="zip-msg zip-note"><button type="submit" id="zipb">Explore</button></div>
-          <p class="zip-msg" id="zip-msg" role="alert"></p>
+          <div class="zip-row"><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="16" placeholder="Enter a ZIP code" aria-describedby="zip-msg zip-note"><button type="submit" id="zipb">Explore</button></div>
+          <p class="zip-msg" id="zip-msg" role="status" aria-live="polite"></p>
         </form>
         <p class="zip-note" id="zip-note">Opens the summary for the ZIP code's county: which trials are within reach by road, not whether a person is eligible for one. A care team decides that. Looking for a trial? <a href="find.html">Find a trial near you</a></p>
       </div>
@@ -243,7 +268,7 @@
           <h3>Patients &amp; families</h3>
           <p>Find trials closer to home, and learn what to ask your care team.</p>
           <ul>
-            <li><a href="find.html">Find a trial near you<span>Recruiting trials within driving distance, by cancer type</span></a></li>
+            <li><a href="find.html">Find a trial near you<span>Recruiting trials near a ZIP code, by cancer type and distance</span></a></li>
             <li><a href="community.html">Your community<span>How your county and district compare</span></a></li>
             <li><a href="learn.html">Understand clinical trials<span>Phases, eligibility, and why “recruiting” is not “available”</span></a></li>
           </ul>
@@ -254,7 +279,7 @@
           <p>Identify geographic disparities, district by district, and the bills that would help.</p>
           <ul>
             <li><a href="map.html?u=district&amp;lt=1">Congressional districts<span>Access figures for every district, on the map</span></a></li>
-            <li><a href="brief.html">Printable brief<span>One page for any state, district or county</span></a></li>
+            <li><a href="brief.html">Printable brief<span>The national brief on one page; a place’s own opens from Your community</span></a></li>
             <li><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map<span>Who has signed on, district by district</span></a></li>
             <li><a href="act.html">What could help<span>Remote participation, community sites, and the legislation in play</span></a></li>
           </ul>
@@ -266,7 +291,7 @@
           <ul>
             <li><a href="map.html?sp=industry&amp;lt=1">Industry-sponsored trials<span>The same map, recomputed for industry trials only</span></a></li>
             <li><a href="map.html?type=lung&amp;lt=1">One cancer type at a time<span>The map for lung cancer trials; the filter lists every type</span></a></li>
-            <li><a href="map.html?m=acs&amp;acs=hhinc&amp;lt=1">Who lives where<span>Residents 55 and older by household income, race and ethnicity (Census)</span></a></li>
+            <li><a href="map.html?m=acs&amp;acs=hhinc&amp;lt=1">Who lives where<span>Household income, and residents 55 and older by race and ethnicity (Census)</span></a></li>
           </ul>
         </div>
         <div class="door">
@@ -310,7 +335,7 @@
           <h3>Sources and method</h3>
           <dl>
             <dt>ClinicalTrials.gov.</dt><dd> Recruiting, interventional cancer treatment trials with a US site, open to some adults 55 or older.</dd>
-            <dt>U.S. Census Bureau.</dt><dd> Census tract centroids and American Community Survey population, so distance is measured from where people actually live; congressional district boundaries.</dd>
+            <dt>U.S. Census Bureau.</dt><dd> Census tracts and American Community Survey population, so distance is measured from where people actually live (from each tract’s internal point, the Census Bureau’s central point for it); congressional district boundaries.</dd>
             <dt>National Cancer Institute.</dt><dd> NCI-designated cancer centers, and cancer incidence and death rates from NCI/CDC State Cancer Profiles.</dd>
             <dt>Road distance.</dt><dd> Shortest route on the highway network, in road miles; compared against published city-pair driving distances.</dd>
             <dt>Context and policy.</dt><dd> Rural–urban codes from USDA, Medicare-enrolled oncologists from CMS, and members and cosponsors from public records.</dd>
@@ -336,7 +361,7 @@
 <script>
 (function () {
   const F = window.FINDINGS; if (!F) return;
-  const vals = window.indexVals(F);   // index-vals.js: the same function writes these figures into this file at each data refresh (prerender_findings.js)
+  const vals = window.indexVals(F, 'en-US');   // index-vals.js: the same function writes these figures into this file at each data refresh (prerender_findings.js). English figures on an English page, whatever the browser's language: the page with scripts off shows the same
   document.querySelectorAll('[data-f]').forEach(el => { const v = vals[el.dataset.f]; if (v !== undefined) el.textContent = v; });
   document.querySelectorAll('[data-fv]').forEach(el => { const v = vals[el.dataset.fv]; if (v !== undefined) el.style.setProperty('--v', v); });   // the bars' lengths
   document.querySelectorAll('[data-site-date]').forEach(el => el.textContent = SITE.stampText(F.meta));
@@ -344,16 +369,24 @@
   const dd = SITE.dataDate(F.meta);
   document.getElementById('cite').textContent = `Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/ (data as of ${SITE.nice(dd)}; accessed ${SITE.nice(SITE.today())}).`;
 })();
-
-/* The ZIP search. A ZIP code is matched to its county in the browser (zip_county.json: each county's ZIP codes, fetched the first time the
-   box is used) and the visitor goes to community.html?c=<county FIPS>. The ZIP code is kept as text, so a leading zero survives, and it is
-   never written into an address or sent to the site's counts: community.html records the county, as the ZIP finder does. Without this
-   script the form still works: community.html?zip= opens the same county. */
+</script>
+<script>
+/* The ZIP search, in its own script so it works when the script above does not. A ZIP code is matched to its county in the browser
+   (zip_county.json: each county's ZIP codes, fetched the first time the box is used) and the visitor goes to community.html?c=<county FIPS>.
+   The ZIP code is kept as text, so a leading zero survives, and it is never written into an address or sent to the site's counts:
+   community.html records the county, as the patient page does. With scripts off the form opens Your community and carries nothing. */
 (function () {
   const form = document.getElementById('zipf'), input = document.getElementById('zip'), msg = document.getElementById('zip-msg'), btn = document.getElementById('zipb'); if (!form || !input) return;
   let table = null;
   const load = () => table || (table = fetch('zip_county.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { const Z = {}; Object.entries(j).forEach(([county, zips]) => zips.forEach(z => { Z[z] = county; })); return Z; }).catch(e => { table = null; throw e; }));
-  const say = (html, bad) => { msg.innerHTML = html; if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  // bad: the ZIP code itself is wrong (the field is marked); a note (looking up, could not load) leaves the field unmarked
+  const say = (html, bad) => { msg.innerHTML = html; msg.classList.toggle('note', !bad); if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  const SEARCH = '<a href="community.html">search by city or county name</a>';
+  // ZIP codes that are real and have no county on this map: the territories (Puerto Rico 006-007 and 009, the US Virgin Islands 008, Guam and
+  // the Pacific 969, American Samoa 96799) and military post offices (APO/FPO/DPO: 090-098, 340, 962-966)
+  const noCounty = zip => /^00[6-9]|^969|^96799$/.test(zip) ? 'That ZIP code is in a US territory. This site covers the 50 states and the District of Columbia.'
+    : /^09|^340|^96[2-6]/.test(zip) ? 'That is a military ZIP code (APO, FPO or DPO), which has no county. Enter a ZIP code in the 50 states or DC, or ' + SEARCH + '.'
+    : 'No county found for that ZIP code. Some real ZIP codes (post-office boxes, a single building or campus) have no area on the map. Check the number, or ' + SEARCH + '.';
   input.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
   input.addEventListener('input', () => { if (msg.textContent) say('', false); });
   form.addEventListener('submit', e => {
@@ -361,12 +394,14 @@
     const m = input.value.trim().match(/^(\d{5})(?:[-\s]?\d{4})?$/);   // five digits, or ZIP+4 (the first five are used)
     if (!m) { say('Enter a five-digit ZIP code, such as 02134.', true); input.focus(); return; }
     const zip = m[1]; btn.disabled = true;
+    const slow = setTimeout(() => say('Looking up the ZIP code…', false), 400);   // said only when the file takes a moment to arrive
     load().then(Z => {
-      if (input.value.trim().slice(0, 5) !== zip) return;
+      clearTimeout(slow);
+      if (input.value.trim().slice(0, 5) !== zip) { say('', false); return; }
       const county = Z[zip];
-      if (county) { location.href = 'community.html?c=' + county; return; }
-      say(/^00[6-9]|^969/.test(zip) ? 'That ZIP code is in a US territory. This site covers the 50 states and the District of Columbia.' : 'No county found for that ZIP code. Check the number, or <a href="community.html">search by city or county name</a>.', true); input.focus();
-    }).catch(() => { say('ZIP codes could not be loaded just now. Try again, or <a href="community.html">search on Your community</a>.', true); }).finally(() => { btn.disabled = false; });
+      if (county) { say('', false); location.href = 'community.html?c=' + county; return; }
+      say(noCounty(zip), true); input.focus();
+    }).catch(() => { clearTimeout(slow); say('ZIP codes could not be loaded just now. Try again, or <a href="community.html">search on Your community</a>.', false); }).finally(() => { btn.disabled = false; });
   });
   window.addEventListener('pageshow', () => { btn.disabled = false; });   // coming back with the browser's Back button
 })();

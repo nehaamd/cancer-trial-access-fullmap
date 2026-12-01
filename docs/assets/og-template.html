@@ -27,7 +27,7 @@ const D=window.DATA,C=D.counties,G=window.GEO;
 // The headline number is the one the map and the Key findings page print: the tract sum in findings.js (residents 55+ whose own
 // tract has no trial within 60 road-miles), not the rounded national share times the population, which can differ by 0.1 million.
 const FN=window.FINDINGS&&window.FINDINGS.meta&&window.FINDINGS.meta.pull===D.meta.pull?window.FINDINGS.nat:null;
-document.getElementById('n').textContent=((FN&&FN.people_z60?FN.people_z60:D.meta.nat_core.p*D.meta.nat_core.z60/100)/1e6).toFixed(1);
+document.getElementById('n').textContent=((FN&&FN.people_z60?FN.people_z60:D.meta.nat_core.p*D.meta.nat_core.z60/100)/1e6).toFixed(2);   // two decimals, as the homepage and Key findings write it (4.25 million beside 4.2%)
 if(FN&&FN.t60_med)document.getElementById('typ').textContent='The typical older American has about '+(Math.round(FN.t60_med/10)*10).toLocaleString()+' within reach.';
 const proj=d3.geoAlbersUsa().fitSize([959,594],G.counties);proj.translate([proj.translate()[0]+8,proj.translate()[1]+8]);const path=d3.geoPath(proj);
 // The same layer the map opens on: one neutral fill for every county, and a circle per county sized by residents 55+ with no

@@ -144,10 +144,20 @@ const SNAP = () => ({ v: 3, q: 'Which Texas counties have oncologists but no tri
   calls: [{ name: 'find_places', input: { text: 'Texas' } }, { name: 'query', input: { table: 'counties', where: [{ field: 'state', op: '=', value: 'TX' }, { field: 'oncologists.count', op: '>', value: 0 }, { field: 'trials_listed_here', op: '=', value: 0 }], limit: 50 } }, { name: 'final_answer', input: { answer: 'x' } }] });
 test('the follow-up field: a labelled text field and an Ask button after everything else; a draft survives a re-render; suggestions are escaped', () => {
   const h = R.cardHTML({ ...ctxBase(), draft: 'which of "those" <b>' });
-  assert.ok(h.includes('value="which of &quot;those&quot; &lt;b&gt;"'), 'the draft is kept, escaped'); assert.ok(/<label class="ask-fuf-lab" for="ask-fui">Ask a follow-up/.test(h)); assert.ok(h.includes('maxlength="400"')); assert.ok(h.includes('aria-describedby="ask-fuf-note"') && h.includes('id="ask-fuf-note"'));
+  assert.ok(h.includes('value="which of &quot;those&quot; &lt;b&gt;"'), 'the draft is kept, escaped'); assert.ok(/<label class="ask-fuf-lab" for="ask-fui">Ask a follow-up/.test(h)); assert.ok(h.includes('maxlength="400"')); assert.ok(h.includes('aria-describedby="ask-fuf-msg"') && h.includes('id="ask-fuf-msg" role="status"'), 'the field has a place for its message'); assert.ok(!h.includes('aria-describedby="ask-fuf-note"'), 'the note is part of the label, not read twice');
   assert.ok(h.indexOf('id="ask-fuf"') > h.indexOf('Was this right?'), 'the field is the last thing on the card'); assert.ok(h.trimEnd().endsWith('</form></div>')); assert.ok(h.includes('onsubmit="return false"'), 'the form never submits by itself');
   const f = R.followUpHTML(['<i>x</i>', '', 7, 'a', 'b', 'c'], ''); assert.ok(f.includes('data-q="&lt;i&gt;x&lt;/i&gt;"') && !f.includes('<i>x</i>')); assert.equal((f.match(/ask-fuq/g) || []).length, 3, 'at most three suggestions');
-  assert.ok(!R.followUpHTML([], '').includes('Suggested follow-ups'), 'no heading without suggestions'); assert.ok(R.followUpHTML([], '').includes('Start a new question')); });
+  assert.ok(!R.followUpHTML([], '').includes('Suggested follow-ups'), 'no heading without suggestions'); assert.ok(R.followUpHTML([], '').includes('Start a new question'));
+  // an answer that left nothing to refer back to offers no follow-up: neither the field nor suggestions, only the way out
+  const none = R.cardHTML({ ...ctxBase(), verification: { ok: false, issues: ['x'] }, answer: { ...ANSWER, interpretation: '' } }); assert.ok(!none.includes('ask-fuf') && !none.includes('ask-fuq') && none.includes('Start a new question'));
+  assert.ok(R.cardHTML({ ...ctxBase(), verification: { ok: false, issues: ['x'] } }).includes('id="ask-fuf"'), 'an unshown answer with a reading can still be followed up'); });
+test('text is never cut through a character pair: the context sent, the thread line and the issue link survive an emoji at the cut', () => {
+  const lone = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+  assert.equal(R.sliceSafe('ab🧪', 3), 'ab'); assert.equal(R.sliceSafe('ab🧪', 4), 'ab🧪'); assert.equal(R.sliceSafe(null, 5), '');
+  for (let n = 1195; n <= 1202; n++) { const e = R.priorEntry({ q: 'q', answer: { answer: 'x'.repeat(n) + '🧪🧪 tail', interpretation: 'y'.repeat(398) + '🧪🧪' }, verification: { ok: true }, calls: [{ name: 'query', input: { pad: 'z'.repeat(415) + '🧪🧪🧪' } }] });
+    assert.ok(!lone.test(e.answer) && !lone.test(e.how) && e.answer.length <= 1200, 'no lone half at ' + n); }
+  assert.ok(!lone.test(R.threadHTML([{ q: 'q'.repeat(108) + '🧪🧪', answer: 'a'.repeat(318) + '🧪🧪' }])));
+  const u = R.issueURL({ ...ctxBase(), answer: { ...ANSWER, answer: 'x'.repeat(1498) + '🧪 and more' } }); assert.ok(u.startsWith('https://github.com/'), 'the issue link is built'); assert.ok(R.cardHTML({ ...ctxBase(), answer: { ...ANSWER, answer: 'x'.repeat(1498) + '🧪 and more' } }).includes('id="ask-card"')); });
 test('a follow-up says what it follows: the question before it, and every earlier pair when opened; escaped; none on a first question', () => {
   const thread = [{ q: 'Which Texas counties have oncologists but no trials?', answer: '48 counties in Texas.' }, { q: 'Which of <b>those</b> are rural?', answer: 'Of them, 30 are rural <script>.' }];
   const h = R.cardHTML({ ...ctxBase(), thread });

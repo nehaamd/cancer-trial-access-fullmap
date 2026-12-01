@@ -8,7 +8,7 @@
    blocks and a user turn of tool_result blocks → (within this request, on a verification failure) the failed assistant turn and
    a tool_result error for its final_answer call.
 
-   Rules enforced here: MAX_STEPS model calls per question (the last forced to final_answer), max_tokens 1200, each tool_result
+   Rules enforced here: MAX_STEPS model calls per question (the last forced to final_answer), max_tokens MAX_TOKENS (2,500), each tool_result
    content ≤ 24 KB, ≤ 8 tool calls per turn, final_answer alone in its turn (when it comes with other calls the step returns
    kind:"tools" with ALL calls and the client answers the final_answer call with {ok:true, note:"call final_answer alone, after
    the other results"}; the model then calls final_answer again, alone). */
@@ -38,6 +38,18 @@ export class StepError extends Error { constructor(status, message, detail) { su
 const bad = (msg, detail) => new StepError(400, msg, detail);
 const bytes = s => new TextEncoder().encode(s).length;
 
+// Cuts text to n UTF-16 units without leaving half of a character pair at the end (a lone surrogate is not valid text for the model API).
+export const cut = (s, n) => { const t = String(s).slice(0, n); return /[\uD800-\uDBFF]$/.test(t) ? t.slice(0, -1) : t; };
+// The earlier (question, answer) pairs a request may carry, as the model will be given them: the last MAX_PRIOR entries, each with
+// a question and an answer (whitespace collapsed, cut to length) and optionally how the answer was computed. An entry without
+// both is dropped; [] when nothing usable was sent. index.js uses the same list to decide whether a question is a follow-up.
+export function usablePrior(prior) {
+  if (!Array.isArray(prior)) return [];
+  const flat = (v, n) => cut(v.replace(/\s+/g, ' ').trim(), n);
+  return prior.slice(-MAX_PRIOR).filter(p => p && typeof p === 'object' && typeof p.q === 'string' && typeof p.answer === 'string' && p.q.trim() && p.answer.trim())
+    .map(p => { const how = typeof p.how === 'string' ? flat(p.how, PRIOR_HOW_MAX) : ''; return { q: flat(p.q, Q_MAX), answer: flat(p.answer, PRIOR_ANSWER_MAX), ...(how ? { how } : {}) }; });
+}
+
 // ---------- request validation (§3) ----------
 export function validateBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw bad('The request was not understood.');
@@ -64,9 +76,8 @@ export function validateBody(body) {
     }
     for (const id of ids) if (!seen.has(id)) throw bad('bad transcript', `turn ${i}: call ${id} has no result`);
   }
-  let prior = body.prior === undefined || body.prior === null ? [] : body.prior;
-  if (!Array.isArray(prior)) throw bad('The request was not understood.', 'prior must be a list');
-  prior = prior.slice(-MAX_PRIOR).filter(p => p && typeof p === 'object' && typeof p.q === 'string' && typeof p.answer === 'string' && p.q.trim() && p.answer.trim()).map(p => { const how = typeof p.how === 'string' ? p.how.replace(/\s+/g, ' ').trim().slice(0, PRIOR_HOW_MAX) : ''; return { q: p.q.replace(/\s+/g, ' ').trim().slice(0, Q_MAX), answer: p.answer.replace(/\s+/g, ' ').trim().slice(0, PRIOR_ANSWER_MAX), ...(how ? { how } : {}) }; });
+  if (body.prior !== undefined && body.prior !== null && !Array.isArray(body.prior)) throw bad('The request was not understood.', 'prior must be a list');
+  const prior = usablePrior(body.prior);
   const client = body.client && typeof body.client === 'object' ? { page: String(body.client.page || '').slice(0, 20), unit: String(body.client.unit || '').slice(0, 10), ...(body.client.follow && prior.length ? { follow: 1 } : {}) } : null;   // follow: asked from the answer card's follow-up field
   return { q, turns, prior, client };
 }
@@ -134,7 +145,7 @@ export async function step(body, env, callModel, options = {}) {
     // an answer: a final_answer call, or (after the nudges) a text-only reply
     const final = finals[0] || null;
     const answer = final ? (final.input && typeof final.input === 'object' ? final.input : {}) : { answer: blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim(), answerable: 'partly', interpretation: 'Answered in text without a final_answer call.' };
-    const verification = verify(answer, buildContext({ question: req.q, turns: req.turns, catalog }));
+    const verification = verify(answer, buildContext({ question: req.q, priorQuestions: req.prior.map(p => p.q), turns: req.turns, catalog }));   // the earlier questions of the conversation count as asked; the earlier answers do not
     last = { v: PROTOCOL_VERSION, kind: 'answer', step: stepNo, assistant: blocks, sig: await sign(blocks, secret), answer, verification: { ok: verification.ok, issues: verification.issues, retries }, model, usage };
     if (verification.ok || retries >= MAX_RETRIES) return last;
     retries++; last.verification.retries = retries;

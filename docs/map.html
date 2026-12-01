@@ -404,7 +404,7 @@
 <div class="app">
 <header class="site">
   <div class="brand"><span class="wm-row"><a class="wordmark" href="index.html">Cancer Clinical Trial Access Map</a><span class="beta-tag" title="This site is in beta: methods and figures are reviewed weekly and may change">Beta</span></span><span class="stamp" id="stamp"></span></div>
-  <nav class="hdr-links" aria-label="Pages"><a href="map.html" aria-current="page">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group"><summary>Advocates &amp; Congress</summary><div><a href="act.html">What could help</a><a href="brief.html" id="brief-link">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
+  <nav class="hdr-links" aria-label="Pages"><a href="map.html" aria-current="page">Map</a><a href="findings.html">Key findings</a><details class="hdr-group"><summary>Patients &amp; families</summary><div><a href="find.html">Find a trial near you</a><a href="community.html">Your community</a><a href="learn.html">Understand trials</a></div></details><details class="hdr-group"><summary>Policymakers &amp; advocates</summary><div><a href="act.html">What could help</a><a href="brief.html" id="brief-link">Printable brief</a><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map</a></div></details><a href="methods.html">Methods &amp; data</a><a href="about.html">About</a></nav>
 </header>
 <main class="stage"><h1 class="sr-only">Cancer Clinical Trial Access Map</h1>
   <div id="left" class="stage-map">
@@ -437,7 +437,7 @@
           <button type="button" class="mi" data-xtab="burden">Need vs access<span>Counties with high cancer incidence and low trial access</span></button>
           <button type="button" class="mi" data-xtab="changes">Recent changes<span>What changed in the registry since the last refresh</span></button>
           <div class="lh">Guided explorations</div>
-          <a class="mi" href="map.html?s=KY&amp;rural=1&amp;lt=20&amp;guide=rural-urban">Compare a rural and an urban community</a>
+          <a class="mi" href="map.html?s=KY&amp;rural=1&amp;lt=1&amp;guide=rural-urban">Compare a rural and an urban community</a>
           <a class="mi" href="map.html?type=sarcoma&amp;lt=1&amp;guide=rare">Explore access for a less common cancer</a>
           <a class="mi" href="map.html?u=district&amp;lt=1&amp;guide=district">Investigate your congressional district</a>
           <a class="mi" href="map.html?m=mva&amp;lt=1&amp;guide=deaths">Where cancer deaths are high and trials are far</a>
@@ -820,7 +820,7 @@
     const sz = lg.append('span').attr('class', 'lg-k lg-sizes'); [5000, 25000, 100000].forEach((n, j) => sz.append('span').attr('class', 'lg-size').attr('data-n', n).html(circleSVG(legendR(n), BUB_ONE, BUB_ONE_LINE, .8) + fmt(n) + (j === 2 ? ' residents 55+' : '')));
     lg.append('span').attr('class', 'lg-k lg-mean').text('Bigger circle = more people, not worse access');
     const t = shortTotals(); const how = lg.append('details').attr('class', 'lg-how').property('open', howOpen).on('toggle', function () { howOpen = this.open; });
-    how.append('summary').text('How to read this map'); how.append('p').html(METRICS[metric].how() + (t ? ` Nationally ${(t.all / 1e6).toFixed(1)} million residents 55+ (${pct(100 * t.all / t.pop)}%) have ${fewer(filtersActive() ? true : 'listed')} within 60 road-miles: ${millionsPair(t.nonmetro, t.metro)[0]} million in nonmetro counties, ${millionsPair(t.nonmetro, t.metro)[1]} million in metro counties.` : '')); }
+    how.append('summary').text('How to read this map'); how.append('p').html(METRICS[metric].how() + (t ? ` Nationally ${(t.all / 1e6).toFixed(t.all < 1e7 ? 2 : 1)} million residents 55+ (${pct(100 * t.all / t.pop)}%) have ${fewer(filtersActive() ? true : 'listed')} within 60 road-miles: ${millionsPair(t.nonmetro, t.metro)[0]} million in nonmetro counties, ${millionsPair(t.nonmetro, t.metro)[1]} million in metro counties.` : '')); }
   let howOpen = false;
   function legendStar(lg) { if (document.getElementById('lyr-n').checked) lg.append('span').attr('class', 'lg-star').html('<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="' + d3.symbol().type(d3.symbolStar).size(80)() + '" fill="#0B3C5D" stroke="#fff" stroke-width="1"/></svg>NCI-designated cancer center'); }
   function tipHTML(c) { const i = CI[c.k], fa = filtersActive();
@@ -1917,7 +1917,10 @@
   document.getElementById('btn-reset').addEventListener('click', () => { q.value = ''; chosen = null; clr.hidden = true; });
   const focusQuiet = () => { quiet = true; q.focus({ preventScroll: true }); setTimeout(() => { quiet = false; }, 0); };   // the focus given back (after an answer is closed) does not open the list
   // the box as the question box sees it (ask/ask.js): it asks through ASK.run when the rule above says so, and writes its progress into the status line
-  window.__askHooks.askBox = () => ({ form: qf, input: q, btn: qgo, status: document.getElementById('ask-status'), focus: focusQuiet, phFollow: 'Ask a follow-up, or search a place…',
+  // set(text): the box shows a question that was asked from elsewhere (an example, an "Or ask" link, the homepage), with its list closed
+  // and no earlier row left to act on; a follow-up typed into an answer never comes here: the box keeps what was last typed into it
+  window.__askHooks.askBox = () => ({ form: qf, input: q, btn: qgo, status: document.getElementById('ask-status'), focus: focusQuiet,
+    set: text => { clearTimeout(lookupTimer); q.value = chosen = String(text == null ? '' : text); clr.hidden = !q.value; openList(false); },
     enable: () => { document.body.classList.add('has-ask'); q.placeholder = 'Search a place or ask a question'; q.setAttribute('aria-label', 'Search a place (city, ZIP code, county, district, state or member of Congress), or ask the map a question'); qgo.setAttribute('aria-label', 'Search or ask'); } });
 
   // ---- the menus in the bar (Layer, Explore, more): a button that opens a panel; Escape or a click elsewhere closes it and the focus returns ----

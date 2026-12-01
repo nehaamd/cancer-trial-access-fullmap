@@ -153,19 +153,22 @@ export function priorText(answer, verification) { const ok = !!(verification && 
 // the result. It is context only: the worker never accepts a figure from it (every number in a follow-up's answer must come from
 // that question's own tool results).
 export const HOW_MAX = 1500;
+// cut to at most n UTF-16 units without leaving half of a character pair (an emoji) at the end: a lone half is not valid text
+// to send, and encodeURIComponent throws on it
+export const sliceSafe = (s, n) => { const t = String(s == null ? '' : s).slice(0, n); return /[\uD800-\uDBFF]$/.test(t) ? t.slice(0, -1) : t; };
 export function howText(snap) {
   const a = snap && snap.answer && typeof snap.answer === 'object' ? snap.answer : {}; if (isPlainAnswer(a)) return '';
   const ok = !!(snap.verification && snap.verification.ok), parts = [];
-  const read = String(a.interpretation || '').replace(/\s+/g, ' ').trim(); if (ok && read) parts.push('Read as: ' + read.slice(0, 400).replace(/[.\s]+$/, ''));
-  const calls = (Array.isArray(snap.calls) ? snap.calls : []).filter(c => c && typeof c.name === 'string' && c.name !== 'final_answer').slice(-4).map(c => { let j = ''; try { j = JSON.stringify(c.input || {}); } catch (e) { j = '{}'; } return `${c.name} ${j.length > 420 ? j.slice(0, 419) + '…' : j}`; });
+  const read = String(a.interpretation || '').replace(/\s+/g, ' ').trim(); if (ok && read) parts.push('Read as: ' + sliceSafe(read, 400).replace(/[.\s]+$/, ''));
+  const calls = (Array.isArray(snap.calls) ? snap.calls : []).filter(c => c && typeof c.name === 'string' && c.name !== 'final_answer').slice(-4).map(c => { let j = ''; try { j = JSON.stringify(c.input || {}); } catch (e) { j = '{}'; } return `${c.name} ${j.length > 420 ? sliceSafe(j, 419) + '…' : j}`; });
   if (calls.length) parts.push('Calls: ' + calls.join(' | '));
   const t = snap.table; if (t && Number.isFinite(t.count)) parts.push(`Result: ${t.count} ${t.unit === 'county' ? 'counties' : t.unit === 'district' ? 'districts' : t.unit === 'state' ? 'states' : 'rows'}`);
-  const out = parts.join('. '); return out.length > HOW_MAX ? out.slice(0, HOW_MAX - 1) + '…' : out;
+  const out = parts.join('. '); return out.length > HOW_MAX ? sliceSafe(out, HOW_MAX - 1) + '…' : out;
 }
 // one earlier (question, answer) pair as a follow-up sends it, or null when the answer left nothing to refer back to
 export function priorEntry(snap) {
   if (!snap || typeof snap !== 'object' || typeof snap.q !== 'string') return null;
-  const answer = priorText(snap.answer, snap.verification); if (!answer) return null;
+  const answer = sliceSafe(priorText(snap.answer, snap.verification), 1200); if (!answer) return null;
   const how = howText(snap); return { q: snap.q, answer, ...(how ? { how } : {}) };
 }
 // the conversation an answer belongs to: the pairs it was asked with (its thread), then its own pair; the last PRIOR_MAX are sent
@@ -201,7 +204,7 @@ const KICKER = '<p class="ask-kick">Ask the map</p>';
 // A follow-up says what it follows: the question before it, and (opened) every earlier question of the conversation with its answer,
 // so "those" and "there" can be read against what they refer to. thread: [{q, answer}], oldest first.
 const threadList = thread => (Array.isArray(thread) ? thread : []).filter(p => p && typeof p.q === 'string' && p.q.trim());
-const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? sliceSafe(t, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
 export function threadHTML(thread) {
   const th = threadList(thread); if (!th.length) return '';
   const last = th[th.length - 1];
@@ -270,7 +273,7 @@ export const cardSections = {
   // answer (and up to two before it) as its context, so "which of those are rural?" works. The field stays at the foot of the card while
   // the card scrolls. Its value survives a re-render (sorting the table, Focus) through ctx.draft. The form never submits by itself
   // (onsubmit): ask.js asks the question, and a page that has an older ask.js in its cache does nothing rather than reload.
-  followUps: (ctx, d) => followUpHTML(strList(d.a.follow_ups, 3), ctx.draft),
+  followUps: (ctx, d) => followUpHTML(strList(d.a.follow_ups, 3), ctx.draft, !!priorText(d.a, ctx.verification)),
   details: (ctx, d) => { const ok = d.ok; const pi = plainInterpretation(d.a.interpretation);
     const rules = pi.rules.length ? `<p class="ask-rule"><span class="ask-lead">Rule as read:</span> ${pi.rules.map(r => `<code>${esc(r)}</code>`).join('; ')}</p>` : '';
     const dropped = Array.isArray(ctx.dropped) && ctx.dropped.length ? `<p class="ask-dropped">Not applied to the map: ${ctx.dropped.map(esc).join('; ')}.</p>` : '';
@@ -282,12 +285,15 @@ export const cardSections = {
 export const CARD_SECTIONS = ['top', 'question', 'answer', 'afterAnswer', 'caveats', 'read', 'notInData', 'table', 'mapLine', 'details', 'end', 'followUps'];
 export const FOLLOW_PLACEHOLDER = 'e.g. Which of these are rural?';
 export const FOLLOW_NOTE = 'about this answer. No personal or medical details, please.';
-export function followUpHTML(suggested, draft) {
-  const fu = (Array.isArray(suggested) ? suggested : []).filter(x => typeof x === 'string' && x.trim()).slice(0, 3);
-  return `<div class="ask-fu">${fu.length ? `<span class="ask-lead">Suggested follow-ups</span>${linksHTML(fu, 'ask-fuq')}` : ''}<button type="button" class="ask-new">Start a new question</button></div>
+export function followUpHTML(suggested, draft, canFollow = true) {
+  const fu = canFollow ? (Array.isArray(suggested) ? suggested : []).filter(x => typeof x === 'string' && x.trim()).slice(0, 3) : [];
+  const start = `<div class="ask-fu">${fu.length ? `<span class="ask-lead">Suggested follow-ups</span>${linksHTML(fu, 'ask-fuq')}` : ''}<button type="button" class="ask-new">Start a new question</button></div>`;
+  if (!canFollow) return start;   // an answer that left nothing to refer back to (it failed its check and gave no reading): a follow-up would be asked without context
+  return `${start}
   <form class="ask-fuf" id="ask-fuf" autocomplete="off" novalidate onsubmit="return false">
-    <label class="ask-fuf-lab" for="ask-fui">Ask a follow-up <span class="ask-fuf-note" id="ask-fuf-note">${esc(FOLLOW_NOTE)}</span></label>
-    <div class="ask-fuf-row"><input type="text" id="ask-fui" name="q" maxlength="400" enterkeyhint="send" placeholder="${esc(FOLLOW_PLACEHOLDER)}" value="${esc(draft || '')}" aria-describedby="ask-fuf-note"><button type="submit" class="ask-fuf-go">Ask</button></div>
+    <label class="ask-fuf-lab" for="ask-fui">Ask a follow-up <span class="ask-fuf-note">${esc(FOLLOW_NOTE)}</span></label>
+    <div class="ask-fuf-row"><input type="text" id="ask-fui" name="q" maxlength="400" enterkeyhint="send" placeholder="${esc(FOLLOW_PLACEHOLDER)}" value="${esc(draft || '')}" aria-describedby="ask-fuf-msg"><button type="submit" class="ask-fuf-go">Ask</button></div>
+    <p class="ask-fuf-msg" id="ask-fuf-msg" role="status"></p>
   </form>`;
 }
 const linksHTML = (qs, cls) => qs.map(q => `<button type="button" class="ask-link ${cls}" data-q="${esc(q)}">${esc(q)}</button>`).join('');
@@ -344,7 +350,7 @@ export const ISSUE_NEW = 'https://github.com/nehaamd/cancer-trial-access-fullmap
 export const ISSUE_TITLE = 'Ask the map: problem with an answer';
 export const ISSUE_URL_MAX = 6000;
 export const FEEDBACK_MAX_BYTES = 20 * 1024;
-const cut = (s, n) => { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const cut = (s, n) => { s = String(s == null ? '' : s); return s.length > n ? sliceSafe(s, n - 1) + '…' : s; };
 // the tool calls of a question, compact: [{tool, input}] with each input's JSON capped (no results: they are the site's own data)
 export function compactSteps(calls, maxSteps = 12, maxInput = 300) {
   const list = Array.isArray(calls) ? calls : calls && typeof calls === 'object' ? Object.values(calls) : [];
@@ -366,7 +372,8 @@ export function issueURL(ctx) {
       ...(ctx && ctx.method ? ['', `**Method:** ${ctx.method.title} (${ctx.method.id})`] : []),
       '', '**Steps:**', ...steps.slice(0, nSteps).map(s => `- ${s.tool} ${s.input}`), ...(steps.length > nSteps ? [`- … ${steps.length - nSteps} more`] : []),
       '', `**Data as of:** ${(ctx && ctx.vintages && ctx.vintages.data_as_of) || 'unknown'}${ctx && ctx.model ? ` · model ${ctx.model}` : ''} · ${ok ? 'summary verified' : 'summary not verified'}`, '', '**What looks wrong:** ', ''];
-    return `${ISSUE_NEW}?title=${encodeURIComponent(ISSUE_TITLE)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const body = lines.join('\n'); let enc; try { enc = encodeURIComponent(body); } catch (e) { enc = encodeURIComponent(body.replace(/[\uD800-\uDFFF]/g, '')); }   // half of a character pair cannot be encoded: leave it out rather than fail to draw the card
+    return `${ISSUE_NEW}?title=${encodeURIComponent(ISSUE_TITLE)}&body=${enc}`;
   };
   let ans = cut(a.answer, 1500), interp = cut(a.interpretation, 600), n = steps.length, url = build(ans, n, interp);
   while (url.length > ISSUE_URL_MAX && n > 0) url = build(ans, --n, interp);

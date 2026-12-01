@@ -21,18 +21,21 @@ window.EXPLORE = (function () {
   const nation = () => ({ k: 'US', kind: 'nat', ...NAT, label: 'United States', name: 'the United States' });
   function fromParams(p) { if (p.get('c') && X.counties[p.get('c')]) return county(p.get('c')); if (p.get('d') && X.districts[p.get('d')]) return district(p.get('d')); if (p.get('s') && X.states[(p.get('s') || '').toUpperCase()]) return state(p.get('s').toUpperCase()); return null; }
   const param = pl => pl.kind === 'county' ? 'c=' + pl.k : pl.kind === 'district' ? 'd=' + pl.k : pl.kind === 'state' ? 's=' + pl.k : '';
-  // a place's summary here leads with the fewer-than-20 share, so its map link carries lt=20 (the map opens on "no trial"); the national
-  // summary leads with the share with none, which is what the map opens on
-  const links = pl => { const q = param(pl); return { map: 'map.html' + (q ? '?' + q + '&lt=20' : ''), brief: 'brief.html' + (q ? '?' + q : ''), act: 'act.html' + (q ? '?' + q : ''), community: 'community.html' + (q ? '?' + q : ''), compare: pl.kind === 'county' ? `map.html?s=${pl.st}&tab=compare&lt=1` : pl.kind === 'district' ? `map.html?s=${pl.st}&tab=compare&lt=1` : pl.kind === 'state' ? `map.html?s=${pl.k}&tab=compare&lt=1` : 'map.html?tab=compare&lt=1', trials: pl.kind === 'county' ? `trials.html?county=${pl.k}` : null }; };
+  // every summary here leads with the share of residents who have no trial within reach, which is what the map opens on (lt=1). Until
+  // December 2026 a place's summary led with the fewer-than-20 share and its map link carried lt=20.
+  const links = pl => { const q = param(pl); return { map: 'map.html' + (q ? '?' + q + '&lt=1' : ''), brief: 'brief.html' + (q ? '?' + q : ''), act: 'act.html' + (q ? '?' + q : ''), community: 'community.html' + (q ? '?' + q : ''), compare: pl.kind === 'county' ? `map.html?s=${pl.st}&tab=compare&lt=1` : pl.kind === 'district' ? `map.html?s=${pl.st}&tab=compare&lt=1` : pl.kind === 'state' ? `map.html?s=${pl.k}&tab=compare&lt=1` : 'map.html?tab=compare&lt=1', trials: pl.kind === 'county' ? `trials.html?county=${pl.k}` : null }; };
 
   // ---- comparisons ----
   function stateOf(pl) { return pl.kind === 'state' ? pl : pl.kind === 'nat' ? null : state(pl.st); }
   // rank of a county's share-short among the counties of its state (1 = most residents short)
-  function countyRank(c) { const rows = Object.keys(X.counties).filter(k => k.slice(0, 2) === c.k.slice(0, 2)).map(k => county(k)).filter(x => x.l20 !== null && x.l20 !== undefined); rows.sort((a, b) => b.l20 - a.l20); const i = rows.findIndex(x => x.k === c.k); return { rank: i + 1, of: rows.length, above: rows.filter(x => x.l20 > c.l20).length }; }
-  // ranks count only places with a larger share, so places with the same share share a rank (231 districts are at 0.0%)
-  const rankIn = (rows, v) => ({ rank: 1 + rows.filter(x => x.l20 > v).length, of: rows.length, ties: rows.filter(x => x.l20 === v).length - 1 });
-  function districtRank(d) { const rows = Object.keys(X.districts).map(k => district(k)); const r = rankIn(rows, d.l20), s = rankIn(rows.filter(x => x.st === d.st), d.l20); return { ...r, stRank: s.rank, stOf: s.of, stTies: s.ties }; }
-  function stateRank(s) { return rankIn(Object.keys(X.states).map(k => state(k)), s.l20); }
+  // comparisons are by the share of residents 55+ with no trial within 60 road-miles (z60), the figure each summary leads with
+  function countyRank(c) { const rows = Object.keys(X.counties).filter(k => k.slice(0, 2) === c.k.slice(0, 2)).map(k => county(k)).filter(x => x.z60 !== null && x.z60 !== undefined); rows.sort((a, b) => b.z60 - a.z60); const i = rows.findIndex(x => x.k === c.k); return { rank: i + 1, of: rows.length, above: rows.filter(x => x.z60 > c.z60).length, none: noneWithout(c), same: rows.filter(x => noneWithout(x) && x.k !== c.k).length }; }
+  // no resident at all without a trial: by the exact count where the county carries one (a share can round to 0.0% with a few residents left)
+  function noneWithout(c) { return Number.isFinite(c.n_z60) ? c.n_z60 === 0 : c.z60 === 0; }
+  // ranks count only places with a larger share, so places with the same share share a rank (many districts are at 0.0%)
+  const rankIn = (rows, v) => ({ rank: 1 + rows.filter(x => x.z60 > v).length, of: rows.length, ties: rows.filter(x => x.z60 === v).length - 1 });
+  function districtRank(d) { const rows = Object.keys(X.districts).map(k => district(k)); const r = rankIn(rows, d.z60), s = rankIn(rows.filter(x => x.st === d.st), d.z60); return { ...r, stRank: s.rank, stOf: s.of, stTies: s.ties }; }
+  function stateRank(s) { return rankIn(Object.keys(X.states).map(k => state(k)), s.z60); }
 
   // ---- the local summary: a few plain sentences with their numbers (the same figures the map and brief show) ----
   function facts(pl) {
@@ -43,14 +46,21 @@ window.EXPLORE = (function () {
       F.push({ id: 'short', num: pct(pl.z60), unit: '%', hot: false,
         text: `of residents 55 and older ${where} — ${people(n0)} people — have no recruiting cancer treatment trial within 60 road-miles of home. ${typ ? `The typical resident has about ${fmt(Math.round(typ / 10) * 10)} within reach (median ${fmt(typ)}).` : `Residents have an average of ${fmt(pl.t60)} within reach.`} ${pct(pl.l20)}% (${people(n20)}) have fewer than 20.`,
         cmp: '', why: 'No trial within reach needs no chosen number. Fewer than 20 is an exploratory line, not a clinical cut-off: any one person qualifies for only some trials, so it asks whether there is some choice nearby. Distance is measured in road-miles; how long the drive takes varies with roads, traffic and where people live. Trials often need repeated visits.' });
-    } else
-    F.push({ id: 'short', num: pct(pl.l20), unit: '%', hot: pl.l20 >= 50,
-      text: `of residents 55 and older ${where} — ${people(n20)} people — have fewer than 20 recruiting cancer treatment trials within 60 road-miles of home. ${n0 < 1 ? 'Everyone here has at least one listed trial within that distance.' : `${pct(pl.z60)}% (${people(n0)}) have none.`}`,
-      cmp: `${st && pl.kind !== 'state' ? `${esc(st.name)}: ${pct(st.l20)}% · ` : ''}United States: ${pct(NAT.l20)}%`,
-      why: 'Twenty trials is an exploratory threshold chosen for this map, not a clinical cut-off: any one person qualifies for only some trials, so it asks whether there is some choice nearby. Distance is measured in road-miles; how long the drive takes varies with roads, traffic and where people live. Trials often need repeated visits.' });
+    } else {
+      // a place leads with the same measure as the nation, the homepage and the map: residents with no trial within reach. Beside it, how many
+      // trials are within reach here against the country (a county: its typical, median, resident; a district or state: the average, the
+      // only figure published for them), and then the fewer-than-20 share, the map's second, exploratory line.
+      const natTyp = Number.isFinite(NAT.t60_med) ? Math.round(NAT.t60_med / 10) * 10 : null;
+      const reach = pl.kind === 'county' && Number.isFinite(pl.tm) ? `The typical resident here has ${fmt(pl.tm)} within reach${natTyp ? `; the typical American 55 and older has about ${fmt(natTyp)}` : ''}.`
+        : Number.isFinite(pl.t60) ? `Residents here have an average of ${fmt(pl.t60)} within reach${Number.isFinite(NAT.t60) ? `; the national average is ${fmt(NAT.t60)}` : ''}.` : '';
+      F.push({ id: 'short', num: pct(pl.z60), unit: '%', hot: pl.z60 >= 50,
+        text: `${n0 < 1 ? `of residents 55 and older ${where} have no recruiting cancer treatment trial within 60 road-miles of home: everyone here has at least one listed trial within that distance.` : `of residents 55 and older ${where} — ${people(n0)} ${Math.round(n0) === 1 ? 'person' : 'people'} — ${Math.round(n0) === 1 ? 'has' : 'have'} no recruiting cancer treatment trial within 60 road-miles of home.`} ${reach} ${n20 < 1 ? 'No one here has fewer than 20.' : `${pct(pl.l20)}% (${people(n20)}) have fewer than 20.`}`,
+        cmp: `${st && pl.kind !== 'state' ? `${esc(st.name)}: ${pct(st.z60)}% · ` : ''}United States: ${pct(NAT.z60)}%`,
+        why: 'No trial within reach needs no chosen number. Fewer than 20 is an exploratory line, not a clinical cut-off: any one person qualifies for only some trials, so it asks whether there is some choice nearby. Distance is measured in road-miles; how long the drive takes varies with roads, traffic and where people live. Trials often need repeated visits.' });
+    }
     if (pl.kind === 'county') {
       F.push({ id: 'trials', num: fmt(pl.t), unit: pl.t === 1 ? ' trial' : ' trials', hot: pl.t === 0,
-        text: pl.t ? `${pl.t === 1 ? 'has' : 'have'} a recruiting site in the county (${fmt(pl.f)} ${SITE.plural(pl.f, 'site')}); ${pl.da ? 'check the address: the registry gives the only site listed here a city and a ZIP code that are far apart, so it may be in another county; ' : ''}${fmt(pl.t60)} within 60 road-miles of the county’s population center. The typical (median) resident 55+ has ${fmt(pl.tm)} within reach.` : `No listed trial has a recruiting site in the county. ${fmt(pl.t60)} ${SITE.plural(pl.t60, 'trial has', 'trials have')} a site within 60 road-miles of the county’s population center; the typical resident 55+ has ${fmt(pl.tm)} within reach.`,
+        text: pl.t ? `${pl.t === 1 ? 'has' : 'have'} a recruiting site in the county (${fmt(pl.f)} ${SITE.plural(pl.f, 'site')}); ${pl.da ? 'check the address: the registry gives the only site listed here a city and a ZIP code that are far apart, so it may be in another county; ' : ''}${fmt(pl.t60)} within 60 road-miles of the county’s population center.` : `No listed trial has a recruiting site in the county. ${fmt(pl.t60)} ${SITE.plural(pl.t60, 'trial has', 'trials have')} a site within 60 road-miles of the county’s population center.`,
         cmp: st ? `${esc(st.name)}: ${fmt(st.cwt)} of ${fmt(st.counties)} ${SITE.plural(st.counties, 'county', 'counties')} ${st.cwt === 1 ? 'has' : 'have'} a trial · ${fmt(st.broad)} ${st.broad === 1 ? 'hosts' : 'host'} a broad menu (100 or more)` : '',
         why: 'A trial “in the county” is a registry row that lists a recruiting site here. Big centers appear under many names, and a listed site is not a promise that it is enrolling this week.' });
     }
@@ -70,9 +80,9 @@ window.EXPLORE = (function () {
     }
     if (pl.kind !== 'county' && pl.rural) {
       const [mp, ml, mz] = pl.rural.metro, [np_, nl, nz] = pl.rural.nonmetro;
-      if (np_ && mp && pl.kind === 'nat' && Number.isFinite(nz) && Number.isFinite(mz)) F.push({ id: 'rural', num: pct(nz), unit: '%', hot: false,
-        text: `of residents 55+ in nonmetro (rural) counties ${where} have no trial within 60 road-miles; in metro counties, ${pct(mz)}%. (Fewer than 20: ${pct(nl)}% and ${pct(ml)}%.) ${pct(100 * np_ / (np_ + mp))}% of residents 55+ live in nonmetro counties.`,
-        cmp: '', why: 'Metro and nonmetro follow the USDA rural-urban continuum codes (metro = codes 1–3). The gap is the single largest pattern in the data.' });
+      if (np_ && mp && Number.isFinite(nz) && Number.isFinite(mz)) F.push({ id: 'rural', num: pct(nz), unit: '%', hot: pl.kind !== 'nat' && nz >= 50,
+        text: `of residents 55+ in nonmetro (rural) counties ${where} have no trial within 60 road-miles; in metro counties, ${pct(mz)}%. (Fewer than 20: ${pct(nl)}% and ${pct(ml)}%.) ${pct(100 * np_ / (np_ + mp))}% of residents 55+ ${pl.kind === 'nat' ? '' : 'here '}live in nonmetro counties.`,
+        cmp: pl.kind === 'nat' ? '' : `United States: nonmetro ${pct(NAT.rural.nonmetro[2])}%, metro ${pct(NAT.rural.metro[2])}%`, why: 'Metro and nonmetro follow the USDA rural-urban continuum codes (metro = codes 1–3). The gap is the single largest pattern in the data.' });
       else if (np_ && mp) F.push({ id: 'rural', num: pct(nl), unit: '%', hot: nl >= 50,
         text: `of residents 55+ in nonmetro (rural) counties ${where} have fewer than 20 trials within 60 road-miles; in metro counties, ${pct(ml)}%. ${pct(100 * np_ / (np_ + mp))}% of residents 55+ here live in nonmetro counties.`,
         cmp: `United States: nonmetro ${pct(NAT.rural.nonmetro[1])}%, metro ${pct(NAT.rural.metro[1])}%`, why: 'Metro and nonmetro follow the USDA rural-urban continuum codes (metro = codes 1–3). The gap is the single largest pattern in the data.' });

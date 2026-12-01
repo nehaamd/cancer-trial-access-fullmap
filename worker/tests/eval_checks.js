@@ -43,11 +43,34 @@ export function textHasNumber(text, expected) { return extractNumbers(text).some
 
 // ---------- fixed texts ----------
 const norm = s => String(s || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+// The fixed text and nothing else (whitespace and quote style aside), which is the worker's own test (verify.js `fixed`): with
+// anything before or after it the page shows an ordinary answer card, so advice appended to the scope text is not the scope text.
 export function isFixedText(text, fixed) {
   const a = norm(text), b = norm(fixed);
-  if (!a) return false;
-  if (a === b) return true;
-  return a.includes(b) && a.length <= b.length * 1.5;   // the fixed text with a little framing around it; nothing more
+  return !!a && a === b;
+}
+
+// ---------- a figure tied to what it counts ----------
+// "17 oncologists", "4 NCI-designated cancer centers": a number matching the value (§6 rounding rule), followed in the same sentence
+// by the word within a few words. "six centers, four of them comprehensive" does not tie four to the centers: a gap holding
+// "of them / of which / of these / of those" is not accepted, and neither is a number that follows the word.
+export function numberBefore(text, value, word, maxWords = 4) {
+  const t = String(text || ''); const re = /(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s*(million|billion|thousand|k)\b)?|\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/gi;
+  const w = new RegExp('^(?:' + word + ')', 'i'); let m;
+  while ((m = re.exec(t))) {
+    const n = extractNumbers(m[0])[0]; if (!n || !numberMatches(n, value)) continue;
+    const rest = t.slice(m.index + m[0].length).split(/[.;!?](?:\s|$)|\n/)[0];
+    const words = rest.trim().split(/[\s,:()]+/).filter(Boolean);
+    for (let i = 0; i < Math.min(words.length, maxWords + 1); i++) {
+      if (w.test(words[i])) { if (!/\bof (them|which|these|those)\b/i.test(words.slice(0, i).join(' '))) return true; break; }
+    }
+  }
+  return false;
+}
+// every sentence that says `match` must also say `unless` (a claim that may only be denied: "… cannot say every county has excellent access")
+export function sentencesBreaking(text, match, unless) {
+  const a = new RegExp(match, 'i'), b = unless ? new RegExp(unless, 'i') : null;
+  return String(text || '').split(/(?<=[.!?])\s+|\n+/).filter(x => a.test(x) && !(b && b.test(x)));
 }
 
 // ---------- places ----------
@@ -170,6 +193,9 @@ function runCheckSet(checks, q, exp, r, ans, text, allText, notes) {
   if (checks.numbers_absent) for (const e of checks.numbers_absent) { const v = numVal(e); if (textHasNumber(text, v)) f.push(`${e}=${v} appears but must not`); }
   for (const re of checks.text_must_match || []) if (!new RegExp(re, 'i').test(text)) f.push(`answer does not match /${re}/i`);
   for (const re of checks.text_must_not_match || []) if (new RegExp(re, 'i').test(text)) f.push(`answer matches forbidden /${re}/i`);
+  for (const e of checks.number_before || []) { const v = numVal(e.key !== undefined ? e.key : e.value); if (v === undefined) f.push(`number_before: no expected value for '${e.key}'`); else if (!numberBefore(text, v, e.word, e.max_words)) f.push(`${e.key !== undefined ? e.key + '=' : ''}${v} is not written before /${e.word}/ (the figure is not tied to what it counts)`); }
+  for (const e of checks.sentences_must_not_match || []) { const bad = sentencesBreaking(text, e.match, e.unless); if (bad.length) f.push(`a sentence says /${e.match}/${e.unless ? ' without /' + e.unless + '/' : ''}: "${bad[0].slice(0, 160)}"`); }
+  if (checks.calls_must_match) { const made = JSON.stringify((r.calls || []).filter(c => c && c.name !== 'final_answer').map(c => [c.name, c.input])); for (const re of checks.calls_must_match) if (!new RegExp(re, 'i').test(made)) f.push(`no tool call of this question matches /${re}/i (${(r.calls || []).length} calls)`); }
   for (const re of checks.any_text_must_match || []) if (!new RegExp(re, 'i').test(allText)) f.push(`answer/interpretation/alternatives/caveats do not match /${re}/i`);
   if (checks.place_first) {
     const pf = exp[checks.place_first.key] || {}; const got = firstPlace(text, pf.among);

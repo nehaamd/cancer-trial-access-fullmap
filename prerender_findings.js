@@ -25,6 +25,11 @@ for (const [page, fn] of PAGES) {
   const out2 = out.replace(/(<[a-z]+ [^>]*\bdata-fv="([a-z0-9_]+)" style="--v:)([^";]*)(")/g, (m, open, key, old, close) => {
     if (vals[key] === undefined || vals[key] === null || !/^\d+(\.\d+)?$/.test(String(vals[key]))) { missing.add(key); return m; }
     n++; return open + vals[key] + close; });
+  // every place that names a figure must have been one of the two shapes above: a <span data-f> holding text only, or style="--v:…" straight
+  // after data-fv. A tag written another way (<b data-f>, a span holding another tag, the attributes in another order) is skipped by the
+  // patterns, so before December 2026 it kept whatever was typed in it and --check still passed.
+  const named = (html.match(/\bdata-f="/g) || []).length + (html.match(/\bdata-fv="/g) || []).length;
+  if (named !== n + missing.size && !missing.size) { console.error(`prerender_findings: docs/${page} names ${named} figures (data-f, data-fv) but ${n} are in a form this script writes: <span data-f="key">text</span>, or <tag … data-fv="key" style="--v:number">`); process.exit(1); }
   if (missing.size) { console.error(`prerender_findings: no value for ${[...missing].join(', ')} in docs/${page}`); process.exit(1); }
   if (!n) { console.error(`prerender_findings: no <span data-f> found in docs/${page}`); process.exit(1); }
   if (process.argv.includes('--check')) {

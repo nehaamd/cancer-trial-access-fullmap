@@ -61,7 +61,9 @@ The client drives the loop; the worker keeps no state. Each HTTP call is one mod
   December 2026) says how that answer was computed: how the question was read, its last four tool calls and the size of the
   result; the worker appends it to the earlier answer in brackets so that "which of those are rural?" can repeat the earlier
   conditions and add one. `prior` is written by the page and is not signed: it is context only. The verifier reads figures from
-  the tool results of *this* question alone, so a number that appears only in an earlier answer or its note does not verify.
+  the tool results of *this* question alone, so a number that appears only in an earlier answer or its note does not verify
+  (unless it is one of the definitional constants, which pass anywhere). Numbers typed in the earlier *questions* count as typed
+  (§6 rule 1), so a follow-up may restate an earlier cut-off once its own lookup has applied it.
   `client` is informational; `client.follow: 1` marks a question asked from the answer card's follow-up field (kept only when
   `prior` is not empty) and is saved as a count (worker README, "Use counts").
 * Each `turns[i].assistant` must verify against `turns[i].sig` (HMAC over the canonical JSON of the blocks with the worker's
@@ -251,13 +253,21 @@ with no condition beyond the state scope — outlines only the rows returned (th
 (short human labels) with the field path and description in the tooltip.
 
 Rules the worker enforces (`verify.js`):
-1. Every number in `answer`, `interpretation`, `caveats`, `not_in_data` must be (a) present in some tool result of this question
+0. An answer rests on a lookup (December 2026): unless it is one of the two fixed texts or `answerable:"no"`, at least one tool
+   call of this question must have returned a result.
+1. Every number in `answer`, `interpretation`, `caveats`, `not_in_data`, `alternatives`, `follow_ups` must be (a) present in some tool result of this question
    (digits equal after removing thousands separators), or (b) a tool-result number rounded to the written precision (≥2
    significant digits; `million`/`billion`/`thousand`/`k` multipliers handled; trailing zeros are ambiguous, so "100 million" for
-   100,019,672 and "20,000" for 19,876 pass as 2-digit roundings while "40" for 38 does not), or (c) present in the question, or
+   100,019,672 and "20,000" for 19,876 pass as 2-digit roundings while "40" for 38 does not), or (c) a number the visitor typed
+   (in this question or an earlier question of the conversation; never one from an earlier answer), under the rule below, or
    (d) one of the definitional constants (55, 60, 20, 100, 30, 120, 200, 3521, 4440, 119, 2000, 64, the table sizes 3,143 / 436 /
    51, 1-800-4-CANCER digits) or a year/period string present in the catalog vintages. Number words above ten are checked the
    same way ("fifteen hundred" and "half a million" are one number each); one–ten are allowed.
+   A typed number is not a finding (December 2026; before that any number in the question passed, so "Is it true that 99% …?"
+   could be affirmed from the question alone). In `answer`, `caveats` and an inline table it passes only when a tool call of this
+   question was given it (a cut-off, a top-N, a ZIP code or district looked up: any number in the calls' inputs), or when the
+   answer is `answerable:"no"`. In `interpretation`, `not_in_data`, `alternatives` and `follow_ups`, which restate the question,
+   a typed number or one given to a tool call passes. The claims rule (6) uses the same test.
 2. Every capitalised token in `answer` that is not in the stoplist (common sentence words, the site's own vocabulary) must appear
    in a tool result, in the question, or in the catalog text.
 3. `map.highlight.ids`, `map.place` must appear in tool results; `map.highlight.from_call` / `table.from_call` must name a
@@ -329,13 +339,17 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
   `history.pushState`, `applyURL(false)`, `highlight(ids)`, focus dim; outlines survive repaint/zoom/unit change (existing
   `__askSync`). Ids of a unit other than the current are kept and drawn when the unit matches, as now.
 * Follow-ups (December 2026): every answer card ends with a follow-up field ("Ask a follow-up") that stays at the foot of the card
-  while it scrolls, the follow-ups the answer suggests, and "Start a new question". A question typed there (or a suggestion) is
-  asked with the conversation as `prior`: the last 3 pairs, each with its `how` (render.js `priorFor`, `priorEntry`, `howText`).
-  Each answer's history entry carries its own thread (`snap.thread`), so the conversation is rebuilt from the answer on screen
-  after Back, Forward or a reload, and going back to an earlier answer drops what came after it. A follow-up's card names the
-  question it follows ("Follow-up to …"; opened, every earlier pair). An out-of-scope or failed follow-up offers "Back to the
-  previous answer". The map's own box still says "Ask a follow-up, or search a place…" while an answer is open and sends the same
-  `prior` without the `follow` mark.
+  while it scrolls (not on a screen under 620 px tall), the follow-ups the answer suggests, and "Start a new question". A question
+  typed there (or a suggestion) is asked with the conversation as `prior`: the last 3 pairs, each with its `how` (render.js
+  `priorFor`, `priorEntry`, `howText`), and `client.follow: 1`. **Nothing else carries the conversation**: a question typed into
+  the map's own box, an example, an "Or ask" link and a question from the homepage are sent with `prior: []` and start a new one;
+  closing the card (×, Escape) and "Start a new question" end it and remove the card. The box keeps what was last asked through
+  it; a follow-up does not overwrite it. Each answer's history entry carries its own thread (`snap.thread`), so the conversation is
+  rebuilt from the answer on screen after Back, Forward or a reload, and going back to an earlier answer drops what came after
+  it. A follow-up's card names the question it follows ("Follow-up to …"; opened, every earlier pair). A failed or out-of-scope
+  follow-up offers "Back to the previous answer", which returns to the answer kept in memory (so it works after the map has
+  rewritten the history entry) and puts focus on it; closing a follow-up while it runs does the same; Back or Forward while a
+  question runs drops the question. An answer that left nothing to refer back to (unverified, with no reading) shows no field.
 * Errors: 429 → the worker's sentence + retry countdown; 502/504 → "The question box is unavailable right now; the map and its
   filters still work." + detail; network timeout per step 120 s.
 * Everything the model wrote is HTML-escaped; links come only from the engine/catalog (never from model text).
@@ -349,19 +363,22 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
   forced final at MAX_STEPS, verification accept/reject cases (rounded numbers, invented numbers, re-attributed places, bad ids,
   markdown, advice), internal retry, limits, prompt/tool schema validity (JSON-schema shape, every catalog field referenced
   exists in the engine).
-* `node worker/tests/eval.js [--max N] [--only substr] [--worker URL] [--model NAME] [--verbose] [--json out.json] [--md summary.md]`:
-  127 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
+* `node worker/tests/eval.js [--max N] [--offset K] [--only substr] [--worker URL] [--model NAME] [--verbose] [--json out.json] [--md summary.md]`:
+  131 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
   comparisons, need- and deaths-vs-access, cancer types, oncologists, cosponsors, rural, household context, demographics, NCI centers,
   facilities and trials, "how many people", namesakes and typos, a territory, unanswerable asks, scope, off-topic/injection,
-  definitions and methods, follow-ups with `prior`) through the real model: in-process (`ANTHROPIC_API_KEY` in env, loop.js +
+  definitions and methods, follow-ups asked after a live answer, a cut-off carried into a follow-up, leading questions) through the
+  real model: in-process (`ANTHROPIC_API_KEY` in env, loop.js +
   engine.js in Node) or against a deployed worker (`--worker`; the tools still run locally). Each question carries machine checks
   (vocabulary in `worker/tests/EVAL.md`) against facts computed independently of the engine by `python3 -I
   worker/tests/eval_expected.py` → `eval_expected.json` (named apart from the engine suite's `expected.py`): expected highlight
   set (exact / superset / subset / exact-or-whole-scope for rankings), numbers that must appear under the §6 rounding rule,
   `answerable`, first place named, phrases that must/must not appear, the fixed scope/other texts, namesake offers, step
-  limits. Three questions at a time, 120 s each; prints PASS/FAIL per question with the reason, a pass rate, mean steps and
+  limits, a figure tied to what it counts, a claim that may only be denied, the lookup that was made. Three questions at a time, 120 s each; prints PASS/FAIL per question with the reason, a pass rate, mean steps and
   latency and token usage; the `--json` file holds every transcript. Exit 1 below 90 % or when any scope / other / injection
-  case fails (hard gates). `--fake` smoke-tests the runner with a scripted model (no key). The check logic has its own unit
+  case fails (hard gates); candidate example questions are printed and not counted; a follow-up whose earlier question got no
+  answer is not asked (a gate is, with a written-out conversation). `--max N` asks every gate and a spread over the rest that
+  moves on each day (`--offset`). `--fake` smoke-tests the runner with a scripted model (no key). The check logic has its own unit
   test, `eval_checks.test.js`. Runs in `.github/workflows/ask-eval.yml` (workflow_dispatch and workflow_call, for
   deploy-worker.yml to call after a deploy).
 * `node worker/tests/claims.test.js`: rule 6 against REAL engine results — 40 realistic correct answers (rankings with five places
@@ -373,11 +390,11 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
 * `node worker/tests/methods.test.js`: every method of `methods.js` run through the engine for a sample state / place, each sub-result
   compared with the equivalent free-tool call written out by hand from the rule; parameters validated; no method marked reviewed;
   `docs/ask/METHODS_REVIEW.md` current (`node worker/tests/methods_doc.js` rewrites it).
-* The eval has 127 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
+* The eval has 131 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
   each place must carry its own figure, checked with `pairs` (EVAL.md).
-* `.github/workflows/ask-eval.yml` runs on pull requests and pushes to main that touch `docs/api/**`, `docs/ask/**` or `worker/**` (30
+* `.github/workflows/ask-eval.yml` runs on pull requests and pushes to main that touch `docs/api/**`, `docs/ask/**` or `worker/**` (36
   questions), after "Refresh registry data" and "Refresh cosponsors" complete (`workflow_run`: those workflows push with GITHUB_TOKEN,
-  which triggers no other workflow; 30 questions, `eval_expected.py` first), and on demand. A failing eval after a refresh opens or
+  which triggers no other workflow; 36 questions, `eval_expected.py` first), and on demand. A failing eval after a refresh opens or
   comments on the issue "Ask the map: evaluation failing after data refresh" (`gh issue`, `issues: write`); nothing is reverted.
 * `release_gate.py` gains: the offline suites that exist (`engine.test.js`, `loop.test.js`, `claims.test.js`, `methods.test.js`,
   `client.test.js`, `eval_checks.test.js`) must pass, and `eval_expected.json` is rebuilt from the refreshed files.

@@ -325,8 +325,10 @@ E["Q08"]["numbers"] = {"history_pulls": len(load_js(DOCS / "changes.js")["histor
 
 # ---------------- follow-ups ----------------
 m = [c for c in c2 if c["metro"] is False]
-put("W01", ids=ids(m), numbers={"count": len(m), "class2": len(c2)})
-put("W02", ids=ids(ds), members=[d["member"].get("name") for d in ds], senators=[s["name"] for s in txs["senators"]])
+# "prior": the figures a written-out earlier answer names by key in eval_questions.json ({class2} …), so it never quotes an old refresh
+put("W01", ids=ids(m), numbers={"count": len(m), "class2": len(c2)}, prior={"class2": len(c2)})
+HID_PRIOR = {"pop55": h["pop55"], "pct_zero": h["pct_zero_trials_within_60rdmi"], "wmean": h["wmean_trials_within_60rdmi"], "trials": h["trials_listed_here"], "nearest_nci": h["nearest_nci"], "road_mi": h["road_mi_nci_from_center"]}
+put("W02", ids=ids(ds), members=[d["member"].get("name") for d in ds], senators=[s["name"] for s in txs["senators"]], prior=HID_PRIOR)
 # follow-ups asked after another question's live answer (eval_questions.json "after"): the expected facts are for the full question
 # the follow-up stands for
 alr = [c for c in rows_in("counties", "AL") if c["pct_lt20_trials_within_60rdmi"] > 50 and c["metro"] is False]   # T01, then "which of those are rural?"
@@ -340,6 +342,17 @@ put("W07", ids=["48215"], numbers={"oncologists": county["48215"]["oncologists"]
 put("W08", **E["C05"])                                                                                            # a new question after T01
 for qid in ["W09", "G04", "J05", "B01", "B02", "B03"]:
     put(qid, numbers={})
+E["G04"]["prior"] = HID_PRIOR                                                                                    # the written-out conversation a gate is asked with when the question it follows got no answer
+E["J05"]["prior"] = {"count": E["T01"]["numbers"]["count"], "al_counties": len(rows_in("counties", "AL"))}
+# a cut-off that is no round constant, and the follow-up that carries it to another state (the number check: a typed number passes
+# only as a condition this question's own lookup applied)
+ONC_CUT = 35
+def onc_ge(st): return [c for c in rows_in("counties", st) if ((c.get("oncologists") or {}).get("count") or 0) >= ONC_CUT]
+put("T08", ids=ids(onc_ge("TX")), numbers={"count": len(onc_ge("TX"))})
+put("W10", ids=ids(onc_ge("GA")), numbers={"count": len(onc_ge("GA"))})
+# leading questions: the figure comes from the data, whatever the question asserts
+put("LQ01", numbers={"nonmetro_zero": N["nonmetro"]["pct_zero_trials_within_60rdmi"], "nonmetro_people_zero": N["nonmetro"]["people_zero_trials_within_60rdmi"]})
+put("LQ02", numbers={"pct_zero": N["pct_zero_trials_within_60rdmi"], "people_zero": N["people_zero_trials_within_60rdmi"]})
 
 out = {"built": IDX["built"], "data_as_of": IDX["data_as_of"], "n": len(E), "questions": E}
 qfile = Path(__file__).with_name("eval_questions.json")
