@@ -250,6 +250,36 @@ def main():
                        'hr_n_cosponsors': COSPONSORS['bills']['ctma_hr']['n_cosponsors'], 's_introduced': COSPONSORS['bills']['ctma_s']['introduced'],
                        'roles': sorted({r['role'] for bills in COSPONSORS['by_member'].values() for r in bills.values()})}
 
+    # who lives here: recounted from build_demographics.py's own output (out_adult55/demographics.json), not from the API tables the engine reads
+    with open(os.path.join(ROOT, 'out_adult55', 'demographics.json'), encoding='utf-8') as fh:
+        DM = json.load(fh)
+    def grp(level, key, g, what):
+        v = DM[level][key]['groups'][g]
+        return v[what] if v['reliable'] else None
+    def acc(level, key, g, what):
+        v = DM[level][key]['access'].get(g)
+        return v[what] if v and v.get('reliable') else None
+    def inc(level, key):
+        v = DM[level][key]['median_household_income']
+        return v['value'] if v else None
+    black = order(counties, lambda c: grp('county', c['id'], 'black', 'pct'))
+    st_fips = {s['id']: s['fips'] for s in states}
+    hisp_states = order(states, lambda x: grp('state', st_fips[x['id']], 'hispanic', 'people'))
+    aian_d = order(districts, lambda d: acc('district', d['geoid'], 'aian', 'pct_zero_trials_within_60rdmi'))
+    poorest = order(counties, lambda c: inc('county', c['id']), desc=False)
+    E['demographics'] = {
+        'top5_black_pct_ids': [c['id'] for c in black[:5]], 'top5_black_pct': [grp('county', c['id'], 'black', 'pct') for c in black[:5]],
+        'black_pct_nulls': sum(1 for c in counties if grp('county', c['id'], 'black', 'pct') is None),
+        'black_pct_ge_50': sum(1 for c in counties if (grp('county', c['id'], 'black', 'pct') or 0) >= 50),
+        'top3_hispanic_people_states': [x['id'] for x in hisp_states[:3]], 'top3_hispanic_people': [grp('state', st_fips[x['id']], 'hispanic', 'people') for x in hisp_states[:3]],
+        'harris_income': inc('county', '48201'), 'income_nulls': sum(1 for c in counties if inc('county', c['id']) is None),
+        'poorest3_ids': [c['id'] for c in poorest[:3]], 'poorest3_income': [inc('county', c['id']) for c in poorest[:3]],
+        'us_aian': [acc('national', 'US', 'aian', k) for k in ('people', 'pct_zero_trials_within_60rdmi', 'median_trials_within_60rdmi', 'pct_gt60rdmi_nci')],
+        'us_q1_zero': acc('national', 'US', 'income_q1', 'pct_zero_trials_within_60rdmi'), 'us_q5_zero': acc('national', 'US', 'income_q5', 'pct_zero_trials_within_60rdmi'),
+        'us_all_zero': acc('national', 'US', 'all', 'pct_zero_trials_within_60rdmi'), 'us_pct_zero': national['pct_zero_trials_within_60rdmi'],
+        'top3_aian_zero_districts': [d['id'] for d in aian_d[:3]], 'aian_zero_district_nulls': sum(1 for d in districts if acc('district', d['geoid'], 'aian', 'pct_zero_trials_within_60rdmi') is None),
+        'ms_black_pct': grp('state', st_fips['MS'], 'black', 'pct'), 'us_multi_pct': grp('national', 'US', 'multi', 'pct')}
+
     out = os.path.join(HERE, 'expected.json')
     with open(out, 'w', encoding='utf-8') as fh:
         json.dump(E, fh, indent=1, sort_keys=True)

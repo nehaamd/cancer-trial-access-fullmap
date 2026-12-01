@@ -208,6 +208,54 @@ async def main(base):
         check("use counts: every post is small and carries only a name and short fields", all(len(x) < 600 and set(json.loads(x)) == {"v", "name", "props"} for x in sent if x), f"{len(sent)} posts")
         await cctx.close()
 
+        # ------------------------------------------------------------------ who lives here (race, ethnicity and income of residents 55+)
+        # Every expectation is read from the page's own demographics.js, so a new Census release cannot make these fail by moving a number.
+        w = await new_page(1440, 1000); MAPREADY = "window.DATA && document.querySelectorAll('#map path').length > 3000"
+        await w.goto(base + "map.html"); await w.wait_for_function(MAPREADY, timeout=60000); await w.wait_for_timeout(1200)
+        DEMO = await w.evaluate("window.DEMO || null"); check("who lives here: the map loads demographics.js", bool(DEMO and DEMO.get("c") and DEMO.get("nat")))
+        if DEMO:
+            GK = [g[0] for g in DEMO["meta"]["groups"]]; money = lambda v: f"${v:,}"
+            def figs(rec): return [x for i in range(len(GK)) if rec["g"][2 * i] is not None for x in (f"{rec['g'][2 * i]:,}", f"{rec['g'][2 * i + 1]:.1f}%")]
+            async def who_text(pg):
+                await pg.evaluate("document.querySelectorAll('details.more-figs').forEach(d => d.open = true)"); await pg.wait_for_timeout(300)
+                h = pg.locator("details.more-figs h3", has_text="Who lives here").first
+                if not await h.count(): return ""
+                await h.click(); await pg.wait_for_timeout(300); return await h.locator("xpath=..").inner_text()
+            ck = "48201" if "48201" in DEMO["c"] else sorted(DEMO["c"])[0]; rec = DEMO["c"][ck]
+            await w.goto(base + f"map.html?c={ck}"); await w.wait_for_function(MAPREADY, timeout=60000); await w.wait_for_timeout(1500); t = await who_text(w)
+            check("who lives here: a county's panel shows each group's people and share from the data file", bool(t) and all(x in t for x in figs(rec)), f"{len(figs(rec)) // 2} groups")
+            check("who lives here: a county's panel shows its median household income beside the state's and the nation's", rec["inc"] is None or (money(rec["inc"]) in t and money(DEMO["nat"]["inc"]) in t))
+            check("who lives here: a county's panel has no access-by-group table", "Access by group" not in t)
+            few = [g[1] for i, g in enumerate(DEMO["meta"]["groups"]) if rec["g"][2 * i] is None]
+            check("who lives here: a group too small to estimate is named, not shown as zero", not few or ("Too few residents to estimate reliably" in t and all(n in t for n in few)), ", ".join(few)[:80])
+            dk = "4815" if "4815" in DEMO["d"] else sorted(DEMO["d"])[0]; rec = DEMO["d"][dk]
+            await w.goto(base + f"map.html?d={dk}"); await w.wait_for_function(MAPREADY, timeout=60000); await w.wait_for_timeout(1500); t = await who_text(w)
+            rows = [r for r in rec["a"] if r]; n_rows = await w.locator("details.more-figs [data-who-access] tbody tr").count()
+            check("who lives here: a district's panel shows access by group, one row per group with a reliable figure", "Access by group" in t and n_rows == len(rows) and all(f"{r[0]:.1f}%" in t and f"{r[1]:,}" in t for r in rows), f"{n_rows} rows")
+            check("who lives here: the panel says the figures are about who lives near trials, not who enrolls", "not who enrolls" in t and not BAD_TEXT.search(t))
+            # the map layers
+            await w.goto(base + "map.html?m=acs&acs=hispanic"); await w.wait_for_function(MAPREADY, timeout=60000); await w.wait_for_timeout(1500)
+            lg = await w.inner_text("#legend"); st = await w.locator("#pane .stat.on-map").first.inner_text(); shown = sum(1 for k in DEMO["c"] if DEMO["c"][k]["g"][1] is not None)
+            check("who lives here: the map can be shaded by a group's share, with the unreliable counties marked", "Hispanic or Latino" in lg and "too few to estimate" in lg and f"{DEMO['nat']['g'][1]:.1f}" in st, f"{shown:,} counties with a figure")
+            await w.goto(base + "map.html?u=state&m=gacs&acs=hhinc"); await w.wait_for_function(MAPREADY, timeout=60000); await w.wait_for_timeout(1500)
+            lg = await w.inner_text("#legend"); st = await w.locator("#pane .stat.on-map").first.inner_text()
+            check("who lives here: the map can be shaded by median household income, in dollars", "Median household income" in lg and "$" in lg and "%" not in lg.split("NCI")[0].replace("($)", "") and money(DEMO["nat"]["inc"]) in st, lg[:90].replace("\n", " "))
+            check("who lives here: the layer menu offers income and the six groups", await w.locator("#acs-var option").count() == 6 + len(GK))
+            # Your community
+            await w.goto(base + f"community.html?d={dk}"); await w.wait_for_selector("#who", timeout=30000); t = await w.inner_text("#who")
+            check("who lives here: Your community shows the same block for a district", all(x in t for x in figs(rec)) and money(rec["inc"]) in t and "Access by group" in t and not BAD_TEXT.search(t))
+            ph = await new_page(390, 800); await ph.goto(base + f"community.html?d={dk}"); await ph.wait_for_selector("#who", timeout=30000)
+            check("who lives here: the block fits a phone without sideways scrolling", await ph.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+            # Key findings
+            await w.goto(base + "findings.html"); await w.wait_for_timeout(1200); FR = await w.evaluate("(window.FINDINGS.demo || {}).rows || []")
+            bars = await w.locator("#svg-groups path[fill]").count(); t = await w.inner_text("#groups")
+            top = max((r for r in FR if r["k"] != "all" and not r["k"].startswith("income_")), key=lambda r: r["z60"], default=None)
+            check("who lives here: Key findings draws one bar per group and names the group with the least access", bool(top) and bars == sum(1 for r in FR if r["z60"] > 0) and top["label"] in t and f"{top['z60']:.1f}" in t, f"{bars} bars")
+            await w.locator("#chart-groups details.tbl summary").click(); tt = await w.inner_text("#tbl-groups")
+            check("who lives here: the chart's table view carries every row and all three measures", all(r["label"] in tt and f"{r['med']:,}" in tt and f"{r['g60n']:.1f}%" in tt for r in FR), f"{len(FR)} rows")
+            await w.goto(base + "methods.html#m-demographics"); await w.wait_for_timeout(800)
+            check("who lives here: Methods explains the source, the categories and the reliability rule", await w.locator("#m-demographics").count() == 1 and "coefficient of variation" in await w.inner_text("#m-demographics"))
+
         # the question box: with its server unreachable the visitor gets a sentence, never a raw error
         qb = await new_page(1280, 900); await qb.goto(base + "map.html"); await qb.wait_for_function("window.DATA", timeout=60000); await qb.wait_for_timeout(2500)
         await qb.fill("#q", "Which counties in Texas have no trial within 60 miles?"); await qb.keyboard.press("Enter"); await qb.wait_for_timeout(4000)

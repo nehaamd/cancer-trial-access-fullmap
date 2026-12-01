@@ -79,7 +79,7 @@
     <h1>Cancer clinical trials are close for most Americans and out of reach for millions</h1>
     <p class="lede"><b>The typical American aged 55 or older has about <span data-f="t60_typ">250</span> recruiting cancer treatment trials within 60 road-miles of home. <span data-f="people_z60_m">4.3</span> million have none.</b> In rural (nonmetro) counties <span data-f="nm_z60">20.4</span>% of residents 55 and older have none within 60 road-miles; in metro counties, <span data-f="m_z60">1.2</span>%.</p>
     <noscript><p class="small">The charts and tables on this page need JavaScript. The figures in the text do not: they are written into the page at each data refresh.</p></noscript>
-    <nav class="toc" aria-label="Sections"><a href="#numbers">The numbers</a><a href="#rural">Rural vs metro</a><a href="#states">States</a><a href="#need">Need vs access</a><a href="#deaths">Deaths vs access</a><a href="#policy">What would change it</a><a href="#how">How it was measured</a><a href="#about">About &amp; cite</a></nav>
+    <nav class="toc" aria-label="Sections"><a href="#numbers">The numbers</a><a href="#rural">Rural vs metro</a><a href="#groups">Race, ethnicity and income</a><a href="#states">States</a><a href="#need">Need vs access</a><a href="#deaths">Deaths vs access</a><a href="#policy">What would change it</a><a href="#how">How it was measured</a><a href="#about">About &amp; cite</a></nav>
   </div>
 
   <section id="numbers">
@@ -106,6 +106,19 @@
       <div class="tip" id="tip-rural"></div>
       <details class="tbl"><summary>Show as a table</summary><div id="tbl-rural"></div></details>
     </div>
+  </section>
+
+  <section id="groups">
+    <h2>Who lives far from trials, by race, ethnicity and income</h2>
+    <p>By race and ethnicity, the share of residents 55 and older with no recruiting trial within 60 road-miles of home is highest among <span data-f="demo_top_label">American Indian and Alaska Native</span> residents: <span data-f="demo_top_z">21.1</span>%, against <span data-f="demo_all_z">4.2</span>% of all residents. By income, it is <span data-f="demo_q1_z">8.4</span>% in the lowest-income fifth of neighborhoods and <span data-f="demo_q5_z">0.3</span>% in the highest-income fifth. <span data-f="demo_lower">Asian, Black or African American and Hispanic or Latino residents are less likely than average to have no trial within reach (1.1%, 2.6% and 3.5%).</span></p>
+    <div class="chart" id="chart-groups">
+      <h3>Residents 55 and older with no recruiting trial within 60 road-miles, by group</h3>
+      <p class="sub">Share of each group’s residents · U.S. Census Bureau, American Community Survey <span id="groups-span">2020–2024</span> 5-year estimates · the dashed line marks the share for all residents</p>
+      <svg id="svg-groups" role="img" aria-labelledby="groups-title"><title id="groups-title">Bar chart of the share of residents 55 and older with no recruiting trial within 60 road-miles, by race and ethnicity and by neighborhood income</title></svg>
+      <div class="tip" id="tip-groups"></div>
+      <details class="tbl"><summary>Show as a table, with the typical number of trials and distance to an NCI center</summary><div id="tbl-groups"></div></details>
+    </div>
+    <p class="small">These figures describe who lives near trials, not who is offered or joins one. Hispanic or Latino residents can be of any race, and the race groups include them, so the groups overlap. Neighborhoods are census tracts, ranked nationally by median household income. The same figures for every state, district and county are on the <a href="map.html">map</a> (under More figures, and as map layers) and on the <a href="places/">place pages</a>. <a href="methods.html#m-demographics">How these are calculated.</a></p>
   </section>
 
   <section id="states">
@@ -224,6 +237,33 @@
         svg.append('text').attr('class', 'val').attr('x', x(v) + 6).attr('y', y + barH / 2 + 4).text(pct(v) + '%'); }); }); }
     draw(); onResize(draw);
     document.getElementById('tbl-rural').innerHTML = `<table><thead><tr><th>Measure</th><th class="n">Metro</th><th class="n">Nonmetro</th></tr></thead><tbody>${tblRows.map(([l, k]) => `<tr><td>${l}</td><td class="n">${pct(R.metro[k])}%</td><td class="n">${pct(R.nonmetro[k])}%</td></tr>`).join('')}<tr><td>Median road-miles to an NCI-designated center</td><td class="n">${fmt(R.metro.medn)}</td><td class="n">${fmt(R.nonmetro.medn)}</td></tr><tr><td>Residents 55+</td><td class="n">${fmt(R.metro.p)}</td><td class="n">${fmt(R.nonmetro.p)}</td></tr></tbody></table>`;
+  })();
+
+  // ---- chart: access by group (one measure, one hue; the all-residents share is a reference line; race and ethnicity ranked, then the two income fifths) ----
+  (function () { const sec = document.getElementById('groups'); if (!F.demo || !F.demo.rows || !F.demo.rows.length) { sec.hidden = true; const t = document.querySelector('.toc a[href="#groups"]'); if (t) t.hidden = true; return; }
+    const rowsAll = F.demo.rows, all = rowsAll.find(r => r.k === 'all'), grp = rowsAll.filter(r => r.k !== 'all' && !r.k.startsWith('income_')).sort((a, b) => b.z60 - a.z60), inc = rowsAll.filter(r => r.k.startsWith('income_'));
+    const span = (F.demo.source.match(/\d{4}[-–]\d{4}/) || [''])[0].replace('-', '–'); if (span) document.getElementById('groups-span').textContent = span;
+    const blocks = [['', all ? [all] : []], ['Race and ethnicity', grp], ['Neighborhood income', inc]].filter(b => b[1].length);
+    const wrap = document.getElementById('chart-groups'), tip = document.getElementById('tip-groups'); const on = tipOn(tip, wrap), off = tipOff(tip);
+    const xmax = Math.max(10, Math.ceil(Math.max(...rowsAll.map(r => r.z60)) / 5) * 5);
+    function draw() { const W = cardW(wrap), narrow = W < 560, ml = narrow ? 14 : 290, mr = 56, rowH = narrow ? 40 : 24, barH = 14, headH = 26, mt = 6, mb = 22;
+      const H = mt + blocks.filter(b => b[0]).length * headH + blocks.reduce((n, b) => n + b[1].length, 0) * rowH + (all ? 8 : 0) + mb; const x = d3.scaleLinear().domain([0, xmax]).range([ml, W - mr]);
+      const svg = d3.select('#svg-groups').attr('viewBox', `0 0 ${W} ${H}`); svg.selectAll(':not(title)').remove();
+      svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - mb})`).call(d3.axisTop(x).ticks(5).tickSize(H - mb - mt).tickFormat(''));
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => v + '%').tickSize(0)).select('.domain').remove();
+      const halo = t => t.attr('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', 3).attr('stroke-linejoin', 'round');
+      if (all) svg.append('line').attr('x1', x(all.z60)).attr('x2', x(all.z60)).attr('y1', mt).attr('y2', H - mb).attr('stroke', '#5B6673').attr('stroke-width', 1).attr('stroke-dasharray', '4 3');
+      let y = mt;
+      blocks.forEach(([head, rows]) => { if (head) { halo(svg.append('text').attr('class', 'lab strong').attr('x', narrow ? ml : 0).attr('y', y + 16).text(head)); y += headH; }
+        rows.forEach(r => { const by = narrow ? y + 18 : y + 3, w = Math.max(0, x(r.z60) - x(0));
+          const g = svg.append('g').on('mousemove', ev => on(ev, `<b>${esc(r.label)}</b><br>${pct(r.z60)}% have no recruiting trial within 60 road-miles<br><span style="color:#c7d0da">typical number of trials within 60 road-miles: ${fmt(r.med)} · ${pct(r.g60n)}% more than 60 road-miles from an NCI center · ${fmt(r.people)} residents 55+</span>`)).on('mouseleave', off);
+          g.append('rect').attr('x', 0).attr('y', y).attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+          halo(g.append('text').attr('class', 'lab').attr('x', narrow ? ml : ml - 8).attr('y', narrow ? y + 12 : y + barH).attr('text-anchor', narrow ? 'start' : 'end').text(r.label));
+          g.append('path').attr('d', r.z60 > 0 ? `M${x(0)},${by}h${Math.max(0, w - 4)}a4,4 0 0 1 4,4v${barH - 8}a4,4 0 0 1 -4,4h${-Math.max(0, w - 4)}z` : '').attr('fill', r.k === 'all' ? '#5B6673' : '#3F7FB5');
+          halo(g.append('text').attr('class', 'val').attr('x', x(r.z60) + 5).attr('y', by + barH - 3).text(pct(r.z60) + '%')); y += rowH; }); if (!head) y += 8; });
+    }
+    draw(); onResize(draw);
+    document.getElementById('tbl-groups').innerHTML = `<table><thead><tr><th>Group</th><th class="n">Residents 55+</th><th class="n">None within 60 mi</th><th class="n">Typical trials within 60 mi</th><th class="n">Over 60 mi from an NCI center</th></tr></thead><tbody>${(all ? [all] : []).concat(grp, inc).map(r => `<tr><td>${esc(r.label)}</td><td class="n">${fmt(r.people)}</td><td class="n">${pct(r.z60)}%</td><td class="n">${fmt(r.med)}</td><td class="n">${pct(r.g60n)}%</td></tr>`).join('')}</tbody></table>`;
   })();
 
   // ---- chart 2: every state ranked (single hue; value at each bar tip because the chart is a ranked list; click opens the map) ----

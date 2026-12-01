@@ -35,6 +35,64 @@
   "states": 51,
   "trials": 4030
  },
+ "demographics": {
+  "aian_zero_district_nulls": 311,
+  "black_pct_ge_50": 62,
+  "black_pct_nulls": 1880,
+  "harris_income": 74983,
+  "income_nulls": 9,
+  "ms_black_pct": 30.8,
+  "poorest3_ids": [
+   "21189",
+   "13243",
+   "47095"
+  ],
+  "poorest3_income": [
+   22188,
+   28380,
+   28814
+  ],
+  "top3_aian_zero_districts": [
+   "AZ-02",
+   "ND-00",
+   "WY-00"
+  ],
+  "top3_hispanic_people": [
+   2842859,
+   2011603,
+   1486247
+  ],
+  "top3_hispanic_people_states": [
+   "CA",
+   "TX",
+   "FL"
+  ],
+  "top5_black_pct": [
+   79.4,
+   75.4,
+   74.8,
+   74.6,
+   72.9
+  ],
+  "top5_black_pct_ids": [
+   "51730",
+   "28051",
+   "28021",
+   "01087",
+   "01063"
+  ],
+  "us_aian": [
+   638528,
+   21.1,
+   74,
+   59.0
+  ],
+  "us_all_zero": 4.2,
+  "us_multi_pct": 7.5,
+  "us_pct_zero": 4.2,
+  "us_q1_zero": 8.4,
+  "us_q5_zero": 0.3
+ },
  "districts": {
   "cosponsoring": 37,
   "not_cosponsor": 399,

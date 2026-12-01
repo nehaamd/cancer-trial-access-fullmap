@@ -144,6 +144,23 @@ def methods_block():
         "cosponsors": {"bills": [b["label"] for b in CO["bills"].values()], "topics": topics, "fetched": CO["meta"]["fetched"]} if CO else None,
         "key_terms": key_term_shares()}
 
+def demo_block():
+    """National access by group for Key findings (build_demographics.py): one row per group of residents 55+ and for the lowest- and
+    highest-income fifths of census tracts. None when the file is absent, and the page then leaves the section out."""
+    p = ROOT / "out_adult55" / "demographics.json"
+    if not p.exists(): return None
+    DM = json.loads(p.read_text(encoding="utf-8")); nat = DM["national"]["US"]; a = nat["access"]
+    labels = {"all": "All residents 55 and older", **{k: v for k, v in DM["meta"]["groups"].items() if k != "multi"},
+              "income_q1": "Lowest-income fifth of neighborhoods", "income_q5": "Highest-income fifth of neighborhoods"}
+    rows = []
+    for k, lab in labels.items():
+        v = a.get(k)
+        if not v or not v.get("reliable"): continue
+        g = nat["groups"].get(k)
+        rows.append({"k": k, "label": lab, "people": v["people"], "share": g["pct"] if g and g.get("reliable") else None,
+                     "z60": v["pct_zero_trials_within_60rdmi"], "med": v["median_trials_within_60rdmi"], "g60n": v["pct_gt60rdmi_nci"]})
+    return {"rows": rows, "source": DM["meta"]["source"], "cuts": DM["meta"]["income_fifth_cuts"], "cv_max_pct": round(100 * DM["meta"]["cv_max"])}
+
 out = {
     "built": datetime.date.today().isoformat(),
     "meta": {"pull": meta["pull"], "registry_data_timestamp": meta.get("registry_data_timestamp"), "trials": meta["trials"], "facilities": meta["facilities"], "facilities_named": meta.get("facilities_named"), "sites_unresolved": meta.get("sites_unresolved"), "sitepoints": meta["sitepoints"],
@@ -157,6 +174,7 @@ out = {
     "burden": {k: BU["summary"]["nat"][k] for k in ("hb_la_counties", "hb_la_pop55", "hb_la_cases", "counties_classified")},
     "bills": bills, "topics": CO["meta"].get("topics", {}),
     "methods": methods_block(),
+    "demo": demo_block(),
 }
 DOCS = ROOT / "docs" if (ROOT / "docs").is_dir() and not (ROOT / "data.js").exists() else ROOT
 Path(DOCS / "findings.js").write_text("window.FINDINGS=" + json.dumps(out, separators=(",", ":")) + ";")

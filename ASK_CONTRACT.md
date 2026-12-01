@@ -338,8 +338,8 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
   markdown, advice), internal retry, limits, prompt/tool schema validity (JSON-schema shape, every catalog field referenced
   exists in the engine).
 * `node worker/tests/eval.js [--max N] [--only substr] [--worker URL] [--model NAME] [--verbose] [--json out.json] [--md summary.md]`:
-  110 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
-  comparisons, need- and deaths-vs-access, cancer types, oncologists, cosponsors, rural, household context, NCI centers,
+  115 questions (`eval_questions.json`: rankings, counts, thresholds, lookups by name/town/ZIP/member/district form/state,
+  comparisons, need- and deaths-vs-access, cancer types, oncologists, cosponsors, rural, household context, demographics, NCI centers,
   facilities and trials, "how many people", namesakes and typos, a territory, unanswerable asks, scope, off-topic/injection,
   definitions and methods, follow-ups with `prior`) through the real model: in-process (`ANTHROPIC_API_KEY` in env, loop.js +
   engine.js in Node) or against a deployed worker (`--worker`; the tools still run locally). Each question carries machine checks
@@ -361,7 +361,7 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
 * `node worker/tests/methods.test.js`: every method of `methods.js` run through the engine for a sample state / place, each sub-result
   compared with the equivalent free-tool call written out by hand from the rule; parameters validated; no method marked reviewed;
   `docs/ask/METHODS_REVIEW.md` current (`node worker/tests/methods_doc.js` rewrites it).
-* The eval has 110 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
+* The eval has 115 questions; `attribution` (AT01–AT10) asks for two or three named places with different values and rankings where
   each place must carry its own figure, checked with `pairs` (EVAL.md).
 * `.github/workflows/ask-eval.yml` runs on pull requests and pushes to main that touch `docs/api/**`, `docs/ask/**` or `worker/**` (30
   questions), after "Refresh registry data" and "Refresh cosponsors" complete (`workflow_run`: those workflows push with GITHUB_TOKEN,
@@ -384,7 +384,10 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
 * No tract-level queries (the map draws tracts, but the engine answers at county, district, state and national level).
 * No eligibility, prognosis, treatment or "which trial is right for me" answers: the system prompt routes these to the fixed
   scope text (`SCOPE_TEXT`), with the NCI Cancer Information Service number.
-* No data below age 55, by race/ethnicity, by insurance type, trends beyond the weekly national history, travel cost, or
+* Since December 2026 the catalog carries who lives in each place (`demographics.*`: residents 55+ by race and ethnicity, median
+  household income, and for districts, states and the nation the access figures by group). It describes residents, never trial
+  participants: enrollment by race, ethnicity or income is not in the data and the box must say so.
+* No data below age 55, by insurance type, trends beyond the weekly national history, travel cost, or
   enrolment status; the catalog's `NOT_IN_DATA` list names these and the model is told to say so.
 * The model may not infer causes ("because rural areas lack…"); it reports what the data shows.
 

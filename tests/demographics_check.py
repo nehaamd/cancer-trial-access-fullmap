@@ -7,6 +7,9 @@ Independent of the builder: it re-reads the Census extract and the tract table a
      published county, state and national counts.
   3. Sanity: no group exceeds residents 55+; Hispanic plus White-not-Hispanic does not exceed residents 55+; a too_few group
      carries no figure; the published median household income matches the Census row.
+  4. The site's copies carry the API's figures and nothing else: docs/demographics.js (the map's side panel and layer menu, and
+     Your community) for the nation, every state, district and county; the national rows in docs/findings.js (the Key findings
+     chart and its sentence); and the pages that show them load the file.
     python3 tests/demographics_check.py        exit code 1 on any failure
 """
 import gzip, csv, json, sys
@@ -69,6 +72,43 @@ def main():
         h, w = g["hispanic"], g["white_nh"]
         if not h.get("too_few") and not w.get("too_few") and h["people"] + w["people"] > r["pop55"] * 1.001 + 2: fails["Hispanic + White-not-Hispanic above residents 55+"].append(r["id"])
         if r["level"] == "county" and "access_by_group" in r["demographics"]: fails["county carries access_by_group"].append(r["id"])
+
+    # 4. the site's copies against the API
+    def window(name):
+        t = (ROOT / "docs" / name).read_text(encoding="utf-8"); return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
+    try: W = window("demographics.js")
+    except FileNotFoundError: W = None
+    if not W: fails["docs/demographics.js is missing"].append("run build_api.py")
+    else:
+        GK = [g[0] for g in W["meta"]["groups"]]; RK = [r[0] for r in W["meta"]["rows"]]; MS = ("pct_zero_trials_within_60rdmi", "median_trials_within_60rdmi", "pct_gt60rdmi_nci")
+        if GK != [k for k in GROUPS if k != "multi"]: fails["site file: groups"].append(str(GK))
+        def same(rec, w, where):
+            d = rec["demographics"]
+            if w is None: fails["site file: place missing"].append(where); return
+            want_g = [x for k in GK for x in (d["residents_55_plus_by_group"][k]["people"], d["residents_55_plus_by_group"][k]["pct"])]
+            if w["g"] != want_g: fails["site file: who lives here"].append(where)
+            if w["inc"] != d["median_household_income"]: fails["site file: median income"].append(where)
+            a = d.get("access_by_group")
+            if (a is None) != ("a" not in w): fails["site file: access by group present"].append(where)
+            elif a is not None:
+                want_a = [None if a[k].get("too_few") else [a[k][m] for m in MS] for k in RK]
+                if w["a"] != want_a: fails["site file: access by group"].append(where)
+        same(nat, W["nat"], "US")
+        for r in S: same(r, W["s"].get(r["id"]), r["id"])
+        for r in D: same(r, W["d"].get(r["geoid"]), r["id"])
+        for r in C: same(r, W["c"].get(r["id"]), r["id"])
+        if len(W["s"]) != len(S) or len(W["d"]) != len(D) or len(W["c"]) != len(C): fails["site file: extra or missing places"].append(f"{len(W['s'])} states, {len(W['d'])} districts, {len(W['c'])} counties")
+    F = window("findings.js").get("demo")
+    if not F: fails["findings.js carries no demo rows"].append("run build_demographics.py before build_findings.py")
+    else:
+        a = nat["demographics"]["access_by_group"]; g = nat["demographics"]["residents_55_plus_by_group"]
+        for row in F["rows"]:
+            v = a.get(row["k"])
+            if not v or v.get("too_few") or [row["people"], row["z60"], row["med"], row["g60n"]] != [v["people"], v["pct_zero_trials_within_60rdmi"], v["median_trials_within_60rdmi"], v["pct_gt60rdmi_nci"]]: fails["Key findings: a national row differs from the API"].append(row["k"])
+            if row["k"] in g and row.get("share") != g[row["k"]]["pct"]: fails["Key findings: a group's share differs from the API"].append(row["k"])
+        if not {"all", "income_q1", "income_q5"} <= {r["k"] for r in F["rows"]}: fails["Key findings: rows missing"].append(str([r["k"] for r in F["rows"]]))
+    for page in ("map.html", "community.html"):
+        if '<script src="demographics.js"></script>' not in (ROOT / "docs" / page).read_text(encoding="utf-8"): fails["a page does not load demographics.js"].append(page)
 
     for kind, items in sorted(fails.items()): print(f"FAIL {kind}: {len(items)}" + "".join(f"\n     {x}" for x in items[:5]))
     print(f"demographics check: nation, {len(S)} states, {len(D)} districts, {len(C):,} counties: " + ("all pass" if not fails else f"{sum(map(len, fails.values()))} failures"))

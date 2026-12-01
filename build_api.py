@@ -388,6 +388,30 @@ def main():
     dump(OUT / "all_districts.json", list(districts.values()))
     dump(OUT / "all_counties.json", list(counties.values()))
     dump(OUT / "county_names.json", [[c["id"], c["name"], c["state"], c["pop55"]] for c in counties.values()])   # small: resolve a county name to its FIPS without the 9 MB table
+    # docs/demographics.js: the same "who lives here" figures as the API records, compact, for the map's side panel and layer menu and for
+    # Your community (window.DEMO). One record per place: g = [people, pct] per group in meta.groups order (nulls when too few to estimate),
+    # inc = median household income, a = [no trial within 60 road-miles %, median trials within 60 road-miles, % beyond 60 road-miles of an
+    # NCI center] per row of meta.rows (null when too few); counties carry no "a". Keys: USPS for states, the 4-digit id for districts
+    # (the map's own district key), 5-digit FIPS for counties. tests/demographics_check.py compares it with the API tables.
+    if DEMO:
+        GK = [k for k in DEMO["meta"]["groups"] if k != "multi"]   # "Two or more races" is in the API only (it overlaps Hispanic or Latino heavily)
+        RK = ["all"] + GK + ["income_q1", "income_q5"]
+        def compact(d):
+            if not d: return None
+            g = d["residents_55_plus_by_group"]; o = {"g": [x for k in GK for x in (g[k]["people"], g[k]["pct"])], "inc": d["median_household_income"]}
+            a = d.get("access_by_group")
+            if a: o["a"] = [None if (not a.get(k) or a[k].get("too_few")) else [a[k]["pct_zero_trials_within_60rdmi"], a[k]["median_trials_within_60rdmi"], a[k]["pct_gt60rdmi_nci"]] for k in RK]
+            return o
+        site_demo = {"meta": {"source": DEMO["meta"]["source"], "span": str(DEMO["meta"].get("acs_span") or ""), "groups": [[k, DEMO["meta"]["groups"][k]] for k in GK],
+                              "rows": [["all", "All residents 55 and older"]] + [[k, DEMO["meta"]["groups"][k]] for k in GK] + [["income_q1", DEMO["meta"]["income_fifths"]["income_q1"]], ["income_q5", DEMO["meta"]["income_fifths"]["income_q5"]]],
+                              "cuts": DEMO["meta"]["income_fifth_cuts"]},
+                     "nat": compact(national.get("demographics")),
+                     "s": {k: compact(v.get("demographics")) for k, v in states.items()},
+                     "d": {v["geoid"]: compact(v.get("demographics")) for v in districts.values()},
+                     "c": {k: compact(v.get("demographics")) for k, v in counties.items()}}
+        js = "window.DEMO=" + json.dumps(site_demo, ensure_ascii=False, separators=(",", ":")) + ";"
+        (ROOT / "docs" / "demographics.js").write_text(js, encoding="utf-8")
+        print(f"demographics.js KB {len(js.encode()) // 1024}")
     # ask/: compact tables for the "Ask the map" worker (a 10 ms CPU budget cannot parse the 9 MB table). counties.json holds every
     # county field the worker ranks or filters on, as one `cols` array and one array per county; by-site rates live in county_sites.json.
     (OUT / "ask").mkdir(parents=True, exist_ok=True)

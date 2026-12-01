@@ -89,11 +89,11 @@ await test('prompt: the system prompt has every required section in order and th
   for (const k of Object.keys(catalog.DEFINITIONS)) assert(p.includes(`  ${k}: `), 'definition missing: ' + k);
   for (const k of Object.keys(catalog.STATES)) assert(p.includes(' ' + k), 'state missing ' + k);
   assert(p.includes(EXAMPLES[0].q), 'canonical example missing');
-  const tokens = Math.round(p.length / 4); assert(tokens > 5000 && tokens < 16000, 'prompt size out of range: ' + tokens);
+  const tokens = Math.round(p.length / 4); assert(tokens > 5000 && tokens < 17000, 'prompt size out of range: ' + tokens);   // 17,000 since December 2026: the who-lives-here fields added about 830 tokens
 });
 await test('prompt: every field path rendered in the catalog section exists in the catalog', () => {
   const paths = catalogPaths(catalog); assert(paths.length > 150, 'too few paths: ' + paths.length);
-  for (const { table, path: pth } of paths) assert(catalog.fieldFor(table, pth.replace(/<[a-z]+>/g, m => ({ '<site>': 'lung', '<type>': 'breast', '<code>': '1', '<measure>': 'pct_lt20', '<class>': '1' }[m]))), `path ${pth} not in ${table}`);
+  for (const { table, path: pth } of paths) assert(catalog.fieldFor(table, pth.replace(/<[a-z]+>/g, m => ({ '<site>': 'lung', '<type>': 'breast', '<code>': '1', '<measure>': 'pct_lt20', '<class>': '1', '<group>': 'black', '<figure>': 'people' }[m]))), `path ${pth} not in ${table}`);
   const text = systemPrompt(catalog);
   for (const t of Object.keys(catalog.TABLES)) for (const fd of catalog.TABLES[t].fields) if (!/^(metro|nonmetro)\./.test(fd.path)) assert(text.includes(fd.path), `field ${fd.path} of ${t} not rendered`);
 });
