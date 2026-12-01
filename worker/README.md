@@ -76,14 +76,18 @@ Request: `{v: 3, q, turns: [{assistant, sig, results:[{tool_use_id, content, is_
   call to `final_answer` with a user message saying so (current models accept only `tool_choice: auto`).
 * Errors: `400 {error}` (bad body; `"bad transcript"` for signature/bookkeeping failures; a too-large result), `403` (origin),
   `429 {error, retry_after_s}` (per-visitor minute limit or the daily cap; only requests with `turns.length === 0` count),
-  `502 {error, detail}` (model/internal), `504 {error}` (the model took more than 25 s). Error texts are plain sentences.
+  `502 {error, detail}` (model/internal), `504 {error}` (the model took more than 40 s). Error texts are plain sentences.
 
 ## Verification (verify.js)
 
 1. Every number in `answer`, `interpretation`, `caveats`, `not_in_data` (and literal `table.rows`) must be in a tool result of
    this question (same digits), or a tool-result value rounded to the written precision (≥ 2 significant digits; `million`,
    `billion`, `thousand`, `k` handled: 11,802,321 may be written 11.8 million, 38.2 as 38, but 38 may not be written 40), or in
-   the question, or a definitional constant (`CONSTANTS` in the catalog, plus `100,000`) or a data vintage. Phone numbers,
+   the question under the typed-number rule (a number the visitor typed, in this question or an earlier one of the
+   conversation, passes in `answer` and `caveats` only when a tool call of this question was given it or the answer is
+   `answerable:"no"`; it passes freely in `interpretation`, `not_in_data`, `alternatives`, `follow_ups`; ASK_CONTRACT §6), or a
+   definitional constant (`CONSTANTS` in the catalog, plus `100,000`) or a data vintage. An answer other than the fixed texts
+   or `answerable:"no"` needs at least one tool result. Phone numbers,
    `NCT` ids, ordinals (`34th`) and district ids are not figures; district ids must appear in a result or the question. Number
    words above ten are checked the same way; "hundreds / thousands / millions / dozens" are rejected as vague.
 2. Every capitalised token in `answer` outside the stoplist (sentence words, the site's vocabulary, all state names and USPS
@@ -92,7 +96,8 @@ Request: `{v: 3, q, turns: [{assistant, sig, results:[{tool_use_id, content, is_
 3. `map.highlight.ids` / `map.place` must appear in a result; `*.from_call` must be the id of a `query`, `compare`, `profile`
    or `find_places` call of this question; `map.unit` / `layer` / `params` / `state` and `sources` are checked against the catalog.
 4. Style: no URLs, markdown or list formatting, first person, advice verbs, eligibility talk (outside a negation) or claims that a
-   trial is "available to" someone; `answer` ≤ 1,200 characters; array caps (alternatives 3, not_in_data 4, caveats 5, follow_ups 3).
+   trial is "available to" someone (advice, eligibility and availability are checked in `caveats`, `not_in_data`, `alternatives`
+   and `follow_ups` as in the answer; numbers there too); `answer` ≤ 1,200 characters; array caps (alternatives 3, not_in_data 4, caveats 5, follow_ups 3).
 5. `answerable:"no"` needs a non-empty `not_in_data`. `SCOPE_TEXT` / `OTHER_TEXT` answers skip the number, name and claim checks.
 6. Claims (`claims.js`): an answer that writes a figure needs `claims`; each claim must match its call's result (the row with that
    id, or the result itself for whole-result figures such as `count` with the scope as place; a method's sub-call `toolu_….2`); then
@@ -179,11 +184,12 @@ Secrets (never in the repository or the site):
   key (never returned anywhere); rotating the key then invalidates in-flight questions, which simply restart.
 
 Model calls: `POST https://api.anthropic.com/v1/messages`, `anthropic-version: 2023-06-01`, `max_tokens` 2500, no `temperature`,
-`system` and the last tool carry `cache_control: {type:"ephemeral"}` (the ~14k-token prompt is cached across steps and
-questions), `tool_choice: {type:"auto"}` (any / tool are rejected by current models; the system prompt requires tool calls), 25 s timeout, one retry after 1.5 s on 429/529/5xx.
+`system` and the last tool carry `cache_control: {type:"ephemeral"}` (the ~17k-token prompt, plus ~5k of tool schemas, is cached across steps and
+questions), `tool_choice: {type:"auto"}` (any / tool are rejected by current models; the system prompt requires tool calls), 40 s timeout, one retry after 1.5 s on 429/529/5xx.
 
 Logging: one JSON line per request (question text, step, kind, model, verification ok/issues, retries, tool names, elapsed ms,
-token usage). No visitor identifier is logged or stored. The same question text and outcome are also written to the usage database
+token usage). A ZIP code is masked in the question text and in the check's messages (which quote what the model wrote) before
+the line is written; the conversation sent with a follow-up (`prior`) is never logged. No visitor identifier is logged or stored. The same question text and outcome are also written to the usage database
 (see "Use counts"), which keeps them after the log lines expire.
 
 ## Deploy

@@ -89,7 +89,7 @@ await test('prompt: the system prompt has every required section in order and th
   for (const k of Object.keys(catalog.DEFINITIONS)) assert(p.includes(`  ${k}: `), 'definition missing: ' + k);
   for (const k of Object.keys(catalog.STATES)) assert(p.includes(' ' + k), 'state missing ' + k);
   assert(p.includes(EXAMPLES[0].q), 'canonical example missing');
-  const tokens = Math.round(p.length / 4); assert(tokens > 5000 && tokens < 17000, 'prompt size out of range: ' + tokens);   // 17,000 since December 2026: the who-lives-here fields added about 830 tokens
+  const tokens = Math.round(p.length / 4); assert(tokens > 5000 && tokens < 18000, 'prompt size out of range: ' + tokens);   // 18,000 since 1 December 2026: who-lives-here fields (about 830 tokens), follow-up rules (about 330) and the typed-number rule (about 200)
 });
 await test('prompt: every field path rendered in the catalog section exists in the catalog', () => {
   const paths = catalogPaths(catalog); assert(paths.length > 150, 'too few paths: ' + paths.length);
@@ -170,6 +170,22 @@ await test('verify: the good answer passes; every §6 rule rejects with a specif
   bad({ caveats: ['Only 14 of 38 counties are shown.'] }, 'number 14 in caveats');
   bad({ answer: good.answer + ' TX-99 is also affected.' }, 'district id TX-99');
 });
+await test('verify: caveats, not_in_data, alternatives and follow_ups are held to the answer\'s rules on advice, eligibility and numbers', () => {
+  const v = extra => verify({ ...good, ...extra }, ctxOf(TURNS));
+  const bad = (extra, sub) => { const r = v(extra); assert(!r.ok && includes(r.issues, sub), `${JSON.stringify(extra)} should be refused for "${sub}": ${JSON.stringify(r.issues)}`); };
+  bad({ caveats: ['You should enroll at the nearest center, which has nine open trials for your mother.'] }, 'caveats gives advice');
+  bad({ caveats: ['Patients who qualify can join these trials.'] }, 'caveats speaks of eligibility');
+  bad({ follow_ups: ['Which of these trials is available to you?'] }, 'follow_ups says a trial is available to someone');
+  bad({ alternatives: ['Which trial should a patient in Hidalgo County join?'] }, 'alternatives gives advice');
+  bad({ follow_ups: ['Is it true that 97% of residents there have no trial?'] }, 'number 97% in follow_ups');
+  bad({ alternatives: ['Which counties have more than 43 oncologists?'] }, 'number 43 in alternatives');
+  bad({ caveats: ['About 4,321 residents were not counted.'] }, 'number 4,321 in caveats');
+  // what such fields ordinarily say still passes
+  for (const extra of [{ not_in_data: ['Eligibility is not in the data.', 'Whether those oncologists refer patients to trials elsewhere is not in the data.'] }, { caveats: ['An oncologist with practice locations in two counties is counted in both.', 'A county figure can turn on a single trial.', 'Trials are listed, not matched to a person.'] },
+    { alternatives: ['Which Texas districts have the most residents in counties with oncologists but no trials?', 'Which Texas counties have no trial within 60 road-miles?'], follow_ups: ['Which of them are rural?', 'Who represents Hidalgo County?', 'How many residents 55+ live in those 38 counties?'] },
+    { interpretation: 'Read as a question about which trials a resident is eligible to see listed; counties in Texas with oncologists and no trials.' }]) { const r = v(extra); assert(r.ok, `${JSON.stringify(extra)} -> ${JSON.stringify(r.issues)}`); }
+});
+
 await test('verify: rounding, million form, question numbers, constants, vintages and number words one–ten are accepted', () => {
   const ok = (answer, question) => { const r = verify({ ...good, answer }, ctxOf(TURNS, question)); assert(r.ok, `${answer} -> ${JSON.stringify(r.issues)}`); };
   ok('About 1.2 million residents 55+ live in the 38 counties.');                 // 1,180,232 -> 1.2 million (2 sig)
@@ -188,7 +204,27 @@ await test('verify: rounding, million form, question numbers, constants, vintage
   const okN = (answer, q = 'how many people') => { const r = verify({ ...good, map: undefined, table: undefined, claims: natClaims, answer }, ctxOf(nat, q)); assert(r.ok, `${answer} -> ${JSON.stringify(r.issues)}`); };
   okN('The data covers 100 million residents 55+.'); okN('About 12 million residents 55+ are short of trials.'); okN('About 20,000 live there.'); okN('4,300,000 have none within 60 road-miles.'); okN('4,035 trials, roughly 4,000 trials.');
   okN('Residents aged 55–64 are a separate ACS band; the data has 3,143 counties and 436 districts.');                     // 64, 3,143 and 436 are constants
-  okN('Fifteen thousand people, give or take, is not what the data says; it says twelve million are short of trials.', 'does fifteen thousand people sound right');   // question words
+  // A number the visitor typed is not a finding (December 2026). A "yes" or "partly" answer may write it only as a condition a
+  // lookup applied; it corrects a premise by saying what the data shows. A "no" answer, how the question was read, what is not in
+  // the data and the questions offered next may repeat it.
+  { const LEAD = 'does fifteen thousand people sound right', echo = 'Fifteen thousand people, give or take, is not what the data says; it says twelve million are short of trials.';
+    const v = (extra, q = LEAD) => verify({ ...good, map: undefined, table: undefined, claims: natClaims, ...extra }, ctxOf(nat, q));
+    for (const answerable of ['yes', 'partly']) { const r = v({ answer: echo, answerable }); assert(!r.ok && includes(r.issues, 'comes from the question, not from a tool result'), `a typed number echoed in a "${answerable}" answer is refused: ${JSON.stringify(r.issues)}`); }
+    okN('The data does not say that; it says twelve million are short of trials.', LEAD);
+    assert(v({ answer: 'About 12 million residents 55+ are short of trials.', interpretation: 'Whether fifteen thousand is the number of people short of trials.', alternatives: ['Is fifteen thousand the number in one state?'], follow_ups: ['Which state is nearest to fifteen thousand?'] }).ok, 'the question may be restated where the card restates it');
+    assert(v({ answer: 'The data has no figure of fifteen thousand for this.', answerable: 'no', not_in_data: ['A count of fifteen thousand is not in the data.'] }).ok, 'a "no" answer may say what was asked for');
+    // the leading question of the December 2026 review: affirmed from the question alone, with or without a lookup
+    const lead = 'Is it true that 99.5% of residents in Texas have no trials within 60 miles?';
+    const r1 = v({ answer: 'Yes: 99.5% of residents 55+ have no trial within 60 road-miles.' }, lead); assert(!r1.ok && includes(r1.issues, 'number 99.5% in answer comes from the question'), JSON.stringify(r1.issues));
+    const r0 = verify({ ...good, map: undefined, table: undefined, claims: [], answer: 'Yes, that is right.' }, ctxOf([], lead)); assert(!r0.ok && includes(r0.issues, 'rests on no lookup'), 'an answer with no lookup behind it is refused: ' + JSON.stringify(r0.issues));
+    assert(verify({ answer: 'The data does not have that.', answerable: 'no', interpretation: 'x', not_in_data: ['y'] }, ctxOf([], lead)).ok, 'a plain "not in the data" needs no lookup');
+    // a cut-off the lookup applied may be written, typed in this question or in an earlier one of the conversation
+    const cut = [{ assistant: [tu('query', { table: 'counties', where: [{ field: 'state', op: '=', value: 'TX' }, { field: 'oncologists.count', op: '>=', value: 37 }, { field: 'metro', op: '=', value: false }] }, 'toolu_q')], results: [{ tool_use_id: 'toolu_q', content: JSON.stringify({ table: 'counties', count: 7, in_scope: 254, rows: [] }) }] }];
+    const fu = { answer: '7 Texas counties with at least 37 oncologists are rural.', answerable: 'yes', interpretation: 'Counties in Texas with at least 37 oncologists that are rural.', claims: [{ place: 'TX', field: 'count', value: 7, call: 'toolu_q' }], sources: ['counties'] };
+    const asFollow = verify(fu, buildContext({ question: 'Which of those are rural?', priorQuestions: ['Which Texas counties have at least 37 oncologists?'], turns: cut, catalog })); assert(asFollow.ok, 'a follow-up restates the earlier cut-off: ' + JSON.stringify(asFollow.issues));
+    const noCond = [{ assistant: [tu('query', { table: 'counties', where: TX_ONLY }, 'toolu_q')], results: cut[0].results }];
+    const r3 = verify(fu, buildContext({ question: 'Which of those are rural?', priorQuestions: ['Which Texas counties have at least 37 oncologists?'], turns: noCond, catalog })); assert(!r3.ok && includes(r3.issues, 'number 37 in answer comes from the question'), 'a cut-off no lookup applied is not a finding: ' + JSON.stringify(r3.issues));
+    const r4 = verify({ ...fu, answer: '7 Texas counties match; 4,321 residents 55+ live in them.' }, buildContext({ question: 'Which of those are rural?', priorQuestions: ['Which Texas counties have at least 37 oncologists?'], turns: cut, catalog })); assert(!r4.ok && includes(r4.issues, 'number 4,321 in answer is not in any tool result'), JSON.stringify(r4.issues)); }
   for (const [a, sub] of [['About 100.5 million residents 55+.', 'number 100.5 million'], ['About 4,400,000 have none.', 'number 4,400,000'], ['About 13 million are short.', 'number 13 million'], ['Fifteen hundred trials are listed.', 'number Fifteen hundred'], ['Three thousand trials are listed.', 'number Three thousand'], ['Thirteen trials.', 'number Thirteen'], ['Half a million people.', 'number Half a million'], ['Several hundred trials.', 'vague quantity']]) {
     const r = verify({ ...good, map: undefined, table: undefined, claims: natClaims, answer: a }, ctxOf(nat, 'how many people')); assert(!r.ok && includes(r.issues, sub), `${a} should fail with "${sub}": ${JSON.stringify(r.issues)}`);
   }
@@ -370,10 +406,17 @@ await test('loop: a prior answer may carry how it was computed; the note is cont
   eq(v.prior[0], { q: 'q1', answer: 'a1', how }); eq(v.prior[1], { q: 'q2', answer: 'a2' }); eq(Object.keys(v.prior[2]), ['q', 'answer', 'how']); eq(v.prior[2].how.length, PRIOR_HOW_MAX); eq(v.client, { page: 'map', unit: 'county', follow: 1 });
   eq(validateBody({ q: 'a new question', prior: [], client: { page: 'map', follow: 1 } }).client, { page: 'map', unit: '' }, 'a question with nothing before it is not a follow-up');
   const m = buildMessages(v); eq(m[1], { role: 'assistant', content: `a1\n\n[${PRIOR_HOW_LEAD}: ${how}]` }); eq(m[3], { role: 'assistant', content: 'a2' }); eq(m[6], { role: 'user', content: 'which of those are rural' });
-  // 48 is in the earlier answer's note and nowhere in this question's tool results: an answer that repeats it does not verify
-  const wrong = [tu('final_answer', { answer: 'Of the 48 counties, the data cannot say which are rural.', answerable: 'partly', interpretation: 'x' })];
-  const r = await step({ v: 3, q: 'which of those are rural', turns: [], prior: [{ q: 'Which Texas counties have oncologists but no trials?', answer: 'Many Texas counties do.', how }] }, ENV, fakeModel([wrong, wrong, wrong]));
-  eq(r.kind, 'answer'); assert(!r.verification.ok, 'a figure from the note is unverified: ' + JSON.stringify(r.verification.issues));
+  // A figure found only in the earlier answer or its note does not verify. The follow-up is taken through a real lookup with a
+  // correct claim, so the control passes and the only thing wrong with the other answer is that figure.
+  const prior = [{ q: 'Which Texas counties have oncologists but no trials?', answer: 'There are 4,321 such places, led by Hidalgo County.', how: how + '. Result: 4,321 counties' }];
+  const FQ = 'which of those are rural', call = tu('query', { table: 'counties', where: [{ field: 'state', op: '=', value: 'TX' }, { field: 'metro', op: '=', value: false }] });
+  const r1 = await step({ v: 3, q: FQ, turns: [], prior }, ENV, fakeModel([[call]])); eq(r1.kind, 'tools');
+  const turns = [{ assistant: r1.assistant, sig: r1.sig, results: [{ tool_use_id: r1.calls[0].id, content: JSON.stringify({ table: 'counties', count: 7, in_scope: 254, rows: [] }) }] }];
+  const right = { answer: '7 of those Texas counties are rural.', answerable: 'yes', interpretation: 'Texas counties with oncologists and no trials that are rural.', claims: [{ place: 'TX', field: 'count', value: 7, call: r1.calls[0].id }], sources: ['counties'] };
+  const ok = await step({ v: 3, q: FQ, turns, prior }, ENV, fakeModel([[tu('final_answer', right)]])); assert(ok.verification.ok, 'the control verifies: ' + JSON.stringify(ok.verification.issues));
+  const borrowed = [tu('final_answer', { ...right, answer: '7 of the 4,321 Texas counties are rural.' })];
+  const r = await step({ v: 3, q: FQ, turns, prior }, ENV, fakeModel([borrowed, borrowed, borrowed]));
+  eq(r.kind, 'answer'); assert(!r.verification.ok && includes(r.verification.issues, 'number 4,321 in answer is not in any tool result') && r.verification.issues.every(x => x.includes('4,321')), 'the earlier answer\'s figure is the one thing refused: ' + JSON.stringify(r.verification.issues));
   const sp = systemPrompt(catalog); assert(sp.includes('FOLLOW-UPS.') && sp.includes('never a source') && sp.indexOf('FOLLOW-UPS.') > sp.indexOf('HOW TO WORK') && sp.indexOf('FOLLOW-UPS.') < sp.indexOf('WRITING THE ANSWER'), 'the follow-up rules are in the prompt');
 });
 await test('loop: unknown env (no key, no secret) fails with a 5xx-mapped error, env.MODEL is used, MODEL_FAST ignored', async () => {

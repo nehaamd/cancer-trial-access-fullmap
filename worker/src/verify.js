@@ -79,8 +79,10 @@ export function buildContext(ctx) {
   const C = ctx.catalog || DEFAULT_CATALOG;
   const turns = Array.isArray(ctx.turns) ? ctx.turns : [];
   const resultTexts = []; const callIds = new Map(); const queryResults = []; const methodsRead = new Set();   // method calls whose sub-call list could be read   // queryResults: truncated query results, to steer highlight.ids to from_call
+  const inputTexts = []; let lookups = 0;   // the inputs of this question's tool calls, and how many of them came back with a result
   for (const t of turns) {
-    for (const b of t.assistant || []) if (b && b.type === 'tool_use') callIds.set(b.id, b.name);
+    for (const b of t.assistant || []) if (b && b.type === 'tool_use') { callIds.set(b.id, b.name); if (b.name !== 'final_answer') { try { inputTexts.push(JSON.stringify(b.input ?? {})); } catch (e) { /* an input that cannot be written out gives no conditions */ } } }
+    for (const r of t.results || []) if (r && !r.is_error && callIds.has(r.tool_use_id) && callIds.get(r.tool_use_id) !== 'final_answer') lookups++;
     for (const r of t.results || []) {
       const text = typeof r.content === 'string' ? r.content : JSON.stringify(r.content ?? ''); resultTexts.push(text);
       if (callIds.get(r.tool_use_id) === 'method') { try { const j = JSON.parse(text); if (j && Array.isArray(j.results)) methodsRead.add(r.tool_use_id); for (const x of (j && Array.isArray(j.results) ? j.results : [])) if (x && typeof x.call === 'string') callIds.set(x.call, String(x.name || '')); } catch (e) { /* a truncated method result: its sub-call ids are accepted by their prefix */ } }
@@ -90,7 +92,19 @@ export function buildContext(ctx) {
   const resultsText = resultTexts.join('\n'); const resultsLower = resultsText.toLowerCase();
   const resultNums = numbersIn(resultsText); const resultDigits = new Set(resultNums.map(n => n.digits)); const resultValues = [...new Set(resultNums.map(n => n.value))];
   const question = String(ctx.question || '');
-  const questionDigits = new Set(numbersIn(question).map(n => n.digits)); const questionWords = new Set(numberWordsIn(question).map(n => n.value));
+  // Numbers the visitor typed: in this question and in the earlier questions of the same conversation (a follow-up stands for
+  // the full question). Earlier ANSWERS are never read here: only what was asked.
+  const asked = [question, ...(Array.isArray(ctx.priorQuestions) ? ctx.priorQuestions : []).filter(x => typeof x === 'string')].join('\n');
+  const askedDigits = new Set(numbersIn(asked).map(n => n.digits)); const askedWords = new Set(numberWordsIn(asked).map(n => n.value));
+  // Numbers the lookups were given: cut-offs, top-N, ids, ZIP codes and the digits inside field names ("uninsured_55_64").
+  const inputText = inputTexts.join('\n');
+  const condDigits = new Set([...numbersIn(inputText).map(n => n.digits), ...(inputText.match(/\d+(?:\.\d+)?/g) || [])]);
+  const condValues = new Set([...condDigits].map(Number).filter(Number.isFinite));
+  // A typed number is not a finding. In the answer and its caveats it may stand only as a condition a lookup applied (condDigits),
+  // or, when the answer is "no" (verify() below), to say what was asked for. Where the card restates the question (how it was
+  // read, what is not in the data, questions offered next) any typed or applied number may stand.
+  const questionDigits = new Set(condDigits), questionWords = new Set(condValues);
+  const readDigits = new Set([...condDigits, ...askedDigits]), readWords = new Set([...condValues, ...askedWords]);
   const constants = new Set([...(C.CONSTANTS || []), ...EXTRA_CONSTANTS].map(s => String(s).replace(/,/g, '')));
   for (const s of Object.values(C.SOURCES || {})) for (const n of numbersIn(`${s.vintage || ''} ${s.label || ''}`)) constants.add(n.digits);
   const catText = ctx.catalogText || catalogText(C);
@@ -107,7 +121,7 @@ export function buildContext(ctx) {
   const keep = new Set(FIXED_STOP); for (const name of Object.values(C.STATES || {})) for (const w of name.toLowerCase().split(/[^a-z]+/)) keep.add(w);
   for (const T of Object.values(C.TABLES || {})) for (const m of `${T.name_desc || ''} ${T.id_desc || ''}`.match(/"[^"]+"/g) || []) for (const w of wordsOf(m)) if (!keep.has(w)) stop.delete(w);
   for (const fd of Object.values(C.TABLES || {}).flatMap(T => T.fields)) for (const m of String(fd.desc || '').match(/e\.g\. "[^"]+"/g) || []) for (const w of wordsOf(m)) if (!keep.has(w)) stop.delete(w);
-  return { C, turns, question, resultsText, resultsLower, resultDigits, resultValues, questionDigits, questionWords, constants, stop, callIds, queryResults, methodsRead, scope: norm(C.SCOPE_TEXT), other: norm(C.OTHER_TEXT) };
+  return { C, turns, question, resultsText, resultsLower, resultDigits, resultValues, questionDigits, questionWords, askedDigits, askedWords, condDigits, condValues, readDigits, readWords, lookups, constants, stop, callIds, queryResults, methodsRead, scope: norm(C.SCOPE_TEXT), other: norm(C.OTHER_TEXT) };
 }
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const wordsOf = s => String(s || '').toLowerCase().split(/[^a-z0-9'’]+/).map(w => w.replace(/['’]s$/, '').replace(/['’]/g, '')).filter(Boolean);
@@ -134,7 +148,11 @@ sum sums difference differences proportion fraction ratio threshold thresholds c
 // ---------- the checks ----------
 export function verify(answer, context) {
   const issues = [];
-  const ctx = context && context.resultsLower !== undefined ? context : buildContext(context || {});
+  const base = context && context.resultsLower !== undefined ? context : buildContext(context || {});
+  // an answer that says the data does not have what was asked ("no") may repeat the visitor's numbers to say so ("the data has no
+  // five-year history"); a "yes" or "partly" answer may not: to correct a premise it states what the data shows
+  const lax = !!answer && answer.answerable === 'no';
+  const ctx = lax && base.askedDigits ? { ...base, questionDigits: base.readDigits, questionWords: base.readWords } : base;
   const C = ctx.C;
   if (!answer || typeof answer !== 'object') return { ok: false, issues: ['final_answer input must be an object with answer, answerable and interpretation.'] };
   const text = typeof answer.answer === 'string' ? answer.answer : '';
@@ -149,15 +167,19 @@ export function verify(answer, context) {
   const fixed = norm(text) === ctx.scope || norm(text) === ctx.other;
   if (answer.answerable === 'no' && !(Array.isArray(answer.not_in_data) && answer.not_in_data.length)) issues.push('answerable "no" requires not_in_data to say what the data does not have (and answer to say briefly what it does have).');
   if (text.length > MAX_ANSWER_CHARS) issues.push(`answer is ${text.length} characters; at most ${MAX_ANSWER_CHARS}.`);
+  // 0. an answer rests on a lookup: nothing but the two fixed texts and a plain "the data does not have this" may be given without one
+  if (!fixed && text.trim() && answer.answerable !== 'no' && ctx.lookups === 0) issues.push('the answer rests on no lookup: no tool call of this question returned a result. Call a tool (find_places, query, aggregate, profile, compare, trials, site_info or method) and answer from its result, or answer "no" and say in not_in_data what the data does not have.');
 
   // 4. style
   if (!fixed) {
-    style(text, 'answer', issues, true);
-    for (const k of ['interpretation', 'caveats', 'not_in_data', 'alternatives', 'follow_ups', 'highlight_label']) for (const s of listOf(k === 'highlight_label' ? answer.map && answer.map.highlight_label : answer[k])) style(s, k, issues, false);
+    style(text, 'answer', issues, 'full');
+    // the other text on the card is held to the same rule on advice, eligibility and "available to you" as the answer; "How this
+    // was read" and the map label restate the question, so they get the formatting check only
+    for (const k of ['interpretation', 'caveats', 'not_in_data', 'alternatives', 'follow_ups', 'highlight_label']) for (const s of listOf(k === 'highlight_label' ? answer.map && answer.map.highlight_label : answer[k])) style(s, k, issues, k === 'interpretation' || k === 'highlight_label' ? 'format' : 'care');
   }
   // 1. numbers
   if (!fixed) for (const n of numbersIn(text)) checkNumber(n, 'answer', ctx, issues);
-  for (const k of ['interpretation', 'caveats', 'not_in_data']) for (const s of listOf(answer[k])) for (const n of numbersIn(s)) checkNumber(n, k, ctx, issues);
+  for (const k of ['interpretation', 'caveats', 'not_in_data', 'alternatives', 'follow_ups']) for (const s of listOf(answer[k])) for (const n of numbersIn(s)) checkNumber(n, k, ctx, issues);
   if (!fixed) { for (const w of numberWordsIn(text)) checkNumber({ raw: w.raw, digits: String(w.value), value: w.value, sig: 1, mult: 1 }, 'answer', ctx, issues, true); const vague = text.match(VAGUE_RE); if (vague) for (const v of new Set(vague.map(x => x.toLowerCase()))) if (!ctx.question.toLowerCase().includes(v)) issues.push(`"${v}" is a vague quantity; write the figure from the tool result instead.`); }
   // 2. capitalised tokens and district ids in the answer
   if (!fixed) {
@@ -215,11 +237,13 @@ export function verify(answer, context) {
 const listOf = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : typeof v === 'string' ? [v] : [];
 // bare domains are URLs too, except the registry and Congress sites the catalog itself names ("listed on ClinicalTrials.gov")
 const DOMAIN_RE = /\b(?!clinicaltrials\.gov|congress\.gov|house\.gov|senate\.gov|govinfo\.gov)[\w-]+\.(?:com|org|net|io|edu|gov)\b|\b\w+ dot (?:com|org|net|gov)\b/i;
-function style(s, field, issues, full) {
+// level: 'full' (the answer: formatting, first person, advice, eligibility, availability), 'care' (caveats, not_in_data,
+// alternatives, follow_ups: formatting, advice, eligibility, availability), 'format' (formatting only)
+function style(s, field, issues, level) { const full = level === 'full' || level === true;
   if (/https?:\/\/|www\./i.test(s) || DOMAIN_RE.test(s)) issues.push(`${field} contains a URL; links come from the site, not from the answer.`);
   if (/\*\*|__|`|\*\S[^*\n]*\S\*|^\s*#|^\s*[-*•‣◦▪·–—]\s|^\s*\d+[.)]\s|\[[^\]]+\]\([^)]+\)|<\/?[a-z]+>/m.test(s)) issues.push(`${field} contains markdown or list formatting; write plain sentences.`);
-  if (!full) return;
-  if (/\bI\b(?![-)])|\bI'(?:m|ve|d|ll)\b|\b[Mm]y\b|\b[Mm]e\b|\b[Ww]e\b|\b[Ww]e're\b|\b[Oo]ur\b|\bus\b/.test(s) || /\bas an ai\b|\blanguage model\b/i.test(s)) issues.push(`${field} uses the first person; write about the data only.`);
+  if (!full && level !== 'care') return;
+  if (full && (/\bI\b(?![-)])|\bI'(?:m|ve|d|ll)\b|\b[Mm]y\b|\b[Mm]e\b|\b[Ww]e\b|\b[Ww]e're\b|\b[Oo]ur\b|\bus\b/.test(s) || /\bas an ai\b|\blanguage model\b/i.test(s))) issues.push(`${field} uses the first person; write about the data only.`);
   for (const sentence of s.split(/(?<=[.!?])\s+/)) {
     const neg = /\b(not|no|never|cannot|does not|do not|is not|are not)\b/i.test(sentence);
     const m = sentence.match(/\b(should|ought to|recommend\w*|consult\w*|advis(?:e|es|ed|ing|able)|talk to (?:your|a|an)|speak (?:to|with) (?:your|a|an)|check with (?:your|a|an)|reach out to|ask your|see your|contact your|you (?:may|might|can|could|need)|(?:it is|it's|it would be) (?:best|wise|worth|a good idea)|consider (?:enrolling|joining|asking|contacting|calling)|enrol(?:l)?(?:ing)? in|sign up for)\b/i);
@@ -232,14 +256,20 @@ function style(s, field, issues, full) {
 function checkNumber(n, field, ctx, issues, isWord = false) {
   if (ctx.resultDigits.has(n.digits) && n.mult === 1) return;
   if (ctx.resultValues.some(v => near(v, n.value))) return;
-  if (ctx.questionDigits.has(n.digits) || (isWord && ctx.questionWords.has(n.value))) return;
+  // the visitor's own numbers: as applied conditions in the answer, its caveats and an inline table; freely where the question is restated
+  const restates = field === 'interpretation' || field === 'not_in_data' || field === 'alternatives' || field === 'follow_ups';
+  const D = restates && ctx.readDigits ? ctx.readDigits : ctx.questionDigits, W = restates && ctx.readWords ? ctx.readWords : ctx.questionWords;
+  if (D.has(n.digits) || (isWord && W.has(n.value))) return;
   if (ctx.constants.has(n.digits) && n.mult === 1) return;
   // a result value rounded to p significant digits, for any p from the digits written up to the digits implied: trailing zeros are
   // ambiguous ("100 million" for 100,019,672, "20,000" for 19,876 are 2-digit roundings), but never fewer than 2 digits
   const lo = Math.max(2, sigDigits(n.digits)), hi = Math.max(lo, writtenDigits(n));
   for (let p = lo; p <= hi; p++) for (const v of ctx.resultValues) if (near(sigRound(v, p), n.value)) return;
   const closest = ctx.resultValues.length ? ctx.resultValues.reduce((best, v) => Math.abs(v - n.value) < Math.abs(best - n.value) ? v : best, ctx.resultValues[0]) : null;
-  issues.push(`number ${n.raw} in ${field} is not in any tool result${closest !== null ? ` (closest: ${closest})` : ''}; use only figures from the results, rounded at most to the precision written, or call a tool to get it.`);
+  const typed = ctx.askedDigits && (ctx.askedDigits.has(n.digits) || (isWord && ctx.askedWords.has(n.value)));
+  issues.push(typed
+    ? `number ${n.raw} in ${field} comes from the question, not from a tool result: a number the visitor typed may be written only as a condition a tool call applied (a cut-off, a top-N, a place looked up), never as a finding. Look the figure up and write what the result says, or leave the number out.`
+    : `number ${n.raw} in ${field} is not in any tool result${closest !== null ? ` (closest: ${closest})` : ''}; use only figures from the results, rounded at most to the precision written, or call a tool to get it.`);
 }
 function checkCall(id, field, ctx, issues) {
   let name = ctx.callIds.get(String(id));

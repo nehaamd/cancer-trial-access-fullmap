@@ -99,6 +99,23 @@ await test('a follow-up is counted as one; the earlier questions and answers it 
   // the flag alone, or earlier pairs alone (a question typed into the map's own box), is not counted as a follow-up
   const env2 = baseEnv(), c2 = ctx(); await handle(post('/ask', { v: 3, q: Q, turns: [], prior: [], client: { page: 'map', unit: 'county', follow: 1 } }, { type: 'application/json' }), env2, model, c2); await handle(post('/ask', { v: 3, q: Q, turns: [], prior, client: { page: 'map', unit: 'county' } }, { type: 'application/json' }), env2, model, c2); await c2.done();
   assert(stored(env2).every(x => !('follow' in x.props)), JSON.stringify(stored(env2).map(x => x.props)));
+  // nor is a conversation with nothing usable in it (an empty entry) counted
+  const env3 = baseEnv(), c3 = ctx(); await handle(post('/ask', { v: 3, q: Q, turns: [], prior: [{}], client: { page: 'map', unit: 'county', follow: 1 } }, { type: 'application/json' }), env3, model, c3); await c3.done();
+  assert(stored(env3).every(x => !('follow' in x.props)), JSON.stringify(stored(env3).map(x => x.props)));
+});
+await test('the log keeps no part of the conversation, and a ZIP code in a failed check\'s message is masked', async () => {
+  const env = baseEnv(), c = ctx(); const lines = []; const real = console.log; console.log = (...a) => { lines.push(a.join(' ')); };
+  try {
+    const prior = [{ q: 'Breast cancer trials near 77030', answer: 'Harris County, Texas has many trials near that ZIP code.', how: 'Calls: find_places {"query":"77030"}' }];
+    // the model writes the earlier question's ZIP code without looking it up again: the check refuses it, and its message names the number
+    const model = async () => ({ content: [{ type: 'tool_use', id: 'toolu_1', name: 'final_answer', input: { answer: 'ZIP 77030 is in Harris County, where 77030 trials are listed.', answerable: 'partly', interpretation: 'x', map: { unit: 'county', layer: 'short', place: '77030' } } }], stop_reason: 'tool_use', usage: {}, model: 'claude-sonnet-5-5' });
+    const r = await handle(post('/ask', { v: 3, q: 'How many of those are phase 3?', turns: [], prior, client: { page: 'map', unit: 'county', follow: 1 } }, { type: 'application/json' }), env, model, c); await c.done();
+    eq(r.status, 200); const body = await r.json(); assert(!body.verification.ok && body.verification.issues.some(x => x.includes('77030')), 'the visitor\'s own reply still names the number');
+  } finally { console.log = real; }
+  const log = lines.join('\n'); assert(lines.length > 0 && log.includes('"issues"'), 'a line was logged');
+  assert(!log.includes('77030'), 'no ZIP code in the log: ' + log.slice(0, 400)); assert(log.includes('[ZIP]'), 'the masked form is there');
+  assert(!log.includes('Harris County, Texas has many') && !log.includes('Calls:') && !log.includes('Breast cancer trials near'), 'no earlier question, answer or note in the log');
+  assert(!JSON.stringify(env.USAGE.rows).includes('77030'));
 });
 await test('a ZIP code typed into a question is not saved or logged; the model still gets the question as typed', async () => {
   const env = baseEnv(), c = ctx(); const Q = 'I am in 77030 (77030-1234). Trials near 79901? NCT01234567 has 12,345 patients';

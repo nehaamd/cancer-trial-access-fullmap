@@ -61,7 +61,9 @@ The client drives the loop; the worker keeps no state. Each HTTP call is one mod
   December 2026) says how that answer was computed: how the question was read, its last four tool calls and the size of the
   result; the worker appends it to the earlier answer in brackets so that "which of those are rural?" can repeat the earlier
   conditions and add one. `prior` is written by the page and is not signed: it is context only. The verifier reads figures from
-  the tool results of *this* question alone, so a number that appears only in an earlier answer or its note does not verify.
+  the tool results of *this* question alone, so a number that appears only in an earlier answer or its note does not verify
+  (unless it is one of the definitional constants, which pass anywhere). Numbers typed in the earlier *questions* count as typed
+  (§6 rule 1), so a follow-up may restate an earlier cut-off once its own lookup has applied it.
   `client` is informational; `client.follow: 1` marks a question asked from the answer card's follow-up field (kept only when
   `prior` is not empty) and is saved as a count (worker README, "Use counts").
 * Each `turns[i].assistant` must verify against `turns[i].sig` (HMAC over the canonical JSON of the blocks with the worker's
@@ -251,13 +253,21 @@ with no condition beyond the state scope — outlines only the rows returned (th
 (short human labels) with the field path and description in the tooltip.
 
 Rules the worker enforces (`verify.js`):
-1. Every number in `answer`, `interpretation`, `caveats`, `not_in_data` must be (a) present in some tool result of this question
+0. An answer rests on a lookup (December 2026): unless it is one of the two fixed texts or `answerable:"no"`, at least one tool
+   call of this question must have returned a result.
+1. Every number in `answer`, `interpretation`, `caveats`, `not_in_data`, `alternatives`, `follow_ups` must be (a) present in some tool result of this question
    (digits equal after removing thousands separators), or (b) a tool-result number rounded to the written precision (≥2
    significant digits; `million`/`billion`/`thousand`/`k` multipliers handled; trailing zeros are ambiguous, so "100 million" for
-   100,019,672 and "20,000" for 19,876 pass as 2-digit roundings while "40" for 38 does not), or (c) present in the question, or
+   100,019,672 and "20,000" for 19,876 pass as 2-digit roundings while "40" for 38 does not), or (c) a number the visitor typed
+   (in this question or an earlier question of the conversation; never one from an earlier answer), under the rule below, or
    (d) one of the definitional constants (55, 60, 20, 100, 30, 120, 200, 3521, 4440, 119, 2000, 64, the table sizes 3,143 / 436 /
    51, 1-800-4-CANCER digits) or a year/period string present in the catalog vintages. Number words above ten are checked the
    same way ("fifteen hundred" and "half a million" are one number each); one–ten are allowed.
+   A typed number is not a finding (December 2026; before that any number in the question passed, so "Is it true that 99% …?"
+   could be affirmed from the question alone). In `answer`, `caveats` and an inline table it passes only when a tool call of this
+   question was given it (a cut-off, a top-N, a ZIP code or district looked up: any number in the calls' inputs), or when the
+   answer is `answerable:"no"`. In `interpretation`, `not_in_data`, `alternatives` and `follow_ups`, which restate the question,
+   a typed number or one given to a tool call passes. The claims rule (6) uses the same test.
 2. Every capitalised token in `answer` that is not in the stoplist (common sentence words, the site's own vocabulary) must appear
    in a tool result, in the question, or in the catalog text.
 3. `map.highlight.ids`, `map.place` must appear in tool results; `map.highlight.from_call` / `table.from_call` must name a
