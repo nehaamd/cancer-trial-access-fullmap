@@ -21,11 +21,14 @@ export async function handle(request, env, callModel, ctx) {
   const cors = corsHeaders(origin, env);
   // a use-count row is written after the reply has gone (ctx.waitUntil), so it never slows an answer; record() cannot throw
   const later = p => { if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p); };
+  // Only calls from the published pages are counted: not a local copy, not a call with no Origin, and not a request that says
+  // "do not count" (client.nc: the automated test questions, and a browser where the visitor has switched counting off).
+  const live = isLive(origin, env);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   const url = new URL(request.url);
   if (url.pathname === '/health') return json({ ok: true, v: PROTOCOL_VERSION, model: env.MODEL || null, site: env.SITE_BASE || null }, cors);
-  if (url.pathname === '/feedback') return feedback(request, env, cors, origin, later);
-  if (url.pathname === '/event') return handleEvent(request, env, cors, allowed(origin, env) && !!origin, later);
+  if (url.pathname === '/feedback') return feedback(request, env, cors, origin, live ? later : null);
+  if (url.pathname === '/event') return handleEvent(request, env, cors, live, later);
   if (url.pathname !== '/ask' || request.method !== 'POST') return json({ error: 'POST /ask with {"v":3,"q":"…","turns":[]}' }, cors, 404);
   if (!allowed(origin, env)) return json({ error: 'This page is not allowed to use the question box.' }, cors, 403);
   if (parseInt(request.headers.get('content-length')) > MAX_BODY_BYTES) return json({ error: 'The request is too large.' }, cors, 413);
@@ -38,15 +41,17 @@ export async function handle(request, env, callModel, ctx) {
   if (!r.ok) return json({ error: r.error, retry_after_s: r.retry_after_s }, { ...cors, 'retry-after': String(r.retry_after_s) }, 429);
   const t0 = Date.now(); const q = body && typeof body.q === 'string' ? body.q.slice(0, 400) : '';
   const from = cleanProps({ page: body && body.client && body.client.page, unit: body && body.client && body.client.unit });   // which page the box was on
-  if (turns === 0 && q) later(record(env, 'ask', { ...from, q }));
+  const save = live && !(body && body.client && body.client.nc);
+  const rec = (name, props) => { if (save) later(record(env, name, props)); };
+  if (turns === 0 && q) rec('ask', { ...from, q });
   try {
     const out = await step(body, env, callModel);
-    if (out.kind === 'answer') later(record(env, 'answer', { ...from, q, ok: !!(out.verification && out.verification.ok), steps: out.step, ms: Date.now() - t0 }));
+    if (out.kind === 'answer') rec('answer', { ...from, q, ok: !!(out.verification && out.verification.ok), steps: out.step, ms: Date.now() - t0 });
     console.log(JSON.stringify({ q, step: out.step, kind: out.kind, model: out.model, ok: out.kind === 'answer' ? out.verification.ok : null, issues: out.kind === 'answer' ? out.verification.issues.slice(0, 5) : undefined, retries: out.retries ?? (out.verification && out.verification.retries), calls: out.calls ? out.calls.map(c => c.name) : undefined, ms: Date.now() - t0, usage: out.usage }));
     const { usage, retries, ...pub } = out;   // usage stays in the log
     return json(pub, cors);
   } catch (e) {
-    if (!(e instanceof StepError) || e.status >= 500) later(record(env, 'ask_error', { ...from, q, step: turns + 1, error: String((e && (e.code || e.name || e.message)) || 'error').slice(0, 60) }));
+    if (!(e instanceof StepError) || e.status >= 500) rec('ask_error', { ...from, q, step: turns + 1, error: String((e && (e.code || e.name || e.message)) || 'error').slice(0, 60) });
     if (e instanceof StepError) { if (e.status >= 500) console.log(JSON.stringify({ q, step: turns + 1, error: e.message, detail: e.detail })); return json(e.status === 400 && e.message === 'bad transcript' ? { error: 'bad transcript' } : { error: e.message, ...(e.detail && e.status >= 500 ? { detail: String(e.detail).slice(0, 300) } : {}) }, cors, e.status); }
     const msg = String(e && e.message || e);
     if (e && (e.name === 'TimeoutError' || e.name === 'AbortError' || e.code === 'timeout')) { console.log(JSON.stringify({ q, step: turns + 1, timeout: true, ms: Date.now() - t0 })); return json({ error: 'The model took too long to answer; try again in a moment.' }, cors, 504); }
@@ -67,7 +72,7 @@ export function checkFeedbackLimit(ip, env, now = Date.now()) {
   arr.push(now); fbSeen.set(ip, arr); if (fbSeen.size > 5000) fbSeen.clear(); return { ok: true };
 }
 const str = (v, n) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '';
-async function feedback(request, env, cors, origin, later = () => {}) {
+async function feedback(request, env, cors, origin, later = null) {
   if (request.method !== 'POST') return json({ error: 'POST /feedback with {"v":3,"kind":"feedback",…}' }, cors, 404);
   if (!allowed(origin, env)) return json({ error: 'This page is not allowed to send feedback.' }, cors, 403);
   if (parseInt(request.headers.get('content-length')) > FEEDBACK_MAX_BYTES) return json({ error: 'The feedback is too large.' }, cors, 413);
@@ -78,7 +83,7 @@ async function feedback(request, env, cors, origin, later = () => {}) {
   const steps = (Array.isArray(body.steps) ? body.steps : []).slice(0, 12).filter(x => x && typeof x === 'object').map(x => ({ tool: str(x.tool, 20), input: str(typeof x.input === 'string' ? x.input : JSON.stringify(x.input ?? null), 300) }));
   const rec = { q: str(body.q, 400), verdict: body.verdict, answer_text: str(body.answer_text, 1500), interpretation: str(body.interpretation, 600), steps, model: str(body.model, 60), data_as_of: str(body.data_as_of, 30), verified: body.verified === true, method: str(body.method, 60) || null };
   console.log(JSON.stringify({ feedback: rec }));
-  later(record(env, 'feedback', { q: rec.q, verdict: rec.verdict, verified: rec.verified, method: rec.method }));
+  if (later && !body.nc) later(record(env, 'feedback', { q: rec.q, verdict: rec.verdict, verified: rec.verified, method: rec.method }));
   return json({ ok: true }, cors);
 }
 
@@ -121,6 +126,7 @@ export function checkLimits(ip, env, now = Date.now(), continuation = false) {
 export function resetLimits() { seen.clear(); seenCont.clear(); fbSeen.clear(); dayCount = 0; dayCountCont = 0; dayStamp = ''; }
 
 // ---------- plumbing ----------
+export function isLive(origin, env) { return !!origin && allowed(origin, env) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin); }
 function allowed(origin, env) { if (!origin) return true; return (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean).includes(origin); }
 function corsHeaders(origin, env) { return { 'Access-Control-Allow-Origin': allowed(origin, env) && origin ? origin : 'null', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin' }; }
 function json(obj, headers, status = 200) { return new Response(JSON.stringify(obj), { status, headers: { ...headers, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }

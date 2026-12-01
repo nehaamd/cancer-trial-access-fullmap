@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Offline tests of the use counts (worker/src/events.js and the /event, /ask and /feedback hooks in index.js). No network.
 //   node worker/tests/events.test.js            (exits 1 on any failure)
-import { handle, resetLimits } from '../src/index.js';
+import { handle, resetLimits, isLive } from '../src/index.js';
 import { record, cleanProps, checkEventLimit, resetEvents, CLIENT_EVENTS, EVENT_MAX_BYTES } from '../src/events.js';
 import * as catalog from '../../docs/ask/catalog.js';
 
@@ -93,6 +93,22 @@ await test('a model failure writes an ask_error row and the worker still answers
   assert(r.status >= 500); eq(stored(env).map(x => x.name), ['ask', 'ask_error']);
   const bare = { ANTHROPIC_API_KEY: 'k', ALLOWED_ORIGINS: ORIGIN };
   eq((await handle(post('/event', { name: 'page', props: { page: 'map' } }), bare, null, undefined)).status, 204, 'no database, no ctx: still 204');
+});
+
+await test('test questions, switched-off browsers, local copies and calls with no Origin are not counted', async () => {
+  const env = baseEnv(), c = ctx(); const Q = 'How many trials recruit in Harris County, Texas?';
+  const model = async () => ({ content: [{ type: 'tool_use', id: 'toolu_1', name: 'final_answer', input: { answer: catalog.OTHER_TEXT, answerable: 'no', interpretation: 'x', not_in_data: ['y'] } }], stop_reason: 'tool_use', usage: {}, model: 'claude-sonnet-5-5' });
+  const log = console.log; console.log = () => {};
+  try {
+    eq((await handle(post('/ask', { v: 3, q: Q, turns: [], client: { page: 'map', nc: 1 } }, { type: 'application/json' }), env, model, c)).status, 200, 'a "do not count" question is still answered');
+    eq((await handle(post('/ask', { v: 3, q: Q, turns: [] }, { type: 'application/json', origin: '' }), env, model, c)).status, 200, 'no Origin');
+    eq((await handle(post('/ask', { v: 3, q: Q, turns: [] }, { type: 'application/json', origin: 'http://localhost:8080' }), env, model, c)).status, 200, 'a local copy');
+    eq((await handle(post('/feedback', { v: 3, kind: 'feedback', q: Q, verdict: 'no', nc: 1 }, { type: 'application/json' }), env, model, c)).status, 200);
+    eq((await handle(post('/feedback', { v: 3, kind: 'feedback', q: Q, verdict: 'no' }, { type: 'application/json', origin: 'http://localhost:8080' }), env, model, c)).status, 200);
+    eq((await handle(post('/event', { name: 'page', props: { page: 'map' } }, { origin: 'http://localhost:8080' }), env, null, c)).status, 403);
+  } finally { console.log = log; }
+  await c.done(); eq(env.USAGE.rows.length, 0, 'nothing was written');
+  assert(isLive(ORIGIN, env) && !isLive('', env) && !isLive('http://localhost:8080', env) && !isLive('https://evil.test', env));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

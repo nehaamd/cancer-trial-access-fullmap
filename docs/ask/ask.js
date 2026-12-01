@@ -151,7 +151,7 @@ function sendFeedback(verdict) {
   try { const hs = history.state; if (hs && hs.ask && hs.ask.q === card.q) history.replaceState({ ...hs, ask: { ...hs.ask, feedback: card.feedback } }, '', location.href); } catch (e) { /* file: pages */ }   // Back / Forward keep the thanks
   rerender();
   if (!FEEDBACK_URL) return;
-  try { fetch(FEEDBACK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(R.feedbackPayload(card, card.feedback)), keepalive: true }).catch(() => {}); } catch (e) { /* feedback is best effort */ }
+  try { fetch(FEEDBACK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...R.feedbackPayload(card, card.feedback), ...(SITE.noCount ? { nc: 1 } : {}) }), keepalive: true }).catch(() => {}); } catch (e) { /* feedback is best effort */ }
 }
 function setFocus(on, byUser) { if (H().setFocus) H().setFocus(on); if (byUser) { try { sessionStorage.setItem(FOCUS_KEY, on ? '1' : '0'); } catch (e) { /* private mode */ } } if (card && card.focus) card.focus.on = on; if (window.__askState) window.__askState.focus = on; }
 function resetMap() {   // the card's "Reset map": back to the default national view; the card stays, its outlines go
@@ -189,7 +189,7 @@ async function run(q) {
     for (let i = 0; i < MAX_TURNS; i++) {
       setLead(i < 4 ? LEAD_TEXT : LEAD_LONG); setStatus(i === 0 ? 'Looking this up…' : 'Reading the results…');
       const my = new AbortController(); ctrl = my; const timer = setTimeout(() => my.abort(), TIMEOUT_S * 1000); let resp;
-      try { resp = await postStep({ v: 3, q, turns, prior, client: { page: 'map', unit: safe(() => H().unit()) || 'county' } }, my.signal); }
+      try { resp = await postStep({ v: 3, q, turns, prior, client: { page: 'map', unit: safe(() => H().unit()) || 'county', ...(SITE.noCount ? { nc: 1 } : {}) } }, my.signal); }
       catch (e) { if (g !== gen) return; handleError(q, e); return; }
       finally { clearTimeout(timer); if (ctrl === my) ctrl = null; }
       if (g !== gen) return;

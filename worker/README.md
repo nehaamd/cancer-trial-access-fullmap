@@ -140,6 +140,9 @@ browser details, cookie or other identifier is stored, and a ZIP code is never a
 `POST /event` takes `{"v":1,"name":…,"props":{…}}` as `text/plain` (no preflight) from an allowed origin, keeps only the listed
 fields (`cleanProps`), applies a per-visitor and a daily limit (`EVENTS_PER_MINUTE`, `EVENTS_DAILY_CAP`; the address is used for
 the limit and not kept) and always answers 204. Pages can write only the five page events; the question rows come from the worker.
+Only calls from the published pages are counted (`isLive`): a call from a local copy or with no Origin writes nothing, and
+neither does a request that carries `client.nc` (the automated test questions in `tests/eval.js`) or comes from a browser where
+counting was switched off with `?count=off` (`?count=on` switches it back; the choice is kept in that browser's local storage).
 The pages send nothing from a local copy unless `localStorage.countUrl` is set, which is how `tests/browser_check.py` reads what
 they would send. Tests: `node worker/tests/events.test.js`.
 
