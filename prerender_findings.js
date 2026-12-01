@@ -6,7 +6,7 @@
      node prerender_findings.js --check   change nothing; exit 1 if the page's written figures are not the ones findings.js gives
 
    Runs after build_findings.py in the registry refresh and in the cosponsor refresh; release_gate.py runs the check. Only the text
-   inside <span data-f="..."> is touched. Charts and tables are still drawn by the page's script. */
+   inside <span data-f="..."> and the number in style="--v:..." of an element with data-fv="..." (a bar's length) are touched. Charts and tables are still drawn by the page's script. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const DOCS = path.join(__dirname, 'docs');
 const box = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(DOCS, 'findings.js'), 'utf8'), box);
@@ -21,14 +21,18 @@ for (const [page, fn] of PAGES) {
   const out = html.replace(/(<span data-f="([a-z0-9_]+)"[^>]*>)([^<]*)(<\/span>)/g, (m, open, key, old, close) => {
     if (vals[key] === undefined || vals[key] === null) { missing.add(key); return m; }
     n++; return open + esc(vals[key]) + close; });
+  // a bar's length, written as style="--v:NUMBER" on an element that names its figure with data-fv (the homepage's rural and metro bars)
+  const out2 = out.replace(/(<[a-z]+ [^>]*\bdata-fv="([a-z0-9_]+)" style="--v:)([^";]*)(")/g, (m, open, key, old, close) => {
+    if (vals[key] === undefined || vals[key] === null || !/^\d+(\.\d+)?$/.test(String(vals[key]))) { missing.add(key); return m; }
+    n++; return open + vals[key] + close; });
   if (missing.size) { console.error(`prerender_findings: no value for ${[...missing].join(', ')} in docs/${page}`); process.exit(1); }
   if (!n) { console.error(`prerender_findings: no <span data-f> found in docs/${page}`); process.exit(1); }
   if (process.argv.includes('--check')) {
-    if (out !== html) { console.error(`prerender_findings: docs/${page} does not carry the figures of docs/findings.js (run: node prerender_findings.js)`); failed = true; }
+    if (out2 !== html) { console.error(`prerender_findings: docs/${page} does not carry the figures of docs/findings.js (run: node prerender_findings.js)`); failed = true; }
     else console.log(`prerender_findings: ${n} figures in docs/${page} match docs/findings.js`);
   } else {
-    if (out !== html) fs.writeFileSync(PAGE, out);
-    console.log(`prerender_findings: ${n} figures written into docs/${page}` + (out === html ? ' (no change)' : ''));
+    if (out2 !== html) fs.writeFileSync(PAGE, out2);
+    console.log(`prerender_findings: ${n} figures written into docs/${page}` + (out2 === html ? ' (no change)' : ''));
   }
 }
 if (failed) process.exit(1);

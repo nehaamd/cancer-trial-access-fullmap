@@ -28,21 +28,21 @@
 <meta name="twitter:description" content="How far Americans live from a recruiting cancer clinical trial, in road miles, by county and congressional district.">
 <meta name="twitter:image" content="https://cancertrialaccess.org/assets/og-image.png">
 <style>
-  /* Homepage only. Shared tokens, header and footer stay in site.css so every other page is unchanged. */
-  :root{--slate:#1E293B; --slate-2:#2B3A52; --crimson:#8E1B2E; --deep:#111827; --fog:#F3F4F6; --clay-dot:#D0566B; --rust-dot:#8E1B2E; --pale-dot:#DCE0E6; --on-navy:#DDE3EA; --sky-2:#B7C3D3}
+  /* Homepage only. Shared tokens, header and footer stay in site.css so every other page is unchanged.
+     One accent: the orange of the map's circles (the residents with no trial within reach), on the navy band and on white. */
+  :root{--slate:#1E293B; --slate-2:#2B3A52; --deep:#111827; --fog:#F3F4F6; --on-navy:#DDE3EA; --sky-2:#B7C3D3; --circle:#D98452; --circle-edge:#B8562E; --hair:#DCE3E9}
   *{box-sizing:border-box} html{font-size:16px} html,body{margin:0;background:var(--fog);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:var(--link)} a:hover{color:var(--navy)}
   .wrap{max-width:1140px;margin:0 auto;padding:0 var(--gutter)}
   .serif{font-family:"Source Serif 4",Georgia,serif}
 
-  /* ---- hero: one navy band ---- */
+  /* ---- hero: one navy band holding the mission, the map and the three national figures ---- */
   .hero{background:var(--slate);background-image:radial-gradient(120% 140% at 100% 0%,var(--slate-2) 0%,var(--slate) 45%,var(--deep) 100%);color:#fff}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:2.2rem 3.2rem;align-items:center;padding-top:2.8rem;padding-bottom:3rem}
-  .hero-tag{font-size:var(--fs-1);font-weight:600;line-height:1.4;color:var(--sky-2);margin:0 0 .9rem;max-width:46ch}
+  .hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:2.2rem 3.2rem;align-items:center;padding-top:2.8rem;padding-bottom:2.6rem}
+  .hero-tag{display:flex;align-items:center;gap:.7rem;font-size:var(--fs-1);font-weight:600;line-height:1.4;color:var(--sky-2);margin:0 0 .9rem;max-width:46ch}
+  .hero-tag::before{content:"";flex:0 0 1.75rem;height:2px;background:var(--circle)}
   .hero h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2.1rem,3.9vw,3.05rem);line-height:1.08;letter-spacing:-.022em;margin:0 0 1.1rem;font-weight:600;max-width:19ch;color:#fff}
-  .lede{font-size:var(--fs-2);line-height:1.55;max-width:46ch;margin:0 0 .8rem;color:var(--on-navy)}
-  .lede.what-for{font-size:var(--fs-2);margin-bottom:1.5rem}
-  .lede b{color:#fff;font-weight:700}
+  .lede{font-size:var(--fs-3);line-height:1.45;max-width:36ch;margin:0 0 1.5rem;color:var(--on-navy)}
   .actions{display:flex;gap:.6rem;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;border-radius:999px;padding:.65rem 1.25rem;font-size:var(--fs-2);font-weight:600;text-decoration:none;min-height:46px;border:1px solid transparent}
   .hero .btn{color:#fff;border-color:rgba(255,255,255,.45)} .hero .btn:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
@@ -57,55 +57,67 @@
   .hero-map .key-t{font-weight:700;font-size:var(--fs-1);color:var(--slate);margin:0}
   .hero-map .key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin:0;padding:0;list-style:none;color:var(--ink-2)}
   .hero-map .key li{display:flex;align-items:center;gap:.45rem}
-  .hero-map .key .c{display:inline-flex;align-items:center;gap:3px} .hero-map .key .c i{display:block;border-radius:50%;background:#D98452;border:1px solid #B8562E}
+  .hero-map .key .c{display:inline-flex;align-items:center;gap:3px} .hero-map .key .c i{display:block;border-radius:50%;background:var(--circle);border:1px solid var(--circle-edge)}
   .hero-map .key .st{color:#0B3C5D;font-size:1.05em;line-height:1}
   .hero-map .open{font-weight:700;color:var(--link)} .hero-map a:hover .open{text-decoration:underline}
-  /* "Ask the map": its own band under the hero, so the first screen is the finding and the map */
-  .ask-band{background:#fff;border-bottom:1px solid #DCE3E9;padding:1.5rem 0 1.4rem}
-  .ask-band[hidden],.ask-mount[hidden],form.ask[hidden]{display:none!important}
-  .ask-band .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:1rem 2.5rem;align-items:start}
-  .ask-band h2{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-3);font-weight:600;letter-spacing:-.01em;margin:.1rem 0 .3rem;color:var(--slate)}
-  .ask-band .ask-why{margin:0;color:var(--ink-2);font-size:var(--fs-1);max-width:34ch}
-  .ask-band .ask-mount{margin:0;min-width:0} .ask-band .ask .ask-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  @media (max-width:820px){.ask-band .wrap{grid-template-columns:1fr}}
-  @media (max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-top:2.2rem;padding-bottom:2.6rem}}
+  @media (max-width:880px){.hero-top{grid-template-columns:1fr;padding-top:2.2rem;padding-bottom:2.2rem}}
 
-  /* ---- the map with the national numbers beside it ---- */
-  .national{padding:2.6rem 0 2.6rem}
-  .national .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem}
-  @media (max-width:820px){.national .stats{grid-template-columns:1fr}}
-  .national h2{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-4);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0 0 .4rem}
-  .stat{padding:1.15rem 0 1.1rem;border-top:3px solid var(--crimson)} .stat.quiet{border-top-color:var(--slate)}
-  .national .nat-sub{color:var(--ink-2);margin:0 0 1.4rem;max-width:70ch}
-  .stat .v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2.6rem,4.4vw,3.4rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 .4rem;color:var(--crimson)}
-  .stat .v small{font-size:.38em;font-weight:400;letter-spacing:0;color:var(--ink-2);margin-left:.3rem}
-  .stat.calm{border-top-color:var(--slate)} .stat.calm .v{color:var(--slate)} .stat .v small.pre{margin:0 .35rem 0 0}
-  .stat.quiet .v{color:var(--slate);font-size:clamp(2rem,3.2vw,2.5rem)}
-  .stat p{margin:0;font-size:var(--fs-1);line-height:1.4;max-width:36ch} .stat .s{color:var(--ink-3);font-size:var(--fs-0);margin-top:.3rem}
+  /* ---- the national figures: a strip along the foot of the navy band, so the first screen is the mission, the map and the finding ---- */
+  .hero-stats{padding-top:1.5rem;padding-bottom:2.4rem;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-stats .nat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.2rem;margin:0 0 1.3rem}
+  .hero-stats h2{font-size:var(--fs-1);font-weight:700;line-height:1.4;margin:0;color:#fff}
+  .hero-stats .nat-sub{color:var(--sky-2);margin:0;font-size:var(--fs-0);flex:1 1 30ch}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 3rem}
+  @media (max-width:880px){.stats{gap:1.4rem 1.8rem}}
+  @media (max-width:640px){.stats{grid-template-columns:1fr;gap:1.3rem}}
+  .stat .v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2.7rem,4.6vw,3.6rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 .5rem;color:#fff}
+  .stat .v small{font-size:.38em;font-weight:400;letter-spacing:0;color:var(--sky-2);margin-left:.3rem} .stat .v small.pre{margin:0 .35rem 0 0}
+  .stat.key .v{color:var(--circle)}   /* the figure the map's circles draw */
+  .stat p{margin:0;font-size:var(--fs-1);line-height:1.4;max-width:34ch;color:var(--on-navy)} .stat .s{color:var(--sky-2);font-size:var(--fs-0);margin-top:.35rem}
 
-  /* ---- rural vs metro: one hundred neighbors each ---- */
-  .gap{background:#fff;border-top:1px solid #DCE3E9;border-bottom:1px solid #DCE3E9;padding:3.4rem 0 3.2rem}
-  .gap h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 .6rem;max-width:26ch}
-  .gap .sub{color:var(--ink-2);margin:0 0 2.2rem;max-width:62ch;font-size:var(--fs-2)}
-  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 4rem}
-  @media (max-width:760px){.pair{grid-template-columns:1fr}}
-  .hundred{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.6rem;align-items:center}
-  .dots{display:grid;grid-template-columns:repeat(10,14px);grid-auto-rows:14px;gap:6px;grid-row:span 2}
-  .dots i{display:block;border-radius:50%;background:var(--pale-dot);transition:background-color .25s ease}
-  .dots i.z{background:var(--rust-dot)}
-  @media (max-width:420px){.dots{grid-template-columns:repeat(10,11px);grid-auto-rows:11px;gap:5px}}
-  .hundred h3{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-3);font-weight:600;margin:0;align-self:end}
-  .hundred .big{font-family:"Source Serif 4",Georgia,serif;font-size:3.6rem;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--crimson);margin:.2rem 0 .3rem}
-  .hundred .big.low{color:var(--slate)}
-  .hundred p{margin:0;font-size:var(--fs-1);color:var(--ink-2);max-width:30ch;align-self:start}
-  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:2rem 0 0;padding:0;list-style:none;font-size:var(--fs-0);color:var(--ink-2)}
-  .legend li{display:flex;align-items:center;gap:.45rem} .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
-  .gap .more{margin:1.2rem 0 0;font-size:var(--fs-1)}
+  /* ---- explore: a ZIP code on the left, a question on the right ---- */
+  .explore{background:#fff;border-bottom:1px solid var(--hair);padding:2.2rem 0 2rem}
+  .explore .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:1.6rem 3rem;align-items:start}
+  .explore.solo .wrap{grid-template-columns:minmax(0,34rem)}   /* until the question box is switched on, the ZIP search stands alone */
+  @media (max-width:860px){.explore .wrap{grid-template-columns:1fr}}
+  .explore h2{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-3);font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:.1rem 0 .35rem;color:var(--slate)}
+  .explore .zip-why{margin:0 0 .9rem;color:var(--ink-2);font-size:var(--fs-1);max-width:38ch}
+  .zipf label{display:block;font-size:var(--fs-0);font-weight:650;color:var(--ink);margin:0 0 .3rem}
+  .zipf .zip-row{display:flex;gap:.5rem;align-items:stretch;max-width:22rem}
+  .zipf input{flex:1 1 auto;min-width:0;width:100%;border:1px solid #8793A1;border-radius:8px;padding:.6rem .8rem;font:inherit;font-size:1rem;line-height:1.3;letter-spacing:.04em;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);min-height:46px}
+  .zipf input::placeholder{color:var(--ink-3);letter-spacing:0}
+  .zipf input:focus{outline:none;border-color:var(--gulf);box-shadow:0 0 0 4px rgba(63,127,181,.2)}
+  .zipf input[aria-invalid="true"]{border-color:var(--rust)}
+  .zipf button{flex:0 0 auto;border:0;border-radius:999px;padding:.6rem 1.35rem;font:inherit;font-size:var(--fs-2);font-weight:700;background:var(--navy);color:#fff;cursor:pointer;min-height:46px}
+  .zipf button:hover{background:var(--gulf)} .zipf button[disabled]{opacity:.65;cursor:progress}
+  .zip-msg{margin:.5rem 0 0;font-size:var(--fs-0);font-weight:600;color:var(--rust);max-width:38ch} .zip-msg:empty{display:none} .zip-msg a{color:inherit}
+  .zip-note{margin:.8rem 0 0;font-size:var(--fs-0);line-height:1.45;color:var(--ink-2);max-width:40ch}
+  .explore[hidden],.ask-mount[hidden],form.ask[hidden]{display:none!important}
+  .explore .ask-mount{margin:0;min-width:0}
 
-  /* ---- three audiences ---- */
-  .doors-sec{padding:3.2rem 0 2.4rem}
+  /* ---- rural and metro: three bars on one scale ---- */
+  .gap{background:var(--fog);padding:3.2rem 0 3rem}
+  .gap .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem 4rem;align-items:center}
+  @media (max-width:860px){.gap .wrap{grid-template-columns:1fr}}
+  .gap h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 .7rem;max-width:20ch}
+  .gap .sub{color:var(--ink);margin:0 0 .7rem;max-width:44ch;font-size:var(--fs-2)}
+  .gap .sub-2{color:var(--ink-2);margin:0;max-width:48ch;font-size:var(--fs-1)}
+  .gap .more{margin:1.1rem 0 0;font-size:var(--fs-1);display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+  .bars{margin:0;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:1.3rem 1.4rem 1.1rem;--max:var(--v)}
+  .bars figcaption{font-weight:700;font-size:var(--fs-1);line-height:1.35;color:var(--slate);margin:0 0 1.1rem;max-width:44ch}
+  .bar-row{display:grid;grid-template-columns:8.6rem minmax(0,1fr);gap:0 .9rem;align-items:center;padding:.5rem 0}
+  .bar-row .who-l{font-size:var(--fs-1);font-weight:600;color:var(--ink);line-height:1.25} .bar-row .who-l small{display:block;font-size:var(--fs-00);font-weight:400;color:var(--ink-3)}
+  .bar-row .track{display:flex;align-items:center;gap:.6rem;min-width:0;border-left:1px solid #8793A1}   /* the left edge is zero for every bar */
+  .bar-row .bar{display:block;flex:0 0 auto;height:22px;min-width:2px;width:calc((100% - 4.4rem) * var(--v) / var(--max));background:#76849A;border-radius:0 4px 4px 0}
+  .bar-row.hot .bar{background:var(--circle);box-shadow:inset 0 0 0 1px var(--circle-edge)}
+  .bar-row .val{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-3);font-weight:600;line-height:1;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bars .src{margin:1rem 0 0;padding-top:.8rem;border-top:1px solid var(--hair);font-size:var(--fs-0);color:var(--ink-2);line-height:1.45}
+  @media (max-width:420px){.bar-row{grid-template-columns:1fr;gap:.25rem 0}.bar-row .who-l small{display:inline;margin-left:.35rem}}
+
+  /* ---- four audiences ---- */
+  .doors-sec{background:#fff;border-top:1px solid var(--hair);padding:3.2rem 0 2.6rem}
   .doors-sec h2,.what h2{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-4);font-weight:600;letter-spacing:-.015em;margin:0 0 .35rem}
-  .doors-sec .sub{color:var(--ink-2);margin:0 0 1.6rem;max-width:66ch}
+  .doors-sec .sub{color:var(--ink-2);margin:0 0 1.6rem;max-width:74ch}
   .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 2rem}
   @media (max-width:1020px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:620px){.doors{grid-template-columns:1fr}}
@@ -117,16 +129,25 @@
   .door li:first-child a{border-top:0}
   .door li a:hover{color:var(--link)} .door li a:hover span{color:var(--ink)}
   .door li a span{display:block;font-weight:400;color:var(--ink-2);font-size:var(--fs-0);line-height:1.4}
+  .doors-sec .scope{margin:1.8rem 0 0;font-size:var(--fs-0);color:var(--ink-2);max-width:92ch}
 
-  /* ---- about ---- */
-  .what{padding:2.4rem 0 3.2rem;border-top:1px solid #D3DCE4}
-  .what .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem 4rem;align-items:start}
-  @media (max-width:760px){.what .wrap{grid-template-columns:1fr}}
-  .what p{max-width:62ch;margin:0 0 .9rem}
-  .how h3{font-size:var(--fs-1);font-weight:700;margin:0 0 .5rem;color:var(--navy)}
+  /* ---- sources, dates and method ---- */
+  .what{padding:3rem 0 3.2rem;border-top:1px solid #D3DCE4}
+  .what .lead{max-width:70ch;margin:0 0 1.5rem;color:var(--ink-2);font-size:var(--fs-2)}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 2.2rem;background:#fff;border:1px solid var(--hair);border-radius:12px}
+  .facts>div{padding:.95rem 1.2rem 1rem;border-left:1px solid var(--hair);min-width:0} .facts>div:first-child{border-left:0}
+  .facts dt{font-size:var(--fs-0);font-weight:650;color:var(--ink-3);margin:0 0 .2rem}
+  .facts dd{margin:0;font-size:var(--fs-1);line-height:1.4;color:var(--ink)} .facts dd b{font-family:"Source Serif 4",Georgia,serif;font-size:var(--fs-3);font-weight:600;line-height:1.2;display:block;color:var(--slate)}
+  @media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--hair)}}
+  @media (max-width:480px){.facts{grid-template-columns:1fr}.facts>div{border-left:0}.facts>div:nth-child(n+2){border-top:1px solid var(--hair)}}
+  .what .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.8fr);gap:2rem 3rem;align-items:start}
+  @media (max-width:1020px){.what .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.what .cols{grid-template-columns:1fr}}
+  .what h3{font-size:var(--fs-1);font-weight:700;margin:0 0 .6rem;color:var(--navy)}
+  .what p{max-width:62ch;margin:0 0 .9rem;font-size:var(--fs-1)}
   .how dl{margin:0;font-size:var(--fs-1)} .how dt{font-weight:650;display:inline} .how dd{display:inline;margin:0;color:var(--ink-2)} .how dd::after{content:"";display:block;margin-bottom:.45rem}
+  .what .door{border-top:0;padding-top:0} .what .door h3{font-family:inherit;font-size:var(--fs-1);font-weight:700;margin:0 0 .6rem} .what .door li:first-child a{padding-top:0}
   .cite{background:#fff;border-left:3px solid var(--sky-2);padding:.65rem .9rem;font-size:var(--fs-0);color:var(--ink-2);overflow-wrap:anywhere;margin:1rem 0 0}
-  @media (prefers-reduced-motion:reduce){.dots i{transition:none}}
 </style>
 </head>
 <body>
@@ -136,13 +157,12 @@
 </header>
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-top">
       <div>
-        <p class="hero-tag">Every US county and congressional district</p>
+        <p class="hero-tag">A national atlas of cancer trial access</p>
         <h1>Where you live shouldn't decide which cancer trials you can join.</h1>
-        <p class="lede"><b>The typical older American has about <span data-f="t60_typ">250</span> cancer clinical trials within 60 road-miles of home. <span data-f="people_z60_m">4.3</span> million have none.</b></p>
-        <p class="lede what-for">This map shows where they live, which trials and cancer centers are within reach, and what would close the gap.</p>
-        <div class="actions"><a class="btn primary" href="map.html">Open the map</a><a class="btn" href="findings.html">Key findings</a><a class="btn" href="find.html">Trials near a ZIP</a></div>
+        <p class="lede">Explore the geography of cancer clinical trials across America — and discover where access falls short.</p>
+        <div class="actions"><a class="btn primary" href="map.html">Explore the interactive map</a><a class="btn" href="findings.html">View key findings</a></div>
         <p class="stamp-line"><span data-site-date>Data as of the latest weekly refresh</span>. Sources: ClinicalTrials.gov, Census Bureau, NCI.</p>
       </div>
       <!-- The hero's right side is the map itself, with its key on the card: a first-time visitor sees what the product is and how to read it
@@ -161,60 +181,64 @@
         </a>
       </figure>
     </div>
-  </section>
-
-  <!-- "Ask the map": a question typed here opens map.html?ask=…, where the question box answers it from the map's own data files (any question
-       over the counties, districts, states, trials, oncologists and cosponsors; the written answer is checked against the data number by number)
-       and the map moves to the matching view. Written by SITE.mountAskBox (the box, its examples and its hint live in site.js) once the helper
-       is deployed (SITE.ASK_URL); until then the band stays hidden. -->
-  <section class="ask-band" id="ask-band" aria-labelledby="ask-h" hidden>
-    <div class="wrap">
-      <div><h2 id="ask-h">Ask the map</h2><p class="ask-why">Type a question about any county, district or state. The answer comes from the map's own data, with the map set to match.</p></div>
-      <div class="ask-mount" id="ask-mount"></div>
-    </div>
-  </section>
-
-  <section class="national" aria-labelledby="nat-h">
-    <div class="wrap">
-      <h2 id="nat-h">Across the United States</h2>
-      <p class="nat-sub">Distance is measured along the road network from where people live, not as counts per state, for residents aged 55 and older.</p>
+    <!-- The national figures, in the order of the finding: what is typical, how many have none, and where they live. Every number is written
+         from findings.js by index-vals.js (in the browser, and into this file at each refresh by prerender_findings.js). -->
+    <div class="wrap hero-stats">
+      <div class="nat-head"><h2 id="nat-h">Across the United States</h2><p class="nat-sub">Residents aged 55 and older. Distance is measured along the road network from where people live, not as counts per state.</p></div>
       <div class="stats">
-        <div class="stat"><p class="v"><span data-f="people_z60_m">4.3</span><small>million</small></p><p>Americans 55 and older with no recruiting cancer trial within 60 road-miles of home</p><p class="s"><span data-f="z60">4.2</span>% of residents 55 and older</p></div>
-        <div class="stat calm"><p class="v"><small class="pre">about</small><span data-f="t60_typ">250</span></p><p>recruiting cancer trials within 60 road-miles for the typical older American</p><p class="s">The median is <span data-f="t60_med">249</span>; a few very large metro areas pull the average up to <span data-f="t60">362</span></p></div>
-        <div class="stat quiet"><p class="v"><span data-f="trials">4,030</span></p><p>recruiting cancer treatment trials with a US site, at <span data-f="facilities">3,853</span> <span data-f="fac_word">named facilities</span></p><p class="s">From ClinicalTrials.gov, on a weekly refresh schedule</p></div>
+        <div class="stat"><p class="v"><small class="pre">about</small><span data-f="t60_typ">250</span></p><p>recruiting cancer trials within 60 road-miles of home for the typical older American</p><p class="s">The median is <span data-f="t60_med">249</span>; a few very large metro areas pull the average up to <span data-f="t60">362</span></p></div>
+        <div class="stat key"><p class="v"><span data-f="people_z60_m">4.3</span><small>million</small></p><p>Americans 55 and older with no recruiting cancer trial within 60 road-miles of home</p><p class="s"><span data-f="z60">4.2</span>% of residents 55 and older</p></div>
+        <div class="stat"><p class="v"><small class="pre">about</small><span data-f="nm_ratio">17</span><span aria-hidden="true">&times;</span><span class="sr-only"> times</span></p><p>as likely to have no trial within reach in rural counties as in metro counties</p><p class="s"><span data-f="nm_z60_1">20.4</span>% of rural residents 55 and older, <span data-f="m_z60_1">1.2</span>% of metro residents</p></div>
       </div>
     </div>
   </section>
 
+  <!-- Explore: two ways in. Left, a ZIP code: it is matched to its county here in the browser (zip_county.json, the file the map's search and
+       Your community use) and the visitor is taken to community.html?c=<county>, so the ZIP code itself is never put in an address or sent
+       anywhere. Right, "Ask the map": a question typed here opens map.html?ask=…, where the question box answers it from the map's own data files
+       and the map moves to the matching view. The box is written by SITE.mountAskBox (its examples and its hint live in site.js) once the helper
+       is deployed (SITE.ASK_URL); until then the ZIP search stands alone. -->
+  <section class="explore solo" id="explore" aria-labelledby="explore-h">
+    <div class="wrap">
+      <div>
+        <h2 id="explore-h">Explore your community</h2>
+        <p class="zip-why">Discover what cancer trial access looks like where you live.</p>
+        <form class="zipf" id="zipf" action="community.html" method="get" novalidate>
+          <label for="zip">Enter a ZIP code</label>
+          <div class="zip-row"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5-digit ZIP code" aria-describedby="zip-msg zip-note"><button type="submit" id="zipb">Explore</button></div>
+          <p class="zip-msg" id="zip-msg" role="alert"></p>
+        </form>
+        <p class="zip-note" id="zip-note">Opens the summary for the ZIP code's county: which trials are within reach by road, not whether a person is eligible for one. A care team decides that. Looking for a trial? <a href="find.html">List the trials near a ZIP code</a></p>
+      </div>
+      <div class="ask-mount" id="ask-mount" hidden></div>
+    </div>
+  </section>
+
+  <!-- Rural and metro on one measure and one definition: residents 55 and older with no recruiting cancer trial within 60 road-miles of home
+       (USDA Rural-Urban Continuum Codes: 1-3 metro, 4-9 nonmetro). The bars share a scale that starts at zero; their lengths (style="--v") and
+       every figure are written from findings.js, like the figures above. -->
   <section class="gap" aria-labelledby="gap-h">
     <div class="wrap">
-      <h2 id="gap-h">For every 100 older adults, rural and metro</h2>
-      <p class="sub">Each dot is one resident aged 55 or older. Rural (nonmetro) counties hold about one in six older Americans, and <span data-f="nm_share_z60">76</span>% of those with no cancer trial within reach.</p>
-      <div class="pair">
-        <div class="hundred">
-          <div class="dots" data-z="nm_z60" aria-hidden="true"></div>
-          <h3>Rural counties</h3>
-          <div><p class="big"><span data-f="nm_z60">20</span></p><p>of 100 <span data-f="nm_have">have</span> no recruiting cancer trial within 60 road-miles of home</p></div>
-        </div>
-        <div class="hundred">
-          <div class="dots" data-z="m_z60" aria-hidden="true"></div>
-          <h3>Metro counties</h3>
-          <div><p class="big low"><span data-f="m_z60">1</span></p><p>of 100 <span data-f="m_have">has</span> no recruiting cancer trial within 60 road-miles of home</p></div>
-        </div>
+      <div>
+        <h2 id="gap-h">The geography of opportunity</h2>
+        <p class="sub">About 1 in <span data-f="nm_1in">5</span> rural residents aged 55 and older has no recruiting cancer trial within 60 road-miles of home. In metro counties it is about 1 in <span data-f="m_1in">85</span>.</p>
+        <p class="sub-2">Rural (nonmetro) counties hold <span data-f="nm_pop_pct">16</span>% of older Americans and <span data-f="nm_share_z60">76</span>% of those with no cancer trial within reach.</p>
+        <p class="more"><a href="findings.html#rural">See every state and district in Key findings</a><a href="map.html?rural=1&amp;lt=1">Rural counties on the map</a></p>
       </div>
-      <ul class="legend">
-        <li><i style="background:var(--rust-dot)"></i>No recruiting trial within 60 road-miles</li>
-        <li><i style="background:var(--pale-dot)"></i>At least one</li>
-        <li>USDA Rural-Urban Continuum Codes, 2023</li>
-      </ul>
-      <p class="more"><a href="findings.html">See every state and district in Key findings</a></p>
+      <figure class="bars" data-fv="v_max" style="--v:25">
+        <figcaption>Residents aged 55 and older with no recruiting cancer trial within 60 road-miles of home</figcaption>
+        <div class="bar-row hot" data-fv="v_nm" style="--v:20.4"><span class="who-l">Rural counties <small>nonmetro</small></span><span class="track"><i class="bar" aria-hidden="true"></i><span class="val"><span data-f="nm_z60_1">20.4</span>%</span></span></div>
+        <div class="bar-row" data-fv="v_us" style="--v:4.2"><span class="who-l">United States <small>all counties</small></span><span class="track"><i class="bar" aria-hidden="true"></i><span class="val"><span data-f="z60">4.2</span>%</span></span></div>
+        <div class="bar-row" data-fv="v_m" style="--v:1.2"><span class="who-l">Metro counties</span><span class="track"><i class="bar" aria-hidden="true"></i><span class="val"><span data-f="m_z60_1">1.2</span>%</span></span></div>
+        <p class="src">The same definition for every bar. Rural and metro follow the USDA Rural-Urban Continuum Codes, 2023. <a href="methods.html#m-rural">How this is measured</a></p>
+      </figure>
     </div>
   </section>
 
   <section class="doors-sec" id="start" aria-labelledby="start-h">
     <div class="wrap">
-      <h2 id="start-h">Start where you are</h2>
-      <p class="sub">The same data for four audiences. Every page shows its sources and the date of the data it uses.</p>
+      <h2 id="start-h">One platform. Multiple perspectives.</h2>
+      <p class="sub">The same public data, organized for the people who use it. Every page shows its sources and the date of the data it uses.</p>
       <div class="doors">
         <div class="door">
           <h3>Patients &amp; families</h3>
@@ -227,25 +251,66 @@
         </div>
         <div class="door">
           <h3>Advocates &amp; Congress</h3>
-          <p>District-level numbers, the bills that would help, and a brief you can hand to a staffer.</p>
+          <p>Where the gaps are, district by district, the bills that would help, and a brief you can hand to a staffer.</p>
           <ul>
+            <li><a href="map.html?u=district&amp;lt=1">Congressional districts<span>Access figures for every district, on the map</span></a></li>
             <li><a href="brief.html">Printable brief<span>One page for any state, district or county</span></a></li>
             <li><a href="map.html?u=district&amp;m=cos_ctma_hr&amp;lt=1">Cosponsor map<span>Who has signed on, district by district</span></a></li>
             <li><a href="act.html">What could help<span>Remote participation, community sites, and the legislation in play</span></a></li>
           </ul>
         </div>
         <div class="door">
-          <h3>Sponsors &amp; trial sites</h3>
-          <p>Where opening a site, or a way to take part from home, would reach people who have no trial nearby.</p>
+          <h3>Life sciences</h3>
+          <p>Where recruiting trials are concentrated, where none is within reach, and who lives there.</p>
           <ul>
-            <li><a href="map.html?m=onc&amp;lt=1">Oncologists, no trials<span>Counties where oncologists practice and no listed trial recruits</span></a></li>
-            <li><a href="map.html?m=mva&amp;lt=1">Deaths vs access<span>Where cancer death rates are high and trials are far</span></a></li>
             <li><a href="map.html?sp=industry&amp;lt=1">Industry-sponsored trials<span>The same map, recomputed for industry trials only</span></a></li>
+            <li><a href="map.html?type=lung&amp;lt=1">One cancer type at a time<span>The map for lung cancer trials; the filter lists every type</span></a></li>
+            <li><a href="map.html?m=acs&amp;acs=hhinc&amp;lt=1">Who lives where<span>Residents 55 and older by household income, race and ethnicity (Census)</span></a></li>
           </ul>
         </div>
         <div class="door">
+          <h3>Cancer centers</h3>
+          <p>Communities far from any trial, and where opening a site, or a way to take part from home, would reach them.</p>
+          <ul>
+            <li><a href="map.html?m=onc&amp;lt=1">Oncologists, no trials<span>Counties where oncologists practice and no listed trial recruits</span></a></li>
+            <li><a href="map.html?m=mva&amp;lt=1">Deaths vs access<span>Where cancer death rates are high and trials are far</span></a></li>
+            <li><a href="map.html?m=rn&amp;lt=1">Distance to an NCI center<span>Road miles to the nearest NCI-designated cancer center</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="scope">The map describes where recruiting trials are and who lives within reach of them. It does not forecast enrollment, rate sites or assess whether a trial is feasible in a place, and nothing here is offered as a paid service.</p>
+    </div>
+  </section>
+
+  <section class="what" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <h2 id="what-h">Built on transparent, public data</h2>
+      <p class="lead">Every figure comes from public sources through an open pipeline, carries the date of its data, and can be traced to its source.</p>
+      <dl class="facts">
+        <div><dt>Registry data as of</dt><dd><b><span data-f="data_date">Nov 30, 2026</span></b>A refresh is scheduled weekly</dd></div>
+        <div><dt>Trials counted</dt><dd><b><span data-f="trials">4,030</span></b>recruiting cancer treatment trials with a US site, at <span data-f="facilities">3,853</span> <span data-f="fac_word">named facilities</span></dd></div>
+        <div><dt>Measured from</dt><dd><b><span data-f="tracts">84,397</span></b>census tracts: distance is measured by road from where people live</dd></div>
+        <div><dt>Status</dt><dd><b>Beta</b>Methods and figures are reviewed weekly and may change. <a href="methods.html#limits">Limits and intended use</a></dd></div>
+      </dl>
+      <div class="cols">
+        <div>
+          <h3>What this is</h3>
+          <p>The Cancer Clinical Trial Access Map is an independent research project on where cancer care reaches and where it doesn't, built by <b>Neha Agrawal, MD</b>, a medical oncologist in training. It measures access to recruiting cancer clinical trials the way a patient experiences it: in road miles from home, not in counts per state.</p>
+          <p>The map is built entirely from public data, refreshed on a weekly schedule, and checked against the live registry and published driving distances. It receives no funding from any company, sponsor or organization. <a href="about.html">Read more about the project, its independence, and how to cite it.</a></p>
+          <p class="cite" id="cite">Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/</p>
+        </div>
+        <div class="how">
+          <h3>Sources and method</h3>
+          <dl>
+            <dt>ClinicalTrials.gov.</dt><dd> Recruiting, interventional cancer treatment trials with a US site, open to some adults 55 or older.</dd>
+            <dt>U.S. Census Bureau.</dt><dd> Census tract centroids and American Community Survey population, so distance is measured from where people actually live; congressional district boundaries.</dd>
+            <dt>National Cancer Institute.</dt><dd> NCI-designated cancer centers, and cancer incidence and death rates from NCI/CDC State Cancer Profiles.</dd>
+            <dt>Road distance.</dt><dd> Shortest route on the highway network, in road miles; compared against published city-pair driving distances.</dd>
+            <dt>Context and policy.</dt><dd> Rural–urban codes from USDA, Medicare-enrolled oncologists from CMS, and members and cosponsors from public records.</dd>
+          </dl>
+        </div>
+        <div class="door">
           <h3>Research &amp; methods</h3>
-          <p>Definitions, validation, and the code and data behind every number.</p>
           <ul>
             <li><a href="findings.html">Key findings<span>National, rural–metro, state and district results</span></a></li>
             <li><a href="methods.html">Methods &amp; data<span>Sources, definitions, limits, and independent checks</span></a></li>
@@ -256,26 +321,6 @@
       </div>
     </div>
   </section>
-
-  <section class="what" id="what" aria-labelledby="what-h">
-    <div class="wrap">
-      <div>
-        <h2 id="what-h">What this is</h2>
-        <p>The Cancer Clinical Trial Access Map is an independent research project on where cancer care reaches and where it doesn't, built by <b>Neha Agrawal, MD</b>, a medical oncologist in training. It measures access to recruiting cancer clinical trials the way a patient experiences it: in road miles from home, not in counts per state.</p>
-        <p>The map is built entirely from public data, refreshed on a weekly schedule, and checked against the live registry and published driving distances. Everything it reports can be traced to its source. <a href="about.html">Read more about the project, how it is built, and how to cite it.</a></p>
-      </div>
-      <div class="how">
-        <h3>How it is built</h3>
-        <dl>
-          <dt>Trials.</dt><dd> ClinicalTrials.gov: recruiting, interventional cancer treatment trials with a US site, open to some adults 55 or older.</dd>
-          <dt>People.</dt><dd> Census tract centroids and ACS population, so distance is measured from where people actually live.</dd>
-          <dt>Distance.</dt><dd> Shortest route on the highway network, in road miles; compared against published city-pair driving distances.</dd>
-          <dt>Policy.</dt><dd> Congressional districts, members and cosponsors from public records.</dd>
-        </dl>
-        <p class="cite" id="cite">Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/</p>
-      </div>
-    </div>
-  </section>
 </main>
 <footer class="site">
 <p class="foot-disc"><b>Not medical advice.</b> A listed trial may not be enrolling at a given site today, and being listed does not mean a patient is eligible. Ask your care team, and check each study's record on ClinicalTrials.gov. <b>Beta.</b> Methods and figures are reviewed weekly and may change: check figures against <a href="methods.html">Methods &amp; data</a> before citing them.</p><div class="foot-line"><b>Cancer Clinical Trial Access Map</b><span>Built by Neha Agrawal, MD</span><a href="places/">Places</a><a href="about.html">About</a><a href="api.html">Data API</a><a href="methods.html">Methods &amp; data</a><a href="https://github.com/nehaamd/cancer-trial-access-fullmap" target="_blank" rel="noopener">Code and data on GitHub</a><a href="https://github.com/nehaamd/cancer-trial-access-fullmap/issues" target="_blank" rel="noopener">Report a problem</a><span data-site-date></span></div></footer>
@@ -283,31 +328,40 @@
 <script src="findings.js"></script><script src="index-vals.js"></script>
 <script>
 (function () {
-  const F = window.FINDINGS; if (!F) return; const N = F.nat, R = F.rural;
+  const F = window.FINDINGS; if (!F) return;
   const vals = window.indexVals(F);   // index-vals.js: the same function writes these figures into this file at each data refresh (prerender_findings.js)
   document.querySelectorAll('[data-f]').forEach(el => { const v = vals[el.dataset.f]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll('[data-fv]').forEach(el => { const v = vals[el.dataset.fv]; if (v !== undefined) el.style.setProperty('--v', v); });   // the bars' lengths
   document.querySelectorAll('[data-site-date]').forEach(el => el.textContent = SITE.stampText(F.meta));
-  if (SITE.ASK_URL) { SITE.askStyles(); SITE.mountAskBox(document.getElementById('ask-mount'), { hero: true, action: 'map.html', placeholder: 'e.g. Which districts in Ohio have the least access?' }); document.getElementById('ask-band').hidden = false; document.body.classList.add('has-ask'); }   // the question box appears once the helper is deployed; the form's GET hands the question to map.html?ask=, where ask/ask.js answers it
+  if (SITE.ASK_URL) { SITE.askStyles(); SITE.mountAskBox(document.getElementById('ask-mount'), { hero: true, action: 'map.html', placeholder: 'e.g. Which districts in Ohio have the least access?' }); document.getElementById('explore').classList.remove('solo'); document.body.classList.add('has-ask'); }   // the question box appears once the helper is deployed; the form's GET hands the question to map.html?ask=, where ask/ask.js answers it
   const dd = SITE.dataDate(F.meta);
   document.getElementById('cite').textContent = `Agrawal N. Cancer Clinical Trial Access Map (beta). https://cancertrialaccess.org/ (data as of ${SITE.nice(dd)}; accessed ${SITE.nice(SITE.today())}).`;
+})();
 
-  // "For every 100 older adults": 100 dots per group, from the same rounded shares the text prints (none, then 1-19 trials, then the rest).
-  // The dots fill once, the first time the section scrolls into view; with reduced motion they are drawn filled.
-  const num = { nm_z60: R.nonmetro.z60, m_z60: R.metro.z60 };
-  const grids = [...document.querySelectorAll('.dots')];
-  grids.forEach(g => { for (let i = 0; i < 100; i++) g.appendChild(document.createElement('i')); });
-  const fill = () => grids.forEach(g => {
-    const z = Math.round(num[g.dataset.z]);
-    [...g.children].forEach((d, i) => {
-      const cls = i < z ? 'z' : '';
-      if (!cls) return;
-      if (still) d.className = cls; else setTimeout(() => { d.className = cls; }, i * 18);
-    });
+/* The ZIP search. A ZIP code is matched to its county in the browser (zip_county.json: each county's ZIP codes, fetched the first time the
+   box is used) and the visitor goes to community.html?c=<county FIPS>. The ZIP code is kept as text, so a leading zero survives, and it is
+   never written into an address or sent to the site's counts: community.html records the county, as the ZIP finder does. Without this
+   script the form still works: community.html?zip= opens the same county. */
+(function () {
+  const form = document.getElementById('zipf'), input = document.getElementById('zip'), msg = document.getElementById('zip-msg'), btn = document.getElementById('zipb'); if (!form || !input) return;
+  let table = null;
+  const load = () => table || (table = fetch('zip_county.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { const Z = {}; Object.entries(j).forEach(([county, zips]) => zips.forEach(z => { Z[z] = county; })); return Z; }).catch(e => { table = null; throw e; }));
+  const say = (html, bad) => { msg.innerHTML = html; if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  input.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
+  input.addEventListener('input', () => { if (msg.textContent) say('', false); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const m = input.value.trim().match(/^(\d{5})(?:[-\s]?\d{4})?$/);   // five digits, or ZIP+4 (the first five are used)
+    if (!m) { say('Enter a five-digit ZIP code, such as 02134.', true); input.focus(); return; }
+    const zip = m[1]; btn.disabled = true;
+    load().then(Z => {
+      if (input.value.trim().slice(0, 5) !== zip) return;
+      const county = Z[zip];
+      if (county) { location.href = 'community.html?c=' + county; return; }
+      say(/^00[6-9]|^969/.test(zip) ? 'That ZIP code is in a US territory. This site covers the 50 states and the District of Columbia.' : 'No county found for that ZIP code. Check the number, or <a href="community.html">search by city or county name</a>.', true); input.focus();
+    }).catch(() => { say('ZIP codes could not be loaded just now. Try again, or <a href="community.html">search on Your community</a>.', true); }).finally(() => { btn.disabled = false; });
   });
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
-  if (still) fill();
-  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fill(); } }, { threshold: 0, rootMargin: '0px 0px -15% 0px' }); document.querySelectorAll('.gap .dots, .gap').forEach(el => io.observe(el)); }   // any part of the chart in view: the section can be taller than the screen at high zoom, and then 35% of it was never visible and the dots stayed grey
-  window.addEventListener('beforeprint', fill);
+  window.addEventListener('pageshow', () => { btn.disabled = false; });   // coming back with the browser's Back button
 })();
 </script>
 </body>
