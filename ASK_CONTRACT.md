@@ -339,13 +339,17 @@ On failure the worker sends the model a `tool_result` error for the `final_answe
   `history.pushState`, `applyURL(false)`, `highlight(ids)`, focus dim; outlines survive repaint/zoom/unit change (existing
   `__askSync`). Ids of a unit other than the current are kept and drawn when the unit matches, as now.
 * Follow-ups (December 2026): every answer card ends with a follow-up field ("Ask a follow-up") that stays at the foot of the card
-  while it scrolls, the follow-ups the answer suggests, and "Start a new question". A question typed there (or a suggestion) is
-  asked with the conversation as `prior`: the last 3 pairs, each with its `how` (render.js `priorFor`, `priorEntry`, `howText`).
-  Each answer's history entry carries its own thread (`snap.thread`), so the conversation is rebuilt from the answer on screen
-  after Back, Forward or a reload, and going back to an earlier answer drops what came after it. A follow-up's card names the
-  question it follows ("Follow-up to …"; opened, every earlier pair). An out-of-scope or failed follow-up offers "Back to the
-  previous answer". The map's own box still says "Ask a follow-up, or search a place…" while an answer is open and sends the same
-  `prior` without the `follow` mark.
+  while it scrolls (not on a screen under 620 px tall), the follow-ups the answer suggests, and "Start a new question". A question
+  typed there (or a suggestion) is asked with the conversation as `prior`: the last 3 pairs, each with its `how` (render.js
+  `priorFor`, `priorEntry`, `howText`), and `client.follow: 1`. **Nothing else carries the conversation**: a question typed into
+  the map's own box, an example, an "Or ask" link and a question from the homepage are sent with `prior: []` and start a new one;
+  closing the card (×, Escape) and "Start a new question" end it and remove the card. The box keeps what was last asked through
+  it; a follow-up does not overwrite it. Each answer's history entry carries its own thread (`snap.thread`), so the conversation is
+  rebuilt from the answer on screen after Back, Forward or a reload, and going back to an earlier answer drops what came after
+  it. A follow-up's card names the question it follows ("Follow-up to …"; opened, every earlier pair). A failed or out-of-scope
+  follow-up offers "Back to the previous answer", which returns to the answer kept in memory (so it works after the map has
+  rewritten the history entry) and puts focus on it; closing a follow-up while it runs does the same; Back or Forward while a
+  question runs drops the question. An answer that left nothing to refer back to (unverified, with no reading) shows no field.
 * Errors: 429 → the worker's sentence + retry countdown; 502/504 → "The question box is unavailable right now; the map and its
   filters still work." + detail; network timeout per step 120 s.
 * Everything the model wrote is HTML-escaped; links come only from the engine/catalog (never from model text).
