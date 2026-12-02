@@ -36,7 +36,7 @@
   "trials": 4030
  },
  "demographics": {
-  "aian_zero_district_nulls": 311,
+  "aian_zero_district_nulls": 313,
   "black_pct_ge_50": 62,
   "black_pct_nulls": 1880,
   "harris_income": 74983,

@@ -1,6 +1,6 @@
 # Validation — National Cancer Clinical Trial Access Map v3
 
-Registry pull 2026-11-30 (registry data of 2026-11-30); road graph TIGER 2025 (graph version 2); ACS 2024 5-year; State Cancer Profiles 2019-2023. Checks re-run by `validate_v3.py` on 2026-12-01 (UTC).
+Registry pull 2026-11-30 (registry data of 2026-11-30); road graph TIGER 2025 (graph version 2); ACS 2024 5-year; State Cancer Profiles 2019-2023. Checks re-run by `validate_v3.py` on 2026-12-02 (UTC).
 
 | Check | Result | Pass | Context |
 |---|---|---|---|
@@ -8,12 +8,15 @@ Registry pull 2026-11-30 (registry data of 2026-11-30); road graph TIGER 2025 (g
 | State tract sums equal state county sums (51) | 0 mismatches | ✓ |  |
 | District pop 55+ total vs tract total | 100,019,672 vs 100,019,672 (difference +0) | ✓ | per-district integer rounding; 3 zero-population water tracts have no district row |
 | Every tract's district shares sum to 1.000 | 0 of 84,394 tracts off | ✓ |  |
+| District residents 55+ within 1% of the Census Bureau's published district figure (434 districts) | 0 outside; largest difference 0.83% (1707), median 0.09% | ✓ | split tracts are divided by where their residents 55+ lived in the 2020 Census, block by block; with the land-area shares used until December 2026, 62 districts were outside |
+| New York's 1st and 2nd districts: residents 55+ within 1% of the published district figure | NY-1 +3.9% (288,373 vs 277,613), NY-2 -4.9% (223,072 vs 234,627) | ✗ | the ACS tract table leaves out 14 Suffolk County tracts, all in the 2nd district (18,651 residents 55+); they are spread over the county's other tracts, so the 2nd is counted low and the 1st high. Both districts have trials within 60 road-miles of every resident, so no access share is affected |
 | Every county's district shares sum to 1.000 (legacy area shares, kept for v2 comparison) | 0 of 3,143 off by >0.001 | ✓ |  |
 | Menu counties at zero road distance to their own menu (tracts) | 0 violations | ✓ |  |
 | Menu counties at zero road distance to their own menu (counties) | 0 violations | ✓ |  |
 | Road distance to broad menu ≥ to limited menu (counties) | 0 violations | ✓ |  |
 | Road distance to broad menu ≥ to limited menu (tracts) | 0 violations | ✓ |  |
-| Trial pools monotone in distance band 30 ≤ 60 ≤ 120 road-mi (tracts) | 0 violations | ✓ |  |
+| Trial pools monotone in distance band 30 ≤ 60 ≤ 90 ≤ 120 road-mi (tracts) | 0 violations | ✓ |  |
+| District % with no trial does not rise with the distance limit (30, 60, 90, 120 road-mi) | 0 violations in 436 districts | ✓ |  |
 | Own-county trials ≤ 60-mile pool (tracts) — retired | 665 tracts where own-county trials exceed the 60-mile pool | ✓ | no longer an invariant: with facility-level routing a large county's trials can legitimately be >60 road-miles from some of its own tracts (this was the review's point R1) |
 | District % beyond 120 ≤ % beyond 60 road-mi of a broad menu | 0 violations in 436 districts | ✓ |  |
 | District % beyond 120 ≤ % beyond 60 road-mi of an NCI center | 0 violations | ✓ |  |
@@ -24,7 +27,7 @@ Registry pull 2026-11-30 (registry data of 2026-11-30); road graph TIGER 2025 (g
 | Router vs published city-pair driving distances (target mean < 5%) | 38 pairs, mean |error| 3.1%, max 13.3% (Miami–Tampa) | ✓ | routes run between county population centers, published values are city center to city center; the tails (Miami–Tampa, DC–Pittsburgh, Atlanta–Jacksonville) are pairs where the centroid sits well outside downtown |
 | Router on local trips and water crossings (road_local_checks.csv) | 23/23 within tolerance: 12 short or regional trips (at most 2x the driving distance + 5 mi; longest relative to the drive: Spokane WA: South Hill to Sacred Heart Medical Center, 6.5 vs about 3 mi) and 11 water crossings (at least 0.6x the drive around, i.e. no invented crossing) | ✓ | added October 2026: the first national graph routed several in-town trips 60-300 miles (Tucson, Kalispell, Spokane, Pueblo, Duluth); the city-pair check above could not see it. Driving distances are approximate map values, used only as a coarse screen |
 | Residents 55+ with a recruiting site within 20 straight-line miles but none within 60 road-miles (contiguous states) | 20,970 residents in 21 tracts (0.021% of residents 55+); largest: Clinton, New York 10,361; Island, Washington 6,719; Essex, New York 2,692; Knox, Maine 1,064; Galveston, Texas 134; Snohomish, Washington 0 | ✓ | what remains should be places cut off by water with no bridge (islands, peninsulas, lake shores); ferries are not modelled. About 194,000 before the October 2026 graph repair |
-| Registry re-check: 25 random trials re-fetched individually (status, purpose, phase, max age, US recruiting-site count) | 25/25 match | ✓ | re-fetched 2026-12-01, pull was 2026-11-30 (UTC) |
+| Registry re-check: 25 random trials re-fetched individually (status, purpose, phase, max age, US recruiting-site count) | 25/25 match | ✓ | re-fetched 2026-12-02, pull was 2026-11-30 (UTC) |
 | Cancer-type classifier: same-session self-consistency read of 50 sampled trials (NOT independent validation) | 50/50 agree | ✓ | The builder re-read titles/conditions; this checks the rules were applied as intended, not that the rules are right. The 200-trial file qc_cancer_type_sample_200.csv is left for a blind hand check. |
 | Cancer-type classifier: multi-cancer bucket and unclassified share reported | 27.9% multi/basket ({'multiple named cancers': 618, 'unspecified solid / hematologic': 459, 'basket with a named cohort': 34, 'unspecified (title)': 8, 'multiple named cancers (title/keywords)': 6, 'title names additional cancers': 1}); 0.6% unclassified | ✓ |  |
 | Cancer burden: county counts vs state-published counts (all sites, 50 states) | median |diff| 0.01%, max 1.27% (state 02) | ✓ | Alaska's max reflects the 2019 Chugach/Copper River split not in the registry file |
@@ -66,7 +69,7 @@ Registry pull 2026-11-30 (registry data of 2026-11-30); road graph TIGER 2025 (g
 | Cosponsors: district → member map covers every non-vacant House seat (+ DC delegate) | 434 mapped; 2 vacant in the payload; 436 district rows | ✓ |  |
 | Cosponsors: 100 senators mapped to states | 100 senators across 50 states | ✓ |  |
 | Cosponsors: House bills carry only representatives, Senate bills only senators | chambers consistent | ✓ |  |
-| Cosponsors: freshness of the pull | fetched 2026-12-01 (0 days ago) from govinfo BILLSTATUS XML… | ✓ | re-run fetch_cosponsors.py before a Hill Day; the deployed page states the fetch date |
+| Cosponsors: freshness of the pull | fetched 2026-12-01 (1 days ago) from govinfo BILLSTATUS XML… | ✓ | re-run fetch_cosponsors.py before a Hill Day; the deployed page states the fetch date |
 | Burden: county '<20 within 60 road-mi' shares recomputed from tract_access.csv; their population-weighted mean equals the national share | max |diff| 0.05 pts (rounding); weighted mean 11.76% vs national 11.8% | ✓ |  |
 | Burden: national median and the high-burden/low-access cell recomputed independently | median 471.1 vs 471.1; cell 482 counties / 4,273,562 residents 55+ vs burden.js 482 / 4,273,562; 3130 classified | ✓ |  |
 | Burden: the four cells partition the classified counties | 482 + 1040 + 809 + 799 = 3130 vs 3130 | ✓ |  |

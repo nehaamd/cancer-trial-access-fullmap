@@ -9,3 +9,4 @@ __pycache__/
 *.log
 data/roads/route_cache_sites.npz
 data/tmp_onc/
+data/census_blocks/

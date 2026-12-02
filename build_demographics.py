@@ -128,8 +128,8 @@ def summarize(g, share, published_income, published_row=None):
     for k in GROUPS:
         n = float((g[k].fillna(0).to_numpy() * s).sum()); m = math.sqrt(float(((g[k + "_moe"].fillna(0).to_numpy() * s) ** 2).sum()))
         ok = reliable(n, m)
-        # who lives here: a congressional district uses the Census Bureau's own published row (a tract split by a district line can
-        # only be shared out by land area, which is fine for an access share but can misplace a small group's count by several percent)
+        # who lives here: a congressional district uses the Census Bureau's own published row (a tract split by a district line is
+        # shared out by where its residents 55+ of all groups lived in 2020, which is fine for an access share but can misplace a small group's count)
         pn, pm, pall = n, m, all_n
         if published_row is not None and np.isfinite(published_row.get(k, np.nan)) and np.isfinite(published_row.get("all", np.nan)) and published_row["all"] > 0:
             pn, pm, pall = float(published_row[k]), float(published_row[k + "_moe"]), float(published_row["all"])

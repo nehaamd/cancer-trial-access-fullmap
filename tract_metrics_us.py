@@ -3,8 +3,9 @@
 Reads data/roads/route_cache.npz (from route_us.py), data/ref/tracts_us.csv, data/ref/tract_cd119.csv, site assignments and trial table.
 Writes out_adult55/tract_access.csv, district_metrics_v3.csv, state_metrics_v3.csv, national_metrics_v3.json, tract_metrics_log.json.
 
-District weights: each tract-district record carries weight = tract pop 55+ x land-area share of the tract inside the district
-(Census 2020 tract->CD119 relationship file). Tracts wholly inside one district (the vast majority) have share 1.
+District weights: each tract-district record carries weight = tract pop 55+ x the share of the tract's residents 55+ who live in the
+district (2020 Census blocks and the 119th Congress block equivalency file: build_tract_cd119.py; land-area shares until December 2026).
+Tracts wholly inside one district (the vast majority) have share 1.
 A tract with no road route to a target is treated as beyond every distance threshold and counted in pct_no_road_route_*;
 medians are over residents with a road route (the same rule as build_rucc.py), and a median is NOROAD only when no resident has one.
     python3 tract_metrics_us.py                      full run (needs data/roads/route_cache.npz)
@@ -18,6 +19,9 @@ from scipy import sparse
 
 REF, OUT, ROADS, RAW = Path("data/ref"), Path("out_adult55"), Path("data/roads"), Path("data/raw")
 NOROAD = 999.0
+# Road-mile limits a tract's trials are counted within (trials_within_<band>rdmi). 60 is the headline; 30 and 90 are the manuscript's
+# sensitivity limits (90 added December 2026); 120 is the furthest distance route_sites_us.py keeps (its BAND_MAX).
+BANDS = (30, 60, 90, 120)
 PHASE_MAP = {"PHASE1": "1", "EARLY_PHASE1": "1", "PHASE1;PHASE2": "1-2", "PHASE2": "2", "PHASE2;PHASE3": "2-3", "PHASE3": "3", "PHASE4": "4", "": "NA", "NA": "NA"}
 SPONSOR_MAP = {"INDUSTRY": "industry", "NIH": "nih_federal", "FED": "nih_federal", "OTHER": "academic_other", "OTHER_GOV": "academic_other", "NETWORK": "academic_other", "INDIV": "academic_other", "UNKNOWN": "academic_other"}
 
@@ -70,7 +74,7 @@ def main():
             cats = sorted(keyser.unique()); C = sparse.coo_matrix((np.ones(len(trials)), (np.arange(len(trials)), keyser.map({c: i for i, c in enumerate(cats)}).values)), shape=(len(trials), len(cats))).tocsr()
         one_hot[name] = (cats, C)
     out = {}
-    for band in (30, 60, 120):
+    for band in BANDS:
         ok = pt_mi <= band
         P = sparse.coo_matrix((np.ones(ok.sum(), bool), (pt_t[ok], pt_src[ok])), shape=(nT, n_src)).tocsr(); P.data[:] = True; P.sum_duplicates()
         pool = (P @ SRC); pool.data[:] = 1; pool = pool.astype(np.int32)   # tract x trial, 1 if a recruiting site is within the band
@@ -113,6 +117,7 @@ def aggregate(tr):
     rel = pd.read_csv(REF / "tract_cd119.csv", dtype={"tract": str, "cd_geoid": str}); rel["share"] = rel.share.astype(float)
     m = rel.merge(tr, on="tract", how="inner"); m["w"] = m.pop55 * m.share
     tcols = [c for c in tr.columns if c.startswith("t60_")]
+    bands = [b for b in BANDS if f"trials_within_{b}rdmi" in tr.columns]   # a tract table written before December 2026 has no 90-mile column
     # each county's average annual cancer cases (State Cancer Profiles, a county figure) are apportioned to an area by the share of the
     # county's residents 55+ who live in it, as build_tract_context.py does for the published ctx blocks: a district inside one big county
     # gets its share of the county's cases, not the whole county's, and a county split between districts is counted once in total.
@@ -134,12 +139,14 @@ def aggregate(tr):
         r = {"pop55": int(round(W)), "n_tracts": len(g),
              "pct_zero_trials_within_60rdmi": pct(g.trials_within_60rdmi == 0), "pct_lt20_trials_within_60rdmi": pct(g.trials_within_60rdmi < 20),
              "pct_lt100_trials_within_60rdmi": pct(g.trials_within_60rdmi < 100), "pct_in_zero_trial_county": pct(g.trials_in_own_county == 0),
+             # the same share at the other distance limits (the manuscript's sensitivity analysis: 30 and 90 road-miles)
+             **{f"pct_zero_trials_within_{b}rdmi": pct(g[f"trials_within_{b}rdmi"] == 0) for b in bands if b != 60},
              "pct_gt60rdmi_broad_menu": pct(g.road_mi_broad > 60), "pct_gt120rdmi_broad_menu": pct(g.road_mi_broad > 120),
              "pct_gt60rdmi_limited_menu": pct(g.road_mi_lim > 60), "pct_gt60rdmi_nci": pct(g.road_mi_nci > 60), "pct_gt120rdmi_nci": pct(g.road_mi_nci > 120),
              "pct_no_road_route_broad": pct(g.road_mi_broad >= NOROAD), "pct_no_road_route_nci": pct(g.road_mi_nci >= NOROAD),
              "median_road_mi_nci": round(wmed("road_mi_nci"), 0), "median_road_mi_broad_menu": round(wmed("road_mi_broad"), 0), "median_road_mi_limited_menu": round(wmed("road_mi_lim"), 0),
              "wmean_trials_within_60rdmi": round(wm("trials_within_60rdmi"), 0), "wmean_trials_within_30rdmi": round(wm("trials_within_30rdmi"), 0),
-             "wmean_trials_within_120rdmi": round(wm("trials_within_120rdmi"), 0), "wmean_trials_in_own_county": round(wm("trials_in_own_county"), 0),
+             **({"wmean_trials_within_90rdmi": round(wm("trials_within_90rdmi"), 0)} if 90 in bands else {}), "wmean_trials_within_120rdmi": round(wm("trials_within_120rdmi"), 0), "wmean_trials_in_own_county": round(wm("trials_in_own_county"), 0),
              "modal_nearest_nci": modal(g, "nearest_nci", "road_mi_nci"), "modal_nearest_broad": modal(g, "nearest_broad", "road_mi_broad"),
              "nearest_nci_shares": shares(g, "nearest_nci", "road_mi_nci"), "nearest_broad_shares": shares(g, "nearest_broad", "road_mi_broad")}
         for c in tcols: r["wmean_" + c] = round(wm(c), 0)
@@ -171,7 +178,11 @@ def aggregate(tr):
                   f"stamped with the current METHOD_VERSION {config.METHOD_VERSION}, which may be later than the rules this tract table was calculated with", flush=True)
     json.dump(nat, open(OUT / "national_metrics_v3.json", "w"), indent=2, default=str)
     # invariants
-    inv = {"tract_pool_monotone_violations": int(((tr.trials_within_30rdmi > tr.trials_within_60rdmi) | (tr.trials_within_60rdmi > tr.trials_within_120rdmi)).sum()),
+    mono = np.zeros(len(tr), bool); zmono = 0
+    for a, b in zip(bands, bands[1:]):   # more road-miles can only add trials, and can only lower the share of residents with none
+        mono |= (tr[f"trials_within_{a}rdmi"] > tr[f"trials_within_{b}rdmi"]).values
+        zmono += int((dist[f"pct_zero_trials_within_{b}rdmi"] > dist[f"pct_zero_trials_within_{a}rdmi"] + 1e-9).sum())
+    inv = {"tract_pool_monotone_violations": int(mono.sum()), "distance_bands": bands, "district_pct_zero_trials_monotone_violations": zmono,
            "tract_broad_ge_limited_violations": int((tr.road_mi_broad < tr.road_mi_lim - 1e-6).sum()),
            "tract_in_menu_county_nonzero_violations": int(((tr.trials_in_own_county >= 100) & (tr.road_mi_broad > 0)).sum() + ((tr.trials_in_own_county >= 20) & (tr.road_mi_lim > 0)).sum()),
            "tracts_where_own_county_trials_exceed_60mi_pool": int((tr.trials_in_own_county > tr.trials_within_60rdmi).sum()),  # expected >0 with facility routing: a large county's trials can be >60 road-mi from some of its own tracts
