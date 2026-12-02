@@ -36,6 +36,18 @@ def main():
     # 2 shares
     rel = pd.read_csv(REF / "tract_cd119.csv", dtype={"tract": str}); sh = rel.groupby("tract").share.sum(); bad = int(((sh - 1).abs() > 1e-6).sum())
     check("Every tract's district shares sum to 1.000", f"{bad} of {len(sh):,} tracts off", bad == 0)
+    # 2b the district shares against the Census Bureau's own district figures: residents 55+ (tract counts x shares) within 1% of the published
+    #    119th-Congress district row of the same ACS release (build_tract_cd119.py). Two districts cannot meet it whatever the shares: the ACS
+    #    tract table leaves out 14 tracts of Suffolk County NY, all in New York's 2nd district; their residents are in the county total and are
+    #    spread over the county's other tracts (build_tracts_us.py), most of which are in the 1st.
+    import build_tract_cd119 as bcd
+    rc = bcd.reconcile(pd.read_csv(REF / "tract_cd119.csv", dtype={"tract": str, "cd_geoid": str}), tr); ab = rc.pct_diff.abs(); ny = ["3601", "3602"]
+    out_ = ab[(ab > bcd.TOL_PCT) & ~ab.index.isin(ny)]
+    check(f"District residents 55+ within {bcd.TOL_PCT:g}% of the Census Bureau's published district figure ({len(rc) - len(ny)} districts)",
+          f"{len(out_)} outside; largest difference {ab.drop(ny).max():.2f}% ({ab.drop(ny).idxmax()}), median {ab.median():.2f}%" + (": " + ", ".join(f"{k} {rc.pct_diff[k]:+.1f}%" for k in out_.index[:6]) if len(out_) else ""),
+          len(out_) == 0 and rc.census.notna().all(), "split tracts are divided by where their residents 55+ lived in the 2020 Census, block by block; with the land-area shares used until December 2026, 62 districts were outside")
+    check("New York's 1st and 2nd districts: residents 55+ within 1% of the published district figure", ", ".join(f"NY-{int(k[2:])} {rc.pct_diff[k]:+.1f}% ({rc.ours[k]:,.0f} vs {rc.census[k]:,.0f})" for k in ny),
+          bool((ab[ny] <= bcd.TOL_PCT).all()), "the ACS tract table leaves out 14 Suffolk County tracts, all in the 2nd district (" + ", ".join(f"{-v['diff']:,}" for v in tlog["mismatch_before_raking"].values()) + " residents 55+); they are spread over the county's other tracts, so the 2nd is counted low and the 1st high. Both districts have trials within 60 road-miles of every resident, so no access share is affected", known=True)
     ccd = pd.read_csv(REF / "county_cd.csv", dtype=str); ccd["share"] = ccd.share.astype(float); s2 = ccd.groupby("county_fips").share.sum(); bad2 = int(((s2 - 1).abs() > 1e-3).sum())
     check("Every county's district shares sum to 1.000 (legacy area shares, kept for v2 comparison)", f"{bad2} of {len(s2):,} off by >0.001", bad2 == 0)
     # 3 invariants
@@ -45,7 +57,9 @@ def main():
     check("Menu counties at zero road distance to their own menu (counties)", f"{v} violations", v == 0)
     v = int((rd.road_mi_broad < rd.road_mi_limited - 1e-6).sum()); check("Road distance to broad menu ≥ to limited menu (counties)", f"{v} violations", v == 0)
     check("Road distance to broad menu ≥ to limited menu (tracts)", f"{inv['tract_broad_ge_limited_violations']} violations", inv["tract_broad_ge_limited_violations"] == 0)
-    check("Trial pools monotone in distance band 30 ≤ 60 ≤ 120 road-mi (tracts)", f"{inv['tract_pool_monotone_violations']} violations", inv["tract_pool_monotone_violations"] == 0)
+    bands = inv.get("distance_bands", [30, 60, 120])
+    check(f"Trial pools monotone in distance band {' ≤ '.join(map(str, bands))} road-mi (tracts)", f"{inv['tract_pool_monotone_violations']} violations", inv["tract_pool_monotone_violations"] == 0 and 90 in bands and all(f"trials_within_{b}rdmi" in tr.columns for b in bands))
+    check("District % with no trial does not rise with the distance limit (30, 60, 90, 120 road-mi)", f"{inv.get('district_pct_zero_trials_monotone_violations', 'not computed')} violations in {len(dm)} districts", inv.get("district_pct_zero_trials_monotone_violations") == 0)
     check("Own-county trials ≤ 60-mile pool (tracts) — retired", f"{inv['tracts_where_own_county_trials_exceed_60mi_pool']:,} tracts where own-county trials exceed the 60-mile pool", True, "no longer an invariant: with facility-level routing a large county's trials can legitimately be >60 road-miles from some of its own tracts (this was the review's point R1)")
     check("District % beyond 120 ≤ % beyond 60 road-mi of a broad menu", f"{inv['district_pct120_le_pct60_violations']} violations in {len(dm)} districts", inv["district_pct120_le_pct60_violations"] == 0)
     v = int((dm.pct_gt120rdmi_nci > dm.pct_gt60rdmi_nci + 1e-9).sum()); check("District % beyond 120 ≤ % beyond 60 road-mi of an NCI center", f"{v} violations", v == 0)
