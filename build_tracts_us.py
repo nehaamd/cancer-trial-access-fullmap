@@ -3,7 +3,8 @@ centroids (2024 Gazetteer), and the Census 2020 tract -> 119th Congressional Dis
 
 Outputs
   data/ref/tracts_us.csv       tract (11-digit 2020 GEOID, legacy-county form for Connecticut), county_fips, lat, lon, pop55
-  data/ref/tract_cd119.csv     tract, cd_geoid, share (land-area share of the tract inside the district; ZZ = unassigned water dropped)
+  data/ref/tract_cd119.csv     tract, cd_geoid, share: written by build_tract_cd119.py, which this script runs at the end (the share of the tract's
+                               residents 55+ who live in the district, from 2020 Census blocks; land-area shares until December 2026)
   data/ref/county_pop55.csv    rewritten: Connecticut's 8 legacy counties now = sum of ACS tract pop 55+ (config.ACS_YEAR release)
   data/ref/tract_ref_log.json
 
@@ -68,7 +69,7 @@ def main():
     tp = tp.drop_duplicates("tract"); gz = gz.drop_duplicates("tract")  # CT all-water tracts "990000" collapse to one legacy id (pop 0)
     tr = gz.merge(tp[["tract", "pop55"]], on="tract", how="inner"); tr["county_fips"] = tr.tract.str[:5]
     tr = tr[["tract", "county_fips", "lat", "lon", "pop55"]].sort_values("tract").reset_index(drop=True)
-    rel[rel.tract.isin(set(tr.tract))].to_csv(REF / "tract_cd119.csv", index=False)
+    # (the land-area shares in rel were written to tract_cd119.csv here until December 2026; build_tract_cd119.py writes that file now, below)
     log.update({"tracts_with_pop_and_centroid": len(tr), "tracts_acs_total": len(tp), "tracts_gazetteer": len(gz), "tract_pop55_total": int(tr.pop55.sum()),
                 "tract_cd_rows": int(rel.tract.isin(set(tr.tract)).sum()), "tracts_without_cd_row": int((~tr.tract.isin(set(rel.tract))).sum()),
                 "cd_count": int(rel.cd_geoid.nunique())})
@@ -100,6 +101,8 @@ def main():
     log["counties_with_tract_sum_mismatch_after_raking"] = int((diff != 0).sum()); log["tract_pop55_total_after_raking"] = int(tr.pop55.sum())
     log["pop_of_tracts_without_cd_row"] = int(tr[~tr.tract.isin(set(rel.tract))].pop55.sum())
     json.dump(log, open(REF / "tract_ref_log.json", "w"), indent=2); print(json.dumps(log, indent=1))
+    # the tract table is final: divide the tracts a district line cuts by where their residents 55+ live (from the committed block sums)
+    import build_tract_cd119; build_tract_cd119.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,130 @@
+{
+  "weight": "2020 Census block residents aged 55+ (DHC table P12)",
+  "sources": {
+    "block_districts": "https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2025/119-congressional-district-befs/cd119.zip",
+    "block_population_by_age": "https://www2.census.gov/programs-surveys/decennial/2020/data/demographic-and-housing-characteristics-file/{name}/{ab}2020.dhc.zip",
+    "land_area_fallback": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_tract20_natl.txt"
+  },
+  "blocks": 8132968,
+  "population_2020": 331449281,
+  "population_55plus_2020": 99200909,
+  "blocks_without_a_district_row": 0,
+  "blocks_assigned_to_no_district": 156,
+  "population_in_blocks_assigned_to_no_district": 0,
+  "tracts_without_a_district_row": 3,
+  "pop55_in_tracts_without_a_district_row": 0,
+  "tracts": 84394,
+  "districts": 436,
+  "rows": 88359,
+  "tracts_cut_by_a_district_line": 4932,
+  "pop55_in_tracts_cut_by_a_district_line": 6321012,
+  "of_which_with_all_residents_55plus_on_one_side": 1005,
+  "tracts_divided_between_districts": 3927,
+  "pop55_in_tracts_divided_between_districts": 5130047,
+  "tracts_divided_by_all_ages_no_55plus_in_2020": 85,
+  "tracts_on_land_area_no_residents_in_2020": 560,
+  "pop55_today_in_cut_tracts_not_divided_by_residents_55plus": 0,
+  "residents_55plus_counted_in_a_different_district_than_under_land_area": 692689,
+  "districts_vs_census_published_55plus": {
+    "districts": 436,
+    "districts_without_a_published_figure": 0,
+    "rule_pct": 1.0,
+    "districts_outside_rule": 2,
+    "largest_abs_pct_diff": 4.92,
+    "median_abs_pct_diff": 0.09,
+    "districts_within_0.1_pct": 240,
+    "districts_outside_census_margin_of_error": 2,
+    "largest": [
+      {
+        "cd_geoid": "3602",
+        "ours": 223072,
+        "census": 234627,
+        "census_moe": 3473,
+        "pct_diff": -4.92
+      },
+      {
+        "cd_geoid": "3601",
+        "ours": 288373,
+        "census": 277613,
+        "census_moe": 3809,
+        "pct_diff": 3.88
+      },
+      {
+        "cd_geoid": "1707",
+        "ours": 179913,
+        "census": 178423,
+        "census_moe": 3821,
+        "pct_diff": 0.83
+      },
+      {
+        "cd_geoid": "1708",
+        "ours": 217696,
+        "census": 219330,
+        "census_moe": 3656,
+        "pct_diff": -0.74
+      },
+      {
+        "cd_geoid": "4823",
+        "ours": 183199,
+        "census": 184515,
+        "census_moe": 3289,
+        "pct_diff": -0.71
+      },
+      {
+        "cd_geoid": "1305",
+        "ours": 169198,
+        "census": 168009,
+        "census_moe": 3384,
+        "pct_diff": 0.71
+      },
+      {
+        "cd_geoid": "4833",
+        "ours": 148517,
+        "census": 147506,
+        "census_moe": 3322,
+        "pct_diff": 0.69
+      },
+      {
+        "cd_geoid": "4804",
+        "ours": 215832,
+        "census": 217149,
+        "census_moe": 3218,
+        "pct_diff": -0.61
+      },
+      {
+        "cd_geoid": "4803",
+        "ours": 200409,
+        "census": 199244,
+        "census_moe": 3304,
+        "pct_diff": 0.58
+      },
+      {
+        "cd_geoid": "2903",
+        "ours": 242204,
+        "census": 243595,
+        "census_moe": 3006,
+        "pct_diff": -0.57
+      }
+    ]
+  },
+  "the_same_check_dividing_by_residents_of_all_ages": {
+    "districts": 436,
+    "districts_without_a_published_figure": 0,
+    "rule_pct": 1.0,
+    "districts_outside_rule": 12,
+    "largest_abs_pct_diff": 4.92,
+    "median_abs_pct_diff": 0.134,
+    "districts_within_0.1_pct": 188,
+    "districts_outside_census_margin_of_error": 2
+  },
+  "the_same_check_with_land_area_shares": {
+    "districts": 436,
+    "districts_without_a_published_figure": 0,
+    "rule_pct": 1.0,
+    "districts_outside_rule": 62,
+    "largest_abs_pct_diff": 4.75,
+    "median_abs_pct_diff": 0.301,
+    "districts_within_0.1_pct": 88,
+    "districts_outside_census_margin_of_error": 33
+  }
+}

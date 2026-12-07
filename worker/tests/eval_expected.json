@@ -8791,11 +8791,11 @@
   },
   "R09": {
    "ids": [
-    "AZ-02"
+    "FL-02"
    ],
    "place_first": {
     "first": [
-     "AZ-02"
+     "FL-02"
     ],
     "among": {
      "AL-01": [
@@ -8917,9 +8917,7 @@
       "Arizona’s 2nd",
       "2nd district of Arizona",
       "Arizona 2nd district",
-      "2nd congressional district of Arizona",
-      "2nd district",
-      "2nd congressional district"
+      "2nd congressional district of Arizona"
      ],
      "AZ-03": [
       "Arizona 3rd",
@@ -9939,7 +9937,9 @@
       "Florida’s 2nd",
       "2nd district of Florida",
       "Florida 2nd district",
-      "2nd congressional district of Florida"
+      "2nd congressional district of Florida",
+      "2nd district",
+      "2nd congressional district"
      ],
      "FL-03": [
       "Florida 3rd",
@@ -14348,7 +14348,7 @@
     }
    },
    "numbers": {
-    "value": 241776
+    "value": 241606
    }
   },
   "R10": {
@@ -24532,7 +24532,6 @@
     "CA-21",
     "CA-22",
     "CA-24",
-    "CA-25",
     "CO-03",
     "FL-01",
     "FL-02",
@@ -24596,8 +24595,8 @@
     "WY-00"
    ],
    "numbers": {
-    "count": 73,
-    "findings_says": 73
+    "count": 72,
+    "findings_says": 72
    }
   },
   "C03": {
@@ -25248,10 +25247,10 @@
     "CA-25"
    ],
    "numbers": {
-    "lt20": 48.7,
-    "zero": 21.9,
-    "medn": 99,
-    "people_lt20": 103324
+    "lt20": 46.9,
+    "zero": 21.3,
+    "medn": 98,
+    "people_lt20": 101984
    }
   },
   "L05": {
@@ -25259,7 +25258,7 @@
     "TX-34"
    ],
    "numbers": {
-    "people_lt20": 173677,
+    "people_lt20": 174537,
     "lt20": 100.0
    }
   },
@@ -25276,9 +25275,9 @@
    ],
    "member": "Neal P. Dunn",
    "numbers": {
-    "people_lt20": 241608,
+    "people_lt20": 241606,
     "medn": 179,
-    "zero": 5.2,
+    "zero": 5.4,
     "lt20": 100.0
    }
   },
