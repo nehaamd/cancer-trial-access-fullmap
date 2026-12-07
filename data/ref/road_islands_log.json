@@ -1,0 +1,254 @@
+{
+ "candidate_tracts": 547,
+ "candidate_pop55": 301026,
+ "all_roads_files": 349,
+ "road_components": 4978,
+ "components_joined_to_the_highway_network": 57,
+ "known_answers": {
+  "Nantucket, MA": "pass",
+  "Martha's Vineyard (Edgartown), MA": "pass",
+  "Vashon Island, WA": "pass",
+  "Friday Harbor, San Juan Island, WA": "pass",
+  "Avalon, Santa Catalina Island, CA": "pass",
+  "Galveston Island, TX": "pass",
+  "Key West, FL": "pass",
+  "Oak Harbor, north Whidbey Island, WA": "pass",
+  "Bainbridge Island, WA": "pass"
+ },
+ "candidates_joined": 211,
+ "candidates_no_road_in_tract": 301,
+ "mixed_tracts_left_joined": {
+  "rule": "roads inside the tract are partly joined and partly not (at least 10% of road vertices not joined); left as joined",
+  "tracts": 19,
+  "pop55": 19335,
+  "list": [
+   {
+    "tract": "02130000102",
+    "pop55": 297,
+    "share_of_road_vertices_joined": 0.373
+   },
+   {
+    "tract": "02198000100",
+    "pop55": 871,
+    "share_of_road_vertices_joined": 0.863
+   },
+   {
+    "tract": "12037970101",
+    "pop55": 349,
+    "share_of_road_vertices_joined": 0.811
+   },
+   {
+    "tract": "12071080100",
+    "pop55": 42,
+    "share_of_road_vertices_joined": 0.459
+   },
+   {
+    "tract": "23005004202",
+    "pop55": 2106,
+    "share_of_road_vertices_joined": 0.67
+   },
+   {
+    "tract": "23009966100",
+    "pop55": 738,
+    "share_of_road_vertices_joined": 0.808
+   },
+   {
+    "tract": "23009966200",
+    "pop55": 820,
+    "share_of_road_vertices_joined": 0.609
+   },
+   {
+    "tract": "24005451900",
+    "pop55": 742,
+    "share_of_road_vertices_joined": 0.843
+   },
+   {
+    "tract": "25023500101",
+    "pop55": 1655,
+    "share_of_road_vertices_joined": 0.832
+   },
+   {
+    "tract": "25025980101",
+    "pop55": 27,
+    "share_of_road_vertices_joined": 0.614
+   },
+   {
+    "tract": "26033971100",
+    "pop55": 1036,
+    "share_of_road_vertices_joined": 0.106
+   },
+   {
+    "tract": "26097950500",
+    "pop55": 1040,
+    "share_of_road_vertices_joined": 0.452
+   },
+   {
+    "tract": "37053110101",
+    "pop55": 814,
+    "share_of_road_vertices_joined": 0.828
+   },
+   {
+    "tract": "44005040105",
+    "pop55": 665,
+    "share_of_road_vertices_joined": 0.348
+   },
+   {
+    "tract": "53053072109",
+    "pop55": 1346,
+    "share_of_road_vertices_joined": 0.857
+   },
+   {
+    "tract": "53053072603",
+    "pop55": 3261,
+    "share_of_road_vertices_joined": 0.587
+   },
+   {
+    "tract": "53057950100",
+    "pop55": 504,
+    "share_of_road_vertices_joined": 0.223
+   },
+   {
+    "tract": "55003950800",
+    "pop55": 1248,
+    "share_of_road_vertices_joined": 0.376
+   },
+   {
+    "tract": "55029100100",
+    "pop55": 1774,
+    "share_of_road_vertices_joined": 0.565
+   }
+  ]
+ },
+ "island_tracts": 35,
+ "island_pop55": 35767,
+ "islands": [
+  {
+   "island": "Dukes, Massachusetts",
+   "tracts": 4,
+   "pop55": 9166
+  },
+  {
+   "island": "San Juan, Washington",
+   "tracts": 3,
+   "pop55": 4656
+  },
+  {
+   "island": "King, Washington",
+   "tracts": 2,
+   "pop55": 4556
+  },
+  {
+   "island": "Nantucket, Massachusetts",
+   "tracts": 6,
+   "pop55": 4258
+  },
+  {
+   "island": "San Juan, Washington (2)",
+   "tracts": 3,
+   "pop55": 2876
+  },
+  {
+   "island": "San Juan, Washington (3)",
+   "tracts": 2,
+   "pop55": 2149
+  },
+  {
+   "island": "Maui, Hawaii",
+   "tracts": 1,
+   "pop55": 1267
+  },
+  {
+   "island": "Los Angeles, California",
+   "tracts": 1,
+   "pop55": 1263
+  },
+  {
+   "island": "Knox, Maine",
+   "tracts": 1,
+   "pop55": 1064
+  },
+  {
+   "island": "Cumberland, Maine",
+   "tracts": 1,
+   "pop55": 879
+  },
+  {
+   "island": "Whatcom, Washington",
+   "tracts": 1,
+   "pop55": 747
+  },
+  {
+   "island": "Whatcom, Washington (2)",
+   "tracts": 1,
+   "pop55": 530
+  },
+  {
+   "island": "Charlevoix, Michigan",
+   "tracts": 1,
+   "pop55": 438
+  },
+  {
+   "island": "Prince of Wales-Hyder, Alaska",
+   "tracts": 1,
+   "pop55": 430
+  },
+  {
+   "island": "Kenai Peninsula, Alaska",
+   "tracts": 1,
+   "pop55": 416
+  },
+  {
+   "island": "Washington, Rhode Island",
+   "tracts": 1,
+   "pop55": 406
+  },
+  {
+   "island": "Skagway, Alaska",
+   "tracts": 1,
+   "pop55": 354
+  },
+  {
+   "island": "Ottawa, Ohio",
+   "tracts": 1,
+   "pop55": 312
+  },
+  {
+   "island": "Westchester, New York",
+   "tracts": 1,
+   "pop55": 0
+  },
+  {
+   "island": "Bronx, New York",
+   "tracts": 1,
+   "pop55": 0
+  },
+  {
+   "island": "New York, New York",
+   "tracts": 1,
+   "pop55": 0
+  }
+ ],
+ "parameters": {
+  "WATER_MI": 0.05,
+  "NEIGHBOUR_MI": 15.0,
+  "MAJOR_M": 100.0,
+  "LOCAL_RADIUS_MI": 0.25,
+  "NEAREST_MI": 5.0,
+  "FOOTPRINT_MI": 0.3,
+  "JOINED_SHARE_MAX": 0.0,
+  "source": "TIGER/Line 2025 All Roads; tract boundaries cb_2023_us_tract_500k",
+  "drivable_classes": [
+   "S1100",
+   "S1200",
+   "S1400",
+   "S1500",
+   "S1630",
+   "S1640",
+   "S1730",
+   "S1740",
+   "S1780"
+  ]
+ },
+ "graph_version": 2,
+ "seconds": 75
+}

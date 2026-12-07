@@ -68,7 +68,8 @@ def main():
     # 4 connectivity
     check("Road-graph nodes in the largest connected component (target ≥ 95%)", f"{100*glog['largest_component_share']:.1f}% of {glog['nodes']:,} nodes; {rlog['fragments_bridged']['n']} fragments bridged, attachable share {100*rlog['attachable_nodes_share']:.1f}%", glog["largest_component_share"] >= 0.95)
     nr = rlog["counties_no_road_route"]; ak = sum(1 for x in nr["list"] if "(02)" in x); hi = sum(1 for x in nr["list"] if "(15)" in x)
-    check("Counties with no road route to any broad menu explained", f"{nr['n']} counties: {ak} Alaska boroughs, {hi} Hawaii counties, {nr['n']-ak-hi} elsewhere", nr["n"] - ak - hi == 0, "Alaska and the Hawaiian islands have no road connection to any broad-menu county; Honolulu routes to its own NCI center. Labelled 'no road connection' in the UI, never scored as a distance.")
+    isl_c = [x for x in rlog.get("islands_without_a_road", {}).get("counties", []) if x in nr["list"] and "(02)" not in x and "(15)" not in x]
+    check("Counties with no road route to any broad menu explained", f"{nr['n']} counties: {ak} Alaska boroughs, {hi} Hawaii counties, {len(isl_c)} island counties with no bridge ({', '.join(isl_c) or 'none'}), {nr['n']-ak-hi-len(isl_c)} elsewhere", nr["n"] - ak - hi - len(isl_c) == 0, "Alaska and the Hawaiian islands have no road connection to any broad-menu county; Honolulu routes to its own NCI center. Labelled 'no road connection' in the UI, never scored as a distance.")
     off = rlog["tracts_off_road_network_gt30mi"]; check("Tracts >30 straight-line miles from any primary/secondary road", f"{off['n']} tracts, {off['pop55']:,} residents 55+ ({off['of_which_alaska']} in Alaska)", True, "treated as no road distance, counted in pct_no_road_route")
     # 5 router
     rv = rlog["router_validation"]; val = pd.read_csv(OUT / "road_validation.csv")
@@ -83,6 +84,17 @@ def main():
         sc = json.load(open(OUT / "route_sites_log.json")).get("screen_site_near_in_straight_line_far_by_road")
         if sc: check("Residents 55+ with a recruiting site within 20 straight-line miles but none within 60 road-miles (contiguous states)", f"{sc['pop55']:,} residents in {sc['tracts']:,} tracts ({sc['pct_of_pop55']}% of residents 55+); largest: " + "; ".join(f"{c['county']} {c['pop55']:,}" for c in sc["largest_counties"][:6]),
                      sc["pop55"] <= 100_000, "what remains should be places cut off by water with no bridge (islands, peninsulas, lake shores); ferries are not modelled. About 194,000 before the October 2026 graph repair")
+    # 5b islands with no road to the mainland (build_road_islands.py, road_islands.py; added December 2026)
+    ilog_p = REF / "road_islands_log.json"
+    if ilog_p.exists() and (OUT / "route_sites_log.json").exists():
+        ilog = json.load(open(ilog_p)); it = pd.read_csv(REF / "road_islands_tracts.csv", dtype={"tract": str}); ka = ilog.get("known_answers", {})
+        check("Island list: known places come out right and the list was built on this road graph", f"{sum(v == 'pass' for v in ka.values())} of {len(ka)} known places pass (cut off: Nantucket, Martha's Vineyard, Vashon, San Juan Island, Santa Catalina; joined: Galveston, Key West, north Whidbey, Bainbridge); built on graph version {ilog.get('graph_version')}, current {glog.get('graph_version')}",
+              len(ka) >= 9 and all(v == "pass" for v in ka.values()) and ilog.get("graph_version") == glog.get("graph_version"), "a new road graph needs build_road_islands.py --check run again: the candidates are the tracts whose leg to that graph crosses water")
+        on = tr[tr.tract.isin(it.tract)]; sl_ = json.load(open(OUT / "route_sites_log.json")).get("islands_without_a_road", {})
+        reach = on[on.trials_within_120rdmi > 0]
+        check("Tracts on islands with no road count no mainland site", f"{len(on)} tracts, {int(on.pop55.sum()):,} residents 55+ on {it.island.nunique()} islands; {int(sl_.get('site_points_on_islands', 0))} site points on those islands; {len(reach)} island tracts with a trial within 120 road-miles; {int(on.on_main_road_network.sum())} still marked on the main road network",
+              len(on) == len(it) == int(sl_.get("tracts", -1)) and int(on.on_main_road_network.sum()) == 0 and (len(reach) == 0 or int(sl_.get("site_points_on_islands", 0)) > 0),
+              f"no road joins these tracts to the highway network (Census all-roads files); a ferry is not a road. {ilog.get('mixed_tracts_left_joined', {}).get('tracts', 0)} tracts that take in both an island and a piece of the mainland ({ilog.get('mixed_tracts_left_joined', {}).get('pop55', 0):,} residents 55+) are left joined")
     # 6 registry spot-check
     if "--no-registry" not in sys.argv:
         t = pd.read_csv(RAW / "trials.csv", dtype=str, keep_default_na=False); t = t[pd.to_numeric(t.max_age_years, errors="coerce").fillna(999) >= 55]
