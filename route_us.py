@@ -116,8 +116,13 @@ def main():
     # --- county and NCI nodes appended to the graph with access edges ---
     cxy = to5070(cent.lon.values, cent.lat.values); cd, ci = tree.query(cxy); ci = aidx[ci]
     nxy = to5070(nci.lon.values, nci.lat.values); nd, ni = tree.query(nxy); ni = aidx[ni]
-    c_off = cd * M2MI > MAX_ACCESS_MI; cd = np.where(c_off, 1e9, cd)  # off-network county centres: access edge effectively infinite
-    log["counties_off_road_network_gt30mi"] = [f"{r.county_name} ({r.state_fips})" for r, o in zip(cent.itertuples(), c_off) if o]
+    # Islands with no road to the mainland (road_islands.py, built by build_road_islands.py): their tracts and counties are taken off the
+    # graph. Before December 2026 the straight access leg joined them to a mainland highway across the water.
+    from road_islands import Islands
+    isl = Islands(); t_island = isl.tracts(tr.tract.values) != ""; c_island = isl.counties(cent.county_fips.values, tr) != ""
+    c_far = cd * M2MI > MAX_ACCESS_MI; c_off = c_far | c_island; cd = np.where(c_off, 1e9, cd)  # off-network county centres: access edge effectively infinite
+    log["islands_without_a_road"] = {"tracts": int(t_island.sum()), "pop55": int(tr.pop55.values[t_island].sum()), "counties": [f"{r.county_name} ({r.state_fips})" for r, o in zip(cent.itertuples(), c_island) if o]}
+    log["counties_off_road_network_gt30mi"] = [f"{r.county_name} ({r.state_fips})" for r, o in zip(cent.itertuples(), c_far) if o]
     nc, nn = len(cent), len(nci)
     c_node = np.arange(n, n + nc); n_node = np.arange(n + nc, n + nc + nn); N = n + nc + nn
     au = np.concatenate([eu, c_node, n_node]); av = np.concatenate([ev, ci, ni])
@@ -129,7 +134,7 @@ def main():
     log["county_access_mi"] = {"median": round(float(np.median(cd) * M2MI), 2), "p90": round(float(np.percentile(cd, 90) * M2MI), 2), "max": round(float(cd.max() * M2MI), 1)}
     # --- tracts as leaves ---
     txy = to5070(tr.lon.values, tr.lat.values); td, ti = tree.query(txy); ti = aidx[ti]; t_acc = td * M2MI
-    t_off = t_acc > MAX_ACCESS_MI; t_acc = np.where(t_off, np.inf, t_acc)
+    t_off = t_acc > MAX_ACCESS_MI; t_acc = np.where(t_off | t_island, np.inf, t_acc)
     log["tracts_off_road_network_gt30mi"] = {"n": int(t_off.sum()), "pop55": int(tr.pop55.values[t_off].sum()), "of_which_alaska": int((t_off & (tr.county_fips.str[:2] == "02").values).sum())}
     log["tract_access_mi"] = {"median": round(float(np.median(t_acc)), 2), "p90": round(float(np.percentile(t_acc, 90)), 2), "max": round(float(t_acc.max()), 1)}
     fips = cent.county_fips.values; trials = cm.reindex(fips).trials_in_county.fillna(0).astype(int).values
@@ -166,13 +171,13 @@ def main():
 
     def county_row(k):
         node = c_node[k]; f = fips[k]; r = {"county_fips": f, "county_name": cent.county_name.iat[k], "state_fips": cent.state_fips.iat[k], "trials_in_county": int(trials[k]),
-                                          "access_mi": round(float(cd[k] * M2MI), 1) if not c_off[k] else NOROAD, "on_main_network": int(comp_ext[node] == np.bincount(comp).argmax())}
+                                          "access_mi": round(float(cd[k] * M2MI), 1) if not c_off[k] else NOROAD, "on_main_network": int(comp_ext[node] == np.bincount(comp).argmax() and not c_island[k])}
         for lab, D, Hh, S, thr, names in (("broad", Db, Hb, Sb, BRD, cname), ("limited", Dl, Hl, Sl, LIM, cname), ("nci", Dn, Hn, Sn, None, nname)):
             if thr is not None and trials[k] >= thr:
                 r[f"nearest_{lab}"] = cname[node]; r[f"road_mi_{lab}"] = 0.0; r[f"drive_hr_{lab}"] = 0.0; continue
             d = D[node] if not c_off[k] else np.inf  # off-network centres have no road distance at all
             if np.isfinite(d): r[f"nearest_{lab}"] = names[int(S[node])]; r[f"road_mi_{lab}"] = round(float(d), 1); r[f"drive_hr_{lab}"] = round(float(Hh[node]), 2)
-            else: r[f"nearest_{lab}"] = "OFF ROAD NETWORK (>30 mi from a primary/secondary road)" if c_off[k] else "NO ROAD CONNECTION (island / disconnected network)"; r[f"road_mi_{lab}"] = NOROAD; r[f"drive_hr_{lab}"] = NOROAD
+            else: r[f"nearest_{lab}"] = "OFF ROAD NETWORK (>30 mi from a primary/secondary road)" if c_far[k] else "NO ROAD CONNECTION (island / disconnected network)"; r[f"road_mi_{lab}"] = NOROAD; r[f"drive_hr_{lab}"] = NOROAD
         # the next-nearest NCI centers after the nearest one above (same distances; the first of the all-pairs ranking is the nearest, checked in the log)
         for j in range(1, NCI_NEXT + 1):
             i = int(nci_rank[j, k]); d = float(dn_all[i, k])
@@ -193,7 +198,8 @@ def main():
     tb, tl, tn = Db[ti] + t_acc, Dl[ti] + t_acc, Dn[ti] + t_acc
     tb_hr, tl_hr, tn_hr = Hb[ti] + t_acc / SPEED_ACCESS, Hl[ti] + t_acc / SPEED_ACCESS, Hn[ti] + t_acc / SPEED_ACCESS
     t_own = cm.reindex(tr.county_fips).trials_in_county.fillna(0).astype(int).values
-    tb[t_own >= BRD] = 0; tl[t_own >= LIM] = 0; tb_hr[t_own >= BRD] = 0; tl_hr[t_own >= LIM] = 0  # a tract in a menu county is at the menu
+    own_b, own_l = (t_own >= BRD) & ~t_island, (t_own >= LIM) & ~t_island   # an island tract of a menu county (Vashon in King County) has no road to the menu
+    tb[own_b] = 0; tl[own_l] = 0; tb_hr[own_b] = 0; tl_hr[own_l] = 0  # a tract in a menu county is at the menu
     tb_src = np.where(np.isfinite(tb), Sb[ti], -1); tl_src = np.where(np.isfinite(tl), Sl[ti], -1); tn_src = np.where(np.isfinite(tn), Sn[ti], -1)
     # --- per-trial-county limited Dijkstra: county-county and county-tract pairs within 120 road-miles ---
     src_idx = np.where(trial_src_mask)[0]; pairs_c, pairs_t = [], []
@@ -212,13 +218,13 @@ def main():
     pc.loc[pc.trial_county_fips == pc.county_fips, "road_mi"] = 0.0
     pc.to_csv(OUT / "county_pairs_within_120rdmi.csv", index=False)
     pt_src = pairs_t[:, 0].astype(np.int32); pt_t = pairs_t[:, 1].astype(np.int32); pt_mi = pairs_t[:, 2].astype(np.float32)
-    own = t_own > 0; own_src = pd.Series(np.arange(nc), index=fips).reindex(tr.county_fips).values  # tract's own county index
+    own = (t_own > 0) & ~t_island; own_src = pd.Series(np.arange(nc), index=fips).reindex(tr.county_fips).values  # tract's own county index
     own_pairs = np.column_stack([own_src[own], np.where(own)[0], np.zeros(own.sum())])
     pt_src = np.concatenate([pt_src, own_pairs[:, 0].astype(np.int32)]); pt_t = np.concatenate([pt_t, own_pairs[:, 1].astype(np.int32)]); pt_mi = np.concatenate([pt_mi, own_pairs[:, 2].astype(np.float32)])
     np.savez_compressed(ROADS / "route_cache.npz", tract=tr.tract.values.astype(str), tract_county=tr.county_fips.values.astype(str), county_fips=fips.astype(str),
                         t_broad=tb, t_lim=tl, t_nci=tn, t_broad_hr=tb_hr, t_lim_hr=tl_hr, t_nci_hr=tn_hr,
                         t_broad_src=np.where(tb_src >= 0, tb_src - n, -1), t_lim_src=np.where(tl_src >= 0, tl_src - n, -1), t_nci_src=np.where(tn_src >= 0, tn_src - n - nc, -1),
-                        t_component=comp_ext[ti], t_access_mi=np.where(np.isfinite(t_acc), t_acc, NOROAD), t_off_network=t_off, pt_src=pt_src, pt_t=pt_t, pt_mi=pt_mi, main_component=np.bincount(comp).argmax())
+                        t_component=np.where(t_island, -1, comp_ext[ti]), t_island=t_island, t_access_mi=np.where(np.isfinite(t_acc), t_acc, NOROAD), t_off_network=t_off, pt_src=pt_src, pt_t=pt_t, pt_mi=pt_mi, main_component=np.bincount(comp).argmax())
     log["tracts"] = len(tr); log["tract_no_road_route"] = {"broad": int((~np.isfinite(tb)).sum()), "limited": int((~np.isfinite(tl)).sum()), "nci": int((~np.isfinite(tn)).sum()),
                                                             "pop55_no_route_to_broad": int(tr.pop55.values[~np.isfinite(tb)].sum())}
     log["tract_pairs_within_120rdmi"] = int(len(pt_src)); log["county_pairs_within_120rdmi"] = int(len(pc))

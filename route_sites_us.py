@@ -29,6 +29,7 @@ from scipy import sparse
 from scipy.spatial import cKDTree
 from scipy.sparse.csgraph import dijkstra
 from tier4_covering import prepare_graph, norm, to5070, SiteLocator, USPS
+from road_islands import Islands
 
 REF, OUT, ROADS, RAW = Path("data/ref"), Path("out_adult55"), Path("data/roads"), Path("data/raw")
 M2MI = 1 / 1609.344; SPEED_ACCESS = 35.0; MAX_ACCESS_MI = 30.0; BAND_MAX = 120.0
@@ -96,6 +97,9 @@ def main():
     # attach site points as graph nodes (so their access edge is part of the route), tracts and counties as leaves
     pxy = to5070(pts.lon.values, pts.lat.values); pd_, pi = tree.query(pxy); pi = aidx[pi]; p_acc = pd_ * M2MI
     p_off = p_acc > MAX_ACCESS_MI; log["site_points_off_network_gt30mi"] = int(p_off.sum())
+    # Islands with no road to the mainland (road_islands.py): a site point on one is reachable only from that island, and a tract or
+    # county on one reaches only the sites of its own island. Before December 2026 the straight access leg carried them across the water.
+    isl = Islands(); p_isl = isl.points(pxy); p_off = p_off | (p_isl != "")
     p_node = np.arange(n, n + len(pts)); N = n + len(pts)
     coo = A.tocoo(); au = np.concatenate([coo.row, p_node, pi]); av = np.concatenate([coo.col, pi, p_node])
     ami = np.concatenate([coo.data, np.where(p_off, 1e9, p_acc), np.where(p_off, 1e9, p_acc)])
@@ -103,6 +107,7 @@ def main():
     tr = pd.read_csv(REF / "tracts_us.csv", dtype={"tract": str, "county_fips": str})
     txy = to5070(tr.lon.values, tr.lat.values); td, ti = tree.query(txy); ti = aidx[ti]; t_acc = td * M2MI; t_acc[t_acc > MAX_ACCESS_MI] = np.inf
     cxy = to5070(cent.lon.values, cent.lat.values); cd, ci = tree.query(cxy); ci = aidx[ci]; c_acc = cd * M2MI; c_acc[c_acc > MAX_ACCESS_MI] = np.inf
+    t_isl = isl.tracts(tr.tract.values); c_isl = isl.counties(cent.index.values, tr); t_acc[t_isl != ""] = np.inf; c_acc[c_isl != ""] = np.inf
     cutoff = BAND_MAX + float(np.nanmax(t_acc[np.isfinite(t_acc)])) + 0.01
     B = 16; pt_src, pt_t, pt_mi, pc_src, pc_c, pc_mi = [], [], [], [], [], []
     for b0 in range(0, len(pts), B):
@@ -114,6 +119,14 @@ def main():
         pc_src.append(idx[s_i].astype(np.int32)); pc_c.append(c_i.astype(np.int32)); pc_mi.append(dc[ok]); del D
         if (b0 // B) % 40 == 0: print(f"  {b0+len(idx)}/{len(pts)} {time.time()-t0:.0f}s", flush=True)
     pt_src, pt_t, pt_mi = (np.concatenate(x) for x in (pt_src, pt_t, pt_mi)); pc_src, pc_c, pc_mi = (np.concatenate(x) for x in (pc_src, pc_c, pc_mi))
+    # sites on an island and the tracts and county of the same island: straight line x config.ROAD_FACTOR (no highway to measure along)
+    i_s, i_t, i_mi = Islands.same_island_pairs(pxy, p_isl, txy, t_isl, BAND_MAX); j_s, j_c, j_mi = Islands.same_island_pairs(pxy, p_isl, cxy, c_isl, BAND_MAX)
+    pt_src, pt_t, pt_mi = np.concatenate([pt_src, i_s]), np.concatenate([pt_t, i_t]), np.concatenate([pt_mi, i_mi])
+    pc_src, pc_c, pc_mi = np.concatenate([pc_src, j_s]), np.concatenate([pc_c, j_c]), np.concatenate([pc_mi, j_mi])
+    on = t_isl != ""
+    log["islands_without_a_road"] = {"rule": "no road joins the tract to the highway network (build_road_islands.py); it reaches only sites on its own island",
+        "tracts": int(on.sum()), "pop55": int(tr.pop55.values[on].sum()), "islands": int(len(set(t_isl[on]))), "counties": sorted(cent.index.values[c_isl != ""].tolist()),
+        "site_points_on_islands": int((p_isl != "").sum()), "tract_site_pairs_on_the_same_island": int(len(i_s))}
     # a site point inside a resident's own tract can still be a few miles away by road; nothing is forced to zero any more
     log["tract_sitepoint_pairs_within_120"] = int(len(pt_src)); log["county_sitepoint_pairs_within_120"] = int(len(pc_src))
     # --- screen: residents with a recruiting site close by in a straight line but none within 60 miles by road. A real water
@@ -121,7 +134,7 @@ def main():
     #     the road graph produces many (the first national graph: about 194,000 residents 55+). release_gate.py puts a ceiling on it. ---
     near_road = np.full(len(tr), np.inf); np.minimum.at(near_road, pt_t, pt_mi)
     sl = cKDTree(pxy[~p_off]).query(txy)[0] * M2MI
-    lower48 = ~tr.county_fips.str[:2].isin(["02", "15"]).values; flag = lower48 & (sl <= 20.0) & (near_road > 60.0)
+    lower48 = ~tr.county_fips.str[:2].isin(["02", "15"]).values; flag = lower48 & (sl <= 20.0) & (near_road > 60.0) & (t_isl == "")   # the listed islands are water barriers by rule, not a fault to screen for
     pop55 = tr.pop55.values; by_c = pd.Series(pop55[flag], index=tr.county_fips.values[flag]).groupby(level=0).sum().sort_values(ascending=False)
     log["screen_site_near_in_straight_line_far_by_road"] = {"rule": "contiguous states; nearest site point within 20 straight-line miles, none within 60 road-miles",
         "tracts": int(flag.sum()), "pop55": int(pop55[flag].sum()), "pct_of_pop55": round(100 * float(pop55[flag].sum()) / float(pop55.sum()), 3),

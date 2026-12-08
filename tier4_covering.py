@@ -239,6 +239,8 @@ def main():
     nodes, A, tree, aidx = prepare_graph(); print(f"graph ready {time.time()-t0:.0f}s", flush=True)
     tr = pd.read_csv(OUT / "tract_access.csv", dtype={"tract": str, "county_fips": str})
     txy = to5070(tr.lon.values, tr.lat.values); td, ti = tree.query(txy); ti = aidx[ti]; t_acc = td * M2MI; t_acc[t_acc > MAX_ACCESS_MI] = np.inf
+    from road_islands import Islands
+    t_acc[Islands().tracts(tr.tract.values) != ""] = np.inf   # an island with no road to the mainland is not covered by a mainland candidate (road_islands.py)
     pop = tr.pop55.values.astype(np.int64); zero = (tr.trials_within_60rdmi.values == 0); lt20 = (tr.trials_within_60rdmi.values < 20)
     log["uncovered_pop55"] = {"zero_trials_within_60rdmi": int(pop[zero].sum()), "lt20_trials_within_60rdmi": int(pop[lt20].sum())}
     # ---- candidates ----

@@ -10,3 +10,4 @@ __pycache__/
 data/roads/route_cache_sites.npz
 data/tmp_onc/
 data/census_blocks/
+data/geo/allroads/

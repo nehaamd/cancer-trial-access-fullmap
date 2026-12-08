@@ -58,7 +58,8 @@ BRIDGE_M = 5000.0        # a dead end is linked to another road at most this far
 BRIDGE_FACTOR = 1.2      # bridge length = straight-line gap x this (config.ROAD_FACTOR)
 BRIDGE_DETOUR = 3.0      # ... only if the existing route is longer than DETOUR x FACTOR x gap + SLACK
 BRIDGE_SLACK_MI = 0.5
-GRAPH_VERSION = 2        # bump when the stitching rules change; the refresh workflow's cache key carries the same number
+GRAPH_VERSION = 2        # bump when the stitching rules change; the refresh workflow's cache key carries the same number.
+                         # A new graph also needs build_road_islands.py --check run again (validate_v3.py stops the refresh until it is)
 
 
 def _get(url, path, what):

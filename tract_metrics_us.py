@@ -182,9 +182,11 @@ def aggregate(tr):
     for a, b in zip(bands, bands[1:]):   # more road-miles can only add trials, and can only lower the share of residents with none
         mono |= (tr[f"trials_within_{a}rdmi"] > tr[f"trials_within_{b}rdmi"]).values
         zmono += int((dist[f"pct_zero_trials_within_{b}rdmi"] > dist[f"pct_zero_trials_within_{a}rdmi"] + 1e-9).sum())
+    # a tract on an island with no road to the mainland (road_islands.py) has no road to its own county's menu: Vashon Island in King County
+    isl_f = REF / "road_islands_tracts.csv"; joined = ~tr.tract.isin(set(pd.read_csv(isl_f, dtype=str).tract)) if isl_f.exists() else np.ones(len(tr), bool)
     inv = {"tract_pool_monotone_violations": int(mono.sum()), "distance_bands": bands, "district_pct_zero_trials_monotone_violations": zmono,
            "tract_broad_ge_limited_violations": int((tr.road_mi_broad < tr.road_mi_lim - 1e-6).sum()),
-           "tract_in_menu_county_nonzero_violations": int(((tr.trials_in_own_county >= 100) & (tr.road_mi_broad > 0)).sum() + ((tr.trials_in_own_county >= 20) & (tr.road_mi_lim > 0)).sum()),
+           "tract_in_menu_county_nonzero_violations": int((joined & (tr.trials_in_own_county >= 100) & (tr.road_mi_broad > 0)).sum() + (joined & (tr.trials_in_own_county >= 20) & (tr.road_mi_lim > 0)).sum()),
            "tracts_where_own_county_trials_exceed_60mi_pool": int((tr.trials_in_own_county > tr.trials_within_60rdmi).sum()),  # expected >0 with facility routing: a large county's trials can be >60 road-mi from some of its own tracts
            "pop55_in_those_tracts": int(tr.pop55[tr.trials_in_own_county > tr.trials_within_60rdmi].sum()),
            "district_pct120_le_pct60_violations": int((dist.pct_gt120rdmi_broad_menu > dist.pct_gt60rdmi_broad_menu + 1e-9).sum()),

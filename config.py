@@ -279,6 +279,20 @@ METHOD_CHANGES = [
         "Measured on the registry rows of 16 Nov 2026: 16 rows change and nine county trial counts move by one: Miami-Dade FL 380 to 379, Washoe NV 72 to 73, Middlesex NJ 209 to 210, Somerset NJ 223 to 222, "
         "Alamance NC 7 to 6, Forsyth NC 118 to 119, Tioga PA 1 to 0, Bexar TX 311 to 312, Comal TX 6 to 5. Separately, the count of sites within 60 road-miles of a county now counts each institution once "
         "(it was summed per location), and the facility list folds more spellings together; neither moves an access share.")},
+    {"version": 9, "date": "2026-12-07", "note": (
+        "Islands with no road to the mainland. Road distance here means roads only: ferries are not counted. A neighbourhood on an island that has no highway of its own "
+        "had nevertheless been joined to the nearest mainland highway by a straight line across the water, and so was counted as if one could drive off it. "
+        "Now a census tract counts as joined to the road network only if a road joins it: each tract whose link to the highway network crosses open water is tested on the "
+        "Census Bureau's full road files (every local street and bridge), and a tract none of whose roads connects to the highway network has no road route to a mainland site "
+        "(build_road_islands.py; the list is data/ref/road_islands_tracts.csv). 35 tracts with 35,767 residents 55+ are on such islands: Martha's Vineyard, Nantucket, "
+        "the San Juan Islands, Vashon, Santa Catalina, Lanai, Vinalhaven and North Haven, the Casco Bay islands, Lummi, Beaver Island, Block Island, Put-in-Bay and a few places in Alaska; "
+        "Point Roberts, Washington and Skagway, Alaska, which have a road only through Canada, are among them. No trial site is on any of these islands. "
+        "A tract that takes in both an island and a piece of the mainland stays joined (19 tracts; Washington Island, Drummond Island and Prudence Island among them), "
+        "and an island whose state highway the Census file draws across a ferry crossing still counts as joined (Shelter Island, New York). "
+        "Measured on the registry rows of 30 Nov 2026: residents 55+ with no trial within 60 road-miles 4,313,821 to 4,345,434 (4.31% to 4.35%); 29 tracts with 31,613 residents go from "
+        "some trials to none, and 6 island tracts already had none. Share with no trial within 60 road-miles by district: Washington's 2nd 3.2% to 7.5%, Massachusetts' 9th 1.2% to 5.2%, "
+        "Washington's 7th 0% to 2.4%, Maine's 1st 0.4% to 0.8%, California's 42nd 0% to 0.7%, Rhode Island's 2nd 0% to 0.2%, Michigan's 1st 11.8% to 11.9%, Ohio's 9th 0% to 0.1%. "
+        "Dukes, Nantucket and San Juan counties now show no road connection to a broad menu or an NCI center. No figure moves for any tract off these islands.")},
 ]
 METHOD_VERSION = METHOD_CHANGES[-1]["version"]
 
