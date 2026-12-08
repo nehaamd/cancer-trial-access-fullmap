@@ -1,0 +1,130 @@
+{
+ "checked": "2026-12-08 00:33 UTC",
+ "page": "docs/find.html, People who can help",
+ "note": "Opens = the page answered an automated request. It does not show that the page still says what the help list says (tests/help_groups.md).",
+ "summary": {
+  "checked": 21,
+  "opens": 14,
+  "moved": 1,
+  "did_not_open": 0,
+  "could_not_tell": 6
+ },
+ "links": [
+  {
+   "for": "bladder_urothelial",
+   "url": "https://bcan.org/clinicaltrials/",
+   "result": "opens",
+   "detail": "in a browser; the site refuses a plain automated request"
+  },
+  {
+   "for": "brain_cns",
+   "url": "https://braintumor.org/brain-tumors/diagnosis-treatment/stages-of-treatment/clinical-trial-finder/",
+   "result": "opens"
+  },
+  {
+   "for": "breast",
+   "url": "https://komen.org/clinical-trials/",
+   "result": "could not tell",
+   "detail": "status 403 in a browser too, page titled 'Just a moment...'"
+  },
+  {
+   "for": "colorectal",
+   "url": "https://fightcolorectalcancer.org/patient-caregivers/education-resources/clinical-trials/",
+   "result": "opens"
+  },
+  {
+   "for": "gastric_esophageal",
+   "url": "https://debbiesdream.org/patient-resource-education-program",
+   "result": "could not tell",
+   "detail": "status 403 in a browser too, page titled 'Checking your browser...'"
+  },
+  {
+   "for": "gynecologic",
+   "url": "https://ocrahope.org/resources-support/clinical-trial-navigator/",
+   "result": "opens"
+  },
+  {
+   "for": "head_neck",
+   "url": "https://www.headandneck.org/hnc-resources/clinical-trials/clinical-trial-finder/",
+   "result": "opens"
+  },
+  {
+   "for": "kidney",
+   "url": "https://www.kidneycancer.org/clinical-trials-finder/",
+   "result": "could not tell",
+   "detail": "status 403 in a browser too, page titled 'Just a moment...'"
+  },
+  {
+   "for": "liver_biliary",
+   "url": "https://www.cholangiocarcinoma.org/connect-with-a-patient-advocate/",
+   "result": "could not tell",
+   "detail": "status 403 in a browser too, page titled 'Just a moment...'"
+  },
+  {
+   "for": "lung",
+   "url": "https://www.lungevity.org/patients-care-partners/navigating-your-diagnosis",
+   "result": "opens"
+  },
+  {
+   "for": "lymphoma",
+   "url": "https://lymphoma.org/resourcecenter/treatmentnavigation/",
+   "result": "opens",
+   "detail": "in a browser; the site refuses a plain automated request"
+  },
+  {
+   "for": "mds_mpn",
+   "url": "https://mds-foundation.org/learn/clinical-trials/find-a-trial",
+   "result": "could not tell",
+   "detail": "this site answers 'not found' to automated requests although the page opens for a person (1 Dec 2026): open it by hand"
+  },
+  {
+   "for": "melanoma_skin",
+   "url": "https://www.curemelanoma.org/patient-eng/clinical-trial-locator/clinical-trial-faq",
+   "result": "opens"
+  },
+  {
+   "for": "myeloma",
+   "url": "https://themmrf.org/support/patient-navigation-center/",
+   "result": "opens"
+  },
+  {
+   "for": "neuroendocrine_endocrine",
+   "url": "https://netrf.org/for-patients/nets-info/net-treatments/clinical-trials",
+   "result": "moved",
+   "detail": "sent to another address",
+   "now_at": "https://netrf.org/old-for-patients/nets-info/net-treatment/clinical-trials/"
+  },
+  {
+   "for": "pancreatic",
+   "url": "https://pancan.org/facing-pancreatic-cancer/patient-services/",
+   "result": "could not tell",
+   "detail": "status 526 in a browser too, page titled 'pancan.org | 526: Invalid SSL certificate'"
+  },
+  {
+   "for": "prostate",
+   "url": "https://zerocancer.org/help-and-support/find-clinical-trial",
+   "result": "opens"
+  },
+  {
+   "for": "sarcoma",
+   "url": "https://www.curesarcoma.org/",
+   "result": "opens"
+  },
+  {
+   "for": "blood",
+   "url": "https://bloodcancerunited.org/resources/patients/clinical-trial-support-center-ctsc",
+   "result": "opens",
+   "detail": "in a browser; the site refuses a plain automated request"
+  },
+  {
+   "for": "nci",
+   "url": "https://www.cancer.gov/research/participate/clinical-trials-search",
+   "result": "opens"
+  },
+  {
+   "for": "acs",
+   "url": "https://www.cancer.org/cancer/making-treatment-decisions/clinical-trials/acs-acts.html",
+   "result": "opens"
+  }
+ ]
+}

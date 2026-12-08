@@ -1,20 +1,20 @@
 {
-  "site_rows": 55234,
+  "site_rows": 55489,
   "geocode": {
-    "zip_centroid": 50381,
-    "city_centroid_large_zip": 2390,
-    "city_centroid": 2131,
-    "city_centroid_zip_spans_counties": 278,
+    "zip_centroid": 50607,
+    "city_centroid_large_zip": 2402,
+    "city_centroid": 2143,
+    "city_centroid_zip_spans_counties": 283,
     "zip_typo_corrected": 37,
     "county_centroid": 10,
     "facility_listing": 7
   },
   "unlocated_rows": 0,
   "unlocated_list": [],
-  "site_points": 2414,
+  "site_points": 2425,
   "site_points_off_network_gt30mi": 0,
-  "tract_sitepoint_pairs_within_120": 5700000,
-  "county_sitepoint_pairs_within_120": 96892,
+  "tract_sitepoint_pairs_within_120": 5731056,
+  "county_sitepoint_pairs_within_120": 97244,
   "screen_site_near_in_straight_line_far_by_road": {
     "rule": "contiguous states; nearest site point within 20 straight-line miles, none within 60 road-miles",
     "tracts": 21,
@@ -47,5 +47,5 @@
       }
     ]
   },
-  "seconds": 75
+  "seconds": 89
 }
