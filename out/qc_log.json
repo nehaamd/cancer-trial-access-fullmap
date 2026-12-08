@@ -1,14 +1,14 @@
 {
-  "trials_raw": 4506,
-  "excluded_non_oncology_rule": 221,
+  "trials_raw": 4508,
+  "excluded_non_oncology_rule": 223,
   "trials_kept": 4285,
-  "site_rows_kept": 59130,
+  "site_rows_kept": 59399,
   "route": {
-    "non_oral": 2089,
-    "indeterminate": 473,
-    "oral": 1723
+    "non_oral": 2093,
+    "oral": 1719,
+    "indeterminate": 473
   },
-  "excludes_55plus": 255,
+  "excludes_55plus": 256,
   "nci_treating_centers": 68,
   "nci_adult_locations": 67,
   "nci_adult_centers": 65,

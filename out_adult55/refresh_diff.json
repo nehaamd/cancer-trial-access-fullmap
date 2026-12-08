@@ -1,21 +1,21 @@
 {
   "summary": {
-    "previous_pull": "2026-11-23T22:28:45Z",
-    "current_pull": "2026-11-30T23:56:49Z",
-    "previous_registry_data": "2026-11-23T10:00:05",
-    "current_registry_data": "2026-11-30T10:00:04",
-    "trials_previous": 4031,
-    "trials_current": 4030,
-    "trials_new": 22,
-    "trials_no_longer_listed": 23,
-    "field_changes": 7,
-    "recruiting_sites_previous": 55528,
-    "recruiting_sites_current": 55349,
-    "sites_new_at_existing_trials": 233,
-    "sites_removed_at_existing_trials": 31,
-    "sites_of_new_trials": 70,
-    "sites_of_removed_trials": 451,
-    "counties_with_changed_trial_count": 232,
+    "previous_pull": "2026-11-30T23:56:49Z",
+    "current_pull": "2026-12-08T00:21:44Z",
+    "previous_registry_data": "2026-11-30T10:00:04",
+    "current_registry_data": "2026-12-07T10:00:05",
+    "trials_previous": 4030,
+    "trials_current": 4029,
+    "trials_new": 24,
+    "trials_no_longer_listed": 25,
+    "field_changes": 3,
+    "recruiting_sites_previous": 55349,
+    "recruiting_sites_current": 55605,
+    "sites_new_at_existing_trials": 481,
+    "sites_removed_at_existing_trials": 145,
+    "sites_of_new_trials": 36,
+    "sites_of_removed_trials": 117,
+    "counties_with_changed_trial_count": 193,
     "counties_crossing_a_menu_threshold": 1,
     "method_version": 8,
     "previous_method_version": 8
@@ -173,6 +173,17 @@
       "z60": 4.2,
       "g60b": 38.0,
       "g60n": 43.7,
+      "medn": 48.0
+    },
+    {
+      "pull": "2026-12-08",
+      "registry_data": "2026-12-07",
+      "trials": 4029,
+      "method": 8,
+      "l20": 11.9,
+      "z60": 4.3,
+      "g60b": 38.0,
+      "g60n": 43.7,
       "medn": 48.0,
       "current": true
     }
@@ -218,2292 +229,4466 @@
   ],
   "new_trials": [
     {
-      "nct_id": "NCT03824483",
-      "title": "Study of Zanubrutinib, Obinutuzumab, and Venetoclax in Patients With Chronic Lymphocytic Leukemia (CLL) or Small Lymphocytic Leukemia (SLL)",
+      "nct_id": "NCT05202782",
+      "title": "Phase II, Single-arm, Open-label, Multicenter Study Evaluating the Efficacy of Adjunctive [SS1.1]Zanubrutinib Based Therapy and CAR T-cell Therapy in Aggressive B-cell Non-Hodgkin's Lymphoma (Including Large-Cell and Mantle Cell Lymphoma)",
       "phase": "PHASE2",
-      "sponsor": "Memorial Sloan Kettering Cancer Center",
-      "n_us_sites": 6
-    },
-    {
-      "nct_id": "NCT05563220",
-      "title": "Open-Label Umbrella Study To Evaluate Safety And Efficacy Of Elacestrant In Various Combination In Participants With Metastatic Breast Cancer",
-      "phase": "PHASE1;PHASE2",
-      "sponsor": "Stemline Therapeutics, Inc.",
-      "n_us_sites": 33
-    },
-    {
-      "nct_id": "NCT06868238",
-      "title": "Evaluation of Novel Iron-based Lymphatic Mapping Agent, Magtrace, for Delayed Sentinel Lymph Node Biopsy (SLNB) in Ductal Carcinoma In-Situ (DCIS)",
-      "phase": "PHASE2",
-      "sponsor": "University of Florida",
+      "sponsor": "Northwestern University",
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07209241",
-      "title": "Different Approaches for CART-EGFR-IL13Ra2 Dosing in Recurrent GBM",
+      "nct_id": "NCT05620342",
+      "title": "Autologous CAR T-Cells Targeting the GD2 Antigen for Lung Cancer",
+      "phase": "EARLY_PHASE1",
+      "sponsor": "UNC Lineberger Comprehensive Cancer Center",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07363408",
+      "title": "Ivonescimab and ADG126, Alone, and in Combination With Leucovorin and Fluorouracil or FOLFIRI Regimen for the Treatment of Microsatellite Stable Advanced/Metastatic Colorectal Cancer",
       "phase": "PHASE1",
-      "sponsor": "University of Pennsylvania",
+      "sponsor": "City of Hope Medical Center",
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07290998",
-      "title": "Alpha Radiation Emitters Device (DaRT) for the Treatment of Locally Recurrent Prostate Cancer",
-      "phase": "NA",
-      "sponsor": "Alpha Tau Medical LTD.",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07458113",
-      "title": "Sac-TMT for Active TNBC Brain Metastases",
+      "nct_id": "NCT07511023",
+      "title": "Phase 2 Trial Of Sacituzumab Tirumotecan For Treatment Of Refractory Metastatic Or Unresectable Squamous Cell Carcinoma Of The Anus/Rectum",
       "phase": "PHASE2",
-      "sponsor": "Yale University",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07629089",
-      "title": "VorAsidenib With Lomustine In Patients With rEcurrent IDH-mutaNT Glioma Harboring IDH1 and/or IDH2 Mutations",
-      "phase": "PHASE1",
-      "sponsor": "Megan Mantica",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07643584",
-      "title": "De-Escalation of Axillary Management in Advanced Nodal Disease",
-      "phase": "PHASE2",
-      "sponsor": "University of Kansas Medical Center",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07691489",
-      "title": "A Study of Trastuzumab Deruxtecan (T-DXd) and Cetuximab in People With Colorectal Cancer",
-      "phase": "PHASE2",
-      "sponsor": "Memorial Sloan Kettering Cancer Center",
-      "n_us_sites": 7
-    },
-    {
-      "nct_id": "NCT07706179",
-      "title": "Targeting Aurora A Kinase to Overcome Treatment Resistance in Advanced HR+/HER2+ Breast Cancer",
-      "phase": "PHASE2",
-      "sponsor": "University of Wisconsin, Madison",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07720167",
-      "title": "Cemiplimab for Clinical Stage I, 2-3.9cm, Non-Small Cell Lung Cancer",
-      "phase": "PHASE2",
-      "sponsor": "Medical University of South Carolina",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07737925",
-      "title": "LuX: Xaluritamig in Participants With Metastatic Castrate Resistant Prostate Cancer and Suboptimal Response to Lutetium 177 Vipivotide Tetraxetan",
-      "phase": "PHASE2",
-      "sponsor": "Thomas Jefferson University",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07796997",
-      "title": "GI-06: The Impact of Perioperative Hydrocortisone on Patients Undergoing Partial Pancreatectomy",
-      "phase": "PHASE1",
-      "sponsor": "University of Illinois Chicago",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07822373",
-      "title": "A Phase 2 Study Evaluating Bladder Preservation With Enfortumab Vedotin Plus Pembrolizumab in Patients With Muscle-Invasive Urothelial Cancer",
-      "phase": "PHASE2",
-      "sponsor": "University of Utah",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07832266",
-      "title": "Proactively Intervening On Early Cranial Nerve Injury As A Delayed Sequela Of Oropharyngeal Cancer: A Randomized Feasibility Clinical Trial For Pro-Habilitation (proNERVE RCT)",
-      "phase": "PHASE1",
       "sponsor": "M.D. Anderson Cancer Center",
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07890246",
-      "title": "A Phase 1 Study of IM-1340 in Participants With Advanced Cancer",
+      "nct_id": "NCT07623187",
+      "title": "A Study to Assess How Well the Study Medicine IPN60340 Works in Combination With Azacitidine and Venetoclax, Compared to Placebo in Combination With Azacitidine and Venetoclax, in Participants With Newly Diagnosed Acute Myeloid Leukemia Who Cannot Receive Intensive Chemotherapy",
+      "phase": "PHASE2;PHASE3",
+      "sponsor": "Ipsen",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07681674",
+      "title": "Bicycle Continued Access Protocol (BiCAP) for Participants Receiving a Bicycle Investigational Product",
+      "phase": "PHASE2",
+      "sponsor": "BicycleTx Limited",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07722767",
+      "title": "A Phase 1b Study of CLN-049 in Combination With Azacitidine and Venetoclax in AML Patients",
       "phase": "PHASE1",
-      "sponsor": "Immunome, Inc.",
+      "sponsor": "Cullinan Therapeutics Inc.",
       "n_us_sites": 2
     },
     {
-      "nct_id": "NCT07896460",
-      "title": "A First-in-Human Study of BG-92505 Alone or in Combination With Other Anti-cancer Agents in Patients With Advanced Solid Tumors",
-      "phase": "PHASE1",
+      "nct_id": "NCT07743541",
+      "title": "Study of TUB-040 in Patients With Recurrent or Progressive Uterine Cancer After Chemotherapy and Immune Therapy",
+      "phase": "PHASE1;PHASE2",
+      "sponsor": "Gilead Sciences",
+      "n_us_sites": 4
+    },
+    {
+      "nct_id": "NCT07786428",
+      "title": "Tailored Neoadjuvant Chemoimmunotherapy for Stage I TNBC",
+      "phase": "PHASE2",
+      "sponsor": "University of Texas Southwestern Medical Center",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07793253",
+      "title": "Phase 2 Study of Daraxonrasib in Recurrent KRAS-Mutant Biliary Tract Cancer",
+      "phase": "PHASE2",
+      "sponsor": "Sidney Kimmel Comprehensive Cancer Center at Johns Hopkins",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07829783",
+      "title": "A Clinical Trial of Sacituzumab Tirumotecan (Sac-TMT, MK-2870) and Pembrolizumab (MK-3475A) in Participants With Bladder Cancer (MK-2870-055)",
+      "phase": "PHASE3",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "n_us_sites": 4
+    },
+    {
+      "nct_id": "NCT07836530",
+      "title": "Study Comparing BGB-B2033 With Sorafenib or Lenvatinib in Advanced Hepatocellular Carcinoma",
+      "phase": "PHASE3",
       "sponsor": "BeOne Medicines",
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07897721",
-      "title": "A Study to Learn About the Study Medicine Called PF-08165784 in People With PIK3CA-Mutated Advanced or Metastatic Solid Tumors",
+      "nct_id": "NCT07862114",
+      "title": "A Study to Investigate the Effect of Omeprazole and Cyclosporine on Velzatinib in Healthy Participants",
       "phase": "PHASE1",
-      "sponsor": "Pfizer",
-      "n_us_sites": 4
-    },
-    {
-      "nct_id": "NCT07926334",
-      "title": "A Study of BI 4015092, Alone or in Combination With Other Cancer Treatment, in Patients With Advanced Cancer That Has a KRAS G12D Mutation",
-      "phase": "PHASE1",
-      "sponsor": "Boehringer Ingelheim",
+      "sponsor": "GlaxoSmithKline",
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07929740",
-      "title": "Bioavailability and Bioequivalence Study of Ziftomenib in Participants With Relapsed/Refractory AML or MDS",
+      "nct_id": "NCT07870278",
+      "title": "A Clinical Trial of MK-6255 to Treat Endometrial and Ovarian Cancer (MK-6255-001)",
       "phase": "PHASE1",
-      "sponsor": "Kura Oncology, Inc.",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "n_us_sites": 3
+    },
+    {
+      "nct_id": "NCT07870746",
+      "title": "Phase 2a Study to Assess Safety and Efficacy of Two 177Lu-TLX250 Dosing Regimens in Advanced Relapsed or Recurrent ccRCC",
+      "phase": "PHASE2",
+      "sponsor": "Telix Pharmaceuticals (Innovations) Pty Limited",
+      "n_us_sites": 3
+    },
+    {
+      "nct_id": "NCT07963059",
+      "title": "A Phase 3 Study to Evaluate VS-7375 in Participants With Newly Diagnosed Metastatic Pancreatic Ductal Adenocarcinoma",
+      "phase": "PHASE3",
+      "sponsor": "Verastem, Inc.",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07968974",
+      "title": "Combination SBRT and PEF Therapy for Oligoprogressive NSCLC",
+      "phase": "NA",
+      "sponsor": "NYU Langone Health",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07969533",
+      "title": "IMPACT: Individualized Modulation Paired With Cerebellar Therapy",
+      "phase": "NA",
+      "sponsor": "Children's National Research Institute",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07970131",
+      "title": "A Randomized Trial of Bipolar Androgen Therapy in Conjunction With Lu177-PSMA-617 Ligand Use for TP53-Altered Metastatic Castration-Resistant Prostate Cancer",
+      "phase": "PHASE2",
+      "sponsor": "Masonic Cancer Center, University of Minnesota",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07973056",
+      "title": "Study of Bria-PROS+ Immunotherapy for Metastatic Prostate Cancer",
+      "phase": "PHASE1;PHASE2",
+      "sponsor": "BriaCell Therapeutics Corporation",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07973693",
+      "title": "Phase I Study of Simulationless Online Adaptive Extracranial Limited-Isocenter RT for >10 Lesions",
+      "phase": "PHASE1",
+      "sponsor": "H. Lee Moffitt Cancer Center and Research Institute",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07973706",
+      "title": "Pilot Study of Neoadjuvant Cemiplimab Without Surgery in Desmoplastic Melanoma",
+      "phase": "PHASE1",
+      "sponsor": "H. Lee Moffitt Cancer Center and Research Institute",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07976943",
+      "title": "A Study to Evaluate the Safety, Tolerability, and Drug Levels of BMS-986547 Alone and as Combination Therapy in Participants With Advanced Solid Tumors",
+      "phase": "PHASE1",
+      "sponsor": "Bristol-Myers Squibb",
       "n_us_sites": 2
     },
     {
-      "nct_id": "NCT07946848",
-      "title": "Phase 2 Study to Evaluate Dose Optimization and Anti-tumor Activity of Atebimetinib in Participants With Advanced or Metastatic NSCLC.",
+      "nct_id": "NCT07977437",
+      "title": "Lattice Adaptive Radiotherapy Protocol (LARP) for Symptomatic, Bulky Tumors",
       "phase": "PHASE2",
-      "sponsor": "Immuneering Corporation",
-      "n_us_sites": 1
-    },
-    {
-      "nct_id": "NCT07957820",
-      "title": "A Study of ZW209 in Participants With Advanced Solid Tumors",
-      "phase": "PHASE1",
-      "sponsor": "Zymeworks BC Inc.",
+      "sponsor": "University of California, Irvine",
       "n_us_sites": 1
     }
   ],
   "no_longer_listed": [
     {
-      "nct_id": "NCT03936478",
-      "title": "Real-Time MRI-Guided 3-Fraction Accelerated Partial Breast Irradiation in Early Breast Cancer",
+      "nct_id": "NCT04361708",
+      "title": "Safety of Combining Irinotecan With 5-FU, Leucovorin/Folinic Acid, Oxaliplatin, and Docetaxel Chemotherapies",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT03990896",
-      "title": "Evaluation of Talazoparib, a PARP Inhibitor, in Patients With Somatic BRCA Mutant Metastatic Breast Cancer: Genotyping Based Clinical Trial",
+      "nct_id": "NCT04741997",
+      "title": "Adjuvant Therapy Based on Pathologic Response After Neoadjuvant Encorafenib Binimetinib in Melanoma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT04301076",
-      "title": "Testing the Addition of an Anti-cancer Drug, Lenalidomide, to the Usual Combination Chemotherapy Treatment (\"EPOCH\") for Adult T-Cell Leukemia-Lymphoma (ATLL)",
+      "nct_id": "NCT04992780",
+      "title": "Comparing Hypo-fractionated Intensity- Modulated Radiation Therapy to Standard- Fractionated IMRT Along With Chemotherapy and Immunotherapy for Non-Small Cell Lung Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT04434040",
-      "title": "Atezolizumab + Sacituzumab Govitecan to Prevent Recurrence in TNBC (ASPRIA)",
+      "nct_id": "NCT05361798",
+      "title": "A Phase II Study Evaluating T-Cell Clonality After Stereotactic Body Radiation Therapy Alone and in Combination With the Immunocytokine PDS01ADC in Localized High and Intermediate Risk Prostate Cancer Treated With Androgen Deprivation Therapy",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT04787042",
-      "title": "Phase 1a and Phase 2 Study for Safety, Preliminary Efficacy, PK and PD of ST-067",
+      "nct_id": "NCT05622344",
+      "title": "StableEyes With Active Neurofeedback",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT05068232",
-      "title": "Durvalumab and Ablative Radiation in Small Cell Lung Cancer (DARES)",
+      "nct_id": "NCT05627960",
+      "title": "First in Human Phase 1 Study of AG01 Anti-Progranulin/GP88 Antibody in Advanced Solid Tumor Malignancies",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT05700721",
-      "title": "Phase II Trial of the PARP Inhibitor Niraparib and PD-1 Inhibitor Dostarlimab in Patients With Advanced Cancers With Active Progressing Brain Metastases (STARLET)",
+      "nct_id": "NCT05629494",
+      "title": "Anti-inflammatory Drugs and Serum Prostate-Specific Antigen Test",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT05754580",
-      "title": "High-dose Brachytherapy Boost With Stereostatic Body Radiation Therapy to Intermediate or Higher Risk Prostate Cancer",
+      "nct_id": "NCT06323460",
+      "title": "Adaptive De-intensified Radiotherapy Using Circulating Tumor DNA in HPV- Associated Oropharyngeal Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT05950464",
-      "title": "Testing Different Amounts of the Combination of Drugs M1774 and ZEN-3694 for the Treatment of Recurrent Ovarian and Endometrial Cancer",
+      "nct_id": "NCT06328686",
+      "title": "Arginine and Whole Brain Radiation Therapy for the Treatment of Patients With Brain Metastases",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06034275",
-      "title": "Study of VIP943 in Subjects With Advanced CD123+ Hematologic Malignancies",
+      "nct_id": "NCT06487624",
+      "title": "An Engineered Sirp\u03b1 Fused to Anti-Pd-L1 And Tgf-\u03b2 Fusion Protein (HCB301) in Subjects With Selected Advanced Tumors",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06190886",
-      "title": "A First-in-human (FIH), Phase I Study of PTX-912 in Patients with Locally Advanced/Metastatic Solid Tumors",
+      "nct_id": "NCT06545942",
+      "title": "Study of Orally Administered MOMA-313 in Participants With Advanced or Metastatic Solid Tumors",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06203600",
-      "title": "Adding Nivolumab to Usual Treatment for People With Advanced Stomach or Esophageal Cancer, PARAMUNE Trial",
+      "nct_id": "NCT06572618",
+      "title": "Nemtabrutinib With Rituximab for the Treatment of Patients With Mantle Cell Lymphoma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06252662",
-      "title": "Liposomal Bupivacaine Vs Bupivacaine with Dexmedetomidine in Erector Spinae Plane Blocks for Mastectomies",
+      "nct_id": "NCT06616155",
+      "title": "Ruxolitinib and Enzalutamide for the Treatment of Metastatic Castration-Resistant Prostate Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06362369",
-      "title": "A Study of Oral 7HP349 (Alintegimod) in Combination With Ipilimumab Followed by Nivolumab Monotherapy",
+      "nct_id": "NCT06625775",
+      "title": "Open-Label Study of BBO-10203 in Subjects With Advanced Solid Tumors",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06517875",
-      "title": "Study of Momelotinib in Combination With Luspatercept in Participants With Transfusion Dependent Myelofibrosis",
+      "nct_id": "NCT06710288",
+      "title": "A Phase 2, Open-label, Single-arm Study Of Autologous M-CENK Adoptive Cell Therapy And N-803 (IL-15 Superagonist) In Combination With Gemcitabine In Participants With Recurrent Platinum-Resistant High-Grade Ovarian Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06731270",
-      "title": "Diclofenac for the Treatment of Patients With Metastatic Non-small Cell Lung Cancer on Single Agent Immunotherapy",
+      "nct_id": "NCT06858813",
+      "title": "A Study to Assess Adverse Events and Change in Disease Activity of Intravenously (IV) Infused ABBV-324 in Adult Participants With Hepatocellular Cancer (HCC) or Squamous-Cell Non-Small Cell Lung Cancer (LUSC)",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06834126",
-      "title": "Papaverine in Combination With Radiation Therapy for the Treatment of Locally Advanced Rectal Cancer, DINOMITE Trial",
+      "nct_id": "NCT06863402",
+      "title": "Nemtabrutinib and Pembrolizumab for the Treatment of Richter Transformation, Diffuse Large B-cell Lymphoma Subtype",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06841055",
-      "title": "Safety and Preliminary Efficacy of Pumitamig (BNT327), an Investigational Therapy for Patients With Non-small Cell Lung Cancer in Combination With Chemotherapy as First-line or Second-line Treatment",
+      "nct_id": "NCT06885697",
+      "title": "Anti-Mesothelin TNaive/SCM hYP218 (TNhYP218) CAR T Cells in Participants With Mesothelin-Expressing Solid Tumors Including Mesothelioma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06842498",
-      "title": "A Study of FG-3246 in Participants With Metastatic Castration-Resistant Prostate Cancer (mCRPC)",
+      "nct_id": "NCT06952803",
+      "title": "A Study of Metastases Free Survival With Saruparib vs Placebo Added to a Standard RT/ADT in Men With High-risk Prostate Cancer With a BRCA Mutation",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT06963905",
-      "title": "Saci Nivo Rela for TNBC",
+      "nct_id": "NCT06974110",
+      "title": "Study of Orally Administered MOMA-341 in Participants With Advanced or Metastatic Solid Tumors",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT07005154",
-      "title": "A Phase 2 Study to Evaluate the Effects of ASP5541 in Participants With Prostate Cancer",
+      "nct_id": "NCT06990880",
+      "title": "A Study of GSK5458514 Administered Alone or In Combination With Other Anti-Cancer Agents in Participants With Prostate Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT07529717",
-      "title": "First-in-Human Study to Evaluate AZD8359 STEAP2 TCE in Participants With Prostate Cancer",
+      "nct_id": "NCT07194980",
+      "title": "Nemtabrutinib and Lisocabtagene Maraleucel for the Treatment of Relapsed/Refractory Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
-      "nct_id": "NCT07667400",
-      "title": "Docetaxel and SX-682 in Recurrent/Metastatic Head and Neck Squamous Cell Carcinoma, Salivary Gland Carcinoma, and Advanced Prostate Cancer",
+      "nct_id": "NCT07583810",
+      "title": "Non-covalent BTK Inhibitor Nemtabrutinib in Combination With the CD20 Monoclonal Antibody Rituximab for the Treatment of Marginal Zone Lymphoma",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07673367",
+      "title": "Nemtabrutinib With CAR T Therapy in Relapsed/Refractory Mantle Cell Lymphoma",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07845422",
+      "title": "A Study of Music Therapy for Anxiety in People With Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     }
   ],
   "field_changes": [
     {
-      "nct_id": "NCT06194929",
+      "nct_id": "NCT02830724",
       "field": "title",
-      "from": "Defactinib and Avutometinib, With or Without Encorafenib, for the Treatment of Patients With Brain Metastases From Cutaneous Melanoma",
-      "to": "Defactinib and Avutometinib With or Without Encorafenib for Tx of Brain Mets From Cutaneous Melanoma"
+      "from": "Administering Peripheral Blood Lymphocytes Transduced With a CD70-Binding Chimeric Antigen Receptor to People With CD70 Expressing Cancers",
+      "to": "Administering Peripheral Blood Lymphocytes Transduced With a CD70-Binding Chimeric Antigen Receptor (CAR) to People With CD70 Expressing Cancers"
     },
     {
-      "nct_id": "NCT06427941",
+      "nct_id": "NCT05471856",
       "field": "title",
-      "from": "A Phase 1/2 Study of BGB-B2033, Alone or in Combination With Tislelizumab With or Without Bevacizumab, in Participants With Advanced or Metastatic Solid Tumors",
-      "to": "A Phase 1/2 Study of BGB-B2033, Alone or in Combination With Tislelizumab With or Without Bevacizumab, in Participants With Advanced or Metastatic Hepatocellular Carcinoma (HCC) and Other Solid Tumors"
+      "from": "A Study to Test How Different Doses of BI 1703880 in Combination With Ezabenlimab Are Tolerated in People With Different Types of Advanced Cancer (Solid Tumours)",
+      "to": "A Study to Test How Different Doses of BI 1703880 in Combination With Ezabenlimab or the Best Currently Available Treatment Are Tolerated in People With Different Types of Advanced Cancer (Solid Tumours)"
     },
     {
-      "nct_id": "NCT06467357",
-      "field": "maximum age",
-      "from": "99 Years",
-      "to": ""
-    },
-    {
-      "nct_id": "NCT06619587",
+      "nct_id": "NCT06001788",
       "field": "title",
-      "from": "A Study to Evaluate Safety, Pharmacokinetics, and Activity of GDC-7035 as a Single Agent and in Combination in Patients With Advanced Solid Tumors",
-      "to": "A Study to Evaluate Safety, Pharmacokinetics, and Activity of GDC-7035 as a Single Agent and in Combination in Participants With Advanced Solid Tumors"
-    },
-    {
-      "nct_id": "NCT07195734",
-      "field": "title",
-      "from": "Testing the Addition of Chemotherapy or Chemo-Immunotherapy to the Usual Surgery for Advanced Head and Neck Cancer",
-      "to": "Testing the Addition of Chemotherapy or Chemo-Immunotherapy to the Usual Surgery for Advanced Head and Neck Cancer, NEOPOLIS Trial"
-    },
-    {
-      "nct_id": "NCT07227597",
-      "field": "title",
-      "from": "A Clinical Study of Gocatamig (MK-6070) and Infinatamab Deruxtecan (MK-2400) in People With Small Cell Lung Cancer (MK-6070-003)",
-      "to": "A Clinical Study of Gocatamig (MK-6070) and Ifinatamab Deruxtecan (MK-2400) in People With Small Cell Lung Cancer (MK-6070-003)"
-    },
-    {
-      "nct_id": "NCT07940881",
-      "field": "title",
-      "from": "A Multicenter, Open-label, Phase 1/1b, Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Efficacy of SI-B037 in Solid Tumors",
-      "to": "SI-B037-ST-101 in Adult Patients With Advanced/Metastatic Solid Tumors"
+      "from": "Safety and Tolerability of Ziftomenib Combinations in Patients With Relapsed/Refractory Acute Myeloid Leukemia",
+      "to": "A Study to Investigate Safety and Tolerability of Ziftomenib Combinations in Patients With Relapsed/Refractory Acute Myeloid Leukemia"
     }
   ],
   "sites_new_at_existing_trials": [
     {
-      "nct_id": "NCT03486873",
-      "facility": "start san antonio ( site 0001)",
-      "city": "san antonio",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT03866382",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT04198766",
-      "facility": "university of southern california norris comprehensive cancer center",
-      "city": "los angeles",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT04269902",
-      "facility": "hartford healthcare - avon",
-      "city": "avon",
-      "state": "CT"
-    },
-    {
-      "nct_id": "NCT04269902",
-      "facility": "hartford healthcare - manchester",
-      "city": "manchester",
-      "state": "CT"
-    },
-    {
-      "nct_id": "NCT04269902",
-      "facility": "hartford hospital",
-      "city": "hartford",
-      "state": "CT"
-    },
-    {
-      "nct_id": "NCT04269902",
-      "facility": "midstate medical center",
-      "city": "meriden",
-      "state": "CT"
-    },
-    {
-      "nct_id": "NCT04269902",
-      "facility": "the hospital of central connecticut",
-      "city": "new britain",
-      "state": "CT"
-    },
-    {
-      "nct_id": "NCT04840602",
-      "facility": "city of hope comprehensive cancer center",
-      "city": "duarte",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT04858334",
-      "facility": "idaho urologic institute-meridian",
-      "city": "meridian",
-      "state": "ID"
-    },
-    {
-      "nct_id": "NCT04858334",
-      "facility": "saint alphonsus cancer care center-baker city",
-      "city": "baker city",
-      "state": "OR"
-    },
-    {
-      "nct_id": "NCT04858334",
-      "facility": "saint alphonsus cancer care center-caldwell",
-      "city": "caldwell",
-      "state": "ID"
-    },
-    {
-      "nct_id": "NCT04858334",
-      "facility": "saint alphonsus cancer care center-ontario",
-      "city": "ontario",
-      "state": "OR"
-    },
-    {
-      "nct_id": "NCT04910685",
-      "facility": "mayo clinic - cancer center - rochester - ppds",
-      "city": "rochester",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT04910685",
-      "facility": "university of chicago-5841 s maryland ave",
-      "city": "chicago",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT05058651",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT05128825",
-      "facility": "site 0325 - la cancer network",
-      "city": "glendale",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT05136196",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT05143996",
-      "facility": "city of hope",
-      "city": "duarte",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT05143996",
-      "facility": "new york-presbyterian / weill cornell medical center",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT05554393",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT05554406",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "duluth clinic ashland",
-      "city": "ashland",
-      "state": "WI"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health - deer river clinic",
-      "city": "deer river",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health cancer center",
-      "city": "duluth",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health cancer center-south university clinic",
-      "city": "fargo",
-      "state": "ND"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health hibbing clinic",
-      "city": "hibbing",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health saint joseph's medical center",
-      "city": "brainerd",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health saint mary's hospital - superior",
-      "city": "superior",
-      "state": "WI"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health sandstone",
-      "city": "sandstone",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "essentia health virginia clinic",
-      "city": "virginia",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "miller-dwan hospital",
-      "city": "duluth",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05675410",
-      "facility": "northwest wisconsin cancer center",
-      "city": "ashland",
-      "state": "WI"
-    },
-    {
-      "nct_id": "NCT05683418",
-      "facility": "florida cancer specialists & research institute",
-      "city": "st. petersburg",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT05773274",
-      "facility": "vanderbilt university/ingram cancer center",
-      "city": "nashville",
-      "state": "TN"
-    },
-    {
-      "nct_id": "NCT05786924",
-      "facility": "mayo clinic - jacksonville",
-      "city": "jacksonville",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT05786924",
-      "facility": "mayo clinic - rochester",
-      "city": "rochester",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT05786924",
-      "facility": "mayo clinic - scottsdale",
-      "city": "scottsdale",
-      "state": "AZ"
-    },
-    {
-      "nct_id": "NCT05920356",
-      "facility": "grady health system",
-      "city": "atlanta",
-      "state": "GA"
-    },
-    {
-      "nct_id": "NCT05987241",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT05997615",
-      "facility": "montefiore-einstein center for cancer care",
-      "city": "the bronx",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT05997615",
-      "facility": "university of california san francisco",
-      "city": "san francisco",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT06029270",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06029270",
-      "facility": "rutgers new jersey medical school",
-      "city": "newark",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "clara maass medical center",
-      "city": "belleville",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "fred hutchinson cancer center",
-      "city": "seattle",
-      "state": "WA"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "grand valley oncology",
-      "city": "grand junction",
-      "state": "CO"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "united hospital center",
-      "city": "bridgeport",
-      "state": "WV"
-    },
-    {
-      "nct_id": "NCT06058377",
-      "facility": "university of washington medical center - montlake",
-      "city": "seattle",
-      "state": "WA"
-    },
-    {
-      "nct_id": "NCT06126276",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06161025",
-      "facility": "mayo clinic florida",
-      "city": "jacksonville",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT06161025",
-      "facility": "missouri cancer associates",
-      "city": "columbia",
-      "state": "MO"
-    },
-    {
-      "nct_id": "NCT06172478",
-      "facility": "low country cancer care",
-      "city": "savannah",
-      "state": "GA"
-    },
-    {
-      "nct_id": "NCT06234098",
-      "facility": "cbcc global research site 010",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT06317649",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06317649",
-      "facility": "university of minnesota/masonic cancer center",
-      "city": "minneapolis",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT06393374",
-      "facility": "baylor college of medicine medical center ( site 0115)",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT06393374",
-      "facility": "harris health system ( site 0134)",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT06393374",
-      "facility": "rocky mountain cancer center ( site 8500)",
-      "city": "denver",
-      "state": "CO"
-    },
-    {
-      "nct_id": "NCT06411821",
-      "facility": "mayo clinic",
-      "city": "rochester",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT06411821",
-      "facility": "university of alabama at birmingham",
-      "city": "birmingham",
-      "state": "AL"
-    },
-    {
-      "nct_id": "NCT06422143",
-      "facility": "harry and jeanette weinberg cancer institute at franklin square ( site 0160)",
-      "city": "baltimore",
-      "state": "MD"
-    },
-    {
-      "nct_id": "NCT06422143",
-      "facility": "medstar good samaritan hospital ( site 0161)",
-      "city": "baltimore",
-      "state": "MD"
-    },
-    {
-      "nct_id": "NCT06422143",
-      "facility": "medstar southern maryland hospital center ( site 0162)",
-      "city": "clinton",
-      "state": "MD"
-    },
-    {
-      "nct_id": "NCT06422806",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06434350",
-      "facility": "cooper md anderson",
-      "city": "camden",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT06467357",
-      "facility": "research site",
-      "city": "pittsburgh",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT06498635",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06500273",
-      "facility": "midwestern regional medical center inc. dba city of hope chicago",
-      "city": "zion",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT06500273",
-      "facility": "prisma health cancer institute - eastside",
-      "city": "greenville",
-      "state": "SC"
-    },
-    {
-      "nct_id": "NCT06500273",
-      "facility": "southeastern regional medical center, inc. dba city of hope atlanta",
-      "city": "newnan",
-      "state": "GA"
-    },
-    {
-      "nct_id": "NCT06500273",
-      "facility": "winship cancer institute - emory university",
-      "city": "atlanta",
-      "state": "GA"
-    },
-    {
-      "nct_id": "NCT06524544",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06524544",
-      "facility": "renown regional medical center",
-      "city": "reno",
-      "state": "NV"
-    },
-    {
-      "nct_id": "NCT06528301",
-      "facility": "university of cincinnatti medical center",
-      "city": "cincinnatti",
-      "state": "OH"
-    },
-    {
-      "nct_id": "NCT06577441",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06589804",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06596473",
-      "facility": "hackensack university medical center john theurer cancer center",
-      "city": "hackensack",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT06598371",
-      "facility": "moffitt cancer center",
-      "city": "tampa",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT06623656",
-      "facility": "memorial sloan kettering cancer center",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT06623656",
-      "facility": "nyu langone health",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT06649812",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06672146",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06672146",
-      "facility": "mayo clinic in rochester",
-      "city": "rochester",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT06672146",
-      "facility": "saint alphonsus cancer care center-boise",
-      "city": "boise",
-      "state": "ID"
-    },
-    {
-      "nct_id": "NCT06717347",
-      "facility": "alliance cancer specialists (acs) ( site 8006)",
-      "city": "horsham",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT06770582",
-      "facility": "ascension northeast wisconsin-mercy hospital-oshkosh",
-      "city": "oshkosh",
-      "state": "WI"
-    },
-    {
-      "nct_id": "NCT06770582",
-      "facility": "corewell health beaumont troy hospital",
-      "city": "troy",
-      "state": "MI"
-    },
-    {
-      "nct_id": "NCT06770582",
-      "facility": "corewell health william beaumont university hospital",
-      "city": "royal oak",
-      "state": "MI"
-    },
-    {
-      "nct_id": "NCT06772623",
-      "facility": "mayo clinic hospital - jacksonville /id# 275073",
-      "city": "jacksonville",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT06824064",
-      "facility": "university of wisconsin carbone cancer center",
-      "city": "madison",
-      "state": "WI"
-    },
-    {
-      "nct_id": "NCT06858735",
-      "facility": "cooper hospital university medical center",
-      "city": "camden",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT06890884",
-      "facility": "m health fairview clinics and surgery center ( site 0207)",
-      "city": "minneapolis",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT06915025",
-      "facility": "baycare health - st. joseph's hospital",
-      "city": "tampa",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT06917911",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06917911",
-      "facility": "university of minnesota/masonic cancer center",
-      "city": "minneapolis",
-      "state": "MN"
-    },
-    {
-      "nct_id": "NCT06917911",
-      "facility": "university of pennsylvania/abramson cancer center",
-      "city": "philadelphia",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT06948084",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT06948084",
-      "facility": "mary greeley medical center",
-      "city": "ames",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT06948084",
-      "facility": "mcfarland clinic - ames",
-      "city": "ames",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT06948084",
-      "facility": "mcfarland clinic - marshalltown",
-      "city": "marshalltown",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT06948084",
-      "facility": "mcfarland clinic - trinity cancer center",
-      "city": "fort dodge",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT06955169",
-      "facility": "university of pittsburgh school of medicine",
-      "city": "pittsburgh",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT07020221",
-      "facility": "memorial sloan kettering cancer center",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07023432",
-      "facility": "vanderbilt university medical center",
-      "city": "nashville",
-      "state": "TN"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "broadlawns medical center",
-      "city": "des moines",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "iowa methodist medical center",
-      "city": "des moines",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine cancer center delnor",
-      "city": "geneva",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine cancer center kishwaukee",
-      "city": "dekalb",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine cancer center old irving park",
-      "city": "chicago",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine cancer center warrenville",
-      "city": "warrenville",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine glenview outpatient center",
-      "city": "glenview",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine grayslake outpatient center",
-      "city": "grayslake",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine lake forest hospital",
-      "city": "lake forest",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine oak brook",
-      "city": "oak brook",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07042295",
-      "facility": "northwestern medicine orland park",
-      "city": "orland park",
-      "state": "IL"
-    },
-    {
-      "nct_id": "NCT07061977",
+      "nct_id": "NCT02523014",
       "facility": "baystate medical center",
       "city": "springfield",
       "state": "MA"
     },
     {
-      "nct_id": "NCT07061977",
+      "nct_id": "NCT02523014",
+      "facility": "rush md anderson cancer center at rush lisle",
+      "city": "lisle",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "adventhealth orlando",
+      "city": "orlando",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "allegiance health",
+      "city": "jackson",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "cedars-sinai medical center",
+      "city": "los angeles",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford cancer institute-downriver",
+      "city": "brownstown",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford hospital",
+      "city": "detroit",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford macomb hospital-clinton township",
+      "city": "ann arbor",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford medical center-columbus",
+      "city": "novi",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford medical center-fairlane",
+      "city": "dearborn",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford west bloomfield hospital",
+      "city": "west bloomfield",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04031677",
+      "facility": "henry ford wyandotte hospital",
+      "city": "wyandotte",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT04181060",
+      "facility": "novant health cancer institute - mount airy",
+      "city": "mount airy",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT04181060",
+      "facility": "uh seidman cancer center at tripoint medical center",
+      "city": "township of concord",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT04267848",
+      "facility": "caromont hematology oncology belmont medical office pavilion",
+      "city": "belmont",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT05174169",
+      "facility": "caromont hematology oncology belmont medical office pavilion",
+      "city": "belmont",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT05174169",
+      "facility": "mount sinai - rockville centre",
+      "city": "rockville centre",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT05503797",
+      "facility": "nationwide children's hospital",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT05552222",
+      "facility": "christus st. vincent regional cancer center",
+      "city": "santee",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05552222",
+      "facility": "loyola university medical center",
+      "city": "maywood",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT05552755",
+      "facility": "johns hopkins university school of medicine",
+      "city": "baltimore",
+      "state": "MD"
+    },
+    {
+      "nct_id": "NCT05573126",
+      "facility": "ft. wayne medical oncology and hematology",
+      "city": "fort wayne",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT05573126",
+      "facility": "northwest medical specialties",
+      "city": "tacoma",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT05573126",
+      "facility": "oncology consultants",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT05614739",
+      "facility": "stanford medicine cancer center",
+      "city": "palo alto",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05614739",
+      "facility": "university of california - irvine",
+      "city": "irvine",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05675930",
+      "facility": "university of pittsburgh medical center",
+      "city": "pittsburgh",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT05677490",
+      "facility": "sutter health at smshcc",
+      "city": "oakland",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "clara maass medical center",
+      "city": "belleville",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "saint joseph's wayne medical center",
+      "city": "wayne",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "sutter health at smshcc",
+      "city": "oakland",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05903092",
+      "facility": "georgetown university",
+      "city": "washington d.c.",
+      "state": "DC"
+    },
+    {
+      "nct_id": "NCT05903092",
+      "facility": "ohio state university comprehensive cancer center",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT05919108",
+      "facility": "emory university/ winship cancer institute",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT05947851",
+      "facility": "virginia commonwealth university ( site 5428)",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "drexel town square health center",
+      "city": "oak creek",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "fairbanks memorial hospital",
+      "city": "fairbanks",
+      "state": "AK"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "froedtert menomonee falls hospital",
+      "city": "menomonee falls",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "froedtert west bend hospital/kraemer cancer center",
+      "city": "west bend",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "sanford cancer center worthington",
+      "city": "worthington",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "swedish covenant hospital",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06014502",
+      "facility": "university of miami",
+      "city": "miami",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06058377",
+      "facility": "fhcc at evergreenhealth",
+      "city": "kirkland",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06058377",
+      "facility": "fhcc at northwest hospital",
+      "city": "seattle",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06270706",
+      "facility": "arizona blood and cancer specialists",
+      "city": "tucson",
+      "state": "AZ"
+    },
+    {
+      "nct_id": "NCT06343402",
+      "facility": "hollings cancer center",
+      "city": "charleston",
+      "state": "SC"
+    },
+    {
+      "nct_id": "NCT06343402",
+      "facility": "uci health",
+      "city": "orange",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06427941",
+      "facility": "university medical center new orleans west jefferson medical center",
+      "city": "new orleans",
+      "state": "LA"
+    },
+    {
+      "nct_id": "NCT06427941",
+      "facility": "weill cornell medical college newyork presbyterian hospital",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06433947",
+      "facility": "sylvester comprehensive cancer center - university of miami",
+      "city": "miami",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06465069",
+      "facility": "tennessee oncology pllc",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora bay area medical group-marinette",
+      "city": "marinette",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora baycare medical center",
+      "city": "green bay",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-grafton",
+      "city": "grafton",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-kenosha south",
+      "city": "kenosha",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-milwaukee",
+      "city": "milwaukee",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-milwaukee west",
+      "city": "wauwatosa",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-racine",
+      "city": "racine",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora cancer care-southern lakes vlcc",
+      "city": "burlington",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora health care germantown health center",
+      "city": "germantown",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora medical center in summit",
+      "city": "summit",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora saint luke's medical center",
+      "city": "milwaukee",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora saint luke's south shore",
+      "city": "cudahy",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora sinai medical center",
+      "city": "milwaukee",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "aurora west allis medical center",
+      "city": "west allis",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "irmc cancer center",
+      "city": "indiana",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "vince lombardi cancer clinic - oshkosh",
+      "city": "oshkosh",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "vince lombardi cancer clinic-sheboygan",
+      "city": "sheboygan",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06498635",
+      "facility": "vince lombardi cancer clinic-two rivers",
+      "city": "two rivers",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06499285",
+      "facility": "epic care emeryville",
+      "city": "issaquah",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "austin",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "baltimore",
+      "state": "MD"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "brooklyn",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "chesterfield",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "mineola",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "new brunswick",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "new hyde park",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "pittsburgh",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "shenandoah",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "wilmington",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06549595",
+      "facility": "research site",
+      "city": "winston-salem",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06561386",
+      "facility": "genesis healthcare system-genesis cancer care center",
+      "city": "zanesville",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06563479",
+      "facility": "hackensack meridian health",
+      "city": "hackensack",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT06632977",
+      "facility": "parkland memorial hospital",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06652438",
+      "facility": "us-chicago il-uchicago",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06652438",
+      "facility": "us-los angeles ca-ucla",
+      "city": "los angeles",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06657222",
       "facility": "dana-farber cancer institute",
       "city": "boston",
       "state": "MA"
     },
     {
-      "nct_id": "NCT07061977",
-      "facility": "dartmouth cancer center - manchester/ dcc manchester",
-      "city": "manchester",
-      "state": "NH"
-    },
-    {
-      "nct_id": "NCT07061977",
-      "facility": "riverside methodist hospital",
-      "city": "columbus",
-      "state": "OH"
-    },
-    {
-      "nct_id": "NCT07061977",
-      "facility": "swedish medical center-first hill",
+      "nct_id": "NCT06657222",
+      "facility": "fred hutchinson cancer research center",
       "city": "seattle",
       "state": "WA"
     },
     {
-      "nct_id": "NCT07082868",
-      "facility": "memorial sloan kettering westchester (limited protocol activities)",
-      "city": "east white plains",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07137416",
-      "facility": "laura and isaac perlmutter cancer center at nyu langone",
+      "nct_id": "NCT06657222",
+      "facility": "icahn school of medicine at mount sinai",
       "city": "new york",
       "state": "NY"
     },
     {
-      "nct_id": "NCT07174336",
-      "facility": "chao family comprehensive cancer center and ambulatory care (ciacc) - irvine",
-      "city": "irvine",
-      "state": "CA"
+      "nct_id": "NCT06657222",
+      "facility": "mgh, harvard medical school",
+      "city": "boston",
+      "state": "MA"
     },
     {
-      "nct_id": "NCT07174336",
-      "facility": "houston methodist hospital",
-      "city": "houston",
+      "nct_id": "NCT06657222",
+      "facility": "next austin",
+      "city": "austin",
       "state": "TX"
     },
     {
-      "nct_id": "NCT07174336",
-      "facility": "low country cancer care",
+      "nct_id": "NCT06657222",
+      "facility": "next oncology",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "next oncology dallas",
+      "city": "irving",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "ohio state university crs",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "washington university st. louis",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06662786",
+      "facility": "cleveland clinic cancer centers sandusky",
+      "city": "sandusky",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06662786",
+      "facility": "pan american center for oncology trials llc",
+      "city": "barron",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06667908",
+      "facility": "washington university in st louis",
+      "city": "san luis",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "alberta",
+      "state": "AL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "bayonne",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "birmingham",
+      "state": "AL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "bullhead city",
+      "state": "AZ"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "canton",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "clermont",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "coral springs",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "durham",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "fargo",
+      "state": "ND"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "fort worth",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "glendale",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "hinsdale",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "las vegas",
+      "state": "NV"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "los alamitos",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "maumee",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "monroe",
+      "state": "LA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "olympia",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "san luis obispo",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "shreveport",
+      "state": "LA"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "tamarac",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "wilson",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06681220",
+      "facility": "jesse brown va medical center, chicago, il",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06681220",
+      "facility": "minneapolis va health care system, minneapolis, mn",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT06681220",
+      "facility": "omaha va nebraska-western iowa health care system, omaha, ne",
+      "city": "omaha",
+      "state": "NE"
+    },
+    {
+      "nct_id": "NCT06681220",
+      "facility": "robley rex va medical center, louisville, ky",
+      "city": "louisville",
+      "state": "KY"
+    },
+    {
+      "nct_id": "NCT06681220",
+      "facility": "va ann arbor healthcare system, ann arbor, mi",
+      "city": "ann arbor",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06692738",
+      "facility": "research site",
+      "city": "saginaw",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06692738",
+      "facility": "research site",
       "city": "savannah",
       "state": "GA"
     },
     {
-      "nct_id": "NCT07174336",
+      "nct_id": "NCT06712810",
+      "facility": "university of alabam at birmingham",
+      "city": "birmingham",
+      "state": "AL"
+    },
+    {
+      "nct_id": "NCT06717347",
+      "facility": "centricity research columbus cancer center ( site 4203)",
+      "city": "columbus",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT06760819",
+      "facility": "uw health carbone cancer center",
+      "city": "madison",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06770582",
+      "facility": "corewell health dearborn hospital",
+      "city": "dearborn",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06793215",
+      "facility": "corewell health",
+      "city": "grand rapids",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06793215",
+      "facility": "northwestern medicine central dupage hospital",
+      "city": "winfield",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06793215",
       "facility": "northwestern memorial hospital",
       "city": "chicago",
       "state": "IL"
     },
     {
-      "nct_id": "NCT07174336",
-      "facility": "saint luke's cancer institute",
-      "city": "kansas city",
-      "state": "MO"
+      "nct_id": "NCT06797635",
+      "facility": "northwest cancer specialists (compass oncology) ( site 8003)",
+      "city": "tigard",
+      "state": "OR"
     },
     {
-      "nct_id": "NCT07174336",
-      "facility": "sanford fargo medical center",
-      "city": "fargo",
-      "state": "ND"
-    },
-    {
-      "nct_id": "NCT07174336",
-      "facility": "university of california, irvine (uci) health - uc irvine medical center",
-      "city": "orange",
+      "nct_id": "NCT06816927",
+      "facility": "university of california los angeles",
+      "city": "los angeles",
       "state": "CA"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "dana farber cancer institute",
-      "city": "boston",
-      "state": "MA"
+      "nct_id": "NCT06845319",
+      "facility": "tidelands health",
+      "city": "murrells inlet",
+      "state": "SC"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "david h. koch center for cancer care at memorial sloan kettering cancer center",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07174583",
-      "facility": "northwest medical specialties, pllc",
-      "city": "tacoma",
-      "state": "WA"
-    },
-    {
-      "nct_id": "NCT07174583",
-      "facility": "piedmont cancer institute",
-      "city": "atlanta",
-      "state": "GA"
-    },
-    {
-      "nct_id": "NCT07174583",
-      "facility": "start center for cancer research - fort worth",
+      "nct_id": "NCT06868277",
+      "facility": "research site",
       "city": "fort worth",
       "state": "TX"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "start center for cancer research - lake success",
-      "city": "lake success",
-      "state": "NY"
+      "nct_id": "NCT06868277",
+      "facility": "research site",
+      "city": "la mesa",
+      "state": "CA"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "university of chicago medical center",
-      "city": "chicago",
-      "state": "IL"
+      "nct_id": "NCT06868277",
+      "facility": "research site",
+      "city": "round rock",
+      "state": "TX"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "weill medical college of cornell university - weill greenberg center",
-      "city": "new york",
-      "state": "NY"
+      "nct_id": "NCT06868277",
+      "facility": "research site",
+      "city": "saginaw",
+      "state": "MI"
     },
     {
-      "nct_id": "NCT07187778",
-      "facility": "mayo clinic",
-      "city": "rochester",
+      "nct_id": "NCT06868277",
+      "facility": "research site",
+      "city": "schofield",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06868277",
+      "facility": "research site",
+      "city": "tulsa",
+      "state": "OK"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "aspirus medford hospital",
+      "city": "medford",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "enloe cancer center",
+      "city": "chico",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "fairbanks memorial hospital",
+      "city": "fairbanks",
+      "state": "AK"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "fairview cancer center - woodbury",
+      "city": "woodbury",
       "state": "MN"
     },
     {
-      "nct_id": "NCT07192471",
-      "facility": "beth israel deaconess medical center - research",
-      "city": "boston",
-      "state": "MA"
-    },
-    {
-      "nct_id": "NCT07192471",
-      "facility": "university of california, irvine medical center - hematology/oncology",
-      "city": "orange",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site",
-      "city": "dallas",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site",
-      "city": "jackson",
-      "state": "MS"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site",
-      "city": "portland",
-      "state": "OR"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site",
-      "city": "syracuse",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site 1",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site 2",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07213804",
-      "facility": "moores cancer center",
-      "city": "la jolla",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07217171",
-      "facility": "fred hutchinson cancer center",
-      "city": "seattle",
-      "state": "WA"
-    },
-    {
-      "nct_id": "NCT07217171",
-      "facility": "university of pennsylvania, abramson cancer center",
+      "nct_id": "NCT06876714",
+      "facility": "fox chase cancer center",
       "city": "philadelphia",
       "state": "PA"
     },
     {
-      "nct_id": "NCT07227402",
-      "facility": "chao family comprehensive cancer center and ambulatory care ( site 0155)",
-      "city": "irvine",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07227402",
-      "facility": "university of california irvine medical center ( site 0107)",
-      "city": "orange",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07259317",
-      "facility": "site 21",
-      "city": "fairfax",
-      "state": "VA"
-    },
-    {
-      "nct_id": "NCT07259317",
-      "facility": "site 22",
-      "city": "omaha",
-      "state": "NE"
-    },
-    {
-      "nct_id": "NCT07261631",
-      "facility": "dana farber cancer institute",
-      "city": "boston",
-      "state": "MA"
-    },
-    {
-      "nct_id": "NCT07265947",
-      "facility": "penn state milton s. hershey medical center",
-      "city": "hershey",
+      "nct_id": "NCT06876714",
+      "facility": "fox chase cancer center - east norriton hospital outpatient center",
+      "city": "east norriton",
       "state": "PA"
     },
     {
-      "nct_id": "NCT07265947",
-      "facility": "university of iowa",
-      "city": "iowa city",
-      "state": "IA"
+      "nct_id": "NCT06876714",
+      "facility": "fox chase cancer center buckingham",
+      "city": "furlong",
+      "state": "PA"
     },
     {
-      "nct_id": "NCT07265947",
-      "facility": "university of washington medical center",
-      "city": "seattle",
-      "state": "WA"
-    },
-    {
-      "nct_id": "NCT07287098",
-      "facility": "houston methodist hospital",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering bergen",
-      "city": "montvale",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering cancer center",
-      "city": "new york",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering commack",
-      "city": "commack",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering monmouth",
-      "city": "middletown",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering nassau",
-      "city": "uniondale",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07332507",
-      "facility": "memorial sloan kettering westchester",
-      "city": "harrison",
-      "state": "NY"
-    },
-    {
-      "nct_id": "NCT07357727",
-      "facility": "h lee moffitt cancer center and research institute",
-      "city": "tampa",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07357727",
-      "facility": "hematology oncology ctr of no rockies",
-      "city": "billings",
-      "state": "MT"
-    },
-    {
-      "nct_id": "NCT07357727",
-      "facility": "john theurer cancer center at hackensack university medical",
-      "city": "hackensack",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT07357727",
-      "facility": "novant health cancer institute",
-      "city": "charlotte",
-      "state": "NC"
-    },
-    {
-      "nct_id": "NCT07383506",
-      "facility": "medical university of south carolina",
-      "city": "charleston",
+      "nct_id": "NCT06876714",
+      "facility": "mcleod regional medical center",
+      "city": "florence",
       "state": "SC"
     },
     {
-      "nct_id": "NCT07388524",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
+      "nct_id": "NCT06876714",
+      "facility": "minnesota oncology - edina",
+      "city": "edina",
+      "state": "MN"
     },
     {
-      "nct_id": "NCT07388524",
-      "facility": "university health truman medical center",
-      "city": "kansas city",
-      "state": "MO"
+      "nct_id": "NCT06876714",
+      "facility": "musc health - bluffton medical pavilion",
+      "city": "bluffton",
+      "state": "SC"
     },
     {
-      "nct_id": "NCT07391774",
-      "facility": "bryn mawr hospital",
-      "city": "bryn mawr",
-      "state": "PA"
+      "nct_id": "NCT06876714",
+      "facility": "northwell health imbert cancer center",
+      "city": "bay shore",
+      "state": "NY"
     },
     {
-      "nct_id": "NCT07391774",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
+      "nct_id": "NCT06876714",
+      "facility": "northwestern medicine cancer center old irving park",
+      "city": "chicago",
+      "state": "IL"
     },
     {
-      "nct_id": "NCT07391774",
-      "facility": "lankenau medical center",
-      "city": "wynnewood",
-      "state": "PA"
+      "nct_id": "NCT06876714",
+      "facility": "providence hood river memorial hospital",
+      "city": "hood river",
+      "state": "OR"
     },
     {
-      "nct_id": "NCT07391774",
-      "facility": "paoli memorial hospital",
-      "city": "paoli",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "riddle memorial hospital",
-      "city": "media",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "the cancer institute of new jersey hamilton",
-      "city": "hamilton",
-      "state": "NJ"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at coral gables",
-      "city": "coral gables",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at coral springs",
-      "city": "coral springs",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at deerfield beach",
-      "city": "deerfield beach",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at doral",
-      "city": "doral",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at hollywood",
-      "city": "hollywood",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at kendall",
-      "city": "miami",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "um sylvester comprehensive cancer center at plantation",
-      "city": "plantation",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "university of miami miller school of medicine-sylvester cancer center",
-      "city": "miami",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07391774",
-      "facility": "university of miami sylvester comprehensive cancer center at sole mia",
-      "city": "north miami",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07437950",
-      "facility": "fairbanks memorial hospital",
-      "city": "fairbanks",
-      "state": "AK"
-    },
-    {
-      "nct_id": "NCT07437950",
+      "nct_id": "NCT06876714",
       "facility": "providence newberg medical center",
       "city": "newberg",
       "state": "OR"
     },
     {
-      "nct_id": "NCT07437950",
-      "facility": "providence portland medical center",
-      "city": "portland",
-      "state": "OR"
-    },
-    {
-      "nct_id": "NCT07437950",
-      "facility": "providence saint vincent medical center",
-      "city": "portland",
-      "state": "OR"
-    },
-    {
-      "nct_id": "NCT07437950",
+      "nct_id": "NCT06876714",
       "facility": "providence willamette falls medical center",
       "city": "oregon city",
       "state": "OR"
     },
     {
-      "nct_id": "NCT07447856",
-      "facility": "memorial sloan kettering westchester (all protocol activities)",
-      "city": "east white plains",
-      "state": "NY"
+      "nct_id": "NCT06876714",
+      "facility": "saint alphonsus cancer care center-baker city",
+      "city": "baker city",
+      "state": "OR"
     },
     {
-      "nct_id": "NCT07488676",
-      "facility": "the university of texas md anderson cancer center",
-      "city": "houston",
-      "state": "TX"
+      "nct_id": "NCT06876714",
+      "facility": "saint charles health system",
+      "city": "bend",
+      "state": "OR"
     },
     {
-      "nct_id": "NCT07489495",
-      "facility": "chao family comprehensive cancer center and ambulatory care ( site 0145)",
-      "city": "irvine",
-      "state": "CA"
+      "nct_id": "NCT06876714",
+      "facility": "saint joseph's wayne medical center",
+      "city": "wayne",
+      "state": "NJ"
     },
     {
-      "nct_id": "NCT07489495",
-      "facility": "lancaster general hospital - ann b barshinger cancer institute ( site 0138)",
-      "city": "lancaster",
-      "state": "PA"
+      "nct_id": "NCT06876714",
+      "facility": "saint luke's cancer institute - boise",
+      "city": "boise",
+      "state": "ID"
     },
     {
-      "nct_id": "NCT07489495",
-      "facility": "perelman center for advanced medicine ( site 0137)",
-      "city": "philadelphia",
-      "state": "PA"
+      "nct_id": "NCT06876714",
+      "facility": "saint luke's cancer institute - fruitland",
+      "city": "fruitland",
+      "state": "ID"
     },
     {
-      "nct_id": "NCT07489495",
-      "facility": "ucsf medical center at mission bay ( site 0132)",
-      "city": "san francisco",
-      "state": "CA"
+      "nct_id": "NCT06876714",
+      "facility": "saint luke's cancer institute - meridian",
+      "city": "meridian",
+      "state": "ID"
     },
     {
-      "nct_id": "NCT07489495",
-      "facility": "university of california, irvine (uci) health - uc irvine medical center ( site 0105)",
-      "city": "orange",
-      "state": "CA"
+      "nct_id": "NCT06876714",
+      "facility": "saint luke's cancer institute - nampa",
+      "city": "nampa",
+      "state": "ID"
     },
     {
-      "nct_id": "NCT07492680",
-      "facility": "duke cancer institute",
-      "city": "durham",
-      "state": "NC"
+      "nct_id": "NCT06876714",
+      "facility": "skagit regional health cancer care center",
+      "city": "mount vernon",
+      "state": "WA"
     },
     {
-      "nct_id": "NCT07492680",
-      "facility": "fred hutchinson cancer center",
+      "nct_id": "NCT06876714",
+      "facility": "swedish cancer institute-edmonds",
+      "city": "edmonds",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "swedish cancer institute-issaquah",
+      "city": "issaquah",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "swedish medical center-first hill",
       "city": "seattle",
       "state": "WA"
     },
     {
-      "nct_id": "NCT07504588",
+      "nct_id": "NCT06876714",
+      "facility": "temple health - chestnut hill hospital",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "trinity health iha medical group-alice gustafson center",
+      "city": "pontiac",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "tufts medical center",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "tufts medical center cancer center stoneham",
+      "city": "stoneham",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "university of iowa healthcare cancer services quad cities",
+      "city": "bettendorf",
+      "state": "IA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "university of north carolina-hillsborough campus",
+      "city": "hillsborough",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "upper valley medical center",
+      "city": "troy",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "inova schar cancer institute /id# 276456",
+      "city": "fairfax",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "m health fairview clinics and surgery center - minneapolis /id# 275718",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "university of pennsylvania /id# 275612",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "virginia oncology associates - norfolk (lake wright) /id# 275227",
+      "city": "norfolk",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06890598",
+      "facility": "lahey hospital & medical center",
+      "city": "burlington",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06901531",
+      "facility": "atrium health wake forest baptist",
+      "city": "winston-salem",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06901531",
+      "facility": "levine cancer institute",
+      "city": "charlotte",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06931340",
       "facility": "fairbanks memorial hospital",
       "city": "fairbanks",
       "state": "AK"
     },
     {
-      "nct_id": "NCT07504588",
-      "facility": "mary greeley medical center",
-      "city": "ames",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07504588",
-      "facility": "mcfarland clinic - ames",
-      "city": "ames",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07504588",
-      "facility": "mcfarland clinic - marshalltown",
-      "city": "marshalltown",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07504588",
-      "facility": "mcfarland clinic - trinity cancer center",
-      "city": "fort dodge",
-      "state": "IA"
-    },
-    {
-      "nct_id": "NCT07504588",
-      "facility": "memorial hospital of south bend",
-      "city": "south bend",
+      "nct_id": "NCT06931340",
+      "facility": "indiana university/melvin and bren simon cancer center",
+      "city": "indianapolis",
       "state": "IN"
     },
     {
-      "nct_id": "NCT07605416",
-      "facility": "city of hope at irvine lennar",
-      "city": "irvine",
+      "nct_id": "NCT06931340",
+      "facility": "iu health north hospital",
+      "city": "carmel",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT06931340",
+      "facility": "iu health west hospital",
+      "city": "avon",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT06931340",
+      "facility": "sidney and lois eskenazi hospital",
+      "city": "indianapolis",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #12",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #13",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #14",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #15",
+      "city": "san francisco",
       "state": "CA"
     },
     {
-      "nct_id": "NCT07605416",
-      "facility": "city of hope comprehensive cancer center",
-      "city": "duarte",
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #16",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #17",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #18",
+      "city": "tampa",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #19",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #20",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #21",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #22",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #23",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #24",
+      "city": "baltimore",
+      "state": "MD"
+    },
+    {
+      "nct_id": "NCT06952010",
+      "facility": "exelixis clinical site #25",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT06955169",
+      "facility": "university of north carolina lineberger comprehensive cancer center",
+      "city": "chapel hill",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06966700",
+      "facility": "allina health cancer institute - abbott northwestern hospital ( site 0109)",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT06973187",
+      "facility": "hackensack university medical center john theurer cancer center",
+      "city": "hackensack",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT06973187",
+      "facility": "northwestern university",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06973187",
+      "facility": "university of texas southwestern medical center",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "eastern connecticut hematology and oncology associates",
+      "city": "norwich",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "houston methodist cancer center infusion",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "houston methodist hospital cancer center",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "massey cancer center clinical & translational research lab",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "mount sinai west",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "texas tech university health sciences center",
+      "city": "lubbock",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "university medical center",
+      "city": "lubbock",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "vcu health short pump pavilion",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "vcu health stony point",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "vcu health tappahannock hospital",
+      "city": "tappahannock",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "vcu medical center gateway building",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "virginia commonwealth university",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07011719",
+      "facility": "research site",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07011719",
+      "facility": "research site",
+      "city": "orange city",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "brown university - women and infant's hospital",
+      "city": "providence",
+      "state": "RI"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "intermountain health west end clinic",
+      "city": "billings",
+      "state": "MT"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "novant health huntersville medical center",
+      "city": "charlotte",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "sanford research / usd-sioux falls",
+      "city": "sioux falls",
+      "state": "SD"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "texas oncology, p.a. - tyler",
+      "city": "tyler",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "the center of hope reno",
+      "city": "reno",
+      "state": "NV"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "uc san diego moores cancer center",
+      "city": "la jolla",
       "state": "CA"
     },
     {
-      "nct_id": "NCT07611110",
-      "facility": "research site",
-      "city": "albuquerque",
-      "state": "NM"
-    },
-    {
-      "nct_id": "NCT07611110",
-      "facility": "research site",
-      "city": "grand rapids",
-      "state": "MI"
-    },
-    {
-      "nct_id": "NCT07611110",
-      "facility": "research site",
-      "city": "irvine",
+      "nct_id": "NCT07022483",
+      "facility": "ucla medical center",
+      "city": "santa monica",
       "state": "CA"
     },
     {
-      "nct_id": "NCT07611110",
-      "facility": "research site",
-      "city": "tacoma",
-      "state": "WA"
+      "nct_id": "NCT07022483",
+      "facility": "willamette valley clinical studies",
+      "city": "eugene",
+      "state": "OR"
     },
     {
-      "nct_id": "NCT07634471",
-      "facility": "university of nebraska medical center ( site 1302)",
+      "nct_id": "NCT07022483",
+      "facility": "yale university school of medicine",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT07042295",
+      "facility": "northwestern medicine huntley hospital",
+      "city": "huntley",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07042295",
+      "facility": "northwestern medicine mchenry hospital",
+      "city": "mchenry",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07042295",
+      "facility": "university of wisconsin carbone cancer center - university hospital",
+      "city": "madison",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07069699",
+      "facility": "vanderbilt university/ingram cancer center",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07114601",
+      "facility": "texas oncology - dfw (sammons cc)",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "cancer centers of colorado st. mary's regional hospital",
+      "city": "grand junction",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "lancaster general hospital - ann b barshinger cancer institute",
+      "city": "lancaster",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "mayo clinic in arizona - phoenix",
+      "city": "phoenix",
+      "state": "AZ"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "mayo clinic in florida",
+      "city": "jacksonville",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "mayo clinic in rochester, minnesota",
+      "city": "rochester",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "piedmont columbus regional - john b. amos cancer center",
+      "city": "columbus",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "uchealth harmony",
+      "city": "fort collins",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07174336",
+      "facility": "university of pennsylvania hospital",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT07188896",
+      "facility": "adventhealth orlando",
+      "city": "orlando",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07195695",
+      "facility": "the university of texas md anderson cancer center",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "california pacific medical center-pacific campus",
+      "city": "san francisco",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "university of cincinnati cancer center-uc medical center",
+      "city": "cincinnati",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "university of cincinnati cancer center-west chester",
+      "city": "west chester",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "ut md anderson - league city",
+      "city": "league city",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "ut md anderson - sugar land",
+      "city": "sugar land",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "ut md anderson - the woodlands",
+      "city": "conroe",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "ut md anderson - west houston",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07195734",
+      "facility": "ut md anderson cancer center",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07200830",
+      "facility": "abbott-northwestern hospital",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07200830",
+      "facility": "fairbanks memorial hospital",
+      "city": "fairbanks",
+      "state": "AK"
+    },
+    {
+      "nct_id": "NCT07200830",
+      "facility": "good samaritan university hospital",
+      "city": "west islip",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07200830",
+      "facility": "tower cancer research foundation",
+      "city": "beverly hills",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07200830",
+      "facility": "ucsf medical center-mission bay",
+      "city": "san francisco",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07213804",
+      "facility": "icahn school of medicine at mount sinai",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07213804",
+      "facility": "promedica flower hospital",
+      "city": "sylvania",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07214532",
+      "facility": "yale cancer center",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "grant medical center",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "intermountain medical center",
+      "city": "murray",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "morton plant hospital",
+      "city": "clearwater",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "saint joseph's hospital/children's hospital-tampa",
+      "city": "tampa",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford bismarck medical center",
+      "city": "bismarck",
+      "state": "ND"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford broadway medical center",
+      "city": "fargo",
+      "state": "ND"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford cancer center oncology clinic",
+      "city": "sioux falls",
+      "state": "SD"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford joe lueken cancer center",
+      "city": "bemidji",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford roger maris cancer center",
+      "city": "fargo",
+      "state": "ND"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "sanford usd medical center - sioux falls",
+      "city": "sioux falls",
+      "state": "SD"
+    },
+    {
+      "nct_id": "NCT07215910",
+      "facility": "uchealth university of colorado hospital",
+      "city": "aurora",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07219212",
+      "facility": "university hospital of cleveland",
+      "city": "cleveland",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07221149",
+      "facility": "university of rochester medical center",
+      "city": "rochester",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07221500",
+      "facility": "university of california, san diego",
+      "city": "la jolla",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07222215",
+      "facility": "yale university cancer center",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT07226609",
+      "facility": "memorial sloan kettering westchester (limited protocol activities)",
+      "city": "east white plains",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "allen",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "austin",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "coral springs",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "gainesville",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "lone tree",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "st. petersburg",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "west palm beach",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07227311",
+      "facility": "gsk investigational site",
+      "city": "wynnewood",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT07228832",
+      "facility": "clinical study site",
+      "city": "portland",
+      "state": "OR"
+    },
+    {
+      "nct_id": "NCT07258511",
+      "facility": "atrium health wake forest baptist",
+      "city": "winston-salem",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07258511",
+      "facility": "levine cancer institute",
+      "city": "charlotte",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07258511",
+      "facility": "mount sinai brooklyn",
+      "city": "brooklyn",
+      "state": "MS"
+    },
+    {
+      "nct_id": "NCT07258511",
+      "facility": "university of kansas cancer center",
+      "city": "kansas city",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07265947",
+      "facility": "columbia university irving medical center",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07277231",
+      "facility": "massachusetts general hospital",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT07277231",
+      "facility": "us oncology virginia cancer specialists, pc",
+      "city": "fairfax",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07280013",
+      "facility": "baylor university medical center",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07280013",
+      "facility": "huntsman cancer institute, university of utah",
+      "city": "salt lake city",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07280013",
+      "facility": "university of miami",
+      "city": "miami",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07280013",
+      "facility": "university of nebraska",
       "city": "omaha",
       "state": "NE"
     },
     {
-      "nct_id": "NCT07659782",
+      "nct_id": "NCT07293351",
+      "facility": "adventhealth medical group oncology research celebration",
+      "city": "celebration",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07293351",
+      "facility": "chc - the cancer & hematology centers",
+      "city": "big rapids",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07293351",
+      "facility": "stanford university",
+      "city": "palo alto",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07293351",
+      "facility": "yale new haven hospital-smilow cancer center",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT07300943",
+      "facility": "dfci",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT07361497",
+      "facility": "florida clinical trials group",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "allina health cancer institute - abbott northwestern hospital /id# 280002",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "blue ridge cancer care - roanoke /id# 281583",
+      "city": "roanoke",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "huntsman cancer institute /id# 280091",
+      "city": "salt lake city",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "mayo clinic hospital - jacksonville /id# 280801",
+      "city": "jacksonville",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "memorial sloan kettering cancer center - new york - york avenue /id# 279891",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "mission cancer + blood, part of university of iowa health care /id# 279978",
+      "city": "waukee",
+      "state": "IA"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "montefiore medical center /id# 281954",
+      "city": "the bronx",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "providence portland medical center /id# 280207",
+      "city": "portland",
+      "state": "OR"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "sanford research /id# 280414",
+      "city": "sioux falls",
+      "state": "SD"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "sanford roger maris cancer center /id# 282802",
+      "city": "fargo",
+      "state": "ND"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "texas oncology - dallas - worth street /id# 280614",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "university hospitals cleveland medical center /id# 279791",
+      "city": "cleveland",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "university of cincinnati medical center. /id# 281146",
+      "city": "cincinnati",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "university of illinois hospital and health sciences system /id# 280951",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "university of louisville health - james graham brown cancer center /id# 280005",
+      "city": "louisville",
+      "state": "KY"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "university of nebraska medical center /id# 280040",
+      "city": "omaha",
+      "state": "NE"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "wisconsin medical center /id# 279923",
+      "city": "milwaukee",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "yale university school of medicine /id# 281496",
+      "city": "new haven",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT07368998",
+      "facility": "northwell health physician partners at huntington",
+      "city": "greenlawn",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07368998",
+      "facility": "northwell health physician partners at imbert cancer center",
+      "city": "bay shore",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07368998",
+      "facility": "r.j. zuckerberg cancer hospital/northwell health - brany - ppds",
+      "city": "lake success",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07387068",
+      "facility": "the university of texas md anderson cancer center",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07388524",
+      "facility": "morton plant hospital",
+      "city": "clearwater",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07391774",
+      "facility": "john h stroger jr hospital of cook county",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07413939",
+      "facility": "barbara ann karmanos cancer institute",
+      "city": "detroit",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07413939",
+      "facility": "emory university",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT07413939",
+      "facility": "rocky mountain cancer centers - colorado springs (circle)",
+      "city": "colorado springs",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07413939",
+      "facility": "scri florida cancer specialists south",
+      "city": "fort myers",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07413939",
+      "facility": "university of michigan health-west",
+      "city": "wyoming",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07414836",
+      "facility": "hackensack university medical center john theurer cancer center",
+      "city": "hackensack",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT07416123",
+      "facility": "west cancer center and research institute",
+      "city": "germantown",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07419295",
+      "facility": "montefiore medical center- montefiore medical park-oncology ( site 0781)",
+      "city": "the bronx",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07428616",
       "facility": "university of california, los angeles",
       "city": "los angeles",
       "state": "CA"
     },
     {
-      "nct_id": "NCT07683754",
-      "facility": "virginia oncology associates",
-      "city": "chesapeake",
+      "nct_id": "NCT07428616",
+      "facility": "university of utah",
+      "city": "salt lake city",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "burlington",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "duarte",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "fort belvoir",
       "state": "VA"
     },
     {
-      "nct_id": "NCT07724457",
-      "facility": "mary greeley medical center",
-      "city": "ames",
-      "state": "IA"
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "lexington",
+      "state": "KY"
     },
     {
-      "nct_id": "NCT07724457",
-      "facility": "mcfarland clinic - ames",
-      "city": "ames",
-      "state": "IA"
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "louisville",
+      "state": "KY"
     },
     {
-      "nct_id": "NCT07724457",
-      "facility": "mcfarland clinic - marshalltown",
-      "city": "marshalltown",
-      "state": "IA"
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "milwaukee",
+      "state": "WI"
     },
     {
-      "nct_id": "NCT07724457",
-      "facility": "mcfarland clinic - trinity cancer center",
-      "city": "fort dodge",
-      "state": "IA"
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "olympia",
+      "state": "WA"
     },
     {
-      "nct_id": "NCT07735533",
-      "facility": "washington university school of medicine/siteman cancer center",
-      "city": "st louis",
-      "state": "MO"
+      "nct_id": "NCT07431281",
+      "facility": "research site",
+      "city": "springdale",
+      "state": "AR"
     },
     {
-      "nct_id": "NCT07776691",
-      "facility": "sinai hospital of baltimore ( site 0036)",
-      "city": "baltimore",
-      "state": "MD"
+      "nct_id": "NCT07437950",
+      "facility": "northshore university healthsystem-evanston hospital",
+      "city": "evanston",
+      "state": "IL"
     },
     {
-      "nct_id": "NCT07776691",
-      "facility": "texas oncology - san antonio ( site 8001)",
-      "city": "san antonio",
-      "state": "TX"
+      "nct_id": "NCT07437950",
+      "facility": "northshore university healthsystem-glenbrook hospital",
+      "city": "glenview",
+      "state": "IL"
     },
     {
-      "nct_id": "NCT07807163",
-      "facility": "site us068",
-      "city": "nashville",
-      "state": "TN"
+      "nct_id": "NCT07437950",
+      "facility": "northshore university healthsystem-highland park hospital",
+      "city": "highland park",
+      "state": "IL"
     },
     {
-      "nct_id": "NCT07807163",
-      "facility": "site us070",
+      "nct_id": "NCT07437950",
+      "facility": "swedish covenant hospital",
       "city": "chicago",
       "state": "IL"
     },
     {
-      "nct_id": "NCT07807163",
-      "facility": "site us071",
-      "city": "los angeles",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07814248",
-      "facility": "site 05",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07814248",
-      "facility": "site 08",
-      "city": "henderson",
-      "state": "NV"
-    },
-    {
-      "nct_id": "NCT07827573",
-      "facility": "comprehensive hematology oncology",
-      "city": "st. petersburg",
-      "state": "FL"
-    },
-    {
-      "nct_id": "NCT07843940",
-      "facility": "scri oncology partners",
+      "nct_id": "NCT07446322",
+      "facility": "tennessee oncology",
       "city": "nashville",
       "state": "TN"
     },
     {
-      "nct_id": "NCT07905001",
-      "facility": "thomas jefferson university, sidney kimmel cancer center, clinical trials office",
-      "city": "philadelphia",
-      "state": "PA"
-    },
-    {
-      "nct_id": "NCT07940881",
-      "facility": "opn healthcare",
-      "city": "glendale",
-      "state": "CA"
-    }
-  ],
-  "sites_removed_at_existing_trials": [
-    {
-      "nct_id": "NCT03486873",
-      "facility": "south texas accelerated research therapeutics, llc (start) ( site 0001)",
-      "city": "san antonio",
+      "nct_id": "NCT07465757",
+      "facility": "texas oncology - northeast texas",
+      "city": "allen",
       "state": "TX"
     },
     {
-      "nct_id": "NCT04886804",
-      "facility": "valkyrie clinical trials",
-      "city": "los angeles",
-      "state": "CA"
+      "nct_id": "NCT07480356",
+      "facility": "advanced urology institute - daytona",
+      "city": "daytona beach",
+      "state": "FL"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "fred hutchinson cancer center- site number : 8400010",
+      "nct_id": "NCT07480356",
+      "facility": "advanced urology institute - largo",
+      "city": "largo",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "anne arundel urology, pa",
+      "city": "annapolis",
+      "state": "MD"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "associated medical professionals of nyp llc",
+      "city": "syracuse",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "associated urological specialists, llc - chicago ridge",
+      "city": "chicago ridge",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "associated urologists of north carolina",
+      "city": "raleigh",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "central ohio urology group - gahanna",
+      "city": "gahanna",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "fore river urology",
+      "city": "south portland",
+      "state": "ME"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "greater boston urology - plymouth care center",
+      "city": "plymouth",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "lowcountry urology clinics",
+      "city": "north charleston",
+      "state": "SC"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "minnesota urology - woodbury",
+      "city": "woodbury",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "new jersey urology - vorhees clinica",
+      "city": "voorhees township",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "potomac urology center, p.c. - alexandria",
+      "city": "alexandria",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "solaris health",
+      "city": "fort lauderdale",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "spokane urology",
+      "city": "spokane",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "the conrad pearson clinic - germantown",
+      "city": "germantown",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "the urology group - urology alliance - virginia",
+      "city": "leesburg",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "urology associates - lone tree",
+      "city": "lone tree",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "urology of indiana - carmel clinic",
+      "city": "carmel",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT07480356",
+      "facility": "urology of indiana - greenwood clinic",
+      "city": "greenwood",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT07504458",
+      "facility": "swedish cancer institute",
       "city": "seattle",
       "state": "WA"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "john theurer cancer center- site number : 8400001",
-      "city": "hackensack",
-      "state": "NJ"
+      "nct_id": "NCT07504588",
+      "facility": "osf saint francis hospital and medical group",
+      "city": "escanaba",
+      "state": "MI"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "nyu langone medical center- site number : 8400013",
+      "nct_id": "NCT07504588",
+      "facility": "saint vincent hospital cancer center at oconto falls",
+      "city": "oconto falls",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "saint vincent hospital cancer center at saint mary's",
+      "city": "green bay",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "saint vincent hospital cancer center at sheboygan",
+      "city": "sheboygan",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "saint vincent hospital cancer center at sturgeon bay",
+      "city": "sturgeon bay",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "saint vincent hospital cancer center green bay",
+      "city": "green bay",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "schoolcraft memorial hospital",
+      "city": "manistique",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07504588",
+      "facility": "sheboygan physicians group",
+      "city": "sheboygan",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07513376",
+      "facility": "baptist clinical research institute, inc. ( site 3282)",
+      "city": "memphis",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07513376",
+      "facility": "dartmouth-hitchcock medical center ( site 3227)",
+      "city": "lebanon",
+      "state": "NH"
+    },
+    {
+      "nct_id": "NCT07513376",
+      "facility": "montefiore medical center ( site 3273)",
+      "city": "the bronx",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07524855",
+      "facility": "hoag memorial hospital",
+      "city": "newport",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07524855",
+      "facility": "sidney kimmel cancer center - jefferson health",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT07524855",
+      "facility": "winship cancer institute emory university",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT07541170",
+      "facility": "hematology oncology associates of fredericksburg, inc.",
+      "city": "fredericksburg",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07541170",
+      "facility": "laura & isaac perlmutter cancer center at nyu langone hospital - long island",
+      "city": "mineola",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07541170",
+      "facility": "laura and isaac perlmutter cancer center at nyu langone.",
       "city": "new york",
       "state": "NY"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "rhode island hospital - providence - eddy street- site number : 8400004",
-      "city": "providence",
-      "state": "RI"
+      "nct_id": "NCT07551596",
+      "facility": "unc lineberger comprehensive cancer center",
+      "city": "chapel hill",
+      "state": "NC"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "the university of kansas cancer center - westwood- site number : 8400008",
-      "city": "westwood",
-      "state": "KS"
+      "nct_id": "NCT07564141",
+      "facility": "center of hope",
+      "city": "reno",
+      "state": "NV"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "the university of texas md anderson cancer center- site number : 8400005",
-      "city": "houston",
+      "nct_id": "NCT07564141",
+      "facility": "texas oncology - san antonio medical center",
+      "city": "san antonio",
       "state": "TX"
     },
     {
-      "nct_id": "NCT05584670",
-      "facility": "university of iowa- site number : 8400014",
-      "city": "iowa city",
-      "state": "IA"
+      "nct_id": "NCT07564141",
+      "facility": "university of cincinnati medical center",
+      "city": "cincinnati",
+      "state": "OH"
     },
     {
-      "nct_id": "NCT05882058",
-      "facility": "valkyrie clinical trials",
+      "nct_id": "NCT07564141",
+      "facility": "university of southern california norris comprehensive cancer center",
       "city": "los angeles",
       "state": "CA"
     },
     {
-      "nct_id": "NCT06393374",
-      "facility": "altru cancer center ( site 0104)",
-      "city": "grand forks",
-      "state": "ND"
+      "nct_id": "NCT07564141",
+      "facility": "wellspan gynecologic oncology",
+      "city": "york",
+      "state": "PA"
     },
     {
-      "nct_id": "NCT06411821",
-      "facility": "mayo clinic (data collection only)",
-      "city": "rochester",
+      "nct_id": "NCT07564141",
+      "facility": "west cancer center",
+      "city": "germantown",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07564141",
+      "facility": "white plains hospital",
+      "city": "white plains",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07581184",
+      "facility": "start carolinas",
+      "city": "myrtle beach",
+      "state": "SC"
+    },
+    {
+      "nct_id": "NCT07581184",
+      "facility": "university of virginia comprehensive cancer center",
+      "city": "charlottesville",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07586202",
+      "facility": "huntsman cancer institute",
+      "city": "salt lake city",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07602777",
+      "facility": "gsk investigational site",
+      "city": "durham",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07602777",
+      "facility": "gsk investigational site",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07602777",
+      "facility": "gsk investigational site",
+      "city": "seattle",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT07605416",
+      "facility": "siteman cancer center at christian hospital",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07605416",
+      "facility": "siteman cancer center at saint peters hospital",
+      "city": "city of saint peters",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07605416",
+      "facility": "siteman cancer center at west county hospital",
+      "city": "creve coeur",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07605416",
+      "facility": "siteman cancer center-south county",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07605416",
+      "facility": "washington university school of medicine",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT07629206",
+      "facility": "thomas jefferson university",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT07652242",
+      "facility": "providence cancer institute",
+      "city": "portland",
+      "state": "OR"
+    },
+    {
+      "nct_id": "NCT07652242",
+      "facility": "winship cancer institute at emory",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT07659782",
+      "facility": "rocky mountain cancer center",
+      "city": "denver",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07659795",
+      "facility": "rutgers cancer institute",
+      "city": "new brunswick",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "baptist cancer center",
+      "city": "memphis",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "florida cancer specialists",
+      "city": "st. petersburg",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "florida cancer specialists & research institute",
+      "city": "fort myers",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "florida cancer specialists & research institute",
+      "city": "west palm beach",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "memorial sloan kettering cancer center",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "minnesota oncology",
+      "city": "edina",
       "state": "MN"
     },
     {
-      "nct_id": "NCT06452277",
+      "nct_id": "NCT07680790",
+      "facility": "united states oncology research - virginia cancer specialists",
+      "city": "fairfax",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07680790",
+      "facility": "west virginia university (wvu)",
+      "city": "morgantown",
+      "state": "WV"
+    },
+    {
+      "nct_id": "NCT07688187",
+      "facility": "hospital",
+      "city": "duarte",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07688187",
+      "facility": "hospital",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07688577",
+      "facility": "investigator site",
+      "city": "buffalo",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07688577",
+      "facility": "investigator site",
+      "city": "new brunswick",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT07688577",
+      "facility": "investigator site",
+      "city": "orlando",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07691606",
+      "facility": "froedtert & medical college of wisconsin",
+      "city": "milwaukee",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT07691606",
+      "facility": "massey cancer center",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07691606",
+      "facility": "norton cancer institute",
+      "city": "louisville",
+      "state": "KY"
+    },
+    {
+      "nct_id": "NCT07701941",
+      "facility": "the west cancer center",
+      "city": "memphis",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07702032",
+      "facility": "new york oncology hematology - albany cancer center",
+      "city": "albany",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07711002",
+      "facility": "research site",
+      "city": "grand rapids",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07711002",
+      "facility": "research site",
+      "city": "orlando",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07723248",
+      "facility": "american oncology network vista oncology division",
+      "city": "olympia",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT07723248",
+      "facility": "cancer specialists of north florida",
+      "city": "jacksonville",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07723248",
+      "facility": "pontchartrain cancer center",
+      "city": "covington",
+      "state": "LA"
+    },
+    {
+      "nct_id": "NCT07741877",
+      "facility": "the ohio state university",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07745361",
+      "facility": "sarah cannon research institute",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07748611",
+      "facility": "northwestern medicine old irving park",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT07750158",
+      "facility": "baptist cancer center",
+      "city": "memphis",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07750158",
+      "facility": "community clinical trials",
+      "city": "spring",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07750158",
+      "facility": "piedmont cancer institute",
+      "city": "atlanta",
+      "state": "GA"
+    },
+    {
+      "nct_id": "NCT07750158",
       "facility": "taylor cancer research center",
       "city": "maumee",
       "state": "OH"
     },
     {
-      "nct_id": "NCT06452277",
-      "facility": "the university of texas md anderson cancer center - texas medical center",
+      "nct_id": "NCT07750158",
+      "facility": "zangmeister cancer center",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07775287",
+      "facility": "tennessee oncology elliston place plaza - medical oncology & hematology",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07776691",
+      "facility": "minnesota oncology hematology (mno) ( site 8006)",
+      "city": "edina",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT07777822",
+      "facility": "cancer & blood specialists of arizona",
+      "city": "casa grande",
+      "state": "AZ"
+    },
+    {
+      "nct_id": "NCT07777822",
+      "facility": "the university of texas md anderson cancer center",
       "city": "houston",
       "state": "TX"
     },
     {
-      "nct_id": "NCT06452277",
-      "facility": "uc medical center - oncology",
-      "city": "cincinnati",
-      "state": "OH"
+      "nct_id": "NCT07778316",
+      "facility": "cancer specialists of north florida - southpoint",
+      "city": "jacksonville",
+      "state": "FL"
     },
     {
-      "nct_id": "NCT06452277",
-      "facility": "ucla health santa monica cancer care",
-      "city": "santa monica",
+      "nct_id": "NCT07778316",
+      "facility": "firsthealth cancer center",
+      "city": "pinehurst",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07778316",
+      "facility": "oncology hematology west - grand island",
+      "city": "grand island",
+      "state": "NE"
+    },
+    {
+      "nct_id": "NCT07778316",
+      "facility": "shenandoah oncology pc",
+      "city": "winchester",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07778316",
+      "facility": "the university of texas health science center at tyler",
+      "city": "tyler",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07778316",
+      "facility": "university of florida health cancer center at orlando health",
+      "city": "kissimmee",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07807241",
+      "facility": "city of hope national medical center",
+      "city": "duarte",
       "state": "CA"
     },
     {
-      "nct_id": "NCT06452277",
-      "facility": "university of illinois hospital - outpatient cancer care center",
-      "city": "chicago",
-      "state": "IL"
+      "nct_id": "NCT07807241",
+      "facility": "fred hutchinson cancer center",
+      "city": "seattle",
+      "state": "WA"
     },
     {
-      "nct_id": "NCT06467357",
-      "facility": "research site",
-      "city": "st louis",
+      "nct_id": "NCT07808151",
+      "facility": "investigator site",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07808151",
+      "facility": "investigator site",
+      "city": "tampa",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07832292",
+      "facility": "herbert irving comprehensive cancer center columbia university medical center",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07832292",
+      "facility": "michigan institute of urology",
+      "city": "troy",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07832292",
+      "facility": "scri oncology partners",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07832292",
+      "facility": "university of california san diego health",
+      "city": "la jolla",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07869836",
+      "facility": "blue ridge cancer care",
+      "city": "roanoke",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07869836",
+      "facility": "mary bird perkins cancer center",
+      "city": "metairie",
+      "state": "LA"
+    },
+    {
+      "nct_id": "NCT07869836",
+      "facility": "oncology hematology associates",
+      "city": "springfield",
       "state": "MO"
     },
     {
-      "nct_id": "NCT06528301",
-      "facility": "university of cincinnatti medical center",
-      "city": "cincinnati",
+      "nct_id": "NCT07869836",
+      "facility": "oncology partners",
+      "city": "nashville",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07869836",
+      "facility": "the center for cancer and blood disorders",
+      "city": "fort worth",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07887971",
+      "facility": "bamf health",
+      "city": "grand rapids",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07897721",
+      "facility": "start mountain region, llc",
+      "city": "west valley city",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07897721",
+      "facility": "start new york long island, llc",
+      "city": "lake success",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07897721",
+      "facility": "start san antonio, llc",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07906717",
+      "facility": "arizona urology research institute",
+      "city": "gilbert",
+      "state": "AZ"
+    },
+    {
+      "nct_id": "NCT07906717",
+      "facility": "profound research llc at cancer and leukemia center",
+      "city": "sterling heights",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT07906717",
+      "facility": "urology austin",
+      "city": "austin",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07906717",
+      "facility": "urology partners of north texas",
+      "city": "arlington",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07906717",
+      "facility": "urology san antonio research",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07909031",
+      "facility": "clinical study site",
+      "city": "orlando",
+      "state": "FL"
+    }
+  ],
+  "sites_removed_at_existing_trials": [
+    {
+      "nct_id": "NCT03516708",
+      "facility": "dana farber cancer institute",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT04181060",
+      "facility": "uh seidman cancer center at lake health mentor campus",
+      "city": "mentor",
       "state": "OH"
     },
     {
-      "nct_id": "NCT06581432",
-      "facility": "valkyrie clinical trials",
+      "nct_id": "NCT05139017",
+      "facility": "brp-hialeah hospital ( site 0182)",
+      "city": "hialeah",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05174169",
+      "facility": "duke cancer center cary",
+      "city": "cary",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT05174169",
+      "facility": "mount sinai - rockville center",
+      "city": "rockville centre",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT05379595",
+      "facility": "hattiesburg clinic",
+      "city": "hattiesburg",
+      "state": "MS"
+    },
+    {
+      "nct_id": "NCT05379595",
+      "facility": "herbert irving comprehensive cancer center columbia university medical center",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT05379595",
+      "facility": "md anderson cancer center",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT05379595",
+      "facility": "nyu langone long island clinical research associates",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT05379595",
+      "facility": "university of california, los angeles ucla",
       "city": "los angeles",
       "state": "CA"
     },
     {
-      "nct_id": "NCT06596473",
+      "nct_id": "NCT05463263",
+      "facility": "florida cancer specialists",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05503797",
+      "facility": "nationwide children's hospital",
+      "city": "colombus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT05552222",
+      "facility": "christus st. vincent regional cancer center",
+      "city": "santa fe",
+      "state": "NM"
+    },
+    {
+      "nct_id": "NCT05552222",
+      "facility": "loyola university medical center",
+      "city": "maywood",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT05614739",
+      "facility": "stanford medicine cancer center",
+      "city": "stanford",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05614739",
+      "facility": "university of california - irvine",
+      "city": "orange",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT05675930",
+      "facility": "national institute of health (data collection and specimen analysis)",
+      "city": "bethesda",
+      "state": "MD"
+    },
+    {
+      "nct_id": "NCT05675930",
+      "facility": "university of pittsburgh medical center (data collection only)",
+      "city": "pittsburgh",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "duke cancer center cary",
+      "city": "cary",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "first physicians group - silverstein institute at floyd street",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "first physicians group - urology robotic and minimally invasive surgery",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "florida cancer specialists - bradenton cancer center",
+      "city": "bradenton",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "florida cancer specialists - sarasota",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "florida cancer specialists - sarasota downtown",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "florida cancer specialists - venice island",
+      "city": "venice",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "florida cancer specialists - venice pinebrook",
+      "city": "venice",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "fpg - surgical oncology clinics gynecologic oncology surgery",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "intercoastal medical group - cattleridge ii",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "sarasota memorial health care center at university parkway",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "sarasota memorial hospital",
+      "city": "sarasota",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05879926",
+      "facility": "sarasota memorial hospital-venice",
+      "city": "n. venice",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT05976763",
+      "facility": "smilow cancer hospital care center at saint francis",
+      "city": "hartford",
+      "state": "CT"
+    },
+    {
+      "nct_id": "NCT06072612",
+      "facility": "texas oncology - fredericksburg",
+      "city": "fredericksburg",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06072612",
+      "facility": "tranquil clinical research",
+      "city": "webster",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06120283",
+      "facility": "duke cancer center",
+      "city": "durham",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06127407",
+      "facility": "cleveland clinic",
+      "city": "cleveland",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06127407",
+      "facility": "mayo clinic - jacksonville, fl",
+      "city": "jacksonville",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06127407",
+      "facility": "university of colorado cancer center",
+      "city": "aurora",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "brcr global",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "brcr medical center inc",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "brcr medical center inc.",
+      "city": "tamarac",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "brcr medical center, inc.",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "endeavor health - evanston hospital",
+      "city": "evanston",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "endeavor health - glenbrook hospital ambulatory care center",
+      "city": "glenview",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "endeavor health - highland park hospital health center 1",
+      "city": "highland park",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "endeavor health - swedish hospital",
+      "city": "chicago",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "hca florida westside hospital",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06152575",
+      "facility": "kansas city va medical center",
+      "city": "kansas city",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "canton",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "dallas",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "fort worth",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "fredericksburg",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "pittsburgh",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "solvang",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "torrance",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "tulsa",
+      "state": "OK"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "washington d.c.",
+      "state": "DC"
+    },
+    {
+      "nct_id": "NCT06256588",
+      "facility": "gsk investigational site",
+      "city": "wytheville",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06330064",
+      "facility": "erlanger health, inc",
+      "city": "chattanooga",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT06330064",
+      "facility": "wenatchee valley hospital and clinics",
+      "city": "wenatchee",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06357533",
+      "facility": "research site",
+      "city": "vancouver",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06357533",
+      "facility": "research site",
+      "city": "wenatchee",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06428409",
+      "facility": "oncology and hematology associates of southwest virginia (brcc) ( site 0295)",
+      "city": "roanoke",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06428409",
+      "facility": "university hospital and uw health clinics-carbone cancer center ( site 0293)",
+      "city": "madison",
+      "state": "WI"
+    },
+    {
+      "nct_id": "NCT06428409",
+      "facility": "university of florida college of medicine ( site 0281)",
+      "city": "gainesville",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06428409",
+      "facility": "university of texas md anderson cancer center ( site 0316)",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06561386",
+      "facility": "baptist health lexington",
+      "city": "lexington",
+      "state": "KY"
+    },
+    {
+      "nct_id": "NCT06632977",
+      "facility": "dana farber-merrimack valley",
+      "city": "methuen",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06632977",
+      "facility": "dana-farber cancer institute at foxborough",
+      "city": "foxborough",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06632977",
+      "facility": "dana-farber/brigham and women's cancer center at milford regional",
+      "city": "milford",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06632977",
+      "facility": "dana-farber/brigham and women's cancer center at south shore",
+      "city": "south weymouth",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06652438",
+      "facility": "us-wheeling wv-wvu",
+      "city": "wheeling",
+      "state": "WV"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "dana farber cancer institute",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "fred hutchinson cancer center",
+      "city": "seattle",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "massachusetts general hospital",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "mount sinai",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "next oncology - dallas",
+      "city": "irving",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "next oncology - san antonio",
+      "city": "san antonio",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "next oncology austin",
+      "city": "austin",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "ohio state university",
+      "city": "columbus",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06657222",
+      "facility": "washington university",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06662786",
+      "facility": "cleveland clinic cancer centers sandusky",
+      "city": "sandusky",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT06662786",
+      "facility": "vcu massey comprehensive cancer center",
+      "city": "richmond",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06667908",
+      "facility": "washington university in st louis",
+      "city": "st louis",
+      "state": "MO"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "portland",
+      "state": "ME"
+    },
+    {
+      "nct_id": "NCT06679101",
+      "facility": "gsk investigational site",
+      "city": "providence",
+      "state": "RI"
+    },
+    {
+      "nct_id": "NCT06790693",
+      "facility": "swedish cancer institute",
+      "city": "seattle",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06790693",
+      "facility": "swedish cancer institute - edmonds campus",
+      "city": "edmonds",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06790693",
+      "facility": "swedish cancer institute - issaquah",
+      "city": "seattle",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT06793215",
+      "facility": "clinical research alliance",
+      "city": "westbury",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06797635",
+      "facility": "northwest cancer specialists, p.c. ( site 8003)",
+      "city": "happy valley",
+      "state": "OR"
+    },
+    {
+      "nct_id": "NCT06833073",
+      "facility": "laura and isaac perlmutter cancer center at nyu langone health ( site 0111)",
+      "city": "new york",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT06833073",
+      "facility": "midlantic urology ( site 0102)",
+      "city": "bala-cynwyd",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "duke cancer center cary",
+      "city": "cary",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "medstar georgetown university hospital",
+      "city": "washington d.c.",
+      "state": "DC"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "newland medical associates-pontiac",
+      "city": "pontiac",
+      "state": "MI"
+    },
+    {
+      "nct_id": "NCT06876714",
+      "facility": "rush-copley healthcare center",
+      "city": "yorkville",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "inova schar cancer institute - fairfax - innovation park drive /id# 276456",
+      "city": "fairfax",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "rutgers cancer institute of new jersey /id# 274358",
+      "city": "new brunswick",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "university of minnesota - minneapolis /id# 275718",
+      "city": "minneapolis",
+      "state": "MN"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "university of pennsylvania - perelman center for advanced medicine /id# 275612",
+      "city": "philadelphia",
+      "state": "PA"
+    },
+    {
+      "nct_id": "NCT06890338",
+      "facility": "virginia oncology associates- norfolk (brock) /id# 275227",
+      "city": "norfolk",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT06943521",
+      "facility": "university of southern california",
+      "city": "los angeles",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06955169",
+      "facility": "baptist health medical group oncology",
+      "city": "miami",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT06955169",
+      "facility": "dana-farber/harvard cancer center",
+      "city": "boston",
+      "state": "MA"
+    },
+    {
+      "nct_id": "NCT06955169",
+      "facility": "duke university medical center",
+      "city": "durham",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT06966700",
+      "facility": "roy and patricia disney family cancer center ( site 0055)",
+      "city": "burbank",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT06973187",
       "facility": "john theurer cancer center hackensack university medical center",
       "city": "hackensack",
       "state": "NJ"
     },
     {
-      "nct_id": "NCT06717347",
-      "facility": "karmanos cancer institute ( site 0174)",
-      "city": "detroit",
-      "state": "MI"
+      "nct_id": "NCT06983743",
+      "facility": "university of colorado",
+      "city": "aurora",
+      "state": "CO"
     },
     {
-      "nct_id": "NCT06717347",
-      "facility": "ssm health dean medical group ( site 0140)",
-      "city": "madison",
-      "state": "WI"
+      "nct_id": "NCT06989437",
+      "facility": "hope and healing clinical research llc",
+      "city": "hinsdale",
+      "state": "IL"
     },
     {
-      "nct_id": "NCT06772623",
-      "facility": "mayo clinic hospital jacksonville /id# 275073",
-      "city": "jacksonville",
+      "nct_id": "NCT06989437",
+      "facility": "hope and healing clinical research llc new lenox- research department",
+      "city": "new lenox",
+      "state": "IL"
+    },
+    {
+      "nct_id": "NCT06989437",
+      "facility": "houston methodist hospital",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07011719",
+      "facility": "research site",
+      "city": "louisville",
+      "state": "KY"
+    },
+    {
+      "nct_id": "NCT07011719",
+      "facility": "research site",
+      "city": "lubbock",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07011719",
+      "facility": "research site",
+      "city": "portland",
+      "state": "OR"
+    },
+    {
+      "nct_id": "NCT07022483",
+      "facility": "texas oncology, p.a. - tyler",
+      "city": "sioux falls",
+      "state": "SD"
+    },
+    {
+      "nct_id": "NCT07149857",
+      "facility": "cleveland clinic",
+      "city": "cleveland",
+      "state": "OH"
+    },
+    {
+      "nct_id": "NCT07149857",
+      "facility": "university of california san francisco",
+      "city": "san francisco",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "bass cancer center",
+      "city": "walnut creek",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "brcr global - tamarac",
+      "city": "tamarac",
       "state": "FL"
     },
     {
-      "nct_id": "NCT06861244",
+      "nct_id": "NCT07169851",
+      "facility": "cancer and blood specialty clinic",
+      "city": "los alamitos",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "cancer care northwest",
+      "city": "spokane",
+      "state": "WA"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "community cancer trials of utah",
+      "city": "ogden",
+      "state": "UT"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "indiana university melvin and bren simon cancer center",
+      "city": "indianapolis",
+      "state": "IN"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "john peter smith hospital",
+      "city": "fort worth",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "kelsey-seybold clinic",
+      "city": "houston",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "north mississippi hematology and oncology associates",
+      "city": "tupelo",
+      "state": "MS"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "southern oncology specialists",
+      "city": "huntersville",
+      "state": "NC"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "uchealth harmony",
+      "city": "fort collins",
+      "state": "CO"
+    },
+    {
+      "nct_id": "NCT07169851",
+      "facility": "world research link",
+      "city": "baytown",
+      "state": "TX"
+    },
+    {
+      "nct_id": "NCT07219212",
       "facility": "university of alabama at birmingham",
       "city": "birmingham",
       "state": "AL"
     },
     {
-      "nct_id": "NCT07082868",
+      "nct_id": "NCT07222488",
+      "facility": "carolina urologic research center ( site 0006)",
+      "city": "myrtle beach",
+      "state": "SC"
+    },
+    {
+      "nct_id": "NCT07226609",
       "facility": "memorial sloan kettering westchester (limited protocol activities)",
       "city": "harrison",
       "state": "NY"
     },
     {
-      "nct_id": "NCT07174583",
-      "facility": "the cancer and hematology centers",
-      "city": "grand rapids",
-      "state": "MI"
-    },
-    {
-      "nct_id": "NCT07211958",
-      "facility": "clinical trial site",
-      "city": "houston",
-      "state": "TX"
-    },
-    {
-      "nct_id": "NCT07306559",
-      "facility": "valkyrie clinical trials",
-      "city": "los angeles",
-      "state": "CA"
-    },
-    {
-      "nct_id": "NCT07447856",
-      "facility": "memorial sloan kettering westchester (all protocol activities)",
-      "city": "harrison",
+      "nct_id": "NCT07227025",
+      "facility": "new york university langone medical center",
+      "city": "new york",
       "state": "NY"
     },
     {
-      "nct_id": "NCT07724457",
-      "facility": "alliance for clinical trials in oncology",
-      "city": "chicago",
-      "state": "IL"
+      "nct_id": "NCT07258511",
+      "facility": "mount sinai brooklyn",
+      "city": "brooklyn",
+      "state": "NY"
+    },
+    {
+      "nct_id": "NCT07258511",
+      "facility": "university of kansas cancer center",
+      "city": "kansas city",
+      "state": "KS"
+    },
+    {
+      "nct_id": "NCT07361497",
+      "facility": "florida clinical trials group",
+      "city": "tamarac",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07365241",
+      "facility": "blue ridge cancer care - blacksburg /id# 281583",
+      "city": "blacksburg",
+      "state": "VA"
+    },
+    {
+      "nct_id": "NCT07414836",
+      "facility": "john theurer cancer center hackensack university medical center",
+      "city": "hackensack",
+      "state": "NJ"
+    },
+    {
+      "nct_id": "NCT07541170",
+      "facility": "baptist clinical research institute",
+      "city": "memphis",
+      "state": "TN"
+    },
+    {
+      "nct_id": "NCT07564141",
+      "facility": "city of hope",
+      "city": "duarte",
+      "state": "CA"
+    },
+    {
+      "nct_id": "NCT07777822",
+      "facility": "florida clinical trials group, llc",
+      "city": "plantation",
+      "state": "FL"
+    },
+    {
+      "nct_id": "NCT07778316",
+      "facility": "university of florida health cancer center at orlando health",
+      "city": "orlando",
+      "state": "FL"
     }
   ],
   "county_changes": [
     {
-      "county": "Fairbanks North Star Borough, Alaska",
-      "fips": "02090",
-      "from": 17,
-      "to": 40
-    },
-    {
-      "county": "Harris County, Texas",
-      "fips": "48201",
-      "from": 1059,
-      "to": 1053
-    },
-    {
-      "county": "DeKalb County, Georgia",
-      "fips": "13089",
-      "from": 323,
-      "to": 319
-    },
-    {
-      "county": "Olmsted County, Minnesota",
-      "fips": "27109",
-      "from": 302,
-      "to": 306
-    },
-    {
-      "county": "Fairfax County, Virginia",
-      "fips": "51059",
-      "from": 398,
-      "to": 401
-    },
-    {
-      "county": "Baltimore city, Maryland",
-      "fips": "24510",
-      "from": 317,
-      "to": 320
-    },
-    {
-      "county": "Bexar County, Texas",
-      "fips": "48029",
-      "from": 309,
-      "to": 312
-    },
-    {
-      "county": "Duval County, Florida",
-      "fips": "12031",
-      "from": 260,
-      "to": 263
-    },
-    {
-      "county": "Kent County, Michigan",
-      "fips": "26081",
-      "from": 230,
-      "to": 233
-    },
-    {
-      "county": "Hamilton County, Ohio",
-      "fips": "39061",
-      "from": 213,
-      "to": 210
-    },
-    {
-      "county": "Bernalillo County, New Mexico",
-      "fips": "35001",
-      "from": 99,
-      "to": 96
-    },
-    {
-      "county": "Story County, Iowa",
-      "fips": "19169",
-      "from": 46,
-      "to": 49
-    },
-    {
-      "county": "Marshall County, Iowa",
-      "fips": "19127",
-      "from": 35,
-      "to": 38
-    },
-    {
-      "county": "Cook County, Illinois",
-      "fips": "17031",
-      "from": 546,
-      "to": 544
-    },
-    {
-      "county": "Dallas County, Texas",
-      "fips": "48113",
-      "from": 444,
-      "to": 446
-    },
-    {
-      "county": "Orange County, California",
-      "fips": "06059",
-      "from": 434,
-      "to": 436
-    },
-    {
-      "county": "Franklin County, Ohio",
-      "fips": "39049",
-      "from": 405,
-      "to": 403
-    },
-    {
-      "county": "Nassau County, New York",
-      "fips": "36059",
-      "from": 400,
-      "to": 402
-    },
-    {
-      "county": "Philadelphia County, Pennsylvania",
-      "fips": "42101",
-      "from": 394,
-      "to": 396
-    },
-    {
-      "county": "Miami-Dade County, Florida",
-      "fips": "12086",
-      "from": 382,
-      "to": 380
-    },
-    {
-      "county": "Allegheny County, Pennsylvania",
-      "fips": "42003",
-      "from": 340,
-      "to": 342
-    },
-    {
-      "county": "Cuyahoga County, Ohio",
-      "fips": "39035",
-      "from": 330,
-      "to": 328
-    },
-    {
-      "county": "Wayne County, Michigan",
-      "fips": "26163",
-      "from": 305,
-      "to": 303
-    },
-    {
-      "county": "San Francisco County, California",
-      "fips": "06075",
-      "from": 270,
-      "to": 268
-    },
-    {
-      "county": "Washtenaw County, Michigan",
-      "fips": "26161",
-      "from": 249,
-      "to": 247
-    },
-    {
-      "county": "Monmouth County, New Jersey",
-      "fips": "34025",
-      "from": 238,
-      "to": 240
-    },
-    {
-      "county": "Milwaukee County, Wisconsin",
-      "fips": "55079",
-      "from": 226,
-      "to": 224
-    },
-    {
       "county": "Hennepin County, Minnesota",
       "fips": "27053",
-      "from": 218,
-      "to": 220
+      "from": 220,
+      "to": 227
     },
     {
-      "county": "Oklahoma County, Oklahoma",
-      "fips": "40109",
-      "from": 193,
-      "to": 191
+      "county": "Salt Lake County, Utah",
+      "fips": "49035",
+      "from": 329,
+      "to": 335
     },
     {
-      "county": "Jefferson County, Alabama",
-      "fips": "01073",
-      "from": 176,
-      "to": 174
-    },
-    {
-      "county": "Richmond city, Virginia",
-      "fips": "51760",
-      "from": 168,
-      "to": 166
-    },
-    {
-      "county": "Charlottesville city, Virginia",
-      "fips": "51540",
-      "from": 163,
-      "to": 161
-    },
-    {
-      "county": "St. Louis County, Missouri",
-      "fips": "29189",
-      "from": 160,
-      "to": 158
-    },
-    {
-      "county": "Erie County, New York",
-      "fips": "36029",
-      "from": 154,
-      "to": 152
-    },
-    {
-      "county": "Providence County, Rhode Island",
-      "fips": "44007",
-      "from": 116,
-      "to": 114
-    },
-    {
-      "county": "Pinellas County, Florida",
-      "fips": "12103",
-      "from": 79,
-      "to": 81
-    },
-    {
-      "county": "Jefferson Parish, Louisiana",
-      "fips": "22051",
-      "from": 76,
-      "to": 74
-    },
-    {
-      "county": "Washington County, Arkansas",
-      "fips": "05143",
-      "from": 62,
-      "to": 64
-    },
-    {
-      "county": "St. Charles County, Missouri",
-      "fips": "29183",
-      "from": 64,
-      "to": 62
-    },
-    {
-      "county": "Pierce County, Washington",
-      "fips": "53053",
-      "from": 59,
-      "to": 61
-    },
-    {
-      "county": "Horry County, South Carolina",
-      "fips": "45051",
-      "from": 54,
-      "to": 52
-    },
-    {
-      "county": "Webster County, Iowa",
-      "fips": "19187",
-      "from": 46,
-      "to": 48
-    },
-    {
-      "county": "Los Angeles County, California",
-      "fips": "06037",
-      "from": 967,
-      "to": 968
-    },
-    {
-      "county": "Suffolk County, Massachusetts",
-      "fips": "25025",
-      "from": 638,
-      "to": 639
-    },
-    {
-      "county": "Davidson County, Tennessee",
-      "fips": "47037",
-      "from": 553,
-      "to": 552
-    },
-    {
-      "county": "King County, Washington",
-      "fips": "53033",
-      "from": 403,
-      "to": 402
-    },
-    {
-      "county": "St. Louis city, Missouri",
-      "fips": "29510",
-      "from": 375,
-      "to": 374
-    },
-    {
-      "county": "Bergen County, New Jersey",
-      "fips": "34003",
-      "from": 367,
-      "to": 368
-    },
-    {
-      "county": "Maricopa County, Arizona",
-      "fips": "04013",
-      "from": 368,
-      "to": 367
+      "county": "Shelby County, Tennessee",
+      "fips": "47157",
+      "from": 121,
+      "to": 127
     },
     {
       "county": "New Haven County, Connecticut",
       "fips": "09009",
-      "from": 321,
-      "to": 320
+      "from": 320,
+      "to": 325
     },
     {
-      "county": "Suffolk County, New York",
-      "fips": "36103",
-      "from": 306,
-      "to": 307
+      "county": "Orange County, Florida",
+      "fips": "12095",
+      "from": 172,
+      "to": 177
     },
     {
-      "county": "Multnomah County, Oregon",
-      "fips": "41051",
-      "from": 288,
-      "to": 289
+      "county": "Pinellas County, Florida",
+      "fips": "12103",
+      "from": 81,
+      "to": 86
     },
     {
-      "county": "San Diego County, California",
-      "fips": "06073",
-      "from": 259,
-      "to": 258
+      "county": "Los Angeles County, California",
+      "fips": "06037",
+      "from": 968,
+      "to": 972
     },
     {
-      "county": "Westchester County, New York",
-      "fips": "36119",
-      "from": 243,
-      "to": 244
+      "county": "Nassau County, New York",
+      "fips": "36059",
+      "from": 402,
+      "to": 406
     },
     {
-      "county": "Santa Clara County, California",
-      "fips": "06085",
-      "from": 226,
-      "to": 225
-    },
-    {
-      "county": "Somerset County, New Jersey",
-      "fips": "34035",
+      "county": "Milwaukee County, Wisconsin",
+      "fips": "55079",
       "from": 224,
-      "to": 225
+      "to": 228
     },
     {
       "county": "Douglas County, Nebraska",
       "fips": "31055",
-      "from": 217,
-      "to": 216
+      "from": 216,
+      "to": 220
     },
     {
-      "county": "Adams County, Colorado",
-      "fips": "08001",
-      "from": 213,
-      "to": 212
+      "county": "Travis County, Texas",
+      "fips": "48453",
+      "from": 150,
+      "to": 154
     },
     {
-      "county": "Broward County, Florida",
-      "fips": "12011",
-      "from": 205,
-      "to": 206
+      "county": "Fairbanks North Star Borough, Alaska",
+      "fips": "02090",
+      "from": 40,
+      "to": 44
+    },
+    {
+      "county": "Dallas County, Texas",
+      "fips": "48113",
+      "from": 446,
+      "to": 449
+    },
+    {
+      "county": "Maricopa County, Arizona",
+      "fips": "04013",
+      "from": 367,
+      "to": 364
+    },
+    {
+      "county": "DeKalb County, Georgia",
+      "fips": "13089",
+      "from": 319,
+      "to": 322
+    },
+    {
+      "county": "Kent County, Michigan",
+      "fips": "26081",
+      "from": 233,
+      "to": 236
+    },
+    {
+      "county": "Hamilton County, Ohio",
+      "fips": "39061",
+      "from": 210,
+      "to": 213
+    },
+    {
+      "county": "Orange County, North Carolina",
+      "fips": "37135",
+      "from": 193,
+      "to": 196
     },
     {
       "county": "Montgomery County, Maryland",
       "fips": "24031",
-      "from": 199,
-      "to": 198
+      "from": 198,
+      "to": 195
+    },
+    {
+      "county": "Richmond city, Virginia",
+      "fips": "51760",
+      "from": 166,
+      "to": 169
+    },
+    {
+      "county": "Mecklenburg County, North Carolina",
+      "fips": "37119",
+      "from": 165,
+      "to": 168
+    },
+    {
+      "county": "Bronx County, New York",
+      "fips": "36005",
+      "from": 157,
+      "to": 160
+    },
+    {
+      "county": "Tarrant County, Texas",
+      "fips": "48439",
+      "from": 136,
+      "to": 139
+    },
+    {
+      "county": "Forsyth County, North Carolina",
+      "fips": "37067",
+      "from": 119,
+      "to": 122
+    },
+    {
+      "county": "Minnehaha County, South Dakota",
+      "fips": "46099",
+      "from": 119,
+      "to": 122
+    },
+    {
+      "county": "Cass County, North Dakota",
+      "fips": "38017",
+      "from": 81,
+      "to": 84
+    },
+    {
+      "county": "Lucas County, Ohio",
+      "fips": "39095",
+      "from": 65,
+      "to": 68
+    },
+    {
+      "county": "Thurston County, Washington",
+      "fips": "53067",
+      "from": 44,
+      "to": 47
+    },
+    {
+      "county": "New York County, New York",
+      "fips": "36061",
+      "from": 962,
+      "to": 964
+    },
+    {
+      "county": "Orange County, California",
+      "fips": "06059",
+      "from": 436,
+      "to": 438
+    },
+    {
+      "county": "Franklin County, Ohio",
+      "fips": "39049",
+      "from": 403,
+      "to": 405
+    },
+    {
+      "county": "King County, Washington",
+      "fips": "53033",
+      "from": 402,
+      "to": 404
+    },
+    {
+      "county": "Fairfax County, Virginia",
+      "fips": "51059",
+      "from": 401,
+      "to": 403
+    },
+    {
+      "county": "St. Louis city, Missouri",
+      "fips": "29510",
+      "from": 374,
+      "to": 372
+    },
+    {
+      "county": "Bergen County, New Jersey",
+      "fips": "34003",
+      "from": 368,
+      "to": 366
+    },
+    {
+      "county": "Baltimore city, Maryland",
+      "fips": "24510",
+      "from": 320,
+      "to": 322
+    },
+    {
+      "county": "Duval County, Florida",
+      "fips": "12031",
+      "from": 263,
+      "to": 265
+    },
+    {
+      "county": "Middlesex County, New Jersey",
+      "fips": "34023",
+      "from": 209,
+      "to": 211
+    },
+    {
+      "county": "Jefferson County, Kentucky",
+      "fips": "21111",
+      "from": 144,
+      "to": 146
+    },
+    {
+      "county": "DuPage County, Illinois",
+      "fips": "17043",
+      "from": 134,
+      "to": 136
+    },
+    {
+      "county": "Charleston County, South Carolina",
+      "fips": "45019",
+      "from": 132,
+      "to": 134
+    },
+    {
+      "county": "Oakland County, Michigan",
+      "fips": "26125",
+      "from": 117,
+      "to": 119
+    },
+    {
+      "county": "Jackson County, Missouri",
+      "fips": "29095",
+      "from": 106,
+      "to": 104
+    },
+    {
+      "county": "Sarasota County, Florida",
+      "fips": "12115",
+      "from": 94,
+      "to": 92
+    },
+    {
+      "county": "Dauphin County, Pennsylvania",
+      "fips": "42043",
+      "from": 86,
+      "to": 84
+    },
+    {
+      "county": "Washoe County, Nevada",
+      "fips": "32031",
+      "from": 76,
+      "to": 78
+    },
+    {
+      "county": "Douglas County, Colorado",
+      "fips": "08035",
+      "from": 76,
+      "to": 78
+    },
+    {
+      "county": "Smith County, Texas",
+      "fips": "48423",
+      "from": 75,
+      "to": 77
+    },
+    {
+      "county": "Palm Beach County, Florida",
+      "fips": "12099",
+      "from": 72,
+      "to": 74
+    },
+    {
+      "county": "Lee County, Florida",
+      "fips": "12071",
+      "from": 60,
+      "to": 62
+    },
+    {
+      "county": "Washington County, Wisconsin",
+      "fips": "55131",
+      "from": 56,
+      "to": 58
+    },
+    {
+      "county": "Middlesex County, Massachusetts",
+      "fips": "25017",
+      "from": 42,
+      "to": 44
+    },
+    {
+      "county": "Volusia County, Florida",
+      "fips": "12127",
+      "from": 35,
+      "to": 37
+    },
+    {
+      "county": "Saginaw County, Michigan",
+      "fips": "26145",
+      "from": 35,
+      "to": 37
+    },
+    {
+      "county": "Hamilton County, Indiana",
+      "fips": "18057",
+      "from": 22,
+      "to": 24
+    },
+    {
+      "county": "Osceola County, Florida",
+      "fips": "12097",
+      "from": 15,
+      "to": 17
+    },
+    {
+      "county": "Collin County, Texas",
+      "fips": "48085",
+      "from": 9,
+      "to": 11
+    },
+    {
+      "county": "Muscogee County, Georgia",
+      "fips": "13215",
+      "from": 4,
+      "to": 6
+    },
+    {
+      "county": "Chelan County, Washington",
+      "fips": "53007",
+      "from": 3,
+      "to": 1
+    },
+    {
+      "county": "Harris County, Texas",
+      "fips": "48201",
+      "from": 1053,
+      "to": 1054
     }
   ]
 }

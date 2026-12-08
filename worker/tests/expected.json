@@ -27,13 +27,13 @@
   "cosponsor_rows": 39,
   "counties": 3143,
   "districts": 436,
-  "facilities": 5026,
-  "facilities_unresolved": 1173,
-  "history": 14,
+  "facilities": 5060,
+  "facilities_unresolved": 1182,
+  "history": 15,
   "nci": 67,
   "senators": 100,
   "states": 51,
-  "trials": 4030
+  "trials": 4029
  },
  "demographics": {
   "aian_zero_district_nulls": 313,
@@ -83,15 +83,15 @@
   ],
   "us_aian": [
    638528,
-   21.1,
-   74,
+   21.2,
+   76,
    59.0
   ],
-  "us_all_zero": 4.2,
+  "us_all_zero": 4.3,
   "us_multi_pct": 7.5,
-  "us_pct_zero": 4.2,
-  "us_q1_zero": 8.4,
-  "us_q5_zero": 0.3
+  "us_pct_zero": 4.3,
+  "us_q1_zero": 8.5,
+  "us_q5_zero": 0.4
  },
  "districts": {
   "cosponsoring": 37,
@@ -165,19 +165,19 @@
   "sum": 30460
  },
  "national": {
-  "by_rucc_9_pct_lt20": 71.3,
-  "counties_by_class_2": 670,
+  "by_rucc_9_pct_lt20": 71.5,
+  "counties_by_class_2": 671,
   "deaths": {
    "cells": {
-    "h_only": 534,
-    "hh": 473,
-    "l_only": 772,
-    "neither": 1304
+    "h_only": 530,
+    "hh": 477,
+    "l_only": 777,
+    "neither": 1299
    },
    "counties_classified": 3083,
-   "hh_counties": 473,
-   "hh_deaths": 27163,
-   "hh_pop55": 3343480,
+   "hh_counties": 477,
+   "hh_deaths": 27453,
+   "hh_pop55": 3379674,
    "hh_small": 84,
    "pop55_classified": 99993773,
    "tertile_counties": {
@@ -186,9 +186,9 @@
     "3": 1007
    },
    "tertile_low_access": {
-    "1": 436,
-    "2": 336,
-    "3": 473
+    "1": 438,
+    "2": 339,
+    "3": 477
    },
    "top": [
     {
@@ -304,8 +304,8 @@
    "trials": 3919,
    "z60": 4.6
   },
-  "history_len": 14,
-  "metro_pct_lt20": 6.0,
+  "history_len": 15,
+  "metro_pct_lt20": 6.1,
   "mortality_all": {
    "deaths": 609828.0,
    "rate": 143.2
@@ -316,15 +316,15 @@
   },
   "need": {
    "cells": {
-    "hb_la": 482,
-    "hb_ok": 1040,
-    "lb_la": 809,
-    "lb_ok": 799
+    "hb_la": 488,
+    "hb_ok": 1034,
+    "lb_la": 812,
+    "lb_ok": 796
    },
    "counties_classified": 3130,
-   "hb_la_cases": 88041,
-   "hb_la_counties": 482,
-   "hb_la_pop55": 4273562,
+   "hb_la_cases": 89331,
+   "hb_la_counties": 488,
+   "hb_la_pop55": 4334169,
    "hb_la_small_numbers": 23,
    "top": [
     "12073",
@@ -339,7 +339,7 @@
     "34009"
    ]
   },
-  "pct_lt20": 11.8,
+  "pct_lt20": 11.9,
   "pop55": 100019672,
   "states_no_broad": 15,
   "states_no_broad_list": [
@@ -359,7 +359,7 @@
    "West Virginia",
    "Wyoming"
   ],
-  "trials_listed_here": 4030
+  "trials_listed_here": 4029
  },
  "oh_by_metro": {
   "metro": {
@@ -375,7 +375,7 @@
   }
  },
  "ops": {
-  "center_gt_wmean": 1106,
+  "center_gt_wmean": 1110,
   "districts_intersect_48215": [
    "TX-15",
    "TX-34"
@@ -395,7 +395,7 @@
    "48273",
    "48489"
   ],
-  "tx_any_of_class2_or_broad": 51,
+  "tx_any_of_class2_or_broad": 52,
   "tx_incidence_ne_ok": 3,
   "tx_metro_false": 168,
   "tx_pct_between_40_60": 7,
@@ -475,7 +475,7 @@
   "tx_by_rucc_1_pct_lt20": 0.3,
   "tx_by_rucc_1_pop55": 4813283,
   "tx_counties": 254,
-  "tx_counties_with_trials": 38,
+  "tx_counties_with_trials": 37,
   "tx_deaths": {
    "cells": {
     "h_only": 25,
@@ -604,7 +604,7 @@
   },
   "tx_limited": 9,
   "tx_metro_pct_lt20": 13.1,
-  "tx_metro_people_lt20": 845156,
+  "tx_metro_people_lt20": 844186,
   "tx_need": {
    "cells": {
     "hb_la": 50,
@@ -630,10 +630,10 @@
     "48223"
    ]
   },
-  "tx_nonmetro_pct_lt100": 87.4,
+  "tx_nonmetro_pct_lt100": 87.2,
   "tx_pct_lt20": 19.6,
   "tx_sum_county_pop55": 7398511,
-  "tx_trials_distinct": 1456,
+  "tx_trials_distinct": 1467,
   "va_cosponsoring": 1
  },
  "tie_break": {
@@ -642,16 +642,16 @@
    "01089",
    "48061"
   ],
-  "n": 1061
+  "n": 1070
  },
  "trials": {
-  "national": 4030,
-  "national_lung": 554,
+  "national": 4029,
+  "national_lung": 552,
   "national_min_age_at_most_18": 3893,
-  "national_phase3": 385,
-  "tx_distinct": 1456,
-  "tx_keyword_pembrolizumab": 174,
-  "tx_state_data": 1456
+  "national_phase3": 387,
+  "tx_distinct": 1467,
+  "tx_keyword_pembrolizumab": 178,
+  "tx_state_data": 1467
  },
  "tx_agg": {
   "count": 254,
@@ -659,20 +659,21 @@
   "max_pop55": 1080228,
   "mean_incidence": 453.3,
   "min_pop55": 31,
-  "share_class_eq_2": 18.1,
+  "share_class_eq_2": 18.5,
   "share_metro_true": 33.9,
   "sum_pop55": 7398511
  },
  "tx_onc_no_trials": {
-  "class2_count": 46,
-  "count": 46,
+  "class2_count": 47,
+  "count": 47,
   "first3": [
    "48187",
-   "48451",
-   "48213"
+   "48041",
+   "48451"
   ],
   "ids": [
    "48187",
+   "48041",
    "48451",
    "48213",
    "48231",
@@ -720,7 +721,7 @@
    "48075"
   ],
   "in_scope": 254,
-  "sum_pop55": 763240
+  "sum_pop55": 807628
  },
  "tx_top5_mortality": {
   "ids": [

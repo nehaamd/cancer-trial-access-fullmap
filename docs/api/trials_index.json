@@ -1,9 +1,9 @@
 {
- "built": "2026-12-01",
+ "built": "2026-12-08",
  "listed_trials": 4266,
- "with_summary": 1763,
+ "with_summary": 1749,
  "generated_this_run": 0,
- "skipped_this_run": 0,
+ "skipped_this_run": 29,
  "model": "claude-haiku-5-5",
  "version": "1",
  "file": "api/trial/{NCT}.json",

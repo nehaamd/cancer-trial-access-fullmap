@@ -90,6 +90,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 21111,40207,norton cancer institute st matthews,norton women s and children s hospital norton cancer institute st matthews,norton women s and children s hospital norton cancer institute st matthews
 21111,40207,norton women s and children s hospital,norton women s and children s hospital norton cancer institute st matthews,norton women s and children s hospital norton cancer institute st matthews
 22051,70006,east jefferson general hospital,east jefferson general hospital lcmc health,east jefferson general hospital lcmc health
+22071,70112,university medical center new orleans,university medical center new orleans west jefferson medical center,university medical center new orleans west jefferson medical center
 23011,04330,harold alfond center for cancer care,the jackson laboratory jax harold alfond center for cancer care,the jackson laboratory jax harold alfond center for cancer care
 23019,04412,northern light cancer care,the jackson laboratory jax northern light cancer care,the jackson laboratory jax northern light cancer care
 24003,21061,baltimore washington medical center,baltimore washington medical center tate cancer center,baltimore washington medical center tate cancer center
@@ -112,6 +113,7 @@ county_fips,zip,shorter,longer,suggested_canonical
 26065,48912,sparrow hospital,herbert herman cancer center sparrow hospital,herbert herman cancer center sparrow hospital
 26081,49546,cancer hematology center,cancer hematology centers of western michigan pc kit storage,cancer hematology centers of western michigan pc kit storage
 26099,48314,cancer and leukemia center,profound research llc at cancer and leukemia center,profound research llc at cancer and leukemia center
+26107,49307,the cancer hematology centers,chc the cancer hematology centers,chc the cancer hematology centers
 26125,48073,oakland medical group,profound research llc mhp medonc royal oak oakland medical group location,profound research llc mhp medonc royal oak oakland medical group location
 26125,48084,michigan institute of urology,michigan institute of urology solaris health,michigan institute of urology solaris health
 26125,48084,michigan institute of urology,michigan institute of urology town center,michigan institute of urology town center
@@ -156,7 +158,11 @@ county_fips,zip,shorter,longer,suggested_canonical
 36055,14621,rochester general hospital,rochester general hospital lipson cancer institute,rochester general hospital lipson cancer institute
 36055,14642,ascentage,ascentage investigative site,ascentage investigative site
 36059,11040,cohen children s medical center,the steven and alexandra cohen children s medical center of new york,the steven and alexandra cohen children s medical center of new york
+36061,10065,hospital,manhattan eye ear and throat hospital,manhattan eye ear and throat hospital
+36061,10065,hospital,new york presbyterian brooklyn methodist hospital,new york presbyterian brooklyn methodist hospital
+36061,10065,hospital,new york presbyterian hospital queens,new york presbyterian hospital queens
 36067,13210,associated medical professionals,015 associated medical professionals of new york,015 associated medical professionals of new york
+36067,13210,associated medical professionals,associated medical professionals of nyp llc,associated medical professionals of nyp llc
 36067,13210,state university of new york,state university of new york upstate medical university,state university of new york upstate medical university
 36081,11355,new york presbyterian hospital,new york presbyterian hospital queens,new york presbyterian hospital queens
 36103,11967,new york cancer and blood,new york cancer and blood specialists,new york cancer and blood specialists

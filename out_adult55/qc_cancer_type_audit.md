@@ -1,6 +1,6 @@
 # Cancer-type classification audit
 
-5,301 distinct condition strings across 4,285 eligible trials · 66 strings flagged · **0 not yet reviewed**
+5,328 distinct condition strings across 4,285 eligible trials · 66 strings flagged · **0 not yet reviewed**
 
 ## Matched inside a longer word (41)
 
