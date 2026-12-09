@@ -22,7 +22,8 @@ Rules (each is reported in oncologists_log.json):
   Shared      a county where every listed oncologist also lists a location in another county (a part-time or outreach clinic, likely).
   Trials      a county "has trials" when at least one trial on the map recruits at a site in it (data.js county t >= 1).
   Reach       oncologists within 60 road-miles: distinct clinicians with a location in any county whose center is within 60 road-miles
-              (out_adult55/county_pairs_within_120rdmi.csv, the county-center road distances the map already uses).
+              (out_adult55/county_pairs_all_within_60rdmi.csv: every county pair, with or without a trial site, by the same road
+              distances between county centers the map uses).
 Categories (county): 1 oncologists and trials, 2 oncologists but no trials, 3 trials but no oncologist listed, 4 neither.
 Residents 55+ by category are summed from tracts (tract_access.csv) for the nation, states and districts (tract_cd119.csv shares).
 Outputs: docs/oncologists.js (window.ONCOLOGISTS=), docs/oncologists_counties.csv (one row per county, for download), oncologists_build_log.json
@@ -113,16 +114,24 @@ def main():
 
     pres = cms.groupby(["county_fips", "group"]).npi.apply(set)
     onc_sets = {f: pres.get((f, "onc"), set()) for f in C}
-    pairs = pd.read_csv(OUT / "county_pairs_within_120rdmi.csv", dtype={"trial_county_fips": str, "county_fips": str})
-    pairs = pairs[pairs.road_mi <= REACH_MI]
-    near = pairs.groupby("county_fips").trial_county_fips.apply(list).to_dict()
+    # Every county within reach, with or without a trial site (route_us.py, county_pairs_all_within_60rdmi.csv). Until December 2026
+    # this read county_pairs_within_120rdmi.csv, whose pairs start only from counties with a trial site: an oncologist in a nearby
+    # county without one was not counted (Miller County AR: 0 within reach, with 7 listed in Bowie County TX next door).
+    allp = OUT / "county_pairs_all_within_60rdmi.csv"
+    if allp.exists():
+        pairs = pd.read_csv(allp, dtype={"county_fips": str, "near_county_fips": str}); pairs = pairs[pairs.road_mi <= REACH_MI]
+        near = pairs.groupby("county_fips").near_county_fips.apply(list).to_dict(); log["reach_pairs"] = "every county within reach (county_pairs_all_within_60rdmi.csv)"
+    else:   # outputs of a routing run from before the file existed: the old pairs, and the undercount they carry, said in the log
+        pairs = pd.read_csv(OUT / "county_pairs_within_120rdmi.csv", dtype={"trial_county_fips": str, "county_fips": str}); pairs = pairs[pairs.road_mi <= REACH_MI]
+        near = pairs.groupby("county_fips").trial_county_fips.apply(list).to_dict(); log["reach_pairs"] = "counties with a trial site only (county_pairs_all_within_60rdmi.csv is missing: run route_us.py)"
+        print("WARNING: county_pairs_all_within_60rdmi.csv is missing; oncologists within reach are counted in counties with a trial site only")
 
     county, rows_out = {}, []
     for f, c in C.items():
         on = onc_sets[f]; n_on = len(on)
         n_rad = len(pres.get((f, "rad"), set())); n_gyn = len(pres.get((f, "gyn"), set())); n_surg = len(pres.get((f, "surg"), set()))
         n_only = sum(1 for k in on if only_here.get(k, False))
-        reach = set().union(*[onc_sets.get(g, set()) for g in near.get(f, [f])]) if near.get(f) else set(on)
+        reach = set(on).union(*[onc_sets.get(g, set()) for g in near.get(f, [])])   # the county's own oncologists always count
         t = int(c["t"]); cat = 1 if n_on and t else 2 if n_on else 3 if t else 4
         shared = int(bool(n_on) and n_only == 0)   # every oncologist listed here also lists a location in another county
         county[f] = [n_on, n_only, n_rad, n_gyn, n_surg, len(reach), cat, shared]

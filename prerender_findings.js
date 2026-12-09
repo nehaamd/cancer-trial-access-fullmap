@@ -1,4 +1,4 @@
-/* Writes the figures of Key findings and of the homepage into docs/findings.html and docs/index.html, so the pages show them with JavaScript off and to anything that reads
+/* Writes the figures of Key findings and of the homepage into docs/findings.html and docs/index.html, and the methods text into docs/methods.html, so the pages show them with JavaScript off and to anything that reads
    the page without running it (search engines, link previews). With JavaScript on, the page fills the same places from findings.js
    with the same function (docs/findings-vals.js), so the two cannot disagree.
 
@@ -38,6 +38,28 @@ for (const [page, fn] of PAGES) {
   } else {
     if (out2 !== html) fs.writeFileSync(PAGE, out2);
     console.log(`prerender_findings: ${n} figures written into docs/${page}` + (out2 === html ? ' (no change)' : ''));
+  }
+}
+// Methods & data: the methods text, the "Cite as" date, the source dates and the NCI count, from the function the page itself calls
+// (docs/methods-text.js). Until December 2026 these places were filled only by the page's script, so a reader without JavaScript saw
+// "Loading the methods text…" and "data as of )".
+{
+  const page = 'methods.html', PAGE = path.join(DOCS, page), html = fs.readFileSync(PAGE, 'utf8');
+  if (!F.methods) { console.error('prerender_findings: docs/findings.js has no "methods" block for docs/methods.html'); process.exit(1); }
+  const T = require(path.join(DOCS, 'methods-text.js'))(F, null);
+  const places = [[/(<div id="methods-text"><!--methods-text-->)[\s\S]*?(<!--\/methods-text--><\/div>)/, T.html], [/(<span id="cite-date">)[^<]*(<\/span>)/, esc(T.cite_date)],
+                  [/(<p id="foot-stamp">)[^<]*(<\/p>)/, esc(T.foot_stamp)], [/(<span id="nci-count">)[^<]*(<\/span>)/, esc(T.nci_count)]];
+  let out = html;
+  for (const [rx, val] of places) {
+    if (!rx.test(out)) { console.error(`prerender_findings: docs/${page} has no place matching ${rx}`); process.exit(1); }
+    out = out.replace(rx, (m, open, close) => open + val + close);
+  }
+  if (process.argv.includes('--check')) {
+    if (out !== html) { console.error(`prerender_findings: docs/${page} does not carry the methods text of docs/findings.js (run: node prerender_findings.js)`); failed = true; }
+    else console.log(`prerender_findings: the methods text and ${places.length - 1} dates in docs/${page} match docs/findings.js`);
+  } else {
+    if (out !== html) fs.writeFileSync(PAGE, out);
+    console.log(`prerender_findings: the methods text and ${places.length - 1} dates written into docs/${page}` + (out === html ? ' (no change)' : ''));
   }
 }
 if (failed) process.exit(1);

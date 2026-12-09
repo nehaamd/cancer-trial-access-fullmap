@@ -142,7 +142,25 @@ def methods_block():
         "rucc": bool(RU), "burden_layer": bool(BU),
         "oncologists": {"source_modified": ON["meta"].get("source_modified"), "pulled": ON["meta"].get("pulled")} if ON else None,
         "cosponsors": {"bills": [b["label"] for b in CO["bills"].values()], "topics": topics, "fetched": CO["meta"]["fetched"]} if CO else None,
-        "key_terms": key_term_shares()}
+        "key_terms": key_term_shares(), "review": review_block(), "islands": islands_block()}
+
+
+def review_block():
+    """The trials read one by one against the cancer rule (qc_us.py, data/ref/trial_review.csv), as applied to the pull the site's data
+    was built from: None when that pull was screened before the list existed, and the methods text then describes the keyword screen
+    alone. The counts are of trials open to people 55 and older, the trials the map counts."""
+    p = ROOT / "out" / "qc_log.json"
+    q = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if not q.get("reviewed_list_rows"): return None
+    return {"rows": q["reviewed_list_rows"], "excluded": q.get("reviewed_excluded_55plus", 0), "included": q.get("reviewed_included_55plus", 0)}
+
+
+def islands_block():
+    """Census tracts on islands no road reaches, scored as having no road route (road_islands.py), as the routing that built the site's
+    data applied them (route_log.json): None when that routing ran before the rule."""
+    p = ROOT / "out_adult55" / "route_log.json"
+    isl = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get("islands_without_a_road") or {}
+    return {"tracts": isl["tracts"], "pop55": isl["pop55"]} if isl.get("tracts") else None
 
 def demo_block():
     """National access by group for Key findings (build_demographics.py): one row per group of residents 55+ and for the lowest- and

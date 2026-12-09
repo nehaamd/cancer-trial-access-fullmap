@@ -96,6 +96,20 @@ check("No county whose only located sites sit at the county center (ZIP and city
 
 # 3. payload consistency
 T = D["T"]; check("data.js trial list matches meta.trials", f"{len(T['id']):,} vs {meta['trials']:,}", len(T["id"]) == meta["trials"])
+# 3a. the reviewed trial list (data/ref/trial_review.csv, applied by qc_us.py): no trial it excludes is on the published list, and every
+# trial it includes that is in this pull and open to people 55+ is. A list that exists and was not applied (qc_log.json carries no
+# count of it) fails too. Kept trials that carry a review word and have not been read are reported, never held.
+rvp = find("trial_review.csv", required=False)
+if rvp:
+    rv = pd.read_csv(rvp, dtype=str, keep_default_na=False); ql = json.load(open(ROOT / "out" / "qc_log.json")) if (ROOT / "out" / "qc_log.json").exists() else {}
+    onlist = set(T["id"]); exc = set(rv.nct_id[rv.verdict == "exclude"]); inc = set(rv.nct_id[rv.verdict == "include"])
+    tq = pd.read_csv(find("trials.csv"), dtype=str, keep_default_na=False); open55 = set(tq.nct_id[pd.to_numeric(tq.max_age_years, errors="coerce").fillna(999) >= 55])
+    rawp = find("trials_raw.csv", required=False); in_pull = set(pd.read_csv(rawp, dtype=str, usecols=["nct_id"]).nct_id) if rawp else set()
+    wrong_in = sorted(exc & onlist); lost = sorted(n for n in inc & in_pull if n in open55 and n not in onlist) + sorted(n for n in inc & in_pull if n not in set(tq.nct_id))
+    check("Reviewed trial list applied (data/ref/trial_review.csv)",
+          f"{len(exc & in_pull)} of {len(exc)} excluded trials are in this pull, {len(wrong_in)} of them published; {len(inc & in_pull)} of {len(inc)} included trials are in this pull, {len(lost)} of them missing"
+          + (f" ({', '.join((wrong_in + lost)[:6])})" if wrong_in or lost else "") + f"; {ql.get('review_candidates_unread', 'unknown number of')} kept trials carry a review word and have not been read (out/qc_review_candidates.csv)",
+          not wrong_in and not lost and "reviewed_list_rows" in ql)
 check("436 districts and 51 states in the payload", f"{len(D['districts'])} districts, {len(D['state_data'])} states", len(D["districts"]) == 436 and len(D["state_data"]) == 51)
 check("3,143 counties in the payload", f"{len(D['counties']):,}", len(D["counties"]) == 3143)
 bad = [k for k, d in D["districts"].items() if any(d[f] is None or d[f] != d[f] for f in ("l20", "z60", "g60b", "g60n"))]

@@ -9,15 +9,14 @@
   "tracts_without_cd_row": 3,
   "cd_count": 436,
   "connecticut_pop55_acs_planning_regions": {
-    "09110": 308613,
-    "09120": 98179,
-    "09130": 67399,
-    "09140": 152231,
-    "09150": 34461,
-    "09160": 44712,
-    "09170": 184599,
-    "09180": 95006,
-    "09190": 199659
+    "09001": 302511,
+    "09003": 281279,
+    "09005": 73300,
+    "09007": 62892,
+    "09009": 282436,
+    "09011": 94072,
+    "09013": 48868,
+    "09015": 39501
   },
   "connecticut_pop55_acs_tract_sum_legacy_counties": {
     "09001": 302511,
@@ -37,8 +36,128 @@
       "diff": -18651
     }
   },
-  "raking_factors": {
-    "36103": 1.03856
+  "raking_factors": {},
+  "unpublished_tracts": {
+    "36103": {
+      "county_gap": 18651,
+      "tracts": 14,
+      "residents_55plus_2020_census": 15747,
+      "largest_miles": 2.3,
+      "list": [
+        {
+          "tract": "36103122406",
+          "district": "3602",
+          "residents_55plus_2020_census": 1245,
+          "residents_55plus_assigned": 1475,
+          "counted_at_tract": "36103122407",
+          "miles": 0.9
+        },
+        {
+          "tract": "36103122501",
+          "district": "3602",
+          "residents_55plus_2020_census": 954,
+          "residents_55plus_assigned": 1130,
+          "counted_at_tract": "36103122502",
+          "miles": 0.8
+        },
+        {
+          "tract": "36103145601",
+          "district": "3602",
+          "residents_55plus_2020_census": 1306,
+          "residents_55plus_assigned": 1547,
+          "counted_at_tract": "36103145703",
+          "miles": 2.3
+        },
+        {
+          "tract": "36103145602",
+          "district": "3602",
+          "residents_55plus_2020_census": 1338,
+          "residents_55plus_assigned": 1585,
+          "counted_at_tract": "36103145904",
+          "miles": 2.1
+        },
+        {
+          "tract": "36103145603",
+          "district": "3602",
+          "residents_55plus_2020_census": 1327,
+          "residents_55plus_assigned": 1572,
+          "counted_at_tract": "36103145904",
+          "miles": 1.7
+        },
+        {
+          "tract": "36103145604",
+          "district": "3602",
+          "residents_55plus_2020_census": 918,
+          "residents_55plus_assigned": 1087,
+          "counted_at_tract": "36103145904",
+          "miles": 1.5
+        },
+        {
+          "tract": "36103145605",
+          "district": "3602",
+          "residents_55plus_2020_census": 849,
+          "residents_55plus_assigned": 1005,
+          "counted_at_tract": "36103145703",
+          "miles": 1.4
+        },
+        {
+          "tract": "36103145702",
+          "district": "3602",
+          "residents_55plus_2020_census": 1352,
+          "residents_55plus_assigned": 1601,
+          "counted_at_tract": "36103145703",
+          "miles": 0.9
+        },
+        {
+          "tract": "36103146001",
+          "district": "3602",
+          "residents_55plus_2020_census": 1024,
+          "residents_55plus_assigned": 1213,
+          "counted_at_tract": "36103145904",
+          "miles": 0.8
+        },
+        {
+          "tract": "36103146105",
+          "district": "3602",
+          "residents_55plus_2020_census": 1570,
+          "residents_55plus_assigned": 1859,
+          "counted_at_tract": "36103146102",
+          "miles": 1.0
+        },
+        {
+          "tract": "36103146106",
+          "district": "3602",
+          "residents_55plus_2020_census": 1204,
+          "residents_55plus_assigned": 1426,
+          "counted_at_tract": "36103146102",
+          "miles": 0.8
+        },
+        {
+          "tract": "36103146201",
+          "district": "3602",
+          "residents_55plus_2020_census": 1146,
+          "residents_55plus_assigned": 1357,
+          "counted_at_tract": "36103146202",
+          "miles": 0.6
+        },
+        {
+          "tract": "36103146204",
+          "district": "3602",
+          "residents_55plus_2020_census": 1294,
+          "residents_55plus_assigned": 1533,
+          "counted_at_tract": "36103146202",
+          "miles": 0.9
+        },
+        {
+          "tract": "36103201200",
+          "district": "3602",
+          "residents_55plus_2020_census": 220,
+          "residents_55plus_assigned": 261,
+          "counted_at_tract": "36103122707",
+          "miles": 1.5
+        }
+      ]
+    }
   },
   "counties_with_tract_sum_mismatch_after_raking": 0,
   "tract_pop55_total_after_raking": 100019672,

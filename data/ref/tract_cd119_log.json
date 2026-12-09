@@ -17,38 +17,24 @@
   "districts": 436,
   "rows": 88359,
   "tracts_cut_by_a_district_line": 4932,
-  "pop55_in_tracts_cut_by_a_district_line": 6321012,
+  "pop55_in_tracts_cut_by_a_district_line": 6320365,
   "of_which_with_all_residents_55plus_on_one_side": 1005,
   "tracts_divided_between_districts": 3927,
-  "pop55_in_tracts_divided_between_districts": 5130047,
+  "pop55_in_tracts_divided_between_districts": 5129603,
   "tracts_divided_by_all_ages_no_55plus_in_2020": 85,
   "tracts_on_land_area_no_residents_in_2020": 560,
   "pop55_today_in_cut_tracts_not_divided_by_residents_55plus": 0,
-  "residents_55plus_counted_in_a_different_district_than_under_land_area": 692689,
+  "residents_55plus_counted_in_a_different_district_than_under_land_area": 692649,
   "districts_vs_census_published_55plus": {
     "districts": 436,
     "districts_without_a_published_figure": 0,
     "rule_pct": 1.0,
-    "districts_outside_rule": 2,
-    "largest_abs_pct_diff": 4.92,
-    "median_abs_pct_diff": 0.09,
-    "districts_within_0.1_pct": 240,
-    "districts_outside_census_margin_of_error": 2,
+    "districts_outside_rule": 0,
+    "largest_abs_pct_diff": 0.83,
+    "median_abs_pct_diff": 0.089,
+    "districts_within_0.1_pct": 242,
+    "districts_outside_census_margin_of_error": 0,
     "largest": [
-      {
-        "cd_geoid": "3602",
-        "ours": 223072,
-        "census": 234627,
-        "census_moe": 3473,
-        "pct_diff": -4.92
-      },
-      {
-        "cd_geoid": "3601",
-        "ours": 288373,
-        "census": 277613,
-        "census_moe": 3809,
-        "pct_diff": 3.88
-      },
       {
         "cd_geoid": "1707",
         "ours": 179913,
@@ -104,6 +90,20 @@
         "census": 243595,
         "census_moe": 3006,
         "pct_diff": -0.57
+      },
+      {
+        "cd_geoid": "0806",
+        "ours": 189301,
+        "census": 190367,
+        "census_moe": 2753,
+        "pct_diff": -0.56
+      },
+      {
+        "cd_geoid": "1711",
+        "ours": 221243,
+        "census": 220020,
+        "census_moe": 3389,
+        "pct_diff": 0.56
       }
     ]
   },
@@ -111,20 +111,20 @@
     "districts": 436,
     "districts_without_a_published_figure": 0,
     "rule_pct": 1.0,
-    "districts_outside_rule": 12,
-    "largest_abs_pct_diff": 4.92,
-    "median_abs_pct_diff": 0.134,
-    "districts_within_0.1_pct": 188,
-    "districts_outside_census_margin_of_error": 2
+    "districts_outside_rule": 10,
+    "largest_abs_pct_diff": 2.04,
+    "median_abs_pct_diff": 0.132,
+    "districts_within_0.1_pct": 190,
+    "districts_outside_census_margin_of_error": 0
   },
   "the_same_check_with_land_area_shares": {
     "districts": 436,
     "districts_without_a_published_figure": 0,
     "rule_pct": 1.0,
-    "districts_outside_rule": 62,
-    "largest_abs_pct_diff": 4.75,
-    "median_abs_pct_diff": 0.301,
-    "districts_within_0.1_pct": 88,
-    "districts_outside_census_margin_of_error": 33
+    "districts_outside_rule": 60,
+    "largest_abs_pct_diff": 4.41,
+    "median_abs_pct_diff": 0.297,
+    "districts_within_0.1_pct": 90,
+    "districts_outside_census_margin_of_error": 31
   }
 }

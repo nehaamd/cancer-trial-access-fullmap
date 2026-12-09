@@ -152,6 +152,24 @@ CITY_GAP_MI = 15.0     # a ZIP whose residents' centre lies more than this beyon
 AGREE_MI = 5.0         # a row whose ZIP lies within this of the stated city agrees with it: such rows are the evidence the review weighs
 
 
+_ckey = lambda c: re.sub(r"\s+", " ", str(c or "").strip().lower()).strip(" .,")
+
+
+def zip_city_overrides():
+    """data/ref/zip_city_overrides.csv: {(state, facility name, city, five-digit ZIP): (verdict, note, use_zip)} for the rows a person
+    has checked. use_zip (optional, verdict "city" only) is the ZIP of the address that was read: the row is placed there. Without it
+    the row goes to the ZIP at which the registry's other rows list the facility in that city, and when no other row is in that city
+    (the only row in Elkin NC, 7 Dec 2026) the override could not be applied."""
+    import csv
+    from tier4_covering import norm
+    over = {}
+    if (REF / "zip_city_overrides.csv").exists():
+        with open(REF / "zip_city_overrides.csv", newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(row for row in fh if not row.lstrip().startswith("#")):
+                if (r.get("facility") or "").strip(): over[(r["state"].strip(), norm(r["facility"]), _ckey(r["city"]), clean_zip(r["zip"]))] = (r["verdict"].strip(), (r.get("note") or "").strip(), clean_zip(r.get("use_zip") or ""))
+    return over
+
+
 def zip_city_review(sites, skip=()):
     """Registry rows whose ZIP code and city disagree, and what the registry's own other rows say about which is right.
     Returns {row index: {"verdict": "zip" | "city" | "ambiguous", "rule", "note", "mi", "zip_place", "fix_zip"}}.
@@ -198,13 +216,8 @@ def zip_city_review(sites, skip=()):
     for st, pl, la, lo, nm, a in zip(gz.state, gz.place, gz.lat, gz.lon, gz.name, gz.aland_sqmi): places[st].append((pl, float(la), float(lo), nm, float(np.sqrt(float(a) / np.pi))))
     state_name = {USPS[k]: str(v).lower() for k, v in pd.read_csv(REF / "county_centroids.csv", dtype=str)[["state_fips", "state_name"]].drop_duplicates().values if k in USPS}
     edge = lambda q, p: max(0.0, _mi(q, (p[1], p[2])) - p[4])                    # miles from a point to the edge of a place
-    ckey = lambda c: re.sub(r"\s+", " ", str(c or "").strip().lower()).strip(" .,")
-    over = {}
-    if (REF / "zip_city_overrides.csv").exists():
-        with open(REF / "zip_city_overrides.csv", newline="", encoding="utf-8") as fh:
-            import csv
-            for r in csv.DictReader(row for row in fh if not row.lstrip().startswith("#")):
-                if (r.get("facility") or "").strip(): over[(r["state"].strip(), norm(r["facility"]), ckey(r["city"]), clean_zip(r["zip"]))] = (r["verdict"].strip(), (r.get("note") or "").strip())
+    ckey = _ckey
+    over = zip_city_overrides()
     rows = []; repeats = []                                                      # every row with a location statement the review can use
     for i, st, city, z, fac, sf, nct in zip(sites.index, sites.state, sites.city, sites.zip, sites.facility, sites.state_fips, sites.nct_id):
         z = clean_zip(z); usable = bool(z) and z in zxy and z2c.get(z, "")[:2] == sf
@@ -268,7 +281,7 @@ def zip_city_review(sites, skip=()):
         twin = bool(nm) and (nct, st, nm, ck) in twins
         if o and o[0] in ("zip", "city"):
             r.update(verdict=o[0], rule="checked by a person", note=f"{base}; {o[1]}" if o[1] else base)
-            if o[0] == "city": r["fix_zip"] = (collections.Counter(in_city_zip.get((st, key, ck), []) or in_city_zip.get((st, "\0" + (fam or ""), ck), []) or in_city_any.get((st, ck), [])).most_common(1) or [("", 0)])[0][0]
+            if o[0] == "city": r["fix_zip"] = (o[2] if o[2] in zxy and z2c.get(o[2], "")[:2] == z2c[z][:2] else "") or (collections.Counter(in_city_zip.get((st, key, ck), []) or in_city_zip.get((st, "\0" + (fam or ""), ck), []) or in_city_any.get((st, ck), [])).most_common(1) or [("", 0)])[0][0]
         elif loose:
             why = f'"{cty}" is written for sites across the metropolitan area' if (st, ck) in MULTI_COUNTY_PLACE else f"no registry row is located in {cty}; the city field repeats the state"
             r.update(verdict="zip", rule="the city carries no information", note=f"{base}; {why}")
@@ -400,6 +413,7 @@ def assign_sites(sites, cent):
     review = zip_city_review(sites, skip=set(typos))
     for i_, r_ in review.items():
         if r_["verdict"] == "city": typos[i_] = (r_["note"], r_["fix_zip"])
+    over = zip_city_overrides(); checked_at_zip = {}   # rows a person placed at a ZIP of another state than the registry's
     method, county, fixz, note = [], [], [], []
     for s in sites.itertuples():
         m = c = None; zf = ""; nt = ""
@@ -423,8 +437,13 @@ def assign_sites(sites, cent):
                 # TX, Canton OK and Dallas PA each showed a trial that is not there; Overland MO, Middletown NY) or to no county.
                 zst = USPS[cz[:2]]; q = find_place(zst, s.city, zxy[z]); fn = norm(s.facility)
                 named = bool(fn) and not GENERIC_NAME.search(fn) and len(fn.split()) >= 2
-                if (q and _mi(zxy[z], q) <= max(10.0, 2 * radius.get(z, 0.0))) or (named and at_zip.get((fn, z), 0) >= MIN_LISTINGS):
+                # ... or a person has checked the row and found the site at the ZIP (zip_city_overrides.csv, verdict "zip"): the city and
+                # the state are both the error. "Washington University - School of Medicine, Seattle, Washington, 63130" (NCT05443126)
+                # is the St. Louis university, written into Washington state; the same trial lists its Seattle center on another row.
+                ov = over.get((s.state, fn, _ckey(s.city), z), ("", ""))[0] == "zip"
+                if (q and _mi(zxy[z], q) <= max(10.0, 2 * radius.get(z, 0.0))) or (named and at_zip.get((fn, z), 0) >= MIN_LISTINGS) or ov:
                     m, c = by_zip(z, cz, zst, s.city); m = "zip_state_corrected"
+                    if ov: checked_at_zip[s.Index] = (z, zst, over[(s.state, fn, _ckey(s.city), z)][1])
         if m is None:
             c3 = z3.get(z[:3]) if len(z) >= 3 and z[:3].isdigit() else None
             cc = city_county(s.state, s.city, cxy.get(c3) if c3 else None)
@@ -451,7 +470,13 @@ def assign_sites(sites, cent):
     sites["zip_fix"] = fixz   # where route_sites_us.py puts the row (zip_typo_corrected, facility_listing)
     # zip_city: "zip" (the city is the error: the pages print city_fix, the ZIP's own place), "ambiguous" (the pages flag the row), or
     # "" (ZIP and city agree, cannot be compared, or the ZIP was the error and the row is a zip_typo_corrected row)
-    at_own_zip = [m_ in ("zip", "zip_pop") for m_ in method]
+    # A row a person placed at its ZIP in another state: the pages print the ZIP's own place (the city the registry most often writes
+    # with that ZIP in that state), as for any row whose city was the error.
+    for i_, (z_, zst_, why_) in checked_at_zip.items():
+        names = collections.Counter(c_.strip() for c_, zz_, st_ in zip(sites.city, sites.zip, sites.state) if zz_ == z_ and st_ == zst_ and (c_ or "").strip())
+        zp_ = names.most_common(1)[0][0] if names else ""
+        if zp_: review[i_] = {"verdict": "zip", "rule": "checked by a person", "note": f"ZIP {z_} is in {zp_}, {zst_}; {why_}".rstrip("; "), "mi": "", "zip_place": zp_, "fix_zip": ""}
+    at_own_zip = [m_ in ("zip", "zip_pop") or i_ in checked_at_zip for i_, m_ in zip(sites.index, method)]
     kept = [review.get(i_) if ok_ else None for i_, ok_ in zip(sites.index, at_own_zip)]
     sites["zip_city"] = [r_["verdict"] if r_ and r_["verdict"] in ("zip", "ambiguous") else "" for r_ in kept]
     sites["city_fix"] = [r_["zip_place"] if r_ and r_["verdict"] == "zip" else "" for r_ in kept]
@@ -486,6 +511,7 @@ def _selftest_zip_city():
     add("Orange Coast Cancer Center", "Duarte", "CA", "91010", 3); add("Orange Coast Cancer Center Lakeview Campus", "Irvine", "CA", "92618", 3)
     case("a second campus of the name at the ZIP", "Orange Coast Cancer Center Lakeview Campus", "Irvine", "CA", "91010", "ambiguous")
     case("a row a person has checked (zip_city_overrides.csv)", "Saint Catherine Hospital", "Indianapolis", "IN", "46312", "zip", "zip_place", "East Chicago")
+    case("a row a person has checked, placed at the ZIP that was read (use_zip): the only row in its city", "Wake Forest University at Elkin", "Elkin", "NC", "28521", "city", "fix_zip", "28621")
     case("a suburb's ZIP under the main city's name is not a conflict", "Lakeside Cancer Clinic", "Orlando", "FL", "32804", None)
     add("Womens Cancer Center of the Desert", "Las Vegas", "NV", "89106", 3); add("Womens Cancer Center of the Desert", "Las Vegas", "NV", "89106", nct="NCT9TWIN001")
     case("listed twice in one trial: the far row is a second location, not a typing error", "Womens Cancer Center of the Desert", "Las Vegas", "NV", "89511", "ambiguous", nct="NCT9TWIN001")
@@ -516,6 +542,11 @@ def _selftest_zip_city():
                                        {"nct_id": "L2", "facility": "", "city": "", "state": "", "state_fips": "", "zip": "", "site_status": ""}]), None)
         if t.county_fips.iloc[1] != "48201": bad.append(f"practice location Houston 77030: expected county 48201, got {t.county_fips.iloc[1]!r}")
     except Exception as e: bad.append(f"a location with no state code stopped the county assignment: {e!r}")
+    # a row a person placed at its ZIP across a state line (zip_city_overrides.csv, verdict "zip"): the county and the printed city are the ZIP's
+    extra += 1
+    t = assign_sites(pd.DataFrame([{"nct_id": "W0", "facility": "Washington University - School of Medicine", "city": "Seattle", "state": "WA", "state_fips": "53", "zip": "63130", "site_status": ""},
+                                   {"nct_id": "W1", "facility": "Washington University", "city": "St Louis", "state": "MO", "state_fips": "29", "zip": "63130", "site_status": ""}]), None)
+    if (t.county_fips.iloc[0], t.zip_city.iloc[0], t.city_fix.iloc[0]) != ("29189", "zip", "St Louis"): bad.append(f"a checked row across a state line: expected county 29189, city St Louis; got {(t.county_fips.iloc[0], t.zip_city.iloc[0], t.city_fix.iloc[0])}")
     print(f"ZIP and city rules: {len(want) + extra - len(bad)} of {len(want) + extra} fixed examples pass" + ("".join("\n  FAILED " + b for b in bad)))
     return not bad
 

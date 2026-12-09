@@ -29,7 +29,8 @@ def main():
     cname = {"36103": "Suffolk NY", "36111": "Ulster NY"}
     cs = tr.groupby("county_fips").pop55.sum().reindex(cp.county_fips).fillna(0).values; mism = int((cs != cp.pop55.values).sum())
     check("Tract pop 55+ sums equal county ACS totals (3,143 counties)", f"{mism} mismatches; tract total {int(tr.pop55.sum()):,} = county total {int(cp.pop55.sum()):,}", mism == 0 and int(tr.pop55.sum()) == int(cp.pop55.sum()),
-          "Exact after raking " + (", ".join(f"{cname.get(k, k)} (×{v}; {-tlog['mismatch_before_raking'][k]['diff']:,} residents 55+ in tracts ACS does not publish)" for k, v in tlog["raking_factors"].items()) or "no county") + f". Connecticut counties are {config.ACS_LABEL} tract sums on legacy counties.")
+          "; ".join([f"{cname.get(k, k)}: {u['county_gap']:,} residents 55+ of {u['tracts']} tracts the ACS does not publish, each counted at the nearest published tract of the same district (at most {u['largest_miles']} miles away)" for k, u in (tlog.get("unpublished_tracts") or {}).items()]
+                    + [f"{cname.get(k, k)}: tracts scaled ×{v} to the county total ({-tlog['mismatch_before_raking'][k]['diff']:,} residents 55+ in tracts the ACS does not publish)" for k, v in tlog["raking_factors"].items()]) + ("" if (tlog.get("unpublished_tracts") or tlog["raking_factors"]) else "Exact in every county") + f". Connecticut counties are {config.ACS_LABEL} tract sums on legacy counties.")
     ss = tr.assign(s=tr.county_fips.str[:2]).groupby("s").pop55.sum(); sp = cp.assign(s=cp.county_fips.str[:2]).groupby("s").pop55.sum()
     check("State tract sums equal state county sums (51)", f"{int((ss != sp).sum())} mismatches", int((ss != sp).sum()) == 0)
     check("District pop 55+ total vs tract total", f"{int(dm.pop55.sum()):,} vs {int(tr.pop55.sum()):,} (difference {int(dm.pop55.sum()) - int(tr.pop55.sum()):+d})", abs(int(dm.pop55.sum()) - int(tr.pop55.sum())) <= 5, "per-district integer rounding; 3 zero-population water tracts have no district row")
@@ -37,9 +38,10 @@ def main():
     rel = pd.read_csv(REF / "tract_cd119.csv", dtype={"tract": str}); sh = rel.groupby("tract").share.sum(); bad = int(((sh - 1).abs() > 1e-6).sum())
     check("Every tract's district shares sum to 1.000", f"{bad} of {len(sh):,} tracts off", bad == 0)
     # 2b the district shares against the Census Bureau's own district figures: residents 55+ (tract counts x shares) within 1% of the published
-    #    119th-Congress district row of the same ACS release (build_tract_cd119.py). Two districts cannot meet it whatever the shares: the ACS
-    #    tract table leaves out 14 tracts of Suffolk County NY, all in New York's 2nd district; their residents are in the county total and are
-    #    spread over the county's other tracts (build_tracts_us.py), most of which are in the 1st.
+    #    119th-Congress district row of the same ACS release (build_tract_cd119.py). New York's 1st and 2nd districts are reported on their
+    #    own line: the ACS tract table leaves out 14 tracts of Suffolk County NY, all in the 2nd district. Until December 2026 their residents
+    #    were spread over the county's other tracts, most of which are in the 1st, and neither district could meet the rule (+3.9% and -4.9%);
+    #    build_tracts_us.py now counts them at the nearest published tract of the 2nd district, and both districts are held to the rule.
     import build_tract_cd119 as bcd
     rc = bcd.reconcile(pd.read_csv(REF / "tract_cd119.csv", dtype={"tract": str, "cd_geoid": str}), tr); ab = rc.pct_diff.abs(); ny = ["3601", "3602"]
     out_ = ab[(ab > bcd.TOL_PCT) & ~ab.index.isin(ny)]
@@ -47,7 +49,9 @@ def main():
           f"{len(out_)} outside; largest difference {ab.drop(ny).max():.2f}% ({ab.drop(ny).idxmax()}), median {ab.median():.2f}%" + (": " + ", ".join(f"{k} {rc.pct_diff[k]:+.1f}%" for k in out_.index[:6]) if len(out_) else ""),
           len(out_) == 0 and rc.census.notna().all(), "split tracts are divided by where their residents 55+ lived in the 2020 Census, block by block; with the land-area shares used until December 2026, 62 districts were outside")
     check("New York's 1st and 2nd districts: residents 55+ within 1% of the published district figure", ", ".join(f"NY-{int(k[2:])} {rc.pct_diff[k]:+.1f}% ({rc.ours[k]:,.0f} vs {rc.census[k]:,.0f})" for k in ny),
-          bool((ab[ny] <= bcd.TOL_PCT).all()), "the ACS tract table leaves out 14 Suffolk County tracts, all in the 2nd district (" + ", ".join(f"{-v['diff']:,}" for v in tlog["mismatch_before_raking"].values()) + " residents 55+); they are spread over the county's other tracts, so the 2nd is counted low and the 1st high. Both districts have trials within 60 road-miles of every resident, so no access share is affected", known=True)
+          bool((ab[ny] <= bcd.TOL_PCT).all()), "the ACS tract table leaves out 14 Suffolk County tracts, all in the 2nd district (" + ", ".join(f"{-v['diff']:,}" for v in tlog["mismatch_before_raking"].values()) + " residents 55+); "
+          + ("each is counted at the nearest published tract of the 2nd district (build_tracts_us.py)" if tlog.get("unpublished_tracts") else "they are spread over the county's other tracts, so the 2nd is counted low and the 1st high")
+          + ". Both districts have trials within 60 road-miles of every resident, so no access share is affected", known=not tlog.get("unpublished_tracts"))
     ccd = pd.read_csv(REF / "county_cd.csv", dtype=str); ccd["share"] = ccd.share.astype(float); s2 = ccd.groupby("county_fips").share.sum(); bad2 = int(((s2 - 1).abs() > 1e-3).sum())
     check("Every county's district shares sum to 1.000 (legacy area shares, kept for v2 comparison)", f"{bad2} of {len(s2):,} off by >0.001", bad2 == 0)
     # 3 invariants
@@ -235,11 +239,12 @@ def main():
             check("Registry rows with a mistyped ZIP are located where the registry lists that facility", f"{len(ty)} rows (" + "; ".join(f"{r_.facility[:28]}, {r_.city} {r_.zip[:5]}" for r_ in ty.head(4).itertuples()) + ("; ..." if len(ty) > 4 else "") + f"); {at_zip} still drawn at the ZIP", at_zip == 0,
                   "judged a typing error only when the same named facility is listed repeatedly near the stated city and never near the ZIP (metrics_us.zip_typos)")
     # registry rows whose ZIP and city disagree (metrics_us.zip_city_review): the rules pass their fixed examples; a reviewed row was
-    # placed by its own ZIP; a row whose city was corrected has a place to print; and the pages flag exactly the undecided rows
+    # placed by its own ZIP (zip_state_corrected too: a row a person placed at its ZIP across a state line, zip_city_overrides.csv); a row
+    # whose city was corrected has a place to print; and the pages flag exactly the undecided rows
     if "zip_city" in sa_.columns:
         import metrics_us as mu_, io as io_, contextlib as cl_
         with cl_.redirect_stdout(io_.StringIO()) as zb_: z_ok = mu_._selftest_zip_city()
-        rv_ = sa_[sa_.zip_city != ""]; off_zip = int((~rv_.assign_method.isin(["zip", "zip_pop"])).sum()); no_place = int(((rv_.zip_city == "zip") & (rv_.city_fix == "")).sum())
+        rv_ = sa_[sa_.zip_city != ""]; off_zip = int((~rv_.assign_method.isin(["zip", "zip_pop", "zip_state_corrected"])).sum()); no_place = int(((rv_.zip_city == "zip") & (rv_.city_fix == "")).sum())
         gq2_ = pd.read_csv(OUT / "site_geocode_qc.csv", dtype=str).fillna(""); ids_ = set(T2["id"])
         if "zip_city" in gq2_.columns and "SPX" in Dj2:
             want_ = {(int(r_.sp), r_.nct_id, r_.zip5) for r_ in gq2_[gq2_.zip_city == "ambiguous"].itertuples() if r_.nct_id in ids_}
