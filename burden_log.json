@@ -1,17 +1,17 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "median_all": 471.1,
  "national": {
   "counties_classified": 3130,
-  "hb_la_counties": 488,
-  "hb_la_pop55": 4334169,
-  "hb_la_cases": 89331,
+  "hb_la_counties": 487,
+  "hb_la_pop55": 4331796,
+  "hb_la_cases": 89283,
   "hb_la_small_numbers": 23,
   "cells": {
-   "hb_la": 488,
-   "hb_ok": 1034,
-   "lb_la": 812,
-   "lb_ok": 796
+   "hb_la": 487,
+   "hb_ok": 1035,
+   "lb_la": 811,
+   "lb_ok": 797
   },
   "top": [
    "12073",

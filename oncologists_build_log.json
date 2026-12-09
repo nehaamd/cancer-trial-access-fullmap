@@ -170,6 +170,7 @@
   "max": 29,
   "share_in_1_county": 0.671
  },
+ "reach_pairs": "every county within reach (county_pairs_all_within_60rdmi.csv)",
  "nat": {
   "p": 100019672,
   "c1": 78.4,

@@ -55,7 +55,6 @@ NCT05327023,multi,Multiple cancer types / basket or umbrella,unspecified solid /
 NCT06470282,bladder_urothelial,Bladder & urothelial,,bladder_urothelial,0,conditions
 NCT06533579,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,0,conditions
 NCT06066346,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT06698003,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,0,conditions
 NCT06445062,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;pancreatic,1,conditions
 NCT07127874,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;lung;pancreatic,1,conditions
 NCT04723810,multi,Multiple cancer types / basket or umbrella,unspecified (title),,1,title
@@ -491,7 +490,6 @@ NCT07489066,lung,Lung & thoracic,,lung,1,conditions
 NCT05552222,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT06465069,multi,Multiple cancer types / basket or umbrella,multiple named cancers,bladder_urothelial;breast;gastric_esophageal;gynecologic;head_neck;lung;pancreatic;prostate,1,conditions
 NCT06667141,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT07844694,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05770531,breast,Breast,,breast,0,conditions
 NCT06034002,mds_mpn,MDS & MPN,,mds_mpn,0,conditions
 NCT06153173,other_named,Other named cancer,,other_named,0,conditions
@@ -712,6 +710,7 @@ NCT06218303,breast,Breast,,breast,0,conditions
 NCT07221357,colorectal,Colorectal,,colorectal,0,conditions
 NCT07148050,multi,Multiple cancer types / basket or umbrella,multiple named cancers,kidney;liver_biliary;sarcoma,1,conditions
 NCT06849713,leukemia,Leukemia,,leukemia,0,conditions
+NCT06496659,lung,Lung & thoracic,,lung,0,title/keywords
 NCT02468024,lung,Lung & thoracic,,lung,0,conditions
 NCT05691478,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06452160,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lung;sarcoma,1,conditions
@@ -980,7 +979,6 @@ NCT07062965,breast,Breast,,breast,0,conditions
 NCT06163430,leukemia,Leukemia,,leukemia,0,conditions
 NCT06986083,prostate,Prostate,,prostate,0,conditions
 NCT07326566,brain_cns,Brain & CNS,,brain_cns,0,conditions
-NCT07120295,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
 NCT05533775,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06173401,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT04402151,prostate,Prostate,,prostate,0,conditions
@@ -1013,6 +1011,7 @@ NCT07405190,lung,Lung & thoracic,,lung,0,conditions
 NCT07680764,lung,Lung & thoracic,,lung,0,conditions
 NCT05790213,prostate,Prostate,,prostate,0,conditions
 NCT06797635,breast,Breast,,breast,0,conditions
+NCT07224776,other_unclassified,Other / unclassified,,,0,reviewed
 NCT06504368,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06104618,other_named,Other named cancer,,other_named,0,conditions
 NCT07226843,lymphoma,Lymphoma,,lymphoma,0,conditions
@@ -1023,11 +1022,11 @@ NCT07767474,multi,Multiple cancer types / basket or umbrella,unspecified solid /
 NCT06917313,breast,Breast,,breast,0,conditions
 NCT05361174,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lung;melanoma_skin,0,conditions
 NCT04616560,multi,Multiple cancer types / basket or umbrella,multiple named cancers,kidney;sarcoma,0,conditions
+NCT05561907,multi,Multiple cancer types / basket or umbrella,set by review,,0,reviewed
 NCT05417321,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,lung,1,conditions+title
 NCT06423326,pancreatic,Pancreatic,,pancreatic,0,conditions
 NCT07075185,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lymphoma;myeloma,1,conditions
 NCT06057935,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lung;other_named,1,conditions
-NCT07264790,breast,Breast,,breast,0,conditions
 NCT07082920,prostate,Prostate,,prostate,0,conditions
 NCT07315113,lung,Lung & thoracic,,lung,0,conditions
 NCT04234048,lymphoma,Lymphoma,,lymphoma,0,conditions
@@ -1098,7 +1097,6 @@ NCT06995872,other_named,Other named cancer,,other_named,0,conditions
 NCT07102381,breast,Breast,,breast,0,conditions
 NCT07815665,bladder_urothelial,Bladder & urothelial,,bladder_urothelial,0,conditions
 NCT06175000,lymphoma,Lymphoma,,lymphoma,0,conditions
-NCT04098744,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,title/keywords
 NCT06234098,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06686771,lung,Lung & thoracic,,lung,0,conditions
 NCT06843434,colorectal,Colorectal,,colorectal,0,conditions
@@ -1110,7 +1108,6 @@ NCT06756932,breast,Breast,,breast,0,conditions
 NCT06975293,sarcoma,Sarcoma,,sarcoma,1,conditions
 NCT07647432,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT05030298,brain_cns,Brain & CNS,,brain_cns,1,conditions
-NCT06075264,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT06780098,lung,Lung & thoracic,,lung,0,conditions
 NCT04078230,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
 NCT06597565,head_neck,Head & neck,,head_neck,0,conditions
@@ -1126,7 +1123,6 @@ NCT06434064,breast,Breast,,breast,0,conditions
 NCT07730021,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06910306,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT06493552,bladder_urothelial,Bladder & urothelial,,bladder_urothelial,0,conditions
-NCT05949099,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT07572136,leukemia,Leukemia,,leukemia,0,conditions
 NCT06184321,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT07287098,breast,Breast,,breast,0,conditions
@@ -1213,11 +1209,9 @@ NCT06246149,melanoma_skin,Melanoma & skin,,melanoma_skin,0,conditions
 NCT04943848,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT07109726,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;gastric_esophageal;gynecologic;head_neck;lung,1,conditions
 NCT07572006,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT07420101,other_unclassified,Other / unclassified,,,0,none
 NCT07017829,lung,Lung & thoracic,,lung,0,conditions
 NCT07432295,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,1,conditions
 NCT07426757,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT05865028,head_neck,Head & neck,,head_neck,0,conditions
 NCT05365581,multi,Multiple cancer types / basket or umbrella,multiple named cancers,gastric_esophageal;pancreatic,0,conditions
 NCT07220967,breast,Breast,,breast,0,conditions
 NCT07169734,multi,Multiple cancer types / basket or umbrella,multiple named cancers,bladder_urothelial;colorectal;gynecologic;liver_biliary;lung,0,conditions
@@ -1314,7 +1308,6 @@ NCT06963346,bladder_urothelial,Bladder & urothelial,,bladder_urothelial,0,condit
 NCT07123103,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06551142,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06810583,leukemia,Leukemia,,leukemia,0,conditions
-NCT06159166,sarcoma,Sarcoma,,sarcoma,0,title/keywords
 NCT06343402,lung,Lung & thoracic,,lung,0,conditions
 NCT05583708,melanoma_skin,Melanoma & skin,,melanoma_skin,0,conditions
 NCT04645160,liver_biliary,Liver & biliary,,liver_biliary,1,conditions
@@ -1352,7 +1345,6 @@ NCT03571568,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT07513376,lung,Lung & thoracic,,lung,0,conditions
 NCT06090864,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06784193,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;lung;prostate,0,conditions
-NCT07931664,melanoma_skin,Melanoma & skin,,melanoma_skin,0,conditions
 NCT06078709,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
 NCT07276399,head_neck,Head & neck,,head_neck,0,conditions
 NCT05351593,lymphoma,Lymphoma,,lymphoma,0,conditions
@@ -1361,7 +1353,6 @@ NCT04977453,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT06345729,lung,Lung & thoracic,,lung,0,conditions
 NCT06638502,colorectal,Colorectal,,colorectal,1,conditions
 NCT07028853,prostate,Prostate,,prostate,0,conditions
-NCT07102394,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT07277322,colorectal,Colorectal,,colorectal,1,conditions
 NCT07114601,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;colorectal;gastric_esophageal;gynecologic;prostate,1,conditions
 NCT04747912,leukemia,Leukemia,,leukemia,0,conditions
@@ -1407,6 +1398,7 @@ NCT06343311,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06422806,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT04872478,leukemia,Leukemia,,leukemia,0,conditions
 NCT05464810,breast,Breast,,breast,0,conditions
+NCT04700527,multi,Multiple cancer types / basket or umbrella,set by review,,0,reviewed
 NCT03959085,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma;other_named,0,conditions
 NCT05773040,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT05773274,neuroendocrine_endocrine,Neuroendocrine & endocrine,,neuroendocrine_endocrine,0,conditions
@@ -1481,7 +1473,6 @@ NCT06455605,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT06086522,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05092451,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma;mds_mpn;myeloma;other_named,0,conditions
 NCT05702229,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
-NCT07210775,head_neck,Head & neck,,head_neck,0,conditions
 NCT07076212,pancreatic,Pancreatic,,pancreatic,0,conditions
 NCT06072781,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT05739981,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
@@ -1819,7 +1810,6 @@ NCT07284758,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT07049055,pancreatic,Pancreatic,,pancreatic,0,conditions
 NCT07591649,leukemia,Leukemia,,leukemia,0,conditions
 NCT05312255,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT05753748,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
 NCT07694726,head_neck,Head & neck,,head_neck,0,conditions
 NCT07190248,lung,Lung & thoracic,,lung,0,conditions
 NCT04872543,sarcoma,Sarcoma,,sarcoma,1,conditions
@@ -2046,7 +2036,6 @@ NCT05187832,breast,Breast,,breast,0,conditions
 NCT04892953,lung,Lung & thoracic,,lung,0,conditions
 NCT01492972,prostate,Prostate,,prostate,0,conditions
 NCT04928677,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT03295981,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT07167381,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,1,conditions
 NCT06796907,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT05650632,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
@@ -2107,7 +2096,6 @@ NCT06735664,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT06228482,lung,Lung & thoracic,,lung,0,conditions
 NCT06236724,leukemia,Leukemia,,leukemia,0,conditions
 NCT04421560,lymphoma,Lymphoma,,lymphoma,1,conditions
-NCT05552755,colorectal,Colorectal,,colorectal,0,conditions
 NCT03947385,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;melanoma_skin,1,conditions
 NCT05521789,lung,Lung & thoracic,,lung,1,conditions
 NCT07511023,colorectal,Colorectal,,colorectal,0,conditions
@@ -2178,7 +2166,6 @@ NCT06153836,breast,Breast,,breast,0,conditions
 NCT04966481,head_neck,Head & neck,,head_neck,0,conditions
 NCT04566328,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT07439211,leukemia,Leukemia,,leukemia,0,conditions
-NCT05891769,neuroendocrine_endocrine,Neuroendocrine & endocrine,,neuroendocrine_endocrine,0,conditions
 NCT07574541,prostate,Prostate,,prostate,1,conditions
 NCT05498792,melanoma_skin,Melanoma & skin,,melanoma_skin,0,conditions
 NCT07354100,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
@@ -2218,7 +2205,6 @@ NCT07191717,breast,Breast,,breast,0,conditions
 NCT07661095,leukemia,Leukemia,,leukemia,0,conditions
 NCT05765812,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT06483100,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT06949800,other_named,Other named cancer,,other_named,0,conditions
 NCT07278479,multi,Multiple cancer types / basket or umbrella,multiple named cancers,bladder_urothelial;lung;neuroendocrine_endocrine;pancreatic,0,conditions
 NCT07227831,breast,Breast,,breast,1,conditions
 NCT05681195,lymphoma,Lymphoma,,lymphoma,1,conditions
@@ -2265,13 +2251,13 @@ NCT06398457,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT05901519,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
 NCT06209619,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT02143830,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
+NCT06801067,other_unclassified,Other / unclassified,,,0,none
 NCT05856981,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;gynecologic;kidney;lung,1,conditions
 NCT06058377,breast,Breast,,breast,0,conditions
 NCT07401875,kidney,Kidney,,kidney,0,conditions
 NCT06568939,lung,Lung & thoracic,,lung,0,conditions
 NCT07743086,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06390956,lymphoma,Lymphoma,,lymphoma,0,conditions
-NCT07637630,other_unclassified,Other / unclassified,,,0,none
 NCT07415005,lung,Lung & thoracic,,lung,0,conditions
 NCT04300556,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05071937,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
@@ -2300,6 +2286,7 @@ NCT06938555,breast,Breast,,breast,0,conditions
 NCT06810778,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,0,conditions
 NCT07115043,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;gastric_esophageal;gynecologic;head_neck;kidney;lung;melanoma_skin,0,conditions
 NCT07073547,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
+NCT06886516,other_unclassified,Other / unclassified,,,0,none
 NCT01684904,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
 NCT07148947,mds_mpn,MDS & MPN,,mds_mpn,0,conditions
 NCT07182149,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;gastric_esophageal;gynecologic;head_neck;lung,0,conditions
@@ -2374,7 +2361,6 @@ NCT06916767,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT04895436,leukemia,Leukemia,,leukemia,0,conditions
 NCT06525298,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05372614,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,pancreatic,1,conditions+title
-NCT07862114,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT07544589,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;gastric_esophageal;liver_biliary,0,conditions
 NCT06738303,prostate,Prostate,,prostate,0,conditions
 NCT03728673,brain_cns,Brain & CNS,,brain_cns,0,conditions
@@ -2389,7 +2375,6 @@ NCT03810651,kidney,Kidney,,kidney,0,conditions
 NCT06010329,lung,Lung & thoracic,,lung,0,conditions
 NCT07617337,lung,Lung & thoracic,,lung,0,conditions
 NCT06562179,multi,Multiple cancer types / basket or umbrella,multiple named cancers,liver_biliary;pancreatic,0,conditions
-NCT05879146,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT02781883,leukemia,Leukemia,,leukemia,0,conditions
 NCT07427394,breast,Breast,,breast,0,conditions
 NCT07070466,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
@@ -2450,16 +2435,13 @@ NCT07516366,kidney,Kidney,,kidney,0,conditions
 NCT06004245,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,colorectal,1,conditions+title
 NCT06656494,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
 NCT06993675,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT07225101,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT06677112,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
-NCT06961565,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06188741,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06100237,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT07508995,leukemia,Leukemia,,leukemia,0,conditions
 NCT06731478,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,0,conditions
 NCT05417308,breast,Breast,,breast,0,conditions
 NCT06986174,lymphoma,Lymphoma,,lymphoma,0,conditions
-NCT06109870,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,title/keywords
 NCT05985954,colorectal,Colorectal,,colorectal,0,conditions
 NCT05183854,leukemia,Leukemia,,leukemia,0,conditions
 NCT07269470,leukemia,Leukemia,,leukemia,0,conditions
@@ -2546,7 +2528,6 @@ NCT06580002,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT05633654,breast,Breast,,breast,0,conditions
 NCT07408856,breast,Breast,,breast,0,conditions
 NCT06815029,brain_cns,Brain & CNS,,brain_cns,0,conditions
-NCT07631013,other_unclassified,Other / unclassified,,,0,none
 NCT07896460,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05145816,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT06649058,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
@@ -2559,6 +2540,7 @@ NCT06244004,prostate,Prostate,,prostate,0,conditions
 NCT04339036,neuroendocrine_endocrine,Neuroendocrine & endocrine,,neuroendocrine_endocrine,0,conditions
 NCT06926634,neuroendocrine_endocrine,Neuroendocrine & endocrine,,neuroendocrine_endocrine,0,conditions
 NCT05931393,kidney,Kidney,,kidney,0,conditions
+NCT07153614,multi,Multiple cancer types / basket or umbrella,multiple named cancers (title/keywords),colorectal;liver_biliary;pancreatic,0,title/keywords
 NCT04729114,prostate,Prostate,,prostate,0,conditions
 NCT05218811,kidney,Kidney,,kidney,0,conditions
 NCT06581432,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
@@ -2608,7 +2590,6 @@ NCT03988283,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT05358379,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,lymphoma,1,conditions
 NCT06623396,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;gastric_esophageal,1,conditions
 NCT06142396,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT06950385,colorectal,Colorectal,,colorectal,0,conditions
 NCT06667076,lung,Lung & thoracic,,lung,0,conditions
 NCT07906717,prostate,Prostate,,prostate,0,conditions
 NCT06698250,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
@@ -2667,7 +2648,6 @@ NCT03546829,lung,Lung & thoracic,,lung,0,conditions
 NCT05476770,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma;mds_mpn,1,conditions
 NCT06083883,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06401356,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT05641831,leukemia,Leukemia,,leukemia,0,title/keywords
 NCT06623422,lung,Lung & thoracic,,lung,0,conditions
 NCT03896269,mds_mpn,MDS & MPN,,mds_mpn,0,conditions
 NCT06682442,head_neck,Head & neck,,head_neck,0,conditions
@@ -2721,7 +2701,6 @@ NCT06845319,breast,Breast,,breast,0,conditions
 NCT05929612,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT04360330,breast,Breast,,breast,0,conditions
 NCT06839456,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma;mds_mpn,0,conditions
-NCT07665372,other_unclassified,Other / unclassified,,,0,none
 NCT06800339,lung,Lung & thoracic,,lung,0,conditions
 NCT07783477,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lung;neuroendocrine_endocrine,0,conditions
 NCT04830137,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,0,conditions
@@ -2874,7 +2853,6 @@ NCT00107289,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT07804186,melanoma_skin,Melanoma & skin,,melanoma_skin,0,conditions
 NCT02203903,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
 NCT04991103,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
-NCT06511141,multi,Multiple cancer types / basket or umbrella,multiple named cancers,bladder_urothelial;prostate,0,conditions
 NCT07011654,breast,Breast,,breast,0,conditions
 NCT03463954,breast,Breast,,breast,1,conditions
 NCT06104566,leukemia,Leukemia,,leukemia,0,conditions
@@ -2948,7 +2926,6 @@ NCT05887167,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT03089554,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT05805605,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma;mds_mpn;myeloma,0,conditions
 NCT07216105,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;colorectal;gynecologic;head_neck;lung,0,conditions
-NCT05142605,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT04664179,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06627270,head_neck,Head & neck,,head_neck,0,conditions
 NCT06546969,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
@@ -3057,7 +3034,6 @@ NCT06839053,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT07623200,mds_mpn,MDS & MPN,,mds_mpn,0,conditions
 NCT07042100,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT03259867,multi,Multiple cancer types / basket or umbrella,multiple named cancers,gastric_esophageal;liver_biliary,0,conditions
-NCT07591428,other_unclassified,Other / unclassified,,,0,none
 NCT06724237,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06066437,prostate,Prostate,,prostate,0,conditions
 NCT07444619,sarcoma,Sarcoma,,sarcoma,0,conditions
@@ -3147,7 +3123,6 @@ NCT06059118,prostate,Prostate,,prostate,0,conditions
 NCT05850234,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
 NCT07319871,prostate,Prostate,,prostate,0,conditions
 NCT04747236,lymphoma,Lymphoma,,lymphoma,0,conditions
-NCT06502171,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06831136,pancreatic,Pancreatic,,pancreatic,0,conditions
 NCT06244771,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,lung,1,conditions+title
 NCT07573436,lymphoma,Lymphoma,,lymphoma,0,conditions
@@ -3296,7 +3271,6 @@ NCT06549478,multi,Multiple cancer types / basket or umbrella,unspecified solid /
 NCT00801489,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
 NCT07853690,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
 NCT07139990,multi,Multiple cancer types / basket or umbrella,multiple named cancers,lung;sarcoma,1,conditions
-NCT03603223,head_neck,Head & neck,,head_neck,0,conditions
 NCT06104592,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT04567771,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT07325721,prostate,Prostate,,prostate,0,conditions
@@ -3311,7 +3285,6 @@ NCT06638307,breast,Breast,,breast,0,conditions
 NCT05595499,breast,Breast,,breast,0,conditions
 NCT06643884,other_named,Other named cancer,,other_named,0,conditions
 NCT05733949,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT06541847,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT07542704,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;gynecologic;lung,1,conditions
 NCT06108232,lymphoma,Lymphoma,,lymphoma,1,conditions
 NCT06162221,lung,Lung & thoracic,,lung,1,conditions
@@ -3570,6 +3543,7 @@ NCT02993900,multi,Multiple cancer types / basket or umbrella,multiple named canc
 NCT03523975,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT07098299,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT07224152,lung,Lung & thoracic,,lung,0,conditions
+NCT07869355,breast,Breast,,breast,0,title/keywords
 NCT03758989,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06528301,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;lymphoma,0,conditions
 NCT03571321,leukemia,Leukemia,,leukemia,0,conditions
@@ -3703,7 +3677,6 @@ NCT06264388,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT07407920,breast,Breast,,breast,0,conditions
 NCT04802759,breast,Breast,,breast,0,conditions
 NCT07306559,multi,Multiple cancer types / basket or umbrella,multiple named cancers,gynecologic;other_named,0,conditions
-NCT06090669,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06678659,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,lymphoma,1,conditions+title
 NCT07562152,pancreatic,Pancreatic,,pancreatic,0,conditions
 NCT07032714,myeloma,Myeloma & plasma cell,,myeloma,0,conditions
@@ -3768,7 +3741,6 @@ NCT07122713,breast,Breast,,breast,0,conditions
 NCT05696782,lung,Lung & thoracic,,lung,0,conditions
 NCT05098613,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT05967182,liver_biliary,Liver & biliary,,liver_biliary,0,conditions
-NCT04131413,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT07935889,brain_cns,Brain & CNS,,brain_cns,0,conditions
 NCT07213791,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;colorectal;gastric_esophageal;gynecologic;liver_biliary;pancreatic,1,conditions
 NCT03113643,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
@@ -3939,7 +3911,6 @@ NCT07108114,multi,Multiple cancer types / basket or umbrella,unspecified solid /
 NCT06411691,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;pancreatic,0,conditions
 NCT04322318,kidney,Kidney,,kidney,0,conditions
 NCT05686226,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;gynecologic;head_neck;other_named,1,conditions
-NCT06883097,other_unclassified,Other / unclassified,,,0,none
 NCT06397560,brain_cns,Brain & CNS,,brain_cns,1,conditions
 NCT06967610,leukemia,Leukemia,,leukemia,0,conditions
 NCT07944508,prostate,Prostate,,prostate,0,conditions
@@ -4117,7 +4088,6 @@ NCT06524544,bladder_urothelial,Bladder & urothelial,,bladder_urothelial,0,condit
 NCT04685616,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06129734,leukemia,Leukemia,,leukemia,1,conditions
 NCT06895564,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
-NCT04750928,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06044311,gastric_esophageal,Gastric & esophageal,,gastric_esophageal,1,conditions
 NCT06905132,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT06974604,multi,Multiple cancer types / basket or umbrella,multiple named cancers,breast;lung,0,conditions
@@ -4161,6 +4131,7 @@ NCT07012031,lung,Lung & thoracic,,lung,0,conditions
 NCT06672705,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT04840602,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT06609928,leukemia,Leukemia,,leukemia,0,conditions
+NCT05416307,other_unclassified,Other / unclassified,,,0,none
 NCT06647953,other_unclassified,Other / unclassified,,,0,none
 NCT07358195,multi,Multiple cancer types / basket or umbrella,basket with a named cohort,kidney,1,conditions
 NCT06843447,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions

@@ -1,11 +1,11 @@
 {
   "trials_raw": 4508,
-  "excluded_non_oncology_rule": 223,
-  "trials_kept": 4285,
-  "site_rows_kept": 59399,
+  "excluded_non_oncology_rule": 252,
+  "trials_kept": 4256,
+  "site_rows_kept": 59264,
   "route": {
-    "non_oral": 2093,
-    "oral": 1719,
+    "non_oral": 2080,
+    "oral": 1703,
     "indeterminate": 473
   },
   "excludes_55plus": 256,
@@ -14,5 +14,11 @@
   "nci_adult_centers": 65,
   "nci_not_adult": [
     "St. Jude Children's Research Hospital"
-  ]
+  ],
+  "reviewed_list_rows": 100,
+  "reviewed_excluded_in_this_pull": 38,
+  "reviewed_included_in_this_pull": 9,
+  "reviewed_excluded_55plus": 38,
+  "reviewed_included_55plus": 9,
+  "review_candidates_unread": 0
 }

@@ -5,19 +5,19 @@
     "previous_registry_data": "2026-11-30T10:00:04",
     "current_registry_data": "2026-12-07T10:00:05",
     "trials_previous": 4030,
-    "trials_current": 4029,
-    "trials_new": 24,
-    "trials_no_longer_listed": 25,
+    "trials_current": 4000,
+    "trials_new": 32,
+    "trials_no_longer_listed": 62,
     "field_changes": 3,
     "recruiting_sites_previous": 55349,
-    "recruiting_sites_current": 55605,
-    "sites_new_at_existing_trials": 481,
+    "recruiting_sites_current": 55470,
+    "sites_new_at_existing_trials": 480,
     "sites_removed_at_existing_trials": 145,
-    "sites_of_new_trials": 36,
-    "sites_of_removed_trials": 117,
-    "counties_with_changed_trial_count": 193,
+    "sites_of_new_trials": 66,
+    "sites_of_removed_trials": 281,
+    "counties_with_changed_trial_count": 201,
     "counties_crossing_a_menu_threshold": 1,
-    "method_version": 8,
+    "method_version": 9,
     "previous_method_version": 8
   },
   "history": [
@@ -178,13 +178,13 @@
     {
       "pull": "2026-12-08",
       "registry_data": "2026-12-07",
-      "trials": 4029,
-      "method": 8,
+      "trials": 4000,
+      "method": 9,
       "l20": 11.9,
       "z60": 4.3,
       "g60b": 38.0,
       "g60n": 43.7,
-      "medn": 48.0,
+      "medn": 47.0,
       "current": true
     }
   ],
@@ -225,9 +225,21 @@
       "version": 8,
       "date": "2026-11-17",
       "note": "Placement rules corrected after the error review of 17 Nov 2026. A registry ZIP field is read one way everywhere: a field of six or more digits run together is no ZIP and the row is placed by its city (a Winston-Salem row typed 272157 had been read as 27215, Burlington; a New Brunswick NJ row typed 088901 as 08890, Somerset County). A second row of the same trial for the same name in the same city is another location, not a typing error (a Reno row of a Las Vegas practice had been placed in Las Vegas); it keeps its ZIP and is flagged. A row of a telemedicine service written without the word is not mapped (one row of NCT06906562 was Tioga County PA's only trial and the only site within 60 road-miles of Potter County). A city field that only repeats the state, with no usable ZIP, is no location. A facility named for its stated city and listed there by other trials is placed there even when another facility of the institution is at the ZIP. Measured on the registry rows of 16 Nov 2026: 16 rows change and nine county trial counts move by one: Miami-Dade FL 380 to 379, Washoe NV 72 to 73, Middlesex NJ 209 to 210, Somerset NJ 223 to 222, Alamance NC 7 to 6, Forsyth NC 118 to 119, Tioga PA 1 to 0, Bexar TX 311 to 312, Comal TX 6 to 5. Separately, the count of sites within 60 road-miles of a county now counts each institution once (it was summed per location), and the facility list folds more spellings together; neither moves an access share."
+    },
+    {
+      "version": 9,
+      "date": "2026-12-07",
+      "note": "Islands with no road to the mainland. Road distance here means roads only: ferries are not counted. A neighbourhood on an island that has no highway of its own had nevertheless been joined to the nearest mainland highway by a straight line across the water, and so was counted as if one could drive off it. Now a census tract counts as joined to the road network only if a road joins it: each tract whose link to the highway network crosses open water is tested on the Census Bureau's full road files (every local street and bridge), and a tract none of whose roads connects to the highway network has no road route to a mainland site (build_road_islands.py; the list is data/ref/road_islands_tracts.csv). 35 tracts with 35,767 residents 55+ are on such islands: Martha's Vineyard, Nantucket, the San Juan Islands, Vashon, Santa Catalina, Lanai, Vinalhaven and North Haven, the Casco Bay islands, Lummi, Beaver Island, Block Island, Put-in-Bay and a few places in Alaska; Point Roberts, Washington and Skagway, Alaska, which have a road only through Canada, are among them. No trial site is on any of these islands. A tract that takes in both an island and a piece of the mainland stays joined (19 tracts; Washington Island, Drummond Island and Prudence Island among them), and an island whose state highway the Census file draws across a ferry crossing still counts as joined (Shelter Island, New York). Measured on the registry rows of 30 Nov 2026: residents 55+ with no trial within 60 road-miles 4,313,821 to 4,345,434 (4.31% to 4.35%); 29 tracts with 31,613 residents go from some trials to none, and 6 island tracts already had none. Share with no trial within 60 road-miles by district: Washington's 2nd 3.2% to 7.5%, Massachusetts' 9th 1.2% to 5.2%, Washington's 7th 0% to 2.4%, Maine's 1st 0.4% to 0.8%, California's 42nd 0% to 0.7%, Rhode Island's 2nd 0% to 0.2%, Michigan's 1st 11.8% to 11.9%, Ohio's 9th 0% to 0.1%. Dukes, Nantucket and San Juan counties now show no road connection to a broad menu or an NCI center. No figure moves for any tract off these islands."
     }
   ],
   "new_trials": [
+    {
+      "nct_id": "NCT04700527",
+      "title": "The Effects of SCFA Supplementation in Subjects Receiving Abdominopelvic RT: A Randomized Controlled Study",
+      "phase": "PHASE1;PHASE2",
+      "sponsor": "UNC Lineberger Comprehensive Cancer Center",
+      "n_us_sites": 1
+    },
     {
       "nct_id": "NCT05202782",
       "title": "Phase II, Single-arm, Open-label, Multicenter Study Evaluating the Efficacy of Adjunctive [SS1.1]Zanubrutinib Based Therapy and CAR T-cell Therapy in Aggressive B-cell Non-Hodgkin's Lymphoma (Including Large-Cell and Mantle Cell Lymphoma)",
@@ -236,10 +248,59 @@
       "n_us_sites": 1
     },
     {
+      "nct_id": "NCT05416307",
+      "title": "Open-label Study of ELA026 in Participants With Secondary Hemophagocytic Lymphohistiocytosis (sHLH)",
+      "phase": "PHASE2;PHASE3",
+      "sponsor": "Electra Therapeutics Inc.",
+      "n_us_sites": 17
+    },
+    {
+      "nct_id": "NCT05561907",
+      "title": "Enteral Anastomosis for the Treatment of Gastric Outlet Obstruction: A Randomized Controlled Study Comparing Endoscopic Versus Surgical Gastrojejunostomy",
+      "phase": "NA",
+      "sponsor": "Northwell Health",
+      "n_us_sites": 1
+    },
+    {
       "nct_id": "NCT05620342",
       "title": "Autologous CAR T-Cells Targeting the GD2 Antigen for Lung Cancer",
       "phase": "EARLY_PHASE1",
       "sponsor": "UNC Lineberger Comprehensive Cancer Center",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT06496659",
+      "title": "Segmentectomy After Induction Therapy (SAINT)",
+      "phase": "NA",
+      "sponsor": "Northwestern University",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT06801067",
+      "title": "A Study of SER-155 to Treat Diarrhea in People on Immunotherapy",
+      "phase": "PHASE1",
+      "sponsor": "Memorial Sloan Kettering Cancer Center",
+      "n_us_sites": 7
+    },
+    {
+      "nct_id": "NCT06886516",
+      "title": "Apixaban in Thrombocytopenia",
+      "phase": "EARLY_PHASE1",
+      "sponsor": "Rushad Patell",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07153614",
+      "title": "Efficacy of Perioperative Opioid Sparing Techniques on Time to Initiation of Chemotherapy",
+      "phase": "NA",
+      "sponsor": "University of Tennessee Graduate School of Medicine",
+      "n_us_sites": 1
+    },
+    {
+      "nct_id": "NCT07224776",
+      "title": "Sparsentan for the Treatment of VEGF Signaling Pathway Inhibitor-Associated Proteinuria",
+      "phase": "PHASE1",
+      "sponsor": "Brigham and Women's Hospital",
       "n_us_sites": 1
     },
     {
@@ -313,10 +374,10 @@
       "n_us_sites": 1
     },
     {
-      "nct_id": "NCT07862114",
-      "title": "A Study to Investigate the Effect of Omeprazole and Cyclosporine on Velzatinib in Healthy Participants",
-      "phase": "PHASE1",
-      "sponsor": "GlaxoSmithKline",
+      "nct_id": "NCT07869355",
+      "title": "BRE-13: Mediterranean Diet",
+      "phase": "NA",
+      "sponsor": "University of Illinois Chicago",
       "n_us_sites": 1
     },
     {
@@ -399,6 +460,30 @@
   ],
   "no_longer_listed": [
     {
+      "nct_id": "NCT03295981",
+      "title": "Local Bisphosphonate Effect on Recurrence Rate in Extremity Giant Cell Tumor of Bone",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT03603223",
+      "title": "Pembrolizumab in Treating Participants With Leukoplakia",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT04098744",
+      "title": "Artesunate Vaginal Inserts for the Treatment of Cervical Intraepithelial Neoplasia (CIN2/3)",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT04131413",
+      "title": "HPV DNA Vaccine Via Electroporation for HPV16 Positive Cervical Neoplasia",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT04361708",
       "title": "Safety of Combining Irinotecan With 5-FU, Leucovorin/Folinic Acid, Oxaliplatin, and Docetaxel Chemotherapies",
       "last_status": "RECRUITING",
@@ -411,14 +496,32 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT04750928",
+      "title": "Cyclin-Dependent Kinase (CDK)4/6 Inhibitor Abemaciclib for Neurofibromatosis Type I (NF1) Related Atypical Neurofibromas",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT04992780",
       "title": "Comparing Hypo-fractionated Intensity- Modulated Radiation Therapy to Standard- Fractionated IMRT Along With Chemotherapy and Immunotherapy for Non-Small Cell Lung Cancer",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT05142605",
+      "title": "Evaluation of Grief Therapy Approaches for Bereaved Parents",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT05361798",
       "title": "A Phase II Study Evaluating T-Cell Clonality After Stereotactic Body Radiation Therapy Alone and in Combination With the Immunocytokine PDS01ADC in Localized High and Intermediate Risk Prostate Cancer Treated With Androgen Deprivation Therapy",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05552755",
+      "title": "Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP)",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
@@ -441,6 +544,66 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT05641831",
+      "title": "Canakinumab for the Prevention of Progression to Cancer in Patients With Clonal Cytopenias of Unknown Significance, IMPACT Study",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05753748",
+      "title": "Surveillance vs. Endoscopic Therapy for Barrett's Esophagus With Low-grade Dysplasia",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05865028",
+      "title": "A Proof of Concept Trial Investigating Safety and Efficacy of APG-157 in Oral Dysplasia",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05879146",
+      "title": "Evaluation of the Response and Non-response of Nirogacestat in Desmoid Tumors- Clinical Study",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05891769",
+      "title": "99mTc Sestamibi SPECT/CT vs 18F Fluorocholine PET/CT",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT05949099",
+      "title": "Study of Cryoablation and Nirogacestat for Desmoid Tumor",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06075264",
+      "title": "Phase II Study of Artesunate Ointment for the Treatment of Vulvar High Grade Squamous Intraepithelial Lesions (Vulvar HSIL, VIN2/3)",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06090669",
+      "title": "Imatinib to Increase RUNX1 Activity in Participants With Germline RUNX1 Deficiency",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06109870",
+      "title": "Prevenci\u00f3n en Sus Manos: Feasibility of a Novel Community-Based Strategy to Improve Access to Cervical Cancer Screening",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06159166",
+      "title": "Mirdametinib Monotherapy in Adults With Neurofibromatosis 1 (NF1) and Cutaneous Neurofibromas (cNF).",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT06323460",
       "title": "Adaptive De-intensified Radiotherapy Using Circulating Tumor DNA in HPV- Associated Oropharyngeal Cancer",
       "last_status": "RECRUITING",
@@ -455,6 +618,24 @@
     {
       "nct_id": "NCT06487624",
       "title": "An Engineered Sirp\u03b1 Fused to Anti-Pd-L1 And Tgf-\u03b2 Fusion Protein (HCB301) in Subjects With Selected Advanced Tumors",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06502171",
+      "title": "Study of Cabozantinib With Selumetinib for Plexiform Neurofibromas",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06511141",
+      "title": "Sacral Neuromodulation for Male Overactive Bladder (MOAB)",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06541847",
+      "title": "A Phase 2, Open-Label Study to Evaluate the Safety and Effects of HLX-1502 in Patients With Neurofibromatosis Type 1",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
@@ -483,6 +664,12 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT06698003",
+      "title": "A Study of Mogamulizumab to Prevent Adult T-cell Leukemia/Lymphoma in People With HTLV-1",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT06710288",
       "title": "A Phase 2, Open-label, Single-arm Study Of Autologous M-CENK Adoptive Cell Therapy And N-803 (IL-15 Superagonist) In Combination With Gemcitabine In Participants With Recurrent Platinum-Resistant High-Grade Ovarian Cancer",
       "last_status": "RECRUITING",
@@ -501,14 +688,38 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT06883097",
+      "title": "Quitting Matters Human Immunodeficiency Virus Hybrid Trial",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT06885697",
       "title": "Anti-Mesothelin TNaive/SCM hYP218 (TNhYP218) CAR T Cells in Participants With Mesothelin-Expressing Solid Tumors Including Mesothelioma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT06949800",
+      "title": "CASCADE 2002: PROTECT Study, \"PRObiotics to TrEat Anal preCancer Trial",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06950385",
+      "title": "Phase 3 Trial of eRapa in Patients With Familial Adenomatous Polyposis",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT06952803",
       "title": "A Study of Metastases Free Survival With Saruparib vs Placebo Added to a Standard RT/ADT in Men With High-risk Prostate Cancer With a BRCA Mutation",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT06961565",
+      "title": "PAS-004 in Adults Who Have Neurofibromatosis Type 1 With Plexiform Neurofibromas",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
@@ -525,8 +736,44 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT07102394",
+      "title": "Feasibility and Tolerability of IMLYGIC for the Treatment of Cutaneous Neurofibromas in Adults With NF1",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07120295",
+      "title": "Study of Large Channel Digital Pancreaticobiliary Scope (DPS) With Compatible Accessories",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT07194980",
       "title": "Nemtabrutinib and Lisocabtagene Maraleucel for the Treatment of Relapsed/Refractory Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07210775",
+      "title": "Topical Imiquimod Treatment of Oral Dysplasia",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07225101",
+      "title": "Evaluation of the Efficacy of STRATAFIX for Neurosurgical Cranial and Spine Procedures",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07264790",
+      "title": "Assessment of Topical Minoxidil on Intraoperative Flap Perfusion and Cutaneous Flap Viability in Breast Recon",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07420101",
+      "title": "Easing Scan Anxiety in Pediatric Oncology Caregivers Through Meditation-based Programs",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
@@ -537,14 +784,50 @@
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT07591428",
+      "title": "Reset Challenge: Reducing High-risk Drinking for Cancer Prevention",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07631013",
+      "title": "Phase 1 Study Of TROP2 CAR/IL-15 TGFBR2 KO NK Cell In Patients With Oral Premalignant Lesions",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07637630",
+      "title": "Trial in HPV Prevention for the U.S. Vietnamese Community",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07665372",
+      "title": "Liver Transplantation From Donors With HIV: Impact on Opportunistic Infections, Cancer, and Long-Term Outcomes (Expanding HOPE Liver)",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT07673367",
       "title": "Nemtabrutinib With CAR T Therapy in Relapsed/Refractory Mantle Cell Lymphoma",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     },
     {
+      "nct_id": "NCT07844694",
+      "title": "Low-Dose Sirolimus for the Treatment of RUNX1 Familial Platelet Disorder",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
       "nct_id": "NCT07845422",
       "title": "A Study of Music Therapy for Anxiety in People With Cancer",
+      "last_status": "RECRUITING",
+      "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
+    },
+    {
+      "nct_id": "NCT07931664",
+      "title": "Evaluating Photodynamic Therapy Used to Treat Cutaneous Squamous Cell Carcinoma in Situ (isSCC) on the Face, Upper Extremities & Trunk.",
       "last_status": "RECRUITING",
       "note": "not returned by the recruiting/treatment/oncology query today (status may have changed to a non-recruiting value, or the record was withdrawn)"
     }
@@ -689,12 +972,6 @@
       "facility": "loyola university medical center",
       "city": "maywood",
       "state": "NJ"
-    },
-    {
-      "nct_id": "NCT05552755",
-      "facility": "johns hopkins university school of medicine",
-      "city": "baltimore",
-      "state": "MD"
     },
     {
       "nct_id": "NCT05573126",
@@ -4331,6 +4608,18 @@
   ],
   "county_changes": [
     {
+      "county": "St. Louis city, Missouri",
+      "fips": "29510",
+      "from": 374,
+      "to": 367
+    },
+    {
+      "county": "Baltimore city, Maryland",
+      "fips": "24510",
+      "from": 320,
+      "to": 313
+    },
+    {
       "county": "Hennepin County, Minnesota",
       "fips": "27053",
       "from": 220,
@@ -4343,40 +4632,64 @@
       "to": 335
     },
     {
-      "county": "Shelby County, Tennessee",
-      "fips": "47157",
-      "from": 121,
-      "to": 127
-    },
-    {
-      "county": "New Haven County, Connecticut",
-      "fips": "09009",
-      "from": 320,
-      "to": 325
-    },
-    {
-      "county": "Orange County, Florida",
-      "fips": "12095",
-      "from": 172,
-      "to": 177
+      "county": "Marion County, Indiana",
+      "fips": "18097",
+      "from": 166,
+      "to": 160
     },
     {
       "county": "Pinellas County, Florida",
       "fips": "12103",
       "from": 81,
-      "to": 86
+      "to": 87
     },
     {
-      "county": "Los Angeles County, California",
-      "fips": "06037",
-      "from": 968,
-      "to": 972
+      "county": "Harris County, Texas",
+      "fips": "48201",
+      "from": 1053,
+      "to": 1048
     },
     {
-      "county": "Nassau County, New York",
-      "fips": "36059",
-      "from": 402,
-      "to": 406
+      "county": "Maricopa County, Arizona",
+      "fips": "04013",
+      "from": 367,
+      "to": 362
+    },
+    {
+      "county": "Santa Clara County, California",
+      "fips": "06085",
+      "from": 225,
+      "to": 220
+    },
+    {
+      "county": "Shelby County, Tennessee",
+      "fips": "47157",
+      "from": 121,
+      "to": 126
+    },
+    {
+      "county": "Miami-Dade County, Florida",
+      "fips": "12086",
+      "from": 380,
+      "to": 376
+    },
+    {
+      "county": "Allegheny County, Pennsylvania",
+      "fips": "42003",
+      "from": 342,
+      "to": 338
+    },
+    {
+      "county": "New Haven County, Connecticut",
+      "fips": "09009",
+      "from": 320,
+      "to": 324
+    },
+    {
+      "county": "DeKalb County, Georgia",
+      "fips": "13089",
+      "from": 319,
+      "to": 323
     },
     {
       "county": "Milwaukee County, Wisconsin",
@@ -4391,10 +4704,22 @@
       "to": 220
     },
     {
-      "county": "Travis County, Texas",
-      "fips": "48453",
-      "from": 150,
-      "to": 154
+      "county": "Adams County, Colorado",
+      "fips": "08001",
+      "from": 212,
+      "to": 208
+    },
+    {
+      "county": "Montgomery County, Maryland",
+      "fips": "24031",
+      "from": 198,
+      "to": 194
+    },
+    {
+      "county": "Jefferson County, Alabama",
+      "fips": "01073",
+      "from": 174,
+      "to": 170
     },
     {
       "county": "Fairbanks North Star Borough, Alaska",
@@ -4403,22 +4728,52 @@
       "to": 44
     },
     {
-      "county": "Dallas County, Texas",
-      "fips": "48113",
-      "from": 446,
-      "to": 449
+      "county": "Los Angeles County, California",
+      "fips": "06037",
+      "from": 968,
+      "to": 965
     },
     {
-      "county": "Maricopa County, Arizona",
-      "fips": "04013",
-      "from": 367,
-      "to": 364
+      "county": "New York County, New York",
+      "fips": "36061",
+      "from": 962,
+      "to": 959
     },
     {
-      "county": "DeKalb County, Georgia",
-      "fips": "13089",
-      "from": 319,
-      "to": 322
+      "county": "Suffolk County, Massachusetts",
+      "fips": "25025",
+      "from": 639,
+      "to": 636
+    },
+    {
+      "county": "Nassau County, New York",
+      "fips": "36059",
+      "from": 402,
+      "to": 405
+    },
+    {
+      "county": "Philadelphia County, Pennsylvania",
+      "fips": "42101",
+      "from": 396,
+      "to": 393
+    },
+    {
+      "county": "Cuyahoga County, Ohio",
+      "fips": "39035",
+      "from": 328,
+      "to": 325
+    },
+    {
+      "county": "Olmsted County, Minnesota",
+      "fips": "27109",
+      "from": 306,
+      "to": 303
+    },
+    {
+      "county": "Washtenaw County, Michigan",
+      "fips": "26161",
+      "from": 247,
+      "to": 244
     },
     {
       "county": "Kent County, Michigan",
@@ -4427,10 +4782,10 @@
       "to": 236
     },
     {
-      "county": "Hamilton County, Ohio",
-      "fips": "39061",
-      "from": 210,
-      "to": 213
+      "county": "Middlesex County, New Jersey",
+      "fips": "34023",
+      "from": 209,
+      "to": 212
     },
     {
       "county": "Orange County, North Carolina",
@@ -4439,10 +4794,10 @@
       "to": 196
     },
     {
-      "county": "Montgomery County, Maryland",
-      "fips": "24031",
-      "from": 198,
-      "to": 195
+      "county": "Orange County, Florida",
+      "fips": "12095",
+      "from": 172,
+      "to": 175
     },
     {
       "county": "Richmond city, Virginia",
@@ -4461,18 +4816,6 @@
       "fips": "36005",
       "from": 157,
       "to": 160
-    },
-    {
-      "county": "Tarrant County, Texas",
-      "fips": "48439",
-      "from": 136,
-      "to": 139
-    },
-    {
-      "county": "Forsyth County, North Carolina",
-      "fips": "37067",
-      "from": 119,
-      "to": 122
     },
     {
       "county": "Minnehaha County, South Dakota",
@@ -4499,10 +4842,16 @@
       "to": 47
     },
     {
-      "county": "New York County, New York",
-      "fips": "36061",
-      "from": 962,
-      "to": 964
+      "county": "Davidson County, Tennessee",
+      "fips": "47037",
+      "from": 552,
+      "to": 550
+    },
+    {
+      "county": "Cook County, Illinois",
+      "fips": "17031",
+      "from": 544,
+      "to": 542
     },
     {
       "county": "Orange County, California",
@@ -4511,28 +4860,10 @@
       "to": 438
     },
     {
-      "county": "Franklin County, Ohio",
-      "fips": "39049",
-      "from": 403,
-      "to": 405
-    },
-    {
-      "county": "King County, Washington",
-      "fips": "53033",
-      "from": 402,
-      "to": 404
-    },
-    {
       "county": "Fairfax County, Virginia",
       "fips": "51059",
       "from": 401,
       "to": 403
-    },
-    {
-      "county": "St. Louis city, Missouri",
-      "fips": "29510",
-      "from": 374,
-      "to": 372
     },
     {
       "county": "Bergen County, New Jersey",
@@ -4541,22 +4872,10 @@
       "to": 366
     },
     {
-      "county": "Baltimore city, Maryland",
-      "fips": "24510",
-      "from": 320,
-      "to": 322
-    },
-    {
-      "county": "Duval County, Florida",
-      "fips": "12031",
-      "from": 263,
-      "to": 265
-    },
-    {
-      "county": "Middlesex County, New Jersey",
-      "fips": "34023",
-      "from": 209,
-      "to": 211
+      "county": "Travis County, Texas",
+      "fips": "48453",
+      "from": 150,
+      "to": 152
     },
     {
       "county": "Jefferson County, Kentucky",
@@ -4565,16 +4884,22 @@
       "to": 146
     },
     {
+      "county": "Tarrant County, Texas",
+      "fips": "48439",
+      "from": 136,
+      "to": 138
+    },
+    {
       "county": "DuPage County, Illinois",
       "fips": "17043",
       "from": 134,
       "to": 136
     },
     {
-      "county": "Charleston County, South Carolina",
-      "fips": "45019",
-      "from": 132,
-      "to": 134
+      "county": "Forsyth County, North Carolina",
+      "fips": "37067",
+      "from": 119,
+      "to": 121
     },
     {
       "county": "Oakland County, Michigan",
@@ -4601,12 +4926,6 @@
       "to": 84
     },
     {
-      "county": "Washoe County, Nevada",
-      "fips": "32031",
-      "from": 76,
-      "to": 78
-    },
-    {
       "county": "Douglas County, Colorado",
       "fips": "08035",
       "from": 76,
@@ -4619,16 +4938,16 @@
       "to": 77
     },
     {
+      "county": "Washoe County, Nevada",
+      "fips": "32031",
+      "from": 75,
+      "to": 77
+    },
+    {
       "county": "Palm Beach County, Florida",
       "fips": "12099",
       "from": 72,
       "to": 74
-    },
-    {
-      "county": "Lee County, Florida",
-      "fips": "12071",
-      "from": 60,
-      "to": 62
     },
     {
       "county": "Washington County, Wisconsin",
@@ -4647,48 +4966,6 @@
       "fips": "12127",
       "from": 35,
       "to": 37
-    },
-    {
-      "county": "Saginaw County, Michigan",
-      "fips": "26145",
-      "from": 35,
-      "to": 37
-    },
-    {
-      "county": "Hamilton County, Indiana",
-      "fips": "18057",
-      "from": 22,
-      "to": 24
-    },
-    {
-      "county": "Osceola County, Florida",
-      "fips": "12097",
-      "from": 15,
-      "to": 17
-    },
-    {
-      "county": "Collin County, Texas",
-      "fips": "48085",
-      "from": 9,
-      "to": 11
-    },
-    {
-      "county": "Muscogee County, Georgia",
-      "fips": "13215",
-      "from": 4,
-      "to": 6
-    },
-    {
-      "county": "Chelan County, Washington",
-      "fips": "53007",
-      "from": 3,
-      "to": 1
-    },
-    {
-      "county": "Harris County, Texas",
-      "fips": "48201",
-      "from": 1053,
-      "to": 1054
     }
   ]
 }

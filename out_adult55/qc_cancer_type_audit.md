@@ -1,8 +1,8 @@
 # Cancer-type classification audit
 
-5,328 distinct condition strings across 4,285 eligible trials · 66 strings flagged · **0 not yet reviewed**
+5,266 distinct condition strings across 4,256 eligible trials · 57 strings flagged · **0 not yet reviewed**
 
-## Matched inside a longer word (41)
+## Matched inside a longer word (36)
 
 | Reviewed | Category | Condition string | Trials | Example |
 |---|---|---|---|---|
@@ -10,7 +10,6 @@
 | yes | brain_cns | Anaplastic Oligoastrocytoma | 2 | NCT02800486 |
 | yes | colorectal | Anorectal Cancer | 1 | NCT06669572 |
 | yes | sarcoma | Dermatofibrosarcoma Protuberans, Fibrosarcomatous | 1 | NCT06239272 |
-| yes | head_neck | Erythroleukoplakia | 1 | NCT03603223 |
 | yes | sarcoma | Fibrosarcoma NOS | 1 | NCT06239272 |
 | yes | other_named | Ganglioneuroblastoma | 1 | NCT03126916 |
 | yes | other_named | Ganglioneuroblastoma, Nodular | 2 | NCT03126916 |
@@ -30,12 +29,8 @@
 | yes | sarcoma | Metastatic Myxofibrosarcoma | 1 | NCT05711615 |
 | yes | sarcoma | Myxofibrosarcoma | 2 | NCT04332874 |
 | yes | sarcoma | Myxofibrosarcoma (MFS) | 1 | NCT06789172 |
-| yes | sarcoma | Neurofibromatosis | 1 | NCT07102394 |
-| yes | sarcoma | Neurofibromatosis 1 | 5 | NCT04750928 |
+| yes | sarcoma | Neurofibromatosis 1 | 3 | NCT05735717 |
 | yes | sarcoma | Neurofibromatosis 1 (NF1) | 1 | NCT06735820 |
-| yes | sarcoma | Neurofibromatosis Type 1 | 1 | NCT06541847 |
-| yes | sarcoma | Neurofibromatosis Type 1 (NF1) | 1 | NCT06961565 |
-| yes | sarcoma | Neurofibromatosis Type 1 (NF1)-Related Plexiform Neurofibromas (PNs) | 1 | NCT06961565 |
 | yes | sarcoma | Neurofibromatosis Type 2 | 1 | NCT04374305 |
 | yes | brain_cns | Oligoastrocytoma | 1 | NCT04623931 |
 | yes | liver_biliary | Pancreatobiliary Cancers | 1 | NCT07769502 |
@@ -48,7 +43,7 @@
 | yes | sarcoma | Uterine Adenosarcoma | 1 | NCT07467772 |
 | yes | sarcoma | Uterine Leiomyosarcoma | 3 | NCT05649956 |
 
-## Reads as non-neoplastic or supportive care (25)
+## Reads as non-neoplastic or supportive care (21)
 
 | Reviewed | Category | Condition string | Trials | Example |
 |---|---|---|---|---|
@@ -56,13 +51,11 @@
 | yes | mds_mpn | Acute Myeloid Leukemia With Myelodysplasia-Related Changes | 1 | NCT02727803 |
 | yes | leukemia | Acute Myeloid Leukemia, Myelodysplasia-Related | 1 | NCT05554406 |
 | yes | mds_mpn | Acute Myeloid Leukemia, Myelodysplasia-Related | 1 | NCT05554406 |
-| yes | gastric_esophageal | Barretts Esophagus With Dysplasia | 1 | NCT05753748 |
 | yes | brain_cns | Benign Centrally-Located Intracranial Tumors | 1 | NCT03028246 |
-| yes | prostate | Benign Prostatic Hyperplasia | 2 | NCT05148156 |
+| yes | prostate | Benign Prostatic Hyperplasia | 1 | NCT05148156 |
 | yes | breast | Breast Cancer Survivor | 2 | NCT06728579 |
 | yes | gynecologic | Endometrial Hyperplasia | 2 | NCT05903131 |
-| yes | colorectal | Familial Adenomatous Polyposis | 1 | NCT05552755 |
-| yes | colorectal | Familial Adenomatous Polyposis (FAP) | 2 | NCT05919264 |
+| yes | colorectal | Familial Adenomatous Polyposis (FAP) | 1 | NCT05919264 |
 | yes | mds_mpn | Hematopoetic Myelodysplasia | 1 | NCT06904066 |
 | yes | liver_biliary | Hepatitis B Virus Related Hepatocellular Carcinoma | 1 | NCT05417932 |
 | yes | liver_biliary | Hepatopancreaticobiliary and Foregut Operations | 1 | NCT06562179 |
@@ -72,8 +65,6 @@
 | yes | breast | Lymphedema, Breast Cancer | 2 | NCT04888975 |
 | yes | melanoma_skin | Merkel Cell Polyomavirus Infection | 1 | NCT02479698 |
 | yes | mds_mpn | Myelodysplasia | 4 | NCT03314974 |
-| yes | head_neck | Oral Cavity Dysplasia | 1 | NCT05865028 |
-| yes | head_neck | Oropharyngeal Dysplasia | 1 | NCT05865028 |
 | yes | prostate | Prostatic Hyperplasia | 1 | NCT06161506 |
 | yes | brain_cns | Survivors of Pediatric Brain Tumors | 1 | NCT07923370 |
 | yes | bladder_urothelial | Urinary Tract Infection | 1 | NCT06689176 |

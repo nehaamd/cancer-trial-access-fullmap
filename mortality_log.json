@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "period": "2020-2024",
  "tertiles_all": [
   151.4,
@@ -7,20 +7,20 @@
  ],
  "national": {
   "counties_classified": 3083,
-  "hh_counties": 477,
-  "hh_pop55": 3379674,
-  "hh_deaths": 27453,
+  "hh_counties": 476,
+  "hh_pop55": 3377301,
+  "hh_deaths": 27430,
   "hh_small": 84,
   "cells": {
-   "hh": 477,
-   "h_only": 530,
-   "l_only": 777,
-   "neither": 1299
+   "hh": 476,
+   "h_only": 531,
+   "l_only": 776,
+   "neither": 1300
   },
   "tertile_low_access": {
-   "1": 438,
-   "2": 339,
-   "3": 477
+   "1": 439,
+   "2": 337,
+   "3": 476
   },
   "tertile_counties": {
    "1": 1098,

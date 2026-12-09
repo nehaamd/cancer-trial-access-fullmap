@@ -27,13 +27,13 @@
   "cosponsor_rows": 39,
   "counties": 3143,
   "districts": 436,
-  "facilities": 5060,
+  "facilities": 5051,
   "facilities_unresolved": 1182,
   "history": 15,
   "nci": 67,
   "senators": 100,
   "states": 51,
-  "trials": 4029
+  "trials": 4000
  },
  "demographics": {
   "aian_zero_district_nulls": 313,
@@ -145,7 +145,7 @@
  },
  "medn_nulls_last": {
   "last_ids_are_null": true,
-  "nulls": 34,
+  "nulls": 37,
   "tail5_ids": [
    "02230",
    "02060",
@@ -165,19 +165,19 @@
   "sum": 30460
  },
  "national": {
-  "by_rucc_9_pct_lt20": 71.5,
+  "by_rucc_9_pct_lt20": 71.4,
   "counties_by_class_2": 671,
   "deaths": {
    "cells": {
-    "h_only": 530,
-    "hh": 477,
-    "l_only": 777,
-    "neither": 1299
+    "h_only": 531,
+    "hh": 476,
+    "l_only": 776,
+    "neither": 1300
    },
    "counties_classified": 3083,
-   "hh_counties": 477,
-   "hh_deaths": 27453,
-   "hh_pop55": 3379674,
+   "hh_counties": 476,
+   "hh_deaths": 27430,
+   "hh_pop55": 3377301,
    "hh_small": 84,
    "pop55_classified": 99993773,
    "tertile_counties": {
@@ -186,9 +186,9 @@
     "3": 1007
    },
    "tertile_low_access": {
-    "1": 438,
-    "2": 339,
-    "3": 477
+    "1": 439,
+    "2": 337,
+    "3": 476
    },
    "top": [
     {
@@ -316,15 +316,15 @@
   },
   "need": {
    "cells": {
-    "hb_la": 488,
-    "hb_ok": 1034,
-    "lb_la": 812,
-    "lb_ok": 796
+    "hb_la": 487,
+    "hb_ok": 1035,
+    "lb_la": 811,
+    "lb_ok": 797
    },
    "counties_classified": 3130,
-   "hb_la_cases": 89331,
-   "hb_la_counties": 488,
-   "hb_la_pop55": 4334169,
+   "hb_la_cases": 89283,
+   "hb_la_counties": 487,
+   "hb_la_pop55": 4331796,
    "hb_la_small_numbers": 23,
    "top": [
     "12073",
@@ -359,7 +359,7 @@
    "West Virginia",
    "Wyoming"
   ],
-  "trials_listed_here": 4029
+  "trials_listed_here": 4000
  },
  "oh_by_metro": {
   "metro": {
@@ -375,15 +375,15 @@
   }
  },
  "ops": {
-  "center_gt_wmean": 1110,
+  "center_gt_wmean": 1108,
   "districts_intersect_48215": [
    "TX-15",
    "TX-34"
   ],
   "name_contains_hidalgo": 2,
-  "no_route_island": 18,
-  "no_route_not_null": 35,
-  "no_route_null": 3108,
+  "no_route_island": 21,
+  "no_route_not_null": 38,
+  "no_route_null": 3105,
   "states_in_tx_ok": [
    "OK",
    "TX"
@@ -633,7 +633,7 @@
   "tx_nonmetro_pct_lt100": 87.2,
   "tx_pct_lt20": 19.6,
   "tx_sum_county_pop55": 7398511,
-  "tx_trials_distinct": 1467,
+  "tx_trials_distinct": 1456,
   "va_cosponsoring": 1
  },
  "tie_break": {
@@ -642,16 +642,16 @@
    "01089",
    "48061"
   ],
-  "n": 1070
+  "n": 1068
  },
  "trials": {
-  "national": 4029,
-  "national_lung": 552,
-  "national_min_age_at_most_18": 3893,
-  "national_phase3": 387,
-  "tx_distinct": 1467,
+  "national": 4000,
+  "national_lung": 553,
+  "national_min_age_at_most_18": 3868,
+  "national_phase3": 385,
+  "tx_distinct": 1456,
   "tx_keyword_pembrolizumab": 178,
-  "tx_state_data": 1467
+  "tx_state_data": 1456
  },
  "tx_agg": {
   "count": 254,

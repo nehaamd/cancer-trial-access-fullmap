@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-08 00:33 UTC",
+ "checked": "2026-12-09 04:06 UTC",
  "page": "docs/find.html, People who can help",
  "note": "Opens = the page answered an automated request. It does not show that the page still says what the help list says (tests/help_groups.md).",
  "summary": {
   "checked": 21,
-  "opens": 14,
+  "opens": 15,
   "moved": 1,
   "did_not_open": 0,
-  "could_not_tell": 6
+  "could_not_tell": 5
  },
  "links": [
   {
@@ -97,8 +97,7 @@
   {
    "for": "pancreatic",
    "url": "https://pancan.org/facing-pancreatic-cancer/patient-services/",
-   "result": "could not tell",
-   "detail": "status 526 in a browser too, page titled 'pancan.org | 526: Invalid SSL certificate'"
+   "result": "opens"
   },
   {
    "for": "prostate",
@@ -113,8 +112,7 @@
   {
    "for": "blood",
    "url": "https://bloodcancerunited.org/resources/patients/clinical-trial-support-center-ctsc",
-   "result": "opens",
-   "detail": "in a browser; the site refuses a plain automated request"
+   "result": "opens"
   },
   {
    "for": "nci",

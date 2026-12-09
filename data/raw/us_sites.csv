@@ -1541,13 +1541,6 @@ NCT06066346,Memorial Sloan Kettering Suffolk - Commack (Limited Protocol Activit
 NCT06066346,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Harrison,36,NY,10604,RECRUITING
 NCT06066346,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
 NCT06066346,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Uniondale,36,NY,11553,RECRUITING
-NCT06698003,Memorial Sloan Kettering at Basking Ridge (All protocol activities),Basking Ridge,34,NJ,07920,RECRUITING
-NCT06698003,Memorial Sloan Kettering Monmouth (All protocol activities),Middletown,34,NJ,07748,RECRUITING
-NCT06698003,Memorial Sloan Kettering Bergen (All Protocol Activities),Montvale,34,NJ,07645,RECRUITING
-NCT06698003,Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (All protocol activities),Commack,36,NY,11725,RECRUITING
-NCT06698003,Memorial Sloan Kettering Westchester (All protocol activities),Harrison,36,NY,10604,RECRUITING
-NCT06698003,Memorial Sloan Kettering Cancer Center (All Protocol Activities),New York,36,NY,10065,RECRUITING
-NCT06698003,Memorial Sloan Kettering Nassau (All protocol activities),Uniondale,36,NY,11553,RECRUITING
 NCT06445062,Ironwood Cancer and Research Centers,Chandler,04,AZ,85224,RECRUITING
 NCT06445062,Mayo Clinic Hospital,Phoenix,04,AZ,85054,RECRUITING
 NCT06445062,HonorHealth Research Institute,Scottsdale,04,AZ,85258,RECRUITING
@@ -6800,7 +6793,6 @@ NCT06667141,Tennessee Oncology,Franklin,47,TN,37067,RECRUITING
 NCT06667141,The University of Texas MD Anderson Cancer Center,Houston,48,TX,77054,RECRUITING
 NCT06667141,NEXT Oncology,San Antonio,48,TX,78229,RECRUITING
 NCT06667141,Next Virginia,Fairfax,51,VA,22031,RECRUITING
-NCT07844694,OHSU Knight Cancer Institute,Portland,41,OR,97239,RECRUITING
 NCT05770531,Vanderbilt University/Ingram Cancer Center,Nashville,47,TN,37232,RECRUITING
 NCT06034002,City of Hope Medical Center,Duarte,06,CA,91010,RECRUITING
 NCT06034002,Stanford Cancer Institute,Palo Alto,06,CA,94304,RECRUITING
@@ -9566,6 +9558,7 @@ NCT07221357,"Northwest Cancer Specialists, P.C.",Vancouver,53,WA,98684,RECRUITIN
 NCT07148050,Seattle Children's Hospital,Seattle,53,WA,98105,RECRUITING
 NCT06849713,Massachusetts General Hospital,Boston,25,MA,02114,RECRUITING
 NCT06849713,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
+NCT06496659,Northwestern University,Chicago,17,IL,60611,RECRUITING
 NCT02468024,Curtis and Elizabeth Anderson Cancer,Savannah,13,GA,31404,RECRUITING
 NCT02468024,Meridian Health System,Neptune City,34,NJ,07753,RECRUITING
 NCT02468024,SUNY - Upsate Medical Centre,Syracuse,36,NY,13210,RECRUITING
@@ -14299,7 +14292,6 @@ NCT07326566,"Huntsman Cancer Institute, University of Utah",Salt Lake City,49,UT
 NCT07326566,Inova Schar Cancer Institute,Fairfax,51,VA,22031,RECRUITING
 NCT07326566,VCU Massey Comprehensive Cancer Center,Richmond,51,VA,23298,RECRUITING
 NCT07326566,University of Wisconsin Carbone Cancer Center,Madison,55,WI,53792,RECRUITING
-NCT07120295,Universtiy of Colorado Hospital,Aurora,08,CO,80045,RECRUITING
 NCT05533775,Children's Hospital of Alabama,Birmingham,01,AL,35233,RECRUITING
 NCT05533775,UCSF Benioff Children's Hospital Oakland,Oakland,06,CA,94609,RECRUITING
 NCT05533775,Kaiser Permanente Oakland Medical Center,Oakland,06,CA,94611,RECRUITING
@@ -14686,6 +14678,7 @@ NCT06797635,SCRI Oncology Partners ( Site 7000),Nashville,47,TN,37203,RECRUITING
 NCT06797635,Texas Oncology - DFW ( Site 8000),Dallas,48,TX,75246,RECRUITING
 NCT06797635,Houston Methodist Hospital ( Site 0022),Houston,48,TX,77030,RECRUITING
 NCT06797635,Virginia Oncology Associates (VOA) ( Site 8001),Norfolk,51,VA,23502,RECRUITING
+NCT07224776,Brigham and Women's Hospital,Boston,25,MA,02115,RECRUITING
 NCT06504368,NEXT Oncology,Irving,48,TX,75039,RECRUITING
 NCT06504368,Next Oncology,San Antonio,48,TX,78229,RECRUITING
 NCT06104618,Mayo Clinic Hospital in Arizona,Phoenix,04,AZ,85054,RECRUITING
@@ -14764,6 +14757,7 @@ NCT04616560,Saint Jude Children's Research Hospital,Memphis,47,TN,38105,RECRUITI
 NCT04616560,UT Southwestern/Simmons Cancer Center-Dallas,Dallas,48,TX,75390,RECRUITING
 NCT04616560,Baylor College of Medicine/Dan L Duncan Comprehensive Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT04616560,Seattle Children's Hospital,Seattle,53,WA,98105,RECRUITING
+NCT05561907,Robert Wood Johnson University Hospital,New Brunswick,34,NJ,08901,RECRUITING
 NCT05417321,Horizon Oncology,Lafayette,18,IN,47905,RECRUITING
 NCT05417321,Next Oncology,San Antonio,48,TX,78229,RECRUITING
 NCT05417321,Summit Cancer Centers,Spokane,53,WA,99216,RECRUITING
@@ -14785,7 +14779,6 @@ NCT06057935,Memorial Sloan Kettering Westchester (Limited Protocol Activites),Ha
 NCT06057935,Memorial Sloan Kettering Cancer Center (All Protocol Activities),New York,36,NY,10065,RECRUITING
 NCT06057935,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Uniondale,36,NY,11553,RECRUITING
 NCT06057935,Allegheny Health Network (Data Collection Only),Pittsburgh,42,PA,15212,RECRUITING
-NCT07264790,Duke Health,Durham,37,NC,27710,RECRUITING
 NCT07082920,Florida Cancer Specialists,Sarasota,12,FL,34232,RECRUITING
 NCT07082920,Columbia University Medical Center,New York,36,NY,10032,RECRUITING
 NCT07082920,University Hospitals Cleveland Medical Center,Cleveland,39,OH,44106,RECRUITING
@@ -15591,13 +15584,6 @@ NCT06175000,Pennsylvania State University,Hershey,42,PA,17033,RECRUITING
 NCT06175000,University of Vermont,Burlington,50,VT,05405,RECRUITING
 NCT06175000,University of Virginia,Charlottesville,51,VA,22903,RECRUITING
 NCT06175000,Ivy Center for Advanced Brain Tumor Treatment; Swedish Neuroscience Institute,Seattle,53,WA,98122,RECRUITING
-NCT04098744,Florida Gynecologic Oncology,Fort Myers,12,FL,33905,RECRUITING
-NCT04098744,University of Michigan,Ann Arbor,26,MI,48109,RECRUITING
-NCT04098744,Cleveland Clinic Fairview Hospital,Cleveland,39,OH,44111,RECRUITING
-NCT04098744,Cleveland Clinic Foundation,Cleveland,39,OH,44195,RECRUITING
-NCT04098744,Hillcrest Hospital,Mayfield Heights,39,OH,44124,RECRUITING
-NCT04098744,The Harris Health System (L.B.J Hospital),Houston,48,TX,77026,RECRUITING
-NCT04098744,"University of Texas, M.D. Anderson",Houston,48,TX,77030,RECRUITING
 NCT06234098,CBCC Global Research Site 001,Scottsdale,04,AZ,85258,RECRUITING
 NCT06234098,CBCC Global Research Site 007,El Segundo,06,CA,90245,RECRUITING
 NCT06234098,CBCC Global Research Site 008,Santa Monica,06,CA,90403,RECRUITING
@@ -15840,11 +15826,6 @@ NCT06975293,Fred Hutchinson Cancer Center,Seattle,53,WA,98109,RECRUITING
 NCT07647432,University of Illinois at Chicago,Chicago,17,IL,60608,RECRUITING
 NCT05030298,Mayo Clinic in Arizona,Phoenix,04,AZ,85054,RECRUITING
 NCT05030298,Mayo Clinic in Florida,Jacksonville,12,FL,32224-9980,RECRUITING
-NCT06075264,Florida Gynecologic Oncology,Fort Myers,12,FL,33905,RECRUITING
-NCT06075264,Ascension St. Vincent,Indianapolis,18,IN,46260,RECRUITING
-NCT06075264,Cleveland Clinic Fairview Hospital,Cleveland,39,OH,44111,RECRUITING
-NCT06075264,Cleveland Clinic Foundation,Cleveland,39,OH,44195,RECRUITING
-NCT06075264,Hillcrest Hospital,Mayfield Heights,39,OH,44124,RECRUITING
 NCT06780098,University of Kentucky Chandler Medical Center ( Site 0019),Lexington,21,KY,40536-0293,RECRUITING
 NCT06780098,MedStar Franklin Square Medical Center ( Site 0033),Baltimore,24,MD,21237,RECRUITING
 NCT06780098,Texas Oncology - DFW ( Site 8003),Dallas,48,TX,75246-2046,RECRUITING
@@ -16648,7 +16629,6 @@ NCT06910306,Honor Health,Scottsdale,04,AZ,85260,RECRUITING
 NCT06910306,NYU Langone Health,New York,36,NY,10016,RECRUITING
 NCT06910306,Ohio State University Medical Center,Columbus,39,OH,43210,RECRUITING
 NCT06493552,Sarcoma Oncology Center,Santa Monica,06,CA,90403,RECRUITING
-NCT05949099,Stanford University,Palo Alto,06,CA,94395,RECRUITING
 NCT07572136,National Institutes of Health Clinical Center,Bethesda,24,MD,20892,RECRUITING
 NCT06184321,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT07287098,USC/Norris Comprehensive Cancer Center,Los Angeles,06,CA,90033,RECRUITING
@@ -17761,7 +17741,6 @@ NCT07572006,Rutgers Cancer Institute of New Jersey,Piscataway,34,NJ,08854,RECRUI
 NCT07572006,NYU Langone Health,New York,36,NY,10016,RECRUITING
 NCT07572006,Sarah Cannon Cancer Institute,Nashville,47,TN,37203,RECRUITING
 NCT07572006,MD Anderson Cancer Center - University of Texas,Houston,48,TX,77030,RECRUITING
-NCT07420101,Connecticut Children's Medical Center,Hartford,09,CT,06106,RECRUITING
 NCT07017829,Roswell Park Cancer Institute,Buffalo,36,NY,14263,RECRUITING
 NCT07432295,I-Mab Site 1016,Goodyear,04,AZ,85338,RECRUITING
 NCT07432295,I-MAB Site 1005,Duarte,06,CA,91010,RECRUITING
@@ -17793,7 +17772,6 @@ NCT07426757,Sarah Cannon Research Institute - Pharmacy,Nashville,47,TN,37203,REC
 NCT07426757,SCRI Oncology Partners,Nashville,47,TN,37203,RECRUITING
 NCT07426757,Tristar BMT,Nashville,47,TN,37203,RECRUITING
 NCT07426757,TriStar Centennial Medical center,Nashville,47,TN,37203,RECRUITING
-NCT05865028,University of Miami,Miami,12,FL,33136,RECRUITING
 NCT05365581,University of California Irvine Medical Center,Orange,06,CA,92868,RECRUITING
 NCT05365581,Northwestern University,Chicago,17,IL,60611,RECRUITING
 NCT05365581,University of Kansas Cancer Center,Westwood,20,KS,66205,RECRUITING
@@ -18568,7 +18546,6 @@ NCT06551142,GSK Investigational Site,Tyler,48,TX,75702,RECRUITING
 NCT06551142,GSK Investigational Site,West Valley City,49,UT,84119,RECRUITING
 NCT06551142,GSK Investigational Site,Norfolk,51,VA,23502,RECRUITING
 NCT06810583,St. Jude Children's Research Hospital,Memphis,47,TN,38105,RECRUITING
-NCT06159166,Johns Hopkins Hospital,Baltimore,24,MD,21287,RECRUITING
 NCT06343402,O'Neal Comprehensive Cancer Center at UAB,Birmingham,01,AL,35233,RECRUITING
 NCT06343402,University of California - San Diego Moores Cancer Center,La Jolla,06,CA,92093,RECRUITING
 NCT06343402,UCI Health,Orange,06,CA,92868,RECRUITING
@@ -18848,7 +18825,6 @@ NCT06784193,SCRI Oncology Partners,Nashville,47,TN,37203,RECRUITING
 NCT06784193,Tennessee Oncology,Nashville,47,TN,37203,RECRUITING
 NCT06784193,START - San Antonio,San Antonio,48,TX,78229,RECRUITING
 NCT06784193,START - Mountain Region,West Valley City,49,UT,84119,RECRUITING
-NCT07931664,Center for Clinical and Cosmetic Research,Aventura,12,FL,33180,RECRUITING
 NCT06078709,Mayo Clinic in Rochester,Rochester,27,MN,55905,RECRUITING
 NCT07276399,Ironwood Cancer and Research Center,Chandler,04,AZ,85224,RECRUITING
 NCT07276399,University of Arizona Cancer Center,Tucson,04,AZ,85719,RECRUITING
@@ -19058,7 +19034,6 @@ NCT07028853,"Northwest Medical Specialties, PLLC",Puyallup,53,WA,98373,RECRUITIN
 NCT07028853,"Northwest Medical Specialties, PLLC",Tacoma,53,WA,98405,RECRUITING
 NCT07028853,University of Wisconsin Carbone Cancer Center - Eastpark Medical Center,Madison,55,WI,53718,RECRUITING
 NCT07028853,University of Wisconsin Carbone Cancer Center - University Hospital,Madison,55,WI,53792,RECRUITING
-NCT07102394,Johns Hopkins University,Baltimore,24,MD,21287,RECRUITING
 NCT07277322,Icahn School of Medicine at Mount Sinai,New York,36,NY,10029,RECRUITING
 NCT07114601,City of Hope,Duarte,06,CA,91010,RECRUITING
 NCT07114601,"University of California, Los Angeles (UCLA)",Santa Monica,06,CA,90404,RECRUITING
@@ -19870,6 +19845,7 @@ NCT05464810,Grady Healthcare System,Atlanta,13,GA,30303,RECRUITING
 NCT05464810,Emory University Hospital Midtown,Atlanta,13,GA,30308,RECRUITING
 NCT05464810,Emory University Hospital/Winship Cancer Institute,Atlanta,13,GA,30322,RECRUITING
 NCT05464810,Emory Saint Joseph's Hospital,Atlanta,13,GA,30342,RECRUITING
+NCT04700527,Flora Danquah,Chapel Hill,37,NC,27599,RECRUITING
 NCT03959085,Children's Hospital of Alabama,Birmingham,01,AL,35233,RECRUITING
 NCT03959085,USA Health Strada Patient Care Center,Mobile,01,AL,36604,RECRUITING
 NCT03959085,Providence Alaska Medical Center,Anchorage,02,AK,99508,RECRUITING
@@ -20910,7 +20886,6 @@ NCT05702229,Research Site,Los Angeles,06,CA,90017,RECRUITING
 NCT05702229,Research Site,Baton Rouge,22,LA,70817,RECRUITING
 NCT05702229,Research Site,Grand Rapids,26,MI,49503,RECRUITING
 NCT05702229,Research Site,New York,36,NY,10065,RECRUITING
-NCT07210775,OralCare PreCancer and Pain Clinic,Los Angeles,06,CA,90089,RECRUITING
 NCT07076212,Hollings Cancer Center at Medical University of South Carolina,Charleston,45,SC,29425,RECRUITING
 NCT07076212,Medical University of South Carolina Hollings Cancer Center,Charleston,45,SC,29425,RECRUITING
 NCT06072781,HonorHealth,Phoenix,04,AZ,85016,RECRUITING
@@ -26731,34 +26706,6 @@ NCT07049055,Columbia University Irving Medical Center,New York,36,NY,10032,RECRU
 NCT07049055,Taylor Cancer Center,Maumee,39,OH,43537,RECRUITING
 NCT07591649,"Mark Juckett, MD",Minneapolis,27,MN,55455,RECRUITING
 NCT05312255,Roswell Park Cancer Institute,Buffalo,36,NY,14263,RECRUITING
-NCT05753748,University of Alabama at Birmingham,Birmingham,01,AL,35924,RECRUITING
-NCT05753748,Mayo Clinic,Scottsdale,04,AZ,85259,RECRUITING
-NCT05753748,"University of California, Los Angeles",Los Angeles,06,CA,90095,RECRUITING
-NCT05753748,Kaiser Permanente Oakland Medical Center,Oakland,06,CA,94611,RECRUITING
-NCT05753748,Kaiser Permanente,San Jose,06,CA,95119,RECRUITING
-NCT05753748,University of Colorado,Aurora,08,CO,80045,RECRUITING
-NCT05753748,Mayo Clinic,Jacksonville,12,FL,32224,RECRUITING
-NCT05753748,Northwestern Memorial Hospital,Chicago,17,IL,60611,RECRUITING
-NCT05753748,Indiana University Melvin & Bren Simon Cancer Center,Indianapolis,18,IN,46202,RECRUITING
-NCT05753748,Johns Hopkins Universtiy,Baltimore,24,MD,21205,RECRUITING
-NCT05753748,Beth Israel Deaconess Medical Center,Boston,25,MA,02215,RECRUITING
-NCT05753748,University of Michigan,Ann Arbor,26,MI,48109,RECRUITING
-NCT05753748,Mayo Clinic,Rochester,27,MN,55905,RECRUITING
-NCT05753748,Washington University in St. Louis,St Louis,29,MO,63110,RECRUITING
-NCT05753748,Dartmouth-Hitchcock Medical Center,Lebanon,33,NH,03756,RECRUITING
-NCT05753748,Cooper University Hospital,Camden,34,NJ,08103,RECRUITING
-NCT05753748,Long Island Jewish Medical Center,Manhasset,36,NY,11030,RECRUITING
-NCT05753748,Columbia Universtiy,New York,36,NY,10032,RECRUITING
-NCT05753748,University of Rochester Medical Center,Rochester,36,NY,14642,RECRUITING
-NCT05753748,University of North Carolina School of Medicine,Chapel Hill,37,NC,27599,RECRUITING
-NCT05753748,Cleveland VA Medical Research and Education Foundation,Cleveland,39,OH,35294,RECRUITING
-NCT05753748,University Hospitals Cleveland Medical Center Case Western University,Cleveland,39,OH,44106,RECRUITING
-NCT05753748,Cleveland Clinic Foundation,Cleveland,39,OH,44195,RECRUITING
-NCT05753748,"University of Pennsylania, Perelman School of Medicine",Philadelphia,42,PA,19104,RECRUITING
-NCT05753748,University of Pittsburgh Medical Center,Pittsburgh,42,PA,15213,RECRUITING
-NCT05753748,Medical University of South Carolina,Charleston,45,SC,29425,RECRUITING
-NCT05753748,Baylor University Medical Center,Dallas,48,TX,75246,RECRUITING
-NCT05753748,The University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT07694726,UPMC Presbyterian Hospital and UPMC Shadyside Hospital,Pittsburgh,42,PA,15213,RECRUITING
 NCT07190248,Central Alabama Research ( Site 0108),Birmingham,01,AL,35209,RECRUITING
 NCT07190248,Beverly Hills Cancer Center ( Site 0142),Beverly Hills,06,CA,90211,RECRUITING
@@ -28406,17 +28353,6 @@ NCT04928677,Children's Healthcare of Atlanta (Data Collection Only),Atlanta,13,G
 NCT04928677,Dana Farber Cancer Institute (Data Collection Only),Boston,25,MA,02115,RECRUITING
 NCT04928677,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
 NCT04928677,Cincinnati Children's Hospital Medical Center,Cincinnati,39,OH,45229,RECRUITING
-NCT03295981,University of California - Los Angeles,Los Angeles,06,CA,90404,RECRUITING
-NCT03295981,University of Miami,Miami,12,FL,33136,RECRUITING
-NCT03295981,Indiana University,Indianapolis,18,IN,46202,RECRUITING
-NCT03295981,University of Iowa,Iowa City,19,IA,52242,RECRUITING
-NCT03295981,Johns Hopkins University Hospital,Baltimore,24,MD,21287,RECRUITING
-NCT03295981,Massachusetts General Hospital,Boston,25,MA,02114,RECRUITING
-NCT03295981,Boston Children's Hospital,Boston,25,MA,02115,RECRUITING
-NCT03295981,Beth Israel Deaconess Medical Center,Boston,25,MA,02215,RECRUITING
-NCT03295981,Saint Louis University,St Louis,29,MO,63110,RECRUITING
-NCT03295981,University of Oklahoma,Oklahoma City,40,OK,73104,RECRUITING
-NCT03295981,Allegheny-Singer Research Institute,Pittsburgh,42,PA,15212,RECRUITING
 NCT07167381,First Ascent Biomedical,Miami,12,FL,33183,RECRUITING
 NCT06796907,GSK Investigational Site,La Jolla,06,CA,92093,RECRUITING
 NCT06796907,GSK Investigational Site,Aurora,08,CO,80045-2517,RECRUITING
@@ -29485,14 +29421,6 @@ NCT06236724,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT04421560,Dana Farber Cancer Institute,Boston,25,MA,02115,RECRUITING
 NCT04421560,Beth Israel Deaconess Medical Center,Boston,25,MA,02215,RECRUITING
 NCT04421560,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
-NCT05552755,Johns Hopkins University School of Medicine,Baltimore,24,MD,21205,RECRUITING
-NCT05552755,Washington University School of Medicine,St Louis,29,MO,63110,RECRUITING
-NCT05552755,University of Pennsylvania,Philadelphia,42,PA,19104,RECRUITING
-NCT05552755,Vanderbilt Digestive Center,Nashville,47,TN,37232,RECRUITING
-NCT05552755,Genetic Cancer Prevention Clinic - UT Southwestern,Dallas,48,TX,75390,RECRUITING
-NCT05552755,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
-NCT05552755,Huntsman Cancer Institute and University of Utah,Salt Lake City,49,UT,84112,RECRUITING
-NCT05552755,Benaroya Research Institute at Virginia Mason,Seattle,53,WA,98101,RECRUITING
 NCT03947385,UCLA Medical Center,Los Angeles,06,CA,90095,RECRUITING
 NCT03947385,SCRI - Denver,Denver,08,CO,80218,RECRUITING
 NCT03947385,Duke University Medical Center,Durham,37,NC,27710,RECRUITING
@@ -30219,7 +30147,6 @@ NCT04566328,Marshfield Medical Center - Weston,Weston,55,WI,54476,RECRUITING
 NCT04566328,Marshfield Clinic - Wisconsin Rapids Center,Wisconsin Rapids,55,WI,54494,RECRUITING
 NCT07439211,Brigham and Women's Hospital,Boston,25,MA,02115,RECRUITING
 NCT07439211,Dana Farber Cancer Institute,Boston,25,MA,02115,RECRUITING
-NCT05891769,Stanford Hospital and Clinics,Stanford,06,CA,94305,RECRUITING
 NCT07574541,National Institutes of Health Clinical Center,Bethesda,24,MD,20892,RECRUITING
 NCT05498792,Fox Chase Cancer Center,Philadelphia,42,PA,19111,RECRUITING
 NCT07354100,University of Chicago Medicine Comprehensive Cancer Center,Chicago,17,IL,60637,RECRUITING
@@ -30487,7 +30414,6 @@ NCT05765812,South Texas Accelerated Research Therapeutics (START),San Antonio,48
 NCT05765812,Huntsman Cancer Institute,Salt Lake City,49,UT,84112,RECRUITING
 NCT05765812,Fred Hutchinson Cancer Research Center,Seattle,53,WA,98109,RECRUITING
 NCT06483100,Washington University School of Medicine,St Louis,29,MO,63110,RECRUITING
-NCT06949800,"University of California, San Francisco",San Francisco,06,CA,94143,RECRUITING
 NCT07278479,University of Miami,Miami,12,FL,33136,RECRUITING
 NCT07278479,Moffitt Cancer Center,Tampa,12,FL,33612,RECRUITING
 NCT07278479,Emory University Hospital,Atlanta,13,GA,30322,RECRUITING
@@ -30742,6 +30668,13 @@ NCT05901519,Rogel Comprehensive Cancer Center,Ann Arbor,26,MI,48187,RECRUITING
 NCT06209619,Ohio State University Comprehensive Cancer Center,Columbus,39,OH,43210,RECRUITING
 NCT02143830,Cincinnati Children's Hospital Medical Center,Cincinnati,39,OH,45229,RECRUITING
 NCT02143830,Fred Hutchinson Cancer Research Center,Seattle,53,WA,98109,RECRUITING
+NCT06801067,Memoral Sloan Kettering at Basking Ridge (Limited Protocol Activities),Basking Ridge,34,NJ,07920,RECRUITING
+NCT06801067,Memorial Sloan Kettering Monmouth (All Protocol Activities),Middletown,34,NJ,07748,RECRUITING
+NCT06801067,Memorial Sloan Kettering Bergen (All Protocol Activities),Montvale,34,NJ,07645,RECRUITING
+NCT06801067,Memorial Sloan Kettering Suffolk-Commack (Limited protocol activity),Commack,36,NY,11725,RECRUITING
+NCT06801067,Memorial Sloan Kettering Westchester (Limited Protocol Activities),Harrison,36,NY,10604,RECRUITING
+NCT06801067,Memorial Sloan Kettering Cancer Center (All Protocol Activities),New York,36,NY,10065,RECRUITING
+NCT06801067,Memorial Sloan Kettering Nassau (Limited protocol activities),Rockville Centre,36,NY,11553,RECRUITING
 NCT05856981,Henry Ford Cancer Institute,Detroit,26,MI,48202,RECRUITING
 NCT05856981,Washington University Medical Campus,St Louis,29,MO,63110,RECRUITING
 NCT05856981,Atrium Health Carolinas Medical Center,Charlotte,37,NC,28203,RECRUITING
@@ -31352,7 +31285,6 @@ NCT06568939,Northwest Medical Specialties Tacoma /ID# 270534,Tacoma,53,WA,98405,
 NCT07743086,Karmanos Cancer Institute,Detroit,26,MI,48201,RECRUITING
 NCT06390956,Washington University,St Louis,29,MO,63130,RECRUITING
 NCT06390956,Huntsman Cancer Institute at University of Utah,Salt Lake City,49,UT,84112,RECRUITING
-NCT07637630,Northwestern University,Chicago,17,IL,60611,RECRUITING
 NCT07415005,The University of Texas M. D. Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT04300556,Stanford Women's Cancer Center,Palo Alto,06,CA,94304,RECRUITING
 NCT04300556,Moffitt Cancer Center and Research Institute,Tampa,12,FL,33612,RECRUITING
@@ -31458,6 +31390,7 @@ NCT07073547,Research Site,New York,36,NY,10016,RECRUITING
 NCT07073547,Research Site,Nashville,47,TN,37203,RECRUITING
 NCT07073547,Research Site,Houston,48,TX,77030,RECRUITING
 NCT07073547,Research Site,Charlottesville,51,VA,22903,RECRUITING
+NCT06886516,Beth Israel Deaconess Medical Center,Boston,25,MA,02215,RECRUITING
 NCT01684904,Loma Linda University Medical Center,Loma Linda,06,CA,92354,RECRUITING
 NCT07148947,Fred Hutch/University of Washington Cancer Consortium,Seattle,53,WA,98109,RECRUITING
 NCT07182149,Normunity Investigational Site,Denver,08,CO,80220,RECRUITING
@@ -32239,7 +32172,6 @@ NCT05372614,Ohio State University Comprehensive Cancer Center,Columbus,39,OH,432
 NCT05372614,UT MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT05372614,University of Wisconsin Carbone Cancer Center - Eastpark Medical Center,Madison,55,WI,53718,RECRUITING
 NCT05372614,University of Wisconsin Carbone Cancer Center - University Hospital,Madison,55,WI,53792,RECRUITING
-NCT07862114,GSK Investigational Site,Austin,48,TX,78744,RECRUITING
 NCT07544589,City of Hope,Duarte,06,CA,91010,RECRUITING
 NCT07544589,Hoag Memorial Hospital Presbyterian,Newport Beach,06,CA,92663,RECRUITING
 NCT07544589,Moffitt Cancer Center,Tampa,12,FL,33612,RECRUITING
@@ -32342,7 +32274,6 @@ NCT06010329,University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RE
 NCT06010329,Virginia Cancer Specialists,Fairfax,51,VA,22031,RECRUITING
 NCT07617337,The University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT06562179,AdventhHealth,Tampa,12,FL,33613,RECRUITING
-NCT05879146,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT02781883,UCLA Medical Center,Los Angeles,06,CA,90095,RECRUITING
 NCT02781883,Georgia Cancer Center at Augusta University,Augusta,13,GA,30912,RECRUITING
 NCT02781883,University of Kansas Cancer Center,Fairway,20,KS,66205,RECRUITING
@@ -32976,9 +32907,7 @@ NCT06656494,Medical College of Wisconsin,Milwaukee,55,WI,53226,RECRUITING
 NCT06993675,Yale University,New Haven,09,CT,06519,RECRUITING
 NCT06993675,University of Nebraska Medical Center,Omaha,31,NE,68198,RECRUITING
 NCT06993675,"Wilmot Cancer Center, Clinical Trial Office of the University of Rochester Medical Center",Rochester,36,NY,14642,RECRUITING
-NCT07225101,University of Michigan Health Sparrow,Lansing,26,MI,48912,RECRUITING
 NCT06677112,University of Kentucky,Lexington,21,KY,40506,RECRUITING
-NCT06961565,University of Alabama at Birmingham,Birmingham,01,AL,35294,RECRUITING
 NCT06188741,Childrens of Alabama,Birmingham,01,AL,35233,RECRUITING
 NCT06188741,Children's Hospital of Los Angeles,Los Angeles,06,CA,90027,RECRUITING
 NCT06188741,Stanford University,Palo Alto,06,CA,94304,RECRUITING
@@ -33008,8 +32937,6 @@ NCT06731478,"Prisma Health Cancer Institute, ITOR, CRU",Greenville,45,SC,29605,R
 NCT06731478,UT Southwestern Medical Center,Dallas,48,TX,75235,RECRUITING
 NCT05417308,Ohio State University Comprehensive Cancer Center,Columbus,39,OH,43210,RECRUITING
 NCT06986174,Dana Farber Cancer Institute,Boston,25,MA,02115,RECRUITING
-NCT06109870,University of Texas at Austin,Austin,48,TX,78712,RECRUITING
-NCT06109870,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT05985954,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT05183854,Huntsman Cancer Institute/University of Utah,Salt Lake City,49,UT,84112,RECRUITING
 NCT07269470,The University of Texas M. D. Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
@@ -34654,7 +34581,6 @@ NCT05633654,West Virginia University Hospital,Morgantown,54,WV,26505,RECRUITING
 NCT05633654,Ascension St. Francis Reiman Cancer Center,Franklin,55,WI,53132,RECRUITING
 NCT07408856,Providence Portland Cancer Institute - Franz Clinic,Portland,41,OR,97213,RECRUITING
 NCT06815029,City of Hope Medical Center,Duarte,06,CA,91010,RECRUITING
-NCT07631013,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT07896460,Next Oncology- CHRISTUS Santa Rosa Hospital - Medical Center,San Antonio,48,TX,78229,RECRUITING
 NCT05145816,Vanderbilt Ingram Cancer Center,Nashville,47,TN,37232,RECRUITING
 NCT05145816,UT Southwestern Medical Center,Dallas,48,TX,75390,RECRUITING
@@ -34685,6 +34611,7 @@ NCT06244004,Northwestern Medicine: Warrenville,Warrenville,17,IL,60555,RECRUITIN
 NCT04339036,University of Pennsylvania,Philadelphia,42,PA,19103,RECRUITING
 NCT06926634,Washington University School of Medicine,St Louis,29,MO,63110,RECRUITING
 NCT05931393,UT Southwestern Medical Center,Dallas,48,TX,75390,RECRUITING
+NCT07153614,University of Tennessee Graduate School of Medicine,Knoxville,47,TN,37920,RECRUITING
 NCT04729114,Los Angeles Cancer Network,Anaheim,06,CA,92801,RECRUITING
 NCT04729114,Providence Medical Group Oncology Santa Rosa,Santa Rosa,06,CA,95403,RECRUITING
 NCT04729114,First Urology,Jeffersonville,18,IN,47130,RECRUITING
@@ -35816,24 +35743,6 @@ NCT06623396,Memorial Sloan Kettering Westchester (Limited Protocol Activities),H
 NCT06623396,Memorial Sloan Kettering Cancer Center (All Protocol Activities),New York,36,NY,10065,RECRUITING
 NCT06623396,Memorial Sloan Kettering Nassau (Limited Protocol Activities),Uniondale,36,NY,11553,RECRUITING
 NCT06142396,Georgia Cancer Center-Augusta University,Augusta,13,GA,30912,RECRUITING
-NCT06950385,City of Hope,Arcadia,06,CA,91007,RECRUITING
-NCT06950385,Yale Cancer Center,New Haven,09,CT,06520,RECRUITING
-NCT06950385,Georgetown University,Washington D.C.,11,DC,20057,RECRUITING
-NCT06950385,Digestive & Liver Center of Florida,Orlando,12,FL,32825,RECRUITING
-NCT06950385,Cleveland Clinic Florida,Weston,12,FL,33331,RECRUITING
-NCT06950385,University of Chicago,Chicago,17,IL,60615,RECRUITING
-NCT06950385,University of Kansas Medical Center,Kansas City,20,KS,66160,RECRUITING
-NCT06950385,Johns Hopkins University,Baltimore,24,MD,21205,RECRUITING
-NCT06950385,Dana Farber Cancer Institute,Boston,25,MA,02115,RECRUITING
-NCT06950385,University of Michigan,Ann Arbor,26,MI,48109,RECRUITING
-NCT06950385,"Department of Surgery, Section of Colon Rectal and Surgery",St Louis,29,MO,63110,RECRUITING
-NCT06950385,Cleveland Clinic,Cleveland,39,OH,44195,RECRUITING
-NCT06950385,Ohio State University,Columbus,39,OH,43210,RECRUITING
-NCT06950385,Geisinger Medical Center,Danville,42,PA,17822,RECRUITING
-NCT06950385,University of Pittsburgh Medical Center,Pittsburgh,42,PA,15213,RECRUITING
-NCT06950385,The University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
-NCT06950385,Benaroya Research Institute at Virginia Mason,Seattle,53,WA,98101,RECRUITING
-NCT06950385,University of Washington - Fred Hutchinson,Seattle,53,WA,98195,RECRUITING
 NCT06667076,City of Hope Antelope Valley,Lancaster,06,CA,93534,RECRUITING
 NCT06667076,City of Hope Long Beach Elm,Long Beach,06,CA,90813,RECRUITING
 NCT06667076,City of Hope South Pasadena,South Pasadena,06,CA,91030,RECRUITING
@@ -37064,12 +36973,6 @@ NCT06401356,Northwestern University,Chicago,17,IL,60611,RECRUITING
 NCT06401356,Uni Of Michigan Health System,Ann Arbor,26,MI,48109,RECRUITING
 NCT06401356,New York Presbyterian Hospital,New York,36,NY,10021,RECRUITING
 NCT06401356,Mt Sinai Medical Center,New York,36,NY,10029-6574,RECRUITING
-NCT05641831,University of Miami,Miami,12,FL,33136,RECRUITING
-NCT05641831,Weill Cornell Medical College,New York,36,NY,10021,RECRUITING
-NCT05641831,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
-NCT05641831,Ohio State University Comprehensive Cancer Center,Columbus,39,OH,43210,RECRUITING
-NCT05641831,Vanderbilt University Medical Center,Nashville,47,TN,37232,RECRUITING
-NCT05641831,UT Southwestern Medical Center at Dallas,Dallas,48,TX,75235,RECRUITING
 NCT06623422,Banner MD Anderson Cancer Center ( Site 0181),Gilbert,04,AZ,85234,RECRUITING
 NCT06623422,The University of Arizona Cancer Center - North Campus ( Site 0163),Tucson,04,AZ,85719,RECRUITING
 NCT06623422,Providence St. Jude Medical Center ( Site 0106),Fullerton,06,CA,92835,RECRUITING
@@ -37631,8 +37534,6 @@ NCT06845319,Tidelands Health,Murrells Inlet,45,SC,29576,RECRUITING
 NCT05929612,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT04360330,University of Miami,Miami,12,FL,33136,RECRUITING
 NCT06839456,Children's Hospital of Philadelphia,Philadelphia,42,PA,19104,RECRUITING
-NCT07665372,Johns Hopkins University,Baltimore,24,MD,21205,RECRUITING
-NCT07665372,Icahn School of Medicine at Mount Sinai,New York,36,NY,10029,RECRUITING
 NCT06800339,Maryland Proton Treatment Center,Baltimore,24,MD,21201,RECRUITING
 NCT06800339,University of Maryland Greenebaum Cancer Center,Baltimore,24,MD,21201,RECRUITING
 NCT06800339,Upper Chesapeake- Kaufman Cancer Center,Bel Air,24,MD,21014,RECRUITING
@@ -42438,27 +42339,6 @@ NCT07804186,Sarah Cannon Research Institute (SCRI),Nashville,47,TN,37203,RECRUIT
 NCT02203903,Childrens National Medical Center,Washington D.C.,11,DC,20010,RECRUITING
 NCT02203903,"Tania Jain, MD",Baltimore,24,MD,21287,RECRUITING
 NCT04991103,University of Alabama at Birmingham,Birmingham,01,AL,35294,RECRUITING
-NCT06511141,University of Alabama at Birmingham,Birmingham,01,AL,35205,RECRUITING
-NCT06511141,Mayo Clinic,Scottsdale,04,AZ,85259,RECRUITING
-NCT06511141,USNC,Mountain View,06,CA,94040,RECRUITING
-NCT06511141,Tri Valley Urology,Murrieta,06,CA,92562,RECRUITING
-NCT06511141,University of California San Francisco,San Francisco,06,CA,94143,RECRUITING
-NCT06511141,University of Miami,Miami,12,FL,33136,RECRUITING
-NCT06511141,AdventHealth,Orlando,12,FL,32825,RECRUITING
-NCT06511141,Advanced Urology Institute,Oxford,12,FL,34481,RECRUITING
-NCT06511141,Louisiana State University,New Orleans,22,LA,70112,RECRUITING
-NCT06511141,WK Clinical Research,Shreveport,22,LA,71103,RECRUITING
-NCT06511141,Anne Arundel Urology,Annapolis,24,MD,21401,RECRUITING
-NCT06511141,Wayne State University,Detroit,26,MI,48201,RECRUITING
-NCT06511141,Mayo Clinic,Rochester,27,MN,55905,RECRUITING
-NCT06511141,Integrated Medical Professionals,New York,36,NY,10016,RECRUITING
-NCT06511141,Associated Urologists of North Carolina (AUNC),Raleigh,37,NC,27612,RECRUITING
-NCT06511141,University Hospitals Cleveland,Cleveland,39,OH,44106,RECRUITING
-NCT06511141,Utica Park Urology,Tulsa,40,OK,74104,RECRUITING
-NCT06511141,MidLantic Urology,Bala-Cynwyd,42,PA,19004,RECRUITING
-NCT06511141,Lowcountry Urology Clinics,North Charleston,45,SC,29406,RECRUITING
-NCT06511141,Urology Partners of North Texas (UPNT),Arlington,48,TX,76017,RECRUITING
-NCT06511141,Potomac Urology,Woodbridge,51,VA,22191,RECRUITING
 NCT07011654,The University of Texas M. D. Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT03463954,UC San Diego Health,La Jolla,06,CA,92037,RECRUITING
 NCT03463954,Eisenhower Health,Rancho Mirage,06,CA,92270,RECRUITING
@@ -43496,10 +43376,6 @@ NCT07216105,University of Southern California,Los Angeles,06,CA,90033,RECRUITING
 NCT07216105,University of Minnesota Masonic Cancer Center,Minneapolis,27,MN,55455,RECRUITING
 NCT07216105,"Thomas Jefferson University, Sidney Kimmel Cancer Center",Philadelphia,42,PA,19107,RECRUITING
 NCT07216105,M. D. Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
-NCT05142605,Stanford University (Data Collection Only),Stanford,06,CA,94305,RECRUITING
-NCT05142605,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
-NCT05142605,Children's Hospital of Philadelphia (Data Collection Only),Philadelphia,42,PA,19104,RECRUITING
-NCT05142605,St Jude's Children's Hospital (Data collection only),Memphis,47,TN,38105,RECRUITING
 NCT04664179,Houston Methodist Hospital,Houston,48,TX,77030,RECRUITING
 NCT06627270,"Case Comprehensive Cancer Center, Cleveland Clinic Foundation",Cleveland,39,OH,44195,RECRUITING
 NCT06546969,Maryland Proton Treatment Center,Baltimore,24,MD,21201,RECRUITING
@@ -44913,7 +44789,6 @@ NCT07042100,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT03259867,"University of California, Irvine",Orange,06,CA,92868,RECRUITING
 NCT03259867,University of Oklahoma Health Science Center,Oklahoma City,40,OK,73104,RECRUITING
 NCT03259867,Medical College of Wisconsin,Milwaukee,55,WI,53226,RECRUITING
-NCT07591428,University of Oklahoma Schusterman Center - Tulsa,Tulsa,40,OK,74135,RECRUITING
 NCT06724237,Anchorage Associates in Radiation Medicine,Anchorage,02,AK,98508,RECRUITING
 NCT06724237,Alaska Breast Care and Surgery LLC,Anchorage,02,AK,99508,RECRUITING
 NCT06724237,Alaska Oncology and Hematology LLC,Anchorage,02,AK,99508,RECRUITING
@@ -45860,14 +45735,6 @@ NCT04747236,Yale Cancer Center,New Haven,09,CT,06520,RECRUITING
 NCT04747236,Icahn School of Medicine at Mount Sinai,New York,36,NY,10029,RECRUITING
 NCT04747236,Duke University,Durham,37,NC,27710,RECRUITING
 NCT04747236,University of Virginia,Charlottesville,51,VA,22911,RECRUITING
-NCT06502171,Childrens of Alabama,Birmingham,01,AL,35233,RECRUITING
-NCT06502171,Children's Hospital of Los Angeles,Los Angeles,06,CA,90027,RECRUITING
-NCT06502171,Children's National Hospital,Washington D.C.,11,DC,20010,RECRUITING
-NCT06502171,Riley Hospital for Children/Indiana University,Indianapolis,18,IN,46202,RECRUITING
-NCT06502171,Boston Children's Hospital,Boston,25,MA,02115,RECRUITING
-NCT06502171,Cincinnati Children's Hospital Medical Center,Cincinnati,39,OH,45229-3039,RECRUITING
-NCT06502171,Children's Hospital of Philadelphia,Philadelphia,42,PA,19104,RECRUITING
-NCT06502171,"University of Texas, Southwestern",Dallas,48,TX,75390,RECRUITING
 NCT06831136,The University of Texas Health Science Center at Houston,Houston,48,TX,77030,RECRUITING
 NCT06244771,University of California San Diego (UC San Diego) Health - Jacobs Medical Center - Moores Cancer Center,La Jolla,06,CA,92037,RECRUITING
 NCT06244771,University of California San Francisco (UCSF) - Helen Diller Family Comprehensive Cancer Center,San Francisco,06,CA,94158,RECRUITING
@@ -47608,7 +47475,6 @@ NCT06549478,City of Hope Medical Center,Duarte,06,CA,91010,RECRUITING
 NCT00801489,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT07853690,NYU Langone Health,New York,36,NY,10016,RECRUITING
 NCT07139990,Ut Southwestern Medical Center,Dallas,48,TX,75390,RECRUITING
-NCT03603223,UCLA / Jonsson Comprehensive Cancer Center,Los Angeles,06,CA,90095,RECRUITING
 NCT06104592,Moffitt Cancer Center,Tampa,12,FL,33612,RECRUITING
 NCT04567771,Mayo Clinic in Rochester,Rochester,27,MN,55905,RECRUITING
 NCT07325721,Medical University of South Carolina Hollings Cancer Center,Charleston,45,SC,29425,RECRUITING
@@ -47732,20 +47598,6 @@ NCT06643884,"Tennessee Retina, PC",Nashville,47,TN,37203,RECRUITING
 NCT06643884,Retina Consultants of Texas,Bellaire,48,TX,77401,RECRUITING
 NCT06643884,University of Washington,Seattle,53,WA,98104,RECRUITING
 NCT05733949,City of Hope Medical Center,Duarte,06,CA,91010,RECRUITING
-NCT06541847,University of Alabama at Birmingham,Birmingham,01,AL,35294,RECRUITING
-NCT06541847,Children's Hospital Los Angeles,Los Angeles,06,CA,90027,RECRUITING
-NCT06541847,Stanford University,Palo Alto,06,CA,94304,RECRUITING
-NCT06541847,Children's Hospital Colorado,Aurora,08,CO,80045,RECRUITING
-NCT06541847,Children's National Hospital,Washington D.C.,11,DC,20010,RECRUITING
-NCT06541847,Ann & Robert H. Lurie Children's Hospital of Chicago,Chicago,17,IL,60611,RECRUITING
-NCT06541847,University of Chicago,Chicago,17,IL,60637,RECRUITING
-NCT06541847,Indiana University,Indianapolis,18,IN,46202,RECRUITING
-NCT06541847,Johns Hopkins Hospital,Baltimore,24,MD,21287,RECRUITING
-NCT06541847,Washington University School of Medicine,St Louis,29,MO,63110,RECRUITING
-NCT06541847,New York University Langone Health,New York,36,NY,10016,RECRUITING
-NCT06541847,Cincinnati Children's Hospital Medical Center,Cincinnati,39,OH,45229,RECRUITING
-NCT06541847,Children's Hospital of Philadelphia,Philadelphia,42,PA,19104,RECRUITING
-NCT06541847,University of Texas Southwestern Medical Center,Dallas,48,TX,75390,RECRUITING
 NCT07542704,START Los Angeles,Los Angeles,06,CA,90025,RECRUITING
 NCT07542704,Massachusetts General Hospital,Boston,25,MA,02114,RECRUITING
 NCT07542704,Karmanos Cancer Institute,Detroit,26,MI,48201,RECRUITING
@@ -50533,6 +50385,7 @@ NCT07098299,"Karmanos Cancer Institute at McLaren Central Michigan, Morey Cancer
 NCT07098299,"Karmanos Cancer Institute at McLaren Northern Michigan, Petoskey",Petoskey,26,MI,49770,RECRUITING
 NCT07098299,Karmanos Cancer Institute at McLaren Port Huron,Port Huron,26,MI,48060,RECRUITING
 NCT07224152,The University of Texas M. D. Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
+NCT07869355,University of Illinois at Chicago Campus,Chicago,17,IL,60612,RECRUITING
 NCT03758989,University of Rochester,Rochester,36,NY,14642,RECRUITING
 NCT06528301,City of Hope,Duarte,06,CA,91010,RECRUITING
 NCT06528301,The David and Etta Jonas Center for Cellular Therapy,Chicago,17,IL,60637,RECRUITING
@@ -51966,7 +51819,6 @@ NCT04802759,Levine Cancer Institute,Charlotte,37,NC,28204,RECRUITING
 NCT04802759,Thomas Jefferson University Hospital,Philadelphia,42,PA,19107,RECRUITING
 NCT04802759,West Cancer Center,Germantown,47,TN,38138,RECRUITING
 NCT07306559,The University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
-NCT06090669,National Institutes of Health Clinical Center,Bethesda,24,MD,20892,RECRUITING
 NCT06678659,City of Hope,Duarte,06,CA,91010,RECRUITING
 NCT06678659,Stanford Women's Cancer Center,Palo Alto,06,CA,93404,RECRUITING
 NCT06678659,Sarcoma Oncology Research Center,Santa Monica,06,CA,90403,RECRUITING
@@ -52598,8 +52450,6 @@ NCT05696782,Atrium Health Levine Cancer,Charlotte,37,NC,28204,RECRUITING
 NCT05696782,Wake Forest Baptist Comprehensive Cancer Center,Winston-Salem,37,NC,27157,RECRUITING
 NCT05098613,University of Colorado Hospital,Aurora,08,CO,80045,RECRUITING
 NCT05967182,M D Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
-NCT04131413,University of Alabama at Birmingham,Birmingham,01,AL,35233,RECRUITING
-NCT04131413,Johns Hopkins University,Baltimore,24,MD,21231,RECRUITING
 NCT07935889,Mayo Clinic Health System in Albert Lea,Albert Lea,27,MN,56007,RECRUITING
 NCT07935889,Mayo Clinic Health Systems-Mankato,Mankato,27,MN,56001,RECRUITING
 NCT07935889,Mayo Clinic Radiation Therapy - Northfield,Northfield,27,MN,55057,RECRUITING
@@ -54597,7 +54447,6 @@ NCT04322318,Children's Hospital of Wisconsin,Milwaukee,55,WI,53226,RECRUITING
 NCT05686226,National Institutes of Health Clinical Center,Bethesda,24,MD,20892,RECRUITING
 NCT05686226,Rutgers Cancer Institute,New Brunswick,34,NJ,08901,RECRUITING
 NCT05686226,RWJBarnabas Health - Robert Wood Johnson University Hospital,New Brunswick,34,NJ,08901,RECRUITING
-NCT06883097,"Wake Forest University, Implementation Science",Winston-Salem,37,NC,27101,RECRUITING
 NCT06397560,"Miami Cancer Institute at Baptist Health, Inc.",Miami,12,FL,33176,RECRUITING
 NCT06967610,MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
 NCT07944508,Urology Centers of Alabama,Homewood,01,AL,35209,RECRUITING
@@ -57056,7 +56905,6 @@ NCT04685616,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITI
 NCT06129734,"Cleveland Clinic Taussig Cancer Center, Case Comprehensive Cancer Center",Cleveland,39,OH,44106,RECRUITING
 NCT06129734,"University Hospitals Seidman Cancer, Case Comprehensive Cancer Center",Cleveland,39,OH,44106,RECRUITING
 NCT06895564,Johns Hopkins Hospital,Baltimore,24,MD,21287,RECRUITING
-NCT04750928,National Institutes of Health Clinical Center,Bethesda,24,MD,20892,RECRUITING
 NCT06044311,"University Hospitals Seidman Cancer Center, Case Comprehensive Cancer Center",Cleveland,39,OH,44106,RECRUITING
 NCT06905132,Medical University of South Carolina,Charleston,45,SC,29401,RECRUITING
 NCT06974604,Rhode Island and the Miriam Hospitals (Brown University Health),Providence,44,RI,02903/02906,RECRUITING
@@ -57479,6 +57327,23 @@ NCT04840602,Gundersen Lutheran Medical Center,La Crosse,55,WI,54601,RECRUITING
 NCT04840602,Marshfield Medical Center-River Region at Stevens Point,Stevens Point,55,WI,54482,RECRUITING
 NCT04840602,Marshfield Medical Center - Weston,Weston,55,WI,54476,RECRUITING
 NCT06609928,Fred Hutch/University of Washington/Seattle Children's Cancer Consortium,Seattle,53,WA,98109,RECRUITING
+NCT05416307,University of Alabama at Birmingham School of Medicine,Birmingham,01,AL,35233,RECRUITING
+NCT05416307,MedStar Georgetown University Hospital,Washington D.C.,11,DC,20007,RECRUITING
+NCT05416307,Johns Hopkins All Children's Hospital,St. Petersburg,12,FL,33701,RECRUITING
+NCT05416307,Children's Healthcare of Atlanta - Center for Advanced Pediatrics,Atlanta,13,GA,30322,RECRUITING
+NCT05416307,Emory University,Atlanta,13,GA,30322,RECRUITING
+NCT05416307,National Institute of Allergy and Infectious Diseases (NIAID),Rockville,24,MD,20892,RECRUITING
+NCT05416307,Columbia University,New York,36,NY,10032,RECRUITING
+NCT05416307,Cornell University,New York,36,NY,10065,RECRUITING
+NCT05416307,Hackensack University Medical Center,New York,36,NY,10065,RECRUITING
+NCT05416307,Memorial Sloan Kettering Cancer Center,New York,36,NY,10065,RECRUITING
+NCT05416307,Cleveland Clinic Main Campus,Cleveland,39,OH,44195,RECRUITING
+NCT05416307,Thomas Jefferson University,Philadelphia,42,PA,19107,RECRUITING
+NCT05416307,University of Texas Southwestern Medical Center,Dallas,48,TX,75390,RECRUITING
+NCT05416307,Texas Children's Hospital,Houston,48,TX,77030,RECRUITING
+NCT05416307,University of Texas MD Anderson Cancer Center,Houston,48,TX,77030,RECRUITING
+NCT05416307,Huntsman Cancer Institute,Salt Lake City,49,UT,84112,RECRUITING
+NCT05416307,Fred Hutchinson Cancer Center - Seattle Cancer Care Alliance (SCCA) Location,Seattle,53,WA,98109,RECRUITING
 NCT06647953,Children's Hospital of Alabama,Birmingham,01,AL,35233,RECRUITING
 NCT06647953,Phoenix Childrens Hospital,Phoenix,04,AZ,85016,RECRUITING
 NCT06647953,Arkansas Children's Hospital,Little Rock,05,AR,72202-3591,RECRUITING

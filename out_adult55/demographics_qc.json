@@ -3,23 +3,23 @@
   "hispanic": {
    "max_abs_diff": 0.0,
    "rel": 0.0,
-   "where": "01001",
-   "tract_sum": 335,
-   "published": 335
+   "where": "36103",
+   "tract_sum": 59737,
+   "published": 59737
   },
   "white_nh": {
    "max_abs_diff": 0.0,
    "rel": 0.0,
-   "where": "36103",
-   "tract_sum": 388336,
-   "published": 388336
+   "where": "01001",
+   "tract_sum": 13921,
+   "published": 13921
   },
   "black": {
    "max_abs_diff": 0.0,
    "rel": 0.0,
-   "where": "01001",
-   "tract_sum": 2873,
-   "published": 2873
+   "where": "36103",
+   "tract_sum": 28212,
+   "published": 28212
   },
   "asian": {
    "max_abs_diff": 0.0,
@@ -38,16 +38,16 @@
   "nhpi": {
    "max_abs_diff": 0.0,
    "rel": 0.0,
-   "where": "36103",
-   "tract_sum": 79,
-   "published": 79
+   "where": "01001",
+   "tract_sum": 0,
+   "published": 0
   },
   "multi": {
    "max_abs_diff": 0.0,
    "rel": 0.0,
-   "where": "36103",
-   "tract_sum": 34301,
-   "published": 34301
+   "where": "01001",
+   "tract_sum": 463,
+   "published": 463
   },
   "all": {
    "max_abs_diff": 0.0,
@@ -174,13 +174,13 @@
   }
  },
  "controlled_to_site_pop55": {
-  "tracts": 369,
+  "tracts": 7,
   "by_county": {
-   "36103": 369
+   "36103": 7
   },
   "factor_range": [
-   1.025,
-   1.0393
+   1.325,
+   6.6638
   ]
  }
 }

@@ -1,26 +1,26 @@
 step,name,placeholder,city,state,county,pop55_newly_covered,cumulative_pop55_covered,pct_of_uncovered_pop55,lat,lon
 1,Russell Medical,0,Alexander City,AL,"Tallapoosa, Alabama",109878,109878,2.5,32.9167,-85.9406
 2,Jackson,1,Jackson,TN,"Madison, Tennessee",105272,215150,5.0,35.6542,-88.8353
-3,Central Recruiting Site,1,Sheffield,AL,"Colbert, Alabama",77704,292854,6.8,34.7584,-87.6965
+3,Central Recruiting Site,1,Sheffield,AL,"Colbert, Alabama",77704,292854,6.7,34.7584,-87.6965
 4,Arrivent Investigative Site,1,Yuma,AZ,"Yuma, Arizona",74975,367829,8.5,32.7046,-114.6563
 5,Texas Institute for Kidney and Endocrine Disorders,0,Lufkin,TX,"Angelina, Texas",73661,441490,10.2,31.3229,-94.729
-6,Aclaris Investigational Site,1,College Station,TX,"Brazos, Texas",63256,504746,11.7,30.5611,-96.2751
-7,Mercy Oncology Center,0,Redding,CA,"Shasta, California",60457,565203,13.1,40.5278,-122.3186
-8,June E. Nylan Cancer Center,0,Sioux City,IA,"Woodbury, Iowa",56522,621725,14.4,42.4937,-96.3942
-9,CHRISTUS St. Michael-Colom and Carney Clinic P.A,0,Texarkana,TX,"Bowie, Texas",56434,678159,15.7,33.5179,-94.1371
-10,CHRISTUS Saint Patrick Hospital,0,Lake Charles,LA,"Calcasieu, Louisiana",52729,730888,16.9,30.2268,-93.2154
-11,Island Urology-Hilo,0,Hilo,HI,"Hawaii, Hawaii",46880,777768,18.0,19.6887,-155.0829
-12,Andalusia,1,Andalusia,AL,"Covington, Alabama",44115,821883,19.1,31.3094,-86.478
-13,Saint Joseph Regional Medical Center,0,Lewiston,ID,"Nez Perce, Idaho",44002,865885,20.1,46.3931,-116.9935
-14,Champlain Valley Physicians Hospital Medical Center,0,Plattsburgh,NY,"Clinton, New York",40989,906874,21.0,44.7091,-73.4735
-15,Pinnacle Research Group,0,Anniston,AL,"Calhoun, Alabama",37455,944329,21.9,33.6841,-85.7052
-16,Union Hospital,0,Terre Haute,IN,"Vigo, Indiana",32998,977327,22.7,39.4978,-87.3905
-17,Arizona Arthritis and Rheumatology Research PLLC 3,0,Flagstaff,AZ,"Coconino, Arizona",30311,1007638,23.4,35.1852,-111.6207
-18,Georgia Cancer Specialists - Blairsville,0,Blairsville,GA,"Union, Georgia",25858,1033496,24.0,34.8568,-83.968
-19,Minot,1,Minot,ND,"Ward, North Dakota",23892,1057388,24.5,48.2361,-101.2775
-20,GenesisCare USA - Key West,0,Key West,FL,"Monroe, Florida",20723,1078111,25.0,24.5446,-81.9217
-21,Regional West Medical Center Cancer Center,0,Scottsbluff,NE,"Sioux, Nebraska",19620,1097731,25.5,41.8681,-103.662
-22,Unity Health- Searcy Medical Center,0,Searcy,AR,"White, Arkansas",18592,1116323,25.9,35.2267,-91.7368
-23,Ottumwa Regional Health Center,0,Ottumwa,IA,"Wapello, Iowa",18545,1134868,26.3,41.0444,-92.4291
-24,"Saint Bernards Medical Center,4000 Linwood Drive",0,Paragould,AR,"Greene, Arkansas",18208,1153076,26.7,36.0795,-90.5164
-25,Calaway-Young Cancer Center at Valley View Hospital,0,Glenwood Springs,CO,"Garfield, Colorado",17793,1170869,27.2,39.5876,-107.3387
+6,Aclaris Investigational Site,1,College Station,TX,"Brazos, Texas",63256,504746,11.6,30.5611,-96.2751
+7,Mercy Oncology Center,0,Redding,CA,"Shasta, California",60457,565203,13.0,40.5278,-122.3186
+8,June E. Nylan Cancer Center,0,Sioux City,IA,"Woodbury, Iowa",56522,621725,14.3,42.4937,-96.3942
+9,CHRISTUS St. Michael-Colom and Carney Clinic P.A,0,Texarkana,TX,"Bowie, Texas",56434,678159,15.6,33.5179,-94.1371
+10,CHRISTUS Saint Patrick Hospital,0,Lake Charles,LA,"Calcasieu, Louisiana",52729,730888,16.8,30.2268,-93.2154
+11,Island Urology-Hilo,0,Hilo,HI,"Hawaii, Hawaii",46880,777768,17.9,19.6887,-155.0829
+12,Andalusia,1,Andalusia,AL,"Covington, Alabama",44115,821883,18.9,31.3094,-86.478
+13,Saint Joseph Regional Medical Center,0,Lewiston,ID,"Nez Perce, Idaho",44002,865885,19.9,46.3931,-116.9935
+14,Champlain Valley Physicians Hospital Medical Center,0,Plattsburgh,NY,"Clinton, New York",40989,906874,20.9,44.7091,-73.4735
+15,Pinnacle Research Group,0,Anniston,AL,"Calhoun, Alabama",37455,944329,21.7,33.6841,-85.7052
+16,Union Hospital,0,Terre Haute,IN,"Vigo, Indiana",32998,977327,22.5,39.4978,-87.3905
+17,Arizona Arthritis and Rheumatology Research PLLC 3,0,Flagstaff,AZ,"Coconino, Arizona",30311,1007638,23.2,35.1852,-111.6207
+18,Georgia Cancer Specialists - Blairsville,0,Blairsville,GA,"Union, Georgia",25858,1033496,23.8,34.8568,-83.968
+19,Minot,1,Minot,ND,"Ward, North Dakota",23892,1057388,24.3,48.2361,-101.2775
+20,GenesisCare USA - Key West,0,Key West,FL,"Monroe, Florida",20723,1078111,24.8,24.5446,-81.9217
+21,Regional West Medical Center Cancer Center,0,Scottsbluff,NE,"Sioux, Nebraska",19620,1097731,25.3,41.8681,-103.662
+22,Unity Health- Searcy Medical Center,0,Searcy,AR,"White, Arkansas",18592,1116323,25.7,35.2267,-91.7368
+23,Ottumwa Regional Health Center,0,Ottumwa,IA,"Wapello, Iowa",18545,1134868,26.1,41.0444,-92.4291
+24,"Saint Bernards Medical Center,4000 Linwood Drive",0,Paragould,AR,"Greene, Arkansas",18208,1153076,26.5,36.0795,-90.5164
+25,Calaway-Young Cancer Center at Valley View Hospital,0,Glenwood Springs,CO,"Garfield, Colorado",17793,1170869,26.9,39.5876,-107.3387

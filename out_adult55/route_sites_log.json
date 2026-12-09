@@ -1,25 +1,39 @@
 {
-  "site_rows": 55489,
+  "site_rows": 55354,
   "geocode": {
-    "zip_centroid": 50607,
-    "city_centroid_large_zip": 2402,
-    "city_centroid": 2143,
+    "zip_centroid": 50484,
+    "city_centroid_large_zip": 2401,
+    "city_centroid": 2129,
     "city_centroid_zip_spans_counties": 283,
-    "zip_typo_corrected": 37,
+    "zip_typo_corrected": 40,
     "county_centroid": 10,
     "facility_listing": 7
   },
   "unlocated_rows": 0,
   "unlocated_list": [],
-  "site_points": 2425,
+  "site_points": 2418,
   "site_points_off_network_gt30mi": 0,
-  "tract_sitepoint_pairs_within_120": 5731056,
-  "county_sitepoint_pairs_within_120": 97244,
+  "islands_without_a_road": {
+    "rule": "no road joins the tract to the highway network (build_road_islands.py); it reaches only sites on its own island",
+    "tracts": 35,
+    "pop55": 35767,
+    "islands": 21,
+    "counties": [
+      "02230",
+      "25007",
+      "25019",
+      "53055"
+    ],
+    "site_points_on_islands": 0,
+    "tract_site_pairs_on_the_same_island": 0
+  },
+  "tract_sitepoint_pairs_within_120": 5719885,
+  "county_sitepoint_pairs_within_120": 96912,
   "screen_site_near_in_straight_line_far_by_road": {
     "rule": "contiguous states; nearest site point within 20 straight-line miles, none within 60 road-miles",
-    "tracts": 21,
-    "pop55": 20970,
-    "pct_of_pop55": 0.021,
+    "tracts": 20,
+    "pop55": 19906,
+    "pct_of_pop55": 0.02,
     "largest_counties": [
       {
         "county": "Clinton, New York",
@@ -32,10 +46,6 @@
       {
         "county": "Essex, New York",
         "pop55": 2692
-      },
-      {
-        "county": "Knox, Maine",
-        "pop55": 1064
       },
       {
         "county": "Galveston, Texas",

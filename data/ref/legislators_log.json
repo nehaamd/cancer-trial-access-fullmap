@@ -1,10 +1,10 @@
 {
- "fetched": "2026-12-08",
+ "fetched": "2026-12-09",
  "source": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
  "status": "downloaded",
  "members": 539,
  "representatives": 439,
  "senators": 100,
- "joined_since_last_file": 1,
- "left_since_last_file": 1
+ "joined_since_last_file": 0,
+ "left_since_last_file": 0
 }

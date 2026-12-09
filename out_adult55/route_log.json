@@ -36,6 +36,16 @@
     "fragments_ge50_not_bridged": 13
   },
   "attachable_nodes_share": 0.9994,
+  "islands_without_a_road": {
+    "tracts": 35,
+    "pop55": 35767,
+    "counties": [
+      "Skagway (02)",
+      "Dukes (25)",
+      "Nantucket (25)",
+      "San Juan (53)"
+    ]
+  },
   "counties_off_road_network_gt30mi": [
     "Aleutians East (02)",
     "Aleutians West (02)",
@@ -74,14 +84,14 @@
     "listed": 2,
     "max_abs_mi_diff_first_vs_nearest": 0.05,
     "first_name_differs": 0,
-    "counties_with_next1": 3108,
-    "counties_with_next2": 3108
+    "counties_with_next1": 3105,
+    "counties_with_next2": 3105
   },
   "counties_no_road_route": {
-    "n": 35,
-    "broad": 35,
-    "limited": 26,
-    "nci": 34,
+    "n": 38,
+    "broad": 38,
+    "limited": 29,
+    "nci": 37,
     "list": [
       "Aleutians East (02)",
       "Aleutians West (02)",
@@ -117,18 +127,26 @@
       "Honolulu (15)",
       "Kalawao (15)",
       "Kauai (15)",
-      "Maui (15)"
+      "Maui (15)",
+      "Dukes (25)",
+      "Nantucket (25)",
+      "San Juan (53)"
     ]
+  },
+  "county_pairs_all_within_60rdmi": {
+    "pairs": 33639,
+    "sources_without_a_trial_site": 2318,
+    "seconds": 197
   },
   "tracts": 84397,
   "tract_no_road_route": {
-    "broad": 649,
-    "limited": 193,
-    "nci": 321,
-    "pop55_no_route_to_broad": 668701
+    "broad": 680,
+    "limited": 225,
+    "nci": 352,
+    "pop55_no_route_to_broad": 702001
   },
-  "tract_pairs_within_120rdmi": 1485816,
-  "county_pairs_within_120rdmi": 36039,
+  "tract_pairs_within_120rdmi": 1485461,
+  "county_pairs_within_120rdmi": 36016,
   "router_validation": {
     "pairs": 38,
     "mean_abs_pct_diff": 3.1,
@@ -157,8 +175,8 @@
     "median": 1.18,
     "p10": 1.088,
     "p90": 1.337,
-    "counties_where_x1_2_underestimated": 1273,
-    "counties_compared": 3024
+    "counties_where_x1_2_underestimated": 1270,
+    "counties_compared": 3021
   },
-  "seconds": 221
+  "seconds": 267
 }
