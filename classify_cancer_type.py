@@ -14,6 +14,7 @@ Rules (applied to each registry condition string separately, then combined):
   |S| == 1, G, otherwise        -> that category (generic term treated as registry boilerplate; flagged generic_listed=1)
   |S| == 0, G                   -> multi  ("unspecified solid / haematologic")
   |S| == 0, not G               -> fall back to title + keywords; 1 hit -> that category; >=2 -> multi; 0 -> other_unclassified
+A cancer type set by hand in data/ref/trial_review.csv (column cancer_type) replaces the result for that trial (source "reviewed").
 """
 import json, re, random
 from pathlib import Path
@@ -43,7 +44,7 @@ CATS = {  # order matters only for display
  "head_neck":     r"head and neck|leukoplakia|erythroplakia|esthesioneuroblastom|olfactory neuroblastom|head & neck|head[- /]neck|\bhnscc\b|\bscchn\b|oral cavity|oropharyn|laryn|pharyn|nasopharyn|hypopharyn|salivary|tongue|sinonasal|nasal cavity|paranasal|maxillary sinus|oral (cancer|squamous|carcinom)|tonsil|lip cancer|adenoid cystic",
  "sarcoma":       r"sarcom|\bgist\b|gastrointestinal stromal|desmoid|osteosarcom|angiosarcom|ewing|rhabdomyo|liposarcom|chondrosarcom|chordom|synovial|fibromatosis|nerve sheath|\bmpnst\b|giant cell tumou?r of bone|bone (cancer|tumou?r)|hemangioendotheliom",
  "neuroendocrine_endocrine": r"thyroid|adrenocortical|adrenal (cancer|carcinom|cortical)|pheochromocytom|paragangliom|neuroendocrin|\bnet\b|\bnets\b|carcinoid|parathyroid",
- "other_named":   r"testic|germ cell|seminom|penile|neuroblastom|retinoblastom|anal (cancer|carcinom|canal|squamous|hsil|high.grade squamous|intraepithelial|dysplasia|precancer)|appendi|small bowel|small intestin|unknown primary|kaposi|uveal|ocular|eye (cancer|neoplasm)|urethral|peritoneal mesotheliom|histiocyt|dendritic cell sarcom|reticular cell sarcom|langerhans|erdheim|nut carcinom|nut midline",
+ "other_named":   r"testic|germ cell|seminom|penile|neuroblastom|retinoblastom|anal (cancer|carcinom|canal|squamous|hsil|high.grade squamous|intraepithelial|dysplasia|precancer)|appendi|small bowel|small intestin|unknown primary|kaposi|uveal|ocular|eye (cancer|neoplasm)|urethral|peritoneal mesotheliom|(?<!lympho)histiocyt|dendritic cell sarcom|reticular cell sarcom|langerhans|erdheim|nut carcinom|nut midline",
 }
 # per-string precedence: if the left regex matches a condition string, only the listed categories are kept for that string. When the rule
 # names one category and the string matches none of the listed ones by the patterns above, that category is the answer (until Oct 2026
@@ -150,11 +151,26 @@ def classify(conds, keywords, title, otitle):
     return "other_unclassified", "", set(), G, "none"
 
 
+def reviewed_types(path=Path("data/ref/trial_review.csv")):
+    """nct_id -> cancer type set by hand in the reviewed list (data/ref/trial_review.csv, column cancer_type; see qc_us.py). It is
+    for a trial kept by review whose registry conditions name a symptom or a procedure, not a cancer: there the patterns above read
+    the wrong word ("Proteinuric Renal Disease" is not kidney cancer). Blank for every other trial."""
+    if not path.exists(): return {}
+    rv = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if "cancer_type" not in rv.columns: return {}
+    out = {r.nct_id: r.cancer_type.strip() for r in rv.itertuples() if r.cancer_type.strip()}
+    bad = {n: c for n, c in out.items() if c not in LABEL}
+    if bad: raise SystemExit(f"{path}: unknown cancer_type {bad} (use one of {sorted(LABEL)})")
+    return out
+
+
 def main():
     t = pd.read_csv(RAW / "trials.csv", dtype=str, keep_default_na=False)
-    rows = []
+    rows = []; by_hand = reviewed_types()
     for r in t.itertuples():
         c, sub, S, G, src = classify(r.conditions, getattr(r, "keywords", ""), r.brief_title, getattr(r, "official_title", ""))
+        if r.nct_id in by_hand:
+            c, src = by_hand[r.nct_id], "reviewed"; sub = "set by review" if c == "multi" else ""; S = set() if c in ("multi", "other_unclassified") else {c}
         rows.append({"nct_id": r.nct_id, "cancer_type": c, "cancer_type_label": LABEL[c], "multi_subtype": sub,
                      "categories_matched": ";".join(sorted(S)), "generic_listed": int(G), "source": src})
     df = pd.DataFrame(rows); df.to_csv(RAW / "trial_cancer_type.csv", index=False)

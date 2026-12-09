@@ -12,6 +12,7 @@ Counties and NCI centers get their own graph node (so they can be Dijkstra sourc
 road node's distance + access length), which is numerically identical to giving them a node.
 
 Outputs: out_adult55/county_road_distances.csv, out_adult55/road_validation.csv, out_adult55/road_local_checks.csv, out_adult55/county_pairs_within_120rdmi.csv,
+         out_adult55/county_pairs_all_within_60rdmi.csv (every county pair within 60 road-miles, for build_oncologists.py),
          data/roads/route_cache.npz (tract-level arrays), out_adult55/route_log.json
 """
 import json, time
@@ -25,6 +26,7 @@ import config
 REF, OUT, ROADS = Path("data/ref"), Path("out_adult55"), Path("data/roads")
 SPEED_ACCESS = 35.0; M2MI = 1 / 1609.344; NOROAD = 999.0  # 999 = no road connection (island / disconnected network); never a real distance
 LIM, BRD = config.MENU_THRESHOLDS["limited"], config.MENU_THRESHOLDS["broad"]
+NEAR_ALL_MI = 60.0   # county_pairs_all_within_60rdmi.csv: the reach build_oncologists.py counts oncologists within (its REACH_MI)
 
 # Published driving distances, city centre to city centre, approximate Google Maps / AAA values (rounded). Chosen to span flat
 # (Plains, Florida), mountainous (Rockies, Appalachians, Sierra) and sparse (Dakotas, Wyoming, Alaska) terrain.
@@ -217,6 +219,24 @@ def main():
     pc = pd.DataFrame({"trial_county_fips": fips[pairs_c[:, 0].astype(int)], "county_fips": fips[pairs_c[:, 1].astype(int)], "road_mi": np.round(pairs_c[:, 2], 1)})
     pc.loc[pc.trial_county_fips == pc.county_fips, "road_mi"] = 0.0
     pc.to_csv(OUT / "county_pairs_within_120rdmi.csv", index=False)
+    # --- every county to every county within 60 road-miles (county_pairs_all_within_60rdmi.csv) ---
+    # The pairs above start only from counties with a trial site, which is all the trial counts need. build_oncologists.py used them to
+    # count the oncologists within 60 road-miles of a county, so an oncologist in a nearby county without a trial site was never
+    # counted: Miller County AR showed 0 within reach while Bowie County TX (Texarkana, next door, no trial site) lists 7 (accuracy
+    # check of 8 Dec 2026). The same distances, from the counties the loop above did not start from; a county is 0 miles from itself.
+    rest = np.where(~trial_src_mask)[0]; near_c = [(pairs_c[:, 0].astype(np.int32), pairs_c[:, 1].astype(np.int32), pairs_c[:, 2].astype(np.float32))]
+    for b0 in range(0, len(rest), B):
+        idx = rest[b0:b0 + B]
+        D = dijkstra(A, directed=False, indices=c_node[idx], min_only=False, limit=NEAR_ALL_MI + 0.06)
+        dc = D[:, c_node].astype(np.float32); del D
+        ok = dc <= NEAR_ALL_MI + 0.05; s_i, c_i = np.where(ok); near_c.append((idx[s_i].astype(np.int32), c_i.astype(np.int32), dc[ok])); del dc, ok
+    na, nb, nd = (np.concatenate([p[i] for p in near_c]) for i in range(3)); nd = np.round(nd.astype(np.float64), 1); keep = nd <= NEAR_ALL_MI   # rounded as the file above is, then cut: the same pairs from either end
+    pa = pd.DataFrame({"county_fips": fips[na[keep]], "near_county_fips": fips[nb[keep]], "road_mi": nd[keep]})
+    own_all = pd.DataFrame({"county_fips": fips, "near_county_fips": fips, "road_mi": 0.0})   # every county, an island or off-network one too
+    pa = pd.concat([pa[pa.county_fips != pa.near_county_fips], own_all], ignore_index=True).sort_values(["county_fips", "road_mi", "near_county_fips"])
+    pa.to_csv(OUT / "county_pairs_all_within_60rdmi.csv", index=False)
+    log["county_pairs_all_within_60rdmi"] = {"pairs": int(len(pa)), "sources_without_a_trial_site": int(len(rest)), "seconds": round(time.time() - t0)}
+    print(f"  every county within {NEAR_ALL_MI:.0f} road-miles of every county: {len(pa):,} pairs, {time.time()-t0:.0f}s", flush=True)
     pt_src = pairs_t[:, 0].astype(np.int32); pt_t = pairs_t[:, 1].astype(np.int32); pt_mi = pairs_t[:, 2].astype(np.float32)
     own = (t_own > 0) & ~t_island; own_src = pd.Series(np.arange(nc), index=fips).reindex(tr.county_fips).values  # tract's own county index
     own_pairs = np.column_stack([own_src[own], np.where(own)[0], np.zeros(own.sum())])

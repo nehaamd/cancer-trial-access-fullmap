@@ -1,5 +1,5 @@
-"""National QC pass: NCI treating centers with coordinates, rule-based non-oncology exclusion,
-three-way oral route classification, age caps. Rewrites data/raw/trials.csv (keeps trials_raw.csv)."""
+"""National QC pass: NCI treating centers with coordinates, rule-based non-oncology exclusion, the reviewed include/exclude list
+(data/ref/trial_review.csv), three-way oral route classification, age caps. Rewrites data/raw/trials.csv (keeps trials_raw.csv)."""
 import csv, json, re, shutil
 from pathlib import Path
 import pandas as pd
@@ -151,6 +151,134 @@ def age_years(s):
     return float(m.group(1)) / {"year": 1, "month": 12, "week": 52, "day": 365}[m.group(2).lower()]
 
 
+# --- Reviewed trials (data/ref/trial_review.csv) ---------------------------------------------------------------------------------
+# The keyword screen above reads the registry's conditions and brief title. It cannot tell a trial in people with cancer from a trial
+# that only mentions cancer, and it misses a cancer trial whose conditions name a procedure or a symptom. An accuracy check of the
+# 7 Dec 2026 pull found both: an HIV liver-transplant study and an HPV self-sampling study on the list, and a lung cancer surgery
+# trial (condition "Segmentectomy") left off it. The file holds the trials that were read one by one against the rule below, with
+# the verdict and the reason for each. It is applied after the keyword screen, at every refresh:
+#   exclude  the trial is dropped even though its conditions or title name a cancer
+#   include  the trial is kept even though they do not
+#   keep     the trial was read and stays in (a borderline or mixed population); the row changes nothing and records the reading
+# The rule (Neha, 8 Dec 2026). A trial is in when a cancer diagnosis is a qualifying condition for at least one group it enrols.
+# Cancer: a malignant neoplasm (including smoldering myeloma, myelodysplastic syndromes and myeloproliferative neoplasms); ductal
+# carcinoma in situ of the breast and carcinoma in situ of the bladder; a brain or other central nervous system tumour of any grade
+# (meningioma, vestibular schwannoma, pituitary adenoma), which US cancer registries collect. Supportive-care trials in people with
+# cancer stay in. Out: precursors (intraepithelial neoplasia, dysplasia, Barrett's esophagus, polyposis, MGUS, CCUS, clonal
+# hematopoiesis), carrier and inherited-predisposition states, benign or intermediate tumours outside the brain and spine
+# (neurofibromas, desmoid tumours), in situ lesions other than breast and bladder, and trials whose participants do not have cancer
+# (healthy volunteers, caregivers, people at risk). When the eligibility criteria do not say, the registry conditions decide.
+# A row for a trial that is not in the pull does nothing. out/qc_review_candidates.csv lists kept trials that carry one of these
+# words and have not been read yet: read them and add a row here when one is out.
+REVIEW = REF / "trial_review.csv"
+REVIEW_VERDICTS = ("include", "exclude", "keep")
+# Words that mark a kept trial for reading (never for automatic exclusion): most trials that carry one are ordinary cancer trials.
+REVIEW_WORDS = re.compile(r"intraepithelial|\bhsil\b|\blsil\b|\bcin ?[123]\b|\bdysplasia|barrett|pre-?cancer|pre-?malignan|leukoplakia|polyposis|\bmgus\b|monoclonal gammopathy|"
+                          r"clonal cytopenia|\bccus\b|clonal hematopoiesis|carrier|predisposition|neurofibroma|desmoid|giant cell tumou?r|parathyroid adenoma|"
+                          r"squamous cell carcinoma in situ|oral carcinoma in situ|bowen|healthy (?:volunteer|participant|subject)|caregiver|bereave|"
+                          r"cancer prevention|cancer screening|(?:at|high) risk (?:for|of) (?:\w+ ){0,3}(?:cancer|leukemia|lymphoma|myeloma)|hpv vaccin|hpv prevention", re.I)
+
+
+def load_review(path=REVIEW):
+    """nct_id -> (verdict, category). Stops on a verdict it does not know or a trial listed twice, so a typing slip cannot pass unseen."""
+    if not Path(path).exists(): return {}
+    out = {}
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
+        n, v = (r.get("nct_id") or "").strip(), (r.get("verdict") or "").strip().lower()
+        if not n: continue
+        if not re.fullmatch(r"NCT\d{8}", n): raise SystemExit(f"{path}: '{n}' is not an NCT number")
+        if v not in REVIEW_VERDICTS: raise SystemExit(f"{path}: verdict '{v}' for {n} (use include, exclude or keep)")
+        if n in out: raise SystemExit(f"{path}: {n} is listed twice")
+        if not (r.get("reason") or "").strip(): raise SystemExit(f"{path}: {n} has no reason")
+        out[n] = (v, (r.get("category") or "").strip())
+    return out
+
+
+def screen(t, review):
+    """'' when the trial is kept; otherwise why it is dropped. The reviewed list overrides the keyword screen in both directions."""
+    v = review.get(t["nct_id"], ("", ""))
+    if v[0] == "exclude": return "reviewed: " + (v[1] or "not a cancer population")
+    if v[0] == "include" or is_onc(t["conditions"], t["brief_title"]): return ""
+    return "no cancer named in the conditions or brief title"
+
+
+def review_log(review, trials, kept, excluded):
+    ids, kept_ids = {t["nct_id"] for t in trials}, {t["nct_id"] for t in kept}
+    exc = [n for n, v in review.items() if v[0] == "exclude" and n in ids]
+    inc = [n for n, v in review.items() if v[0] == "include" and n in kept_ids]
+    return {"reviewed_list_rows": len(review), "reviewed_excluded_in_this_pull": len(exc), "reviewed_included_in_this_pull": len(inc),
+            "reviewed_excluded_55plus": sum(1 for t in trials if t["nct_id"] in set(exc) and not ((age_years(t.get("maximum_age")) or 999) < 55)),
+            "reviewed_included_55plus": sum(1 for t in kept if t["nct_id"] in set(inc) and not int(t["excludes_55plus"]))}
+
+
+def write_review_candidates(kept, review):
+    """out/qc_review_candidates.csv: kept trials open to people 55+ that carry a review word and are not on the reviewed list."""
+    rows = []
+    for t in kept:
+        if t["nct_id"] in review or int(t["excludes_55plus"]): continue
+        m = REVIEW_WORDS.search(f"{t['conditions']} | {t['brief_title']}")
+        if m: rows.append({"nct_id": t["nct_id"], "word": m.group(0).lower(), "brief_title": t["brief_title"], "conditions": t["conditions"], "n_us_sites": t["n_us_sites"]})
+    pd.DataFrame(rows, columns=["nct_id", "word", "brief_title", "conditions", "n_us_sites"]).to_csv(OUT / "qc_review_candidates.csv", index=False)
+    return len(rows)
+
+
+def route_from_csv(t):
+    """Oral-route class for a trial whose full registry record is not at hand (a rebuild on the pull in the repository, where
+    studies_raw.jsonl is not kept): drug-name stems only. The next registry pull classifies it from the full record."""
+    if "DRUG" not in (t.get("intervention_types") or "").upper().split(";"): return "non_oral", "no_drug_intervention"
+    for nm in (t.get("intervention_names") or "").split(";"):
+        for tok in [x.strip("()[],;") for x in nm.lower().replace("/", " ").split()]:
+            if tok.endswith(config.ORAL_SUFFIXES) and len(tok) > 6 and tok not in INJ: return "oral", f"stem:{tok}"
+    return "indeterminate", "drug_listed_no_route_words"
+
+
+def apply_review_only():
+    """Re-apply the reviewed list to the QC'd pull already in data/raw/ (REFRESH_SKIP_FETCH: a practice refresh, or a rebuild on the
+    same registry pull). Excluded trials leave trials.csv and us_sites.csv; an included trial the keyword screen had dropped comes
+    back from trials_raw.csv / us_sites_raw.csv. Running it twice changes nothing."""
+    OUT.mkdir(exist_ok=True)
+    review = load_review()
+    kept = list(csv.DictReader(open(RAW / "trials.csv", newline="")))
+    if not kept or "oral_route" not in kept[0]: raise SystemExit("data/raw/trials.csv is a raw pull: run qc_us.py without --review-only")
+    raw_rows = {t["nct_id"]: t for t in csv.DictReader(open(RAW / "trials_raw.csv", newline=""))}
+    full = {}
+    if (RAW / "studies_raw.jsonl").exists():
+        with open(RAW / "studies_raw.jsonl") as fh:
+            for line in fh:
+                ps = json.loads(line)["protocolSection"]; full[ps["identificationModule"]["nctId"]] = ps
+    fields = list(kept[0].keys()); have = {t["nct_id"] for t in kept}
+    kept = [t for t in kept if review.get(t["nct_id"], ("",))[0] != "exclude"]
+    added = []
+    for n, (v, _) in review.items():
+        if v != "include" or n in have or n not in raw_rows: continue
+        t = dict(raw_rows[n]); r, ev = route(full[n]) if n in full else route_from_csv(t)
+        mx = age_years(t.get("maximum_age"))
+        t.update({"oral_route": r, "oral_evidence": ev, "oral_candidate": int(r == "oral"), "oral_indeterminate": int(r == "indeterminate"),
+                  "max_age_years": "" if mx is None else round(mx, 1), "excludes_55plus": int(mx is not None and mx < 55)})
+        kept.append({k: t.get(k, "") for k in fields}); added.append(n)
+    keep = {t["nct_id"] for t in kept}
+    order = {n: i for i, n in enumerate(raw_rows)}; kept.sort(key=lambda t: order.get(t["nct_id"], len(order)))   # the order of the pull, as a fresh QC writes it
+    sites = [s for s in csv.DictReader(open(RAW / "us_sites_raw.csv", newline="")) if s["nct_id"] in keep]
+    for path, data in ((RAW / "trials.csv", kept), (RAW / "us_sites.csv", sites)):
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(data[0].keys())); w.writeheader(); w.writerows(data)
+    excluded = [{"nct_id": n, "brief_title": t["brief_title"], "conditions": t["conditions"], "n_us_sites": t["n_us_sites"], "reason": screen(t, review)}
+                for n, t in raw_rows.items() if n not in keep]
+    pd.DataFrame(excluded).to_csv(OUT / "qc_excluded_non_oncology.csv", index=False)
+    log = json.load(open(OUT / "qc_log.json")) if (OUT / "qc_log.json").exists() else {}
+    tally = {}
+    for t in kept: tally[t["oral_route"]] = tally.get(t["oral_route"], 0) + 1
+    for t in kept: t["excludes_55plus"] = int(t["excludes_55plus"])
+    log.update({"trials_raw": len(raw_rows), "excluded_non_oncology_rule": len(excluded), "trials_kept": len(kept), "site_rows_kept": len(sites),
+                "route": tally, "excludes_55plus": sum(t["excludes_55plus"] for t in kept)})
+    log.update(review_log(review, list(raw_rows.values()), kept, excluded))
+    log["review_candidates_unread"] = write_review_candidates(kept, review)
+    json.dump(log, open(OUT / "qc_log.json", "w"), indent=2)
+    print(f"reviewed list re-applied to the pull in data/raw/: {len(kept):,} trials kept, {len(excluded):,} dropped "
+          f"({log['reviewed_excluded_in_this_pull']} by review), {len(added)} brought back ({', '.join(added) or 'none'}); "
+          f"{log['review_candidates_unread']} kept trials carry a review word and are not on the list")
+
+
 def write_nci_centers():
     """data/ref/nci_centers.csv: one row per location. `center` groups the campuses of one designation; `adult` = 0 marks a center
     that does not treat adults, which stays in the file but is never a distance target (config.nci_targets() drops it)."""
@@ -190,10 +318,12 @@ def main():
         for line in fh:
             ps = json.loads(line)["protocolSection"]; raw[ps["identificationModule"]["nctId"]] = ps
     trials = list(csv.DictReader(open(RAW / "trials_raw.csv")))
+    review = load_review()
     kept, excluded, tally = [], [], {}
     for t in trials:
-        if not is_onc(t["conditions"], t["brief_title"]):
-            excluded.append({"nct_id": t["nct_id"], "brief_title": t["brief_title"], "conditions": t["conditions"], "n_us_sites": t["n_us_sites"]}); continue
+        why = screen(t, review)
+        if why:
+            excluded.append({"nct_id": t["nct_id"], "brief_title": t["brief_title"], "conditions": t["conditions"], "n_us_sites": t["n_us_sites"], "reason": why}); continue
         r, ev = route(raw[t["nct_id"]])
         mx = age_years(t.get("maximum_age"))
         t.update({"oral_route": r, "oral_evidence": ev, "oral_candidate": int(r == "oral"), "oral_indeterminate": int(r == "indeterminate"),
@@ -209,10 +339,13 @@ def main():
     log = {"trials_raw": len(trials), "excluded_non_oncology_rule": len(excluded), "trials_kept": len(kept), "site_rows_kept": len(sites),
            "route": tally, "excludes_55plus": sum(t["excludes_55plus"] for t in kept), "nci_treating_centers": len(rows),
            "nci_adult_locations": sum(r["adult"] for r in rows), "nci_adult_centers": len({r["center"] for r in rows if r["adult"]}), "nci_not_adult": sorted(NCI_NOT_ADULT)}
+    log.update(review_log(review, trials, kept, excluded))
+    log["review_candidates_unread"] = write_review_candidates(kept, review)
     json.dump(log, open(OUT / "qc_log.json", "w"), indent=2); print(json.dumps(log, indent=2))
 
 
 if __name__ == "__main__":
     import sys
     if "--nci-only" in sys.argv: print("NCI center locations written:", len(write_nci_centers()))   # refresh the reference file without touching the registry pull
-    else: main()
+    if "--review-only" in sys.argv: apply_review_only()   # re-apply data/ref/trial_review.csv to the QC'd pull in data/raw/
+    if "--nci-only" not in sys.argv and "--review-only" not in sys.argv: main()

@@ -39,7 +39,7 @@ EOF
   python3 fetch_us.py
   python3 qc_us.py
 else
-  echo "REFRESH_SKIP_FETCH set: keeping the registry pull in data/raw/"; python3 qc_us.py --nci-only
+  echo "REFRESH_SKIP_FETCH set: keeping the registry pull in data/raw/"; python3 qc_us.py --nci-only --review-only
 fi
 python3 metrics_us.py --min-max-age 55 --out out_adult55 && python3 classify_cancer_type.py && python3 audit_cancer_types.py \
  && python3 build_roads_us.py --if-stale \

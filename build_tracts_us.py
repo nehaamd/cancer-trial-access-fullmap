@@ -86,13 +86,45 @@ def main():
     diff = (cs.reindex(cpi.index).fillna(0) - cpi)
     log["counties_with_tract_sum_mismatch_before_raking"] = int((diff != 0).sum())
     log["mismatch_before_raking"] = {k: {"tract_sum": int(cs.get(k, 0)), "county_acs": int(cpi[k]), "diff": int(v)} for k, v in diff[diff != 0].items()}
-    # Known source inconsistency (ACS can publish fewer tracts than the 2020 geography in a county — Suffolk and Ulster NY in the 2023 release, Suffolk only in 2024; the absent
-    # tracts' residents are in no tract row). Rake those counties' tract populations to the county total so district weights
-    # sum to the county ACS figure; assumes the unlocated residents are distributed like the located ones. Factor is logged.
-    log["raking_factors"] = {}
+    # Known source inconsistency: the ACS can publish fewer tracts than the 2020 geography in a county (Suffolk and Ulster NY in the 2023
+    # release, Suffolk only in 2024: 14 tracts, all in New York's 2nd district). The absent tracts' residents are in the county row and
+    # in no tract row. Until December 2026 the county's published tracts were all scaled up to the county total (factor 1.03856 in
+    # Suffolk), which spread the 18,651 residents 55+ of the 14 tracts over the whole county and counted about 10,700 of them in the
+    # 1st district (found again by the accuracy check of 8 Dec 2026; NY-1 stood 3.9% above the Census Bureau's district figure, NY-2 4.9%
+    # below). Now the county's gap is divided among the absent tracts in proportion to their residents 55+ in the 2020 Census (block
+    # counts, tract_cd119_parts.csv.gz), and each absent tract's share is counted at the nearest published tract of the same county
+    # that lies wholly in the same congressional district. The tract list does not change, so no tract table changes shape; the
+    # residents are counted a mile or two from home, in the right district. Every published tract keeps its published count.
+    # Raking remains the fallback for a county whose gap cannot be placed this way; both are logged.
+    log["raking_factors"] = {}; log["unpublished_tracts"] = {}
+    parts = pd.read_csv(REF / "tract_cd119_parts.csv.gz", dtype={"tract": str, "cd_geoid": str}) if (REF / "tract_cd119_parts.csv.gz").exists() else None
     for k, v in diff[diff != 0].items():
-        if cs.get(k, 0) > 0:
-            f = cpi[k] / cs[k]; m = tr.county_fips == k
+        if cs.get(k, 0) <= 0: continue
+        m = tr.county_fips == k; gap = int(cpi[k] - cs[k]); placed = []
+        absent = gz[(gz.tract.str[:5] == k) & ~gz.tract.isin(set(tr.tract))]
+        if gap > 0 and len(absent) and parts is not None:
+            pk = parts[parts.tract.str[:5] == k]
+            w = pk[pk.tract.isin(set(absent.tract))].groupby("tract").pop55_2020.sum().reindex(absent.tract.values).fillna(0)
+            home = pk.sort_values("pop55_2020").drop_duplicates("tract", keep="last").set_index("tract").cd_geoid          # the district most of a tract's residents 55+ lived in
+            one_cd = pk.groupby("tract").cd_geoid.nunique(); whole = set(one_cd[one_cd == 1].index)                        # tracts no district line cuts
+            if w.sum() > 0:
+                exact = gap * w / w.sum(); share = np.floor(exact).astype(int)
+                for t in (exact - share).sort_values(ascending=False).index[:gap - int(share.sum())]: share[t] += 1          # largest remainders, so the shares sum to the gap
+                pub = tr[m]; apt = absent.set_index("tract")
+                for t in share.index:
+                    if share[t] <= 0: continue
+                    cand = pub[pub.tract.isin(whole) & (pub.tract.map(home) == home.get(t))]
+                    if cand.empty: cand = pub
+                    la, lo = np.radians(float(apt.at[t, "lat"])), np.radians(float(apt.at[t, "lon"]))
+                    d = 3958.8 * 2 * np.arcsin(np.sqrt(np.sin((np.radians(cand.lat) - la) / 2) ** 2 + np.cos(la) * np.cos(np.radians(cand.lat)) * np.sin((np.radians(cand.lon) - lo) / 2) ** 2))
+                    h = d.idxmin(); tr.loc[h, "pop55"] += int(share[t])
+                    placed.append({"tract": t, "district": home.get(t), "residents_55plus_2020_census": int(w[t]), "residents_55plus_assigned": int(share[t]),
+                                   "counted_at_tract": tr.at[h, "tract"], "miles": round(float(d[h]), 1)})
+        if placed:
+            log["unpublished_tracts"][k] = {"county_gap": gap, "tracts": len(placed), "residents_55plus_2020_census": int(sum(p["residents_55plus_2020_census"] for p in placed)),
+                                            "largest_miles": max(p["miles"] for p in placed), "list": placed}
+        else:
+            f = cpi[k] / cs[k]
             raked = np.floor(tr.loc[m, "pop55"] * f).astype(int); short = int(cpi[k] - raked.sum())
             idx = raked.sort_values(ascending=False).index[:short]; raked.loc[idx] += 1  # largest-remainder fix so the sum is exact
             tr.loc[m, "pop55"] = raked; log["raking_factors"][k] = round(float(f), 5)
