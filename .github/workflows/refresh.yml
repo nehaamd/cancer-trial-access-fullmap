@@ -12,6 +12,10 @@ on:
         description: "Catch-up run: write every waiting plain-language summary (up to 3,000, up to 2 hours) instead of the weekly 600"
         type: boolean
         default: false
+      keep_pull:
+        description: "Rebuild on the registry pull already in the repository: no new pull from ClinicalTrials.gov. Applies a merged change of method (a reviewed trial, a corrected site, a routing rule) to the same data; writes no trial summaries"
+        type: boolean
+        default: false
   schedule:
     - cron: "0 11 * * 1"   # Mondays 11:00 UTC
 permissions:
@@ -59,6 +63,10 @@ jobs:
           # are pulled by the chain and not kept in the repository. The script still gives up after 25 failed calls in a row.
           SUMMARY_LIMIT: ${{ inputs.catch_up_summaries && '3000' || '600' }}
           SUMMARY_MINUTES: ${{ inputs.catch_up_summaries && '120' || '20' }}
+          # "Rebuild on the registry pull already in the repository" (run by hand): run_refresh.sh then keeps data/raw/ as it is, re-applies
+          # the reviewed trial list to it (qc_us.py --review-only) and rebuilds everything else, as practice-refresh.yml does, and this
+          # workflow publishes the result. The registry date on the site does not change. Empty on a scheduled run: a new pull.
+          REFRESH_SKIP_FETCH: ${{ inputs.keep_pull && '1' || '' }}
         shell: bash
         run: |
           set -o pipefail
@@ -88,7 +96,7 @@ jobs:
           git add -A docs out RELEASE_GATE.md README.md audit_allowlist.txt data/raw/trials.csv data/raw/us_sites.csv data/raw/trials_raw.csv data/raw/us_sites_raw.csv data/raw/fetch_log.json data/raw/trial_cancer_type.csv data/snapshots out_adult55/*.csv out_adult55/*.json out_adult55/*.md VALIDATION_v3.md VALIDATION_extras.md cosponsors_raw.json rucc_log.json burden_log.json mortality_log.json oncologists_build_log.json \
                      data/ref/nci_centers.csv data/ref/acs_demographics.csv.gz data/ref/acs_demographics.csv.gz.acs data/ref/legislators-current.json data/ref/legislators_log.json data/ref/trial_summaries.json data/roads/graph_stats.json \
                      worker/tests/expected.json worker/tests/eval_expected.json
-          git commit -m "Registry refresh $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "${{ inputs.keep_pull && 'Rebuild on the registry pull in the repository,' || 'Registry refresh' }} $(date -u +%F)" || echo "nothing to commit"
           # A push can be refused because main moved during the run (a merged pull request, the worker deploy's own commit) or by a
           # passing server error; either lost a finished, checked refresh (19 Oct 2026). Rebase on the latest main and try again, three times.
           ok=""
