@@ -1,4 +1,9 @@
-# Scheduled registry refresh (weekly) — rebuilds the trial-dependent stages and publishes docs/.
+# Scheduled registry refresh (every two weeks, for now) — rebuilds the trial-dependent stages and publishes docs/.
+# The schedule: GitHub's cron cannot say "every other Monday", so the workflow still starts every Monday and its first job ("gate")
+# lets the refresh run only on every second one, counted from FIRST_MONDAY below (21 Dec 2026; then 4 Jan, 18 Jan, ...). On the Mondays
+# between, the run shows as skipped and publishes nothing. Decided by Neha on 9 Dec 2026: each new pull has to be validated before it
+# is used, and the pull of 7 Dec 2026 stays on the site through the talks of mid-December. A run by hand is never held back.
+# To go back to weekly: set EVERY_WEEKS to 1. To move the two-week rhythm by a week: move FIRST_MONDAY by seven days.
 # Run it by hand from the Actions tab ("Refresh registry data" -> "Run workflow") after any change to the pipeline and read the
 # result before trusting the schedule: if a step fails, the last lines of its output are shown on the run's summary page.
 # A change to the pipeline is run in full, without publishing, by practice-refresh.yml on its pull request: merge it only when that is green.
@@ -17,13 +22,43 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 11 * * 1"   # Mondays 11:00 UTC
+    - cron: "0 11 * * 1"   # Mondays 11:00 UTC; the "gate" job below lets only every second Monday through
 permissions:
   contents: write
 # Both workflows push to main on Mondays (registry 11:00 UTC, cosponsors 12:17 UTC): one waits for the other instead of racing it to the push.
 concurrency: { group: publish-main, cancel-in-progress: false }
 jobs:
+  # Is this one of the Mondays the refresh runs on? A run by hand always is. GitHub starts scheduled runs late (up to 13 hours late in
+  # November and December 2026, into Tuesday UTC), so the test is on whole weeks since FIRST_MONDAY, not on the day being a Monday.
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      go: ${{ steps.when.outputs.go }}
+    steps:
+      - id: when
+        env:
+          EVENT: ${{ github.event_name }}
+          FIRST_MONDAY: "2026-12-21"   # the first scheduled refresh under this rhythm (a Monday, UTC)
+          EVERY_WEEKS: "2"
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"; echo "Run by hand: the refresh goes ahead." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          now=$(date -u +%s); first=$(date -u -d "$FIRST_MONDAY" +%s)
+          if [ "$now" -lt "$first" ]; then
+            go=false; next="$FIRST_MONDAY"
+          else
+            weeks=$(( (now - first) / 604800 ))
+            if [ $(( weeks % EVERY_WEEKS )) -eq 0 ]; then go=true; else go=false; fi
+            next=$(date -u -d "$FIRST_MONDAY + $(( (weeks / EVERY_WEEKS + 1) * EVERY_WEEKS * 7 )) days" +%F)
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          if [ "$go" = true ]; then echo "Scheduled refresh: this is one of the Mondays it runs on (every $EVERY_WEEKS weeks from $FIRST_MONDAY)." >> "$GITHUB_STEP_SUMMARY"
+          else echo "Scheduled refresh skipped: the refresh runs every $EVERY_WEEKS weeks. Next scheduled refresh: $next. Nothing was pulled or published. To refresh sooner, run this workflow by hand." >> "$GITHUB_STEP_SUMMARY"; fi
   refresh:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-24.04   # pinned: the ubuntu-latest label moves to Ubuntu 26 from 19 October 2026 (a Monday, the scheduled day); move deliberately, after a run by hand
     timeout-minutes: ${{ inputs.catch_up_summaries && 200 || 90 }}   # 90 for a weekly run; a catch-up run may spend 120 of its minutes on summaries
     steps:
