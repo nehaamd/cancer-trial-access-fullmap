@@ -657,7 +657,7 @@ NCT06137144,lymphoma,Lymphoma,,lymphoma,0,conditions
 NCT04506008,sarcoma,Sarcoma,,sarcoma,0,conditions
 NCT07929740,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
 NCT06357182,multi,Multiple cancer types / basket or umbrella,multiple named cancers,leukemia;mds_mpn,0,conditions
-NCT05062317,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
+NCT05062317,colorectal,Colorectal,,colorectal,1,reviewed
 NCT07611110,prostate,Prostate,,prostate,0,conditions
 NCT06043713,multi,Multiple cancer types / basket or umbrella,multiple named cancers,colorectal;lung;pancreatic,0,conditions
 NCT05558124,leukemia,Leukemia,,leukemia,0,conditions
@@ -2825,7 +2825,7 @@ NCT07310420,breast,Breast,,breast,0,conditions
 NCT07469891,mds_mpn,MDS & MPN,,mds_mpn,0,conditions
 NCT07215091,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
 NCT06788990,head_neck,Head & neck,,head_neck,0,conditions
-NCT05195710,multi,Multiple cancer types / basket or umbrella,unspecified solid / hematologic,,1,conditions
+NCT05195710,colorectal,Colorectal,,colorectal,1,reviewed
 NCT07198724,breast,Breast,,breast,0,conditions
 NCT06580314,gynecologic,"Gynecologic (ovarian, uterine, cervical)",,gynecologic,0,conditions
 NCT06588478,leukemia,Leukemia,,leukemia,0,conditions

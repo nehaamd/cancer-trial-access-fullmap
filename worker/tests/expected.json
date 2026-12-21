@@ -1,7 +1,7 @@
 {
  "cosponsors": {
-  "hr_n_cosponsors": 36,
-  "n_house": 37,
+  "hr_n_cosponsors": 55,
+  "n_house": 56,
   "n_senate": 2,
   "roles": [
    "cosponsor",
@@ -24,7 +24,7 @@
   "9": 589
  },
  "counts": {
-  "cosponsor_rows": 39,
+  "cosponsor_rows": 58,
   "counties": 3143,
   "districts": 436,
   "facilities": 5051,
@@ -94,9 +94,9 @@
   "us_q5_zero": 0.4
  },
  "districts": {
-  "cosponsoring": 37,
-  "not_cosponsor": 399,
-  "not_cosponsor_seated": 397,
+  "cosponsoring": 56,
+  "not_cosponsor": 380,
+  "not_cosponsor_seated": 378,
   "ruiz": "CA-25",
   "ruiz_date": "2025-05-20",
   "tx34_bioguide": "G000581",

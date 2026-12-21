@@ -1,6 +1,6 @@
 # Validation — National Cancer Clinical Trial Access Map v3
 
-Registry pull 2026-12-08 (registry data of 2026-12-07); road graph TIGER 2025 (graph version 2); ACS 2024 5-year; State Cancer Profiles 2019-2023. Checks re-run by `validate_v3.py` on 2026-12-09 (UTC).
+Registry pull 2026-12-08 (registry data of 2026-12-07); road graph TIGER 2025 (graph version 2); ACS 2024 5-year; State Cancer Profiles 2019-2023. Checks re-run by `validate_v3.py` on 2026-12-21 (UTC).
 
 | Check | Result | Pass | Context |
 |---|---|---|---|
@@ -29,9 +29,9 @@ Registry pull 2026-12-08 (registry data of 2026-12-07); road graph TIGER 2025 (g
 | Residents 55+ with a recruiting site within 20 straight-line miles but none within 60 road-miles (contiguous states) | 19,906 residents in 20 tracts (0.02% of residents 55+); largest: Clinton, New York 10,361; Island, Washington 6,719; Essex, New York 2,692; Galveston, Texas 134; Snohomish, Washington 0 | ✓ | what remains should be places cut off by water with no bridge (islands, peninsulas, lake shores); ferries are not modelled. About 194,000 before the October 2026 graph repair |
 | Island list: known places come out right and the list was built on this road graph | 9 of 9 known places pass (cut off: Nantucket, Martha's Vineyard, Vashon, San Juan Island, Santa Catalina; joined: Galveston, Key West, north Whidbey, Bainbridge); built on graph version 2, current 2 | ✓ | a new road graph needs build_road_islands.py --check run again: the candidates are the tracts whose leg to that graph crosses water |
 | Tracts on islands with no road count no mainland site | 35 tracts, 35,767 residents 55+ on 21 islands; 0 site points on those islands; 0 island tracts with a trial within 120 road-miles; 0 still marked on the main road network | ✓ | no road joins these tracts to the highway network (Census all-roads files); a ferry is not a road. 19 tracts that take in both an island and a piece of the mainland (19,335 residents 55+) are left joined |
-| Registry re-check: 25 random trials re-fetched individually (status, purpose, phase, max age, US recruiting-site count) | 25/25 match | ✓ | re-fetched 2026-12-09, pull was 2026-12-08 (UTC) |
+| Registry re-check: 25 random trials re-fetched individually (status, purpose, phase, max age, US recruiting-site count) | 24/25 match | ✓ | NCT06535607: max_age nan→nan, n_us_sites 3→2 |
 | Cancer-type classifier: same-session self-consistency read of 50 sampled trials (NOT independent validation) | 50/50 agree | ✓ | The builder re-read titles/conditions; this checks the rules were applied as intended, not that the rules are right. The 200-trial file qc_cancer_type_sample_200.csv is left for a blind hand check. |
-| Cancer-type classifier: multi-cancer bucket and unclassified share reported | 27.9% multi/basket ({'multiple named cancers': 610, 'unspecified solid / hematologic': 456, 'basket with a named cohort': 33, 'unspecified (title)': 8, 'multiple named cancers (title/keywords)': 7, 'set by review': 2, 'title names additional cancers': 1}); 0.5% unclassified | ✓ |  |
+| Cancer-type classifier: multi-cancer bucket and unclassified share reported | 27.9% multi/basket ({'multiple named cancers': 610, 'unspecified solid / hematologic': 454, 'basket with a named cohort': 33, 'unspecified (title)': 8, 'multiple named cancers (title/keywords)': 7, 'set by review': 2, 'title names additional cancers': 1}); 0.5% unclassified | ✓ |  |
 | Cancer burden: county counts vs state-published counts (all sites, 50 states) | median |diff| 0.01%, max 1.27% (state 02) | ✓ | Alaska's max reflects the 2019 Chugach/Copper River split not in the registry file |
 | Cancer burden: county sum vs source's own US line (all sites) | 1,871,438 of 1,872,272 avg annual cases (100.0%) | ✓ | shortfall = counties the source suppresses or does not release (Kansas withheld all its counties through the 2018-2022 release; none is withheld in the current release). External headline: CDC USCS reports about 1.8 M new cases per year (2021: ~1.78 M) — consistent in magnitude; cdc.gov was not reachable to fetch the exact figure |
 | Cancer burden: 'not available for this state' vs small-number flag kept distinct | withheld by state: 0 counties; small numbers 130; source-suppressed 11; absent from source 2 | ✓ | Indiana IS present in this release (the prompt expected it absent) |
@@ -65,13 +65,13 @@ Registry pull 2026-12-08 (registry data of 2026-12-07); road graph TIGER 2025 (g
 | RUCC: state metro + nonmetro populations equal state totals | 0 mismatches | ✓ |  |
 | RUCC: exact residents 55+ with fewer than 20 / no trials within 60 road-mi (n_l20, n_z60) on every metro and nonmetro group, recounted from tract_access.csv | 101 groups, 0 differ; nation 11,860,133 short of trials (6,749,325 nonmetro + 5,110,808 metro) | ✓ |  |
 | tract_county.bin: every tract maps back to its own county through meta.county_order | 84,397 of 84,397 tracts; 3143 counties in order list | ✓ |  |
-| Cosponsors: every sponsor / cosponsor bioguide ID resolves to a current member of Congress | 39 members on 2 bills; unresolved: none | ✓ |  |
-| Cosponsors: the tracked bills are the Clinical Trial Modernization Act only (Ruiz H.R. 3521, Scott S. 4440) | H.R. 3521 Raul Ruiz (36 cosponsors); S. 4440 Tim Scott (1 cosponsors) | ✓ |  |
+| Cosponsors: every sponsor / cosponsor bioguide ID resolves to a current member of Congress | 58 members on 2 bills; unresolved: none | ✓ |  |
+| Cosponsors: the tracked bills are the Clinical Trial Modernization Act only (Ruiz H.R. 3521, Scott S. 4440) | H.R. 3521 Raul Ruiz (55 cosponsors); S. 4440 Tim Scott (1 cosponsors) | ✓ |  |
 | Cosponsors: TX-11 (Pfluger) is an original cosponsor of H.R. 3521, not its sponsor (corrects the v3.2 label) | role = original (2025-05-20) | ✓ |  |
 | Cosponsors: district → member map covers every non-vacant House seat (+ DC delegate) | 434 mapped; 2 vacant in the payload; 436 district rows | ✓ |  |
 | Cosponsors: 100 senators mapped to states | 100 senators across 50 states | ✓ |  |
 | Cosponsors: House bills carry only representatives, Senate bills only senators | chambers consistent | ✓ |  |
-| Cosponsors: freshness of the pull | fetched 2026-12-09 (0 days ago) from govinfo BILLSTATUS XML… | ✓ | re-run fetch_cosponsors.py before a Hill Day; the deployed page states the fetch date |
+| Cosponsors: freshness of the pull | fetched 2026-12-21 (0 days ago) from govinfo BILLSTATUS XML… | ✓ | re-run fetch_cosponsors.py before a Hill Day; the deployed page states the fetch date |
 | Burden: county '<20 within 60 road-mi' shares recomputed from tract_access.csv; their population-weighted mean equals the national share | max |diff| 0.05 pts (rounding); weighted mean 11.86% vs national 11.9% | ✓ |  |
 | Burden: national median and the high-burden/low-access cell recomputed independently | median 471.1 vs 471.1; cell 487 counties / 4,331,796 residents 55+ vs burden.js 487 / 4,331,796; 3130 classified | ✓ |  |
 | Burden: the four cells partition the classified counties | 487 + 1035 + 811 + 797 = 3130 vs 3130 | ✓ |  |
@@ -86,7 +86,7 @@ Registry pull 2026-12-08 (registry data of 2026-12-07); road graph TIGER 2025 (g
 | ZIP lookup page states its limits (information only; eligibility decided by the study team; ZIP stays in the browser; NCI 1-800-4-CANCER present) | all phrases present | ✓ |  |
 | Map page loads the three new data files and states the burden view is a cross-tabulation, not a score | rucc.js, cosponsors.js, burden.js referenced; 'never a combined score' present | ✓ |  |
 | community.js reproduces data.js / burden.js for every county, district and state | 3143 counties (0 differ), 436 districts (0 differ), 51 states (0 differ); nation 11.9% vs 11.9% | ✓ | built by build_community.py from the same files the map reads; the Your community and What could help pages read this file |
-| community.js carries the tracked bills with the cosponsor fetch date | H.R. 3521: 36 cosponsors, S. 4440: 1 cosponsors; fetched 2026-12-09 | ✓ |  |
+| community.js carries the tracked bills with the cosponsor fetch date | H.R. 3521: 55 cosponsors, S. 4440: 1 cosponsors; fetched 2026-12-21 | ✓ |  |
 | Oncologists: every county has a row, and each county's category follows from its oncologist count and its trial count in data.js | 3,143 counties (0 missing, 0 extra); 0 categories disagree | ✓ |  |
 | Oncologists: residents 55+ by category, recounted from tract_access.csv, equal oncologists.js (and the four shares sum to 100) | recounted {1: np.float64(78.4), 2: np.float64(11.1), 3: np.float64(0.7), 4: np.float64(9.9)} vs published {1: 78.4, 2: 11.1, 3: 0.7, 4: 9.9}; sum 100.1 | ✓ |  |
 | Oncologists: state and district residents 55+ equal data.js | 51 states (0 differ), 436 districts (0 differ by more than 1) | ✓ |  |

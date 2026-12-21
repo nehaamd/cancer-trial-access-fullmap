@@ -2,7 +2,7 @@
   "trials_all": 4256,
   "trials_55plus": 4000,
   "counts_55plus": {
-    "Multiple cancer types / basket or umbrella": 1117,
+    "Multiple cancer types / basket or umbrella": 1115,
     "Breast": 325,
     "Lung & thoracic": 318,
     "Prostate": 263,
@@ -12,7 +12,7 @@
     "Gynecologic (ovarian, uterine, cervical)": 168,
     "Brain & CNS": 165,
     "Head & neck": 152,
-    "Colorectal": 119,
+    "Colorectal": 121,
     "Pancreatic": 105,
     "Melanoma & skin": 102,
     "Bladder & urothelial": 91,
@@ -29,7 +29,7 @@
   "pct_unclassified_55plus": 0.5,
   "multi_subtypes_55plus": {
     "multiple named cancers": 610,
-    "unspecified solid / hematologic": 456,
+    "unspecified solid / hematologic": 454,
     "basket with a named cohort": 33,
     "unspecified (title)": 8,
     "multiple named cancers (title/keywords)": 7,
@@ -37,11 +37,11 @@
     "title names additional cancers": 1
   },
   "source_55plus": {
-    "conditions": 3909,
+    "conditions": 3907,
     "title/keywords": 32,
     "conditions+title": 27,
     "none": 21,
     "title": 8,
-    "reviewed": 3
+    "reviewed": 5
   }
 }

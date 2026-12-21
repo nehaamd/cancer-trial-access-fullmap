@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09 04:06 UTC",
+ "checked": "2026-12-21 04:48 UTC",
  "page": "docs/find.html, People who can help",
  "note": "Opens = the page answered an automated request. It does not show that the page still says what the help list says (tests/help_groups.md).",
  "summary": {
@@ -52,13 +52,13 @@
    "for": "kidney",
    "url": "https://www.kidneycancer.org/clinical-trials-finder/",
    "result": "could not tell",
-   "detail": "status 403 in a browser too, page titled 'Just a moment...'"
+   "detail": "status 403 in a browser too, page titled 'Checking your browser...'"
   },
   {
    "for": "liver_biliary",
    "url": "https://www.cholangiocarcinoma.org/connect-with-a-patient-advocate/",
    "result": "could not tell",
-   "detail": "status 403 in a browser too, page titled 'Just a moment...'"
+   "detail": "status 403 in a browser too, page titled 'Checking your browser...'"
   },
   {
    "for": "lung",

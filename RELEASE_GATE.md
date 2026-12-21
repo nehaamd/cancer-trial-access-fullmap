@@ -35,11 +35,11 @@
 | Compressed tract files (tracts60.bin.gz, tract_county.bin.gz) decompress to the plain files, whose lengths match data.js and rucc.js | both match | ✓ |
 | Question-box eval expectations rebuilt from the refreshed files (eval_expected.py) | wrote eval_expected.json: 131 questions, data as of 2026-12-07 | ✓ |
 | Question-box engine expectations rebuilt from the refreshed files (expected.py) | wrote /home/runner/work/cancer-trial-access-fullmap/cancer-trial-access-fullmap/worker/tests/expected.json: 185 expectations in 20 groups | ✓ |
-| Question-box engine suite (worker/tests/engine.test.js) | 452 passed, 0 failed  (load 439 ms) | ✓ |
+| Question-box engine suite (worker/tests/engine.test.js) | 452 passed, 0 failed  (load 371 ms) | ✓ |
 | Question-box loop suite (worker/tests/loop.test.js) | 39 passed, 0 failed | ✓ |
 | Question-box claims (per-place attribution) suite (worker/tests/claims.test.js) | false-rejection check: 41/41 realistic correct answers verified; 16/16 wrong attributions rejected | ✓ |
 | Question-box standard methods suite (worker/tests/methods.test.js) | 37 passed, 0 failed | ✓ |
 | Question-box client suite (worker/tests/client.test.js) | 39 passed, 0 failed | ✓ |
 | Question-box eval checks suite (worker/tests/eval_checks.test.js) | 123/123 eval_checks tests pass | ✓ |
 | Key findings: the figures written into the page are this refresh's (prerender_findings.js --check) | prerender_findings: the methods text and 3 dates in docs/methods.html match docs/findings.js | ✓ |
-| Newer yearly sources (information only) | ACS 2025 5-year is published: re-run the Census steps with config.ACS_YEAR = 2025; incidence 2019-2023 is the newest | ✓ |
+| Newer yearly sources (information only) | ACS: could not check; incidence 2019-2023 is the newest | ✓ |

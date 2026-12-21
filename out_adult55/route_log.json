@@ -136,7 +136,7 @@
   "county_pairs_all_within_60rdmi": {
     "pairs": 33639,
     "sources_without_a_trial_site": 2318,
-    "seconds": 197
+    "seconds": 162
   },
   "tracts": 84397,
   "tract_no_road_route": {
@@ -178,5 +178,5 @@
     "counties_where_x1_2_underestimated": 1270,
     "counties_compared": 3021
   },
-  "seconds": 267
+  "seconds": 228
 }
