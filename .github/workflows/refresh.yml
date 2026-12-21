@@ -1,6 +1,6 @@
 # Scheduled registry refresh (every two weeks, for now) — rebuilds the trial-dependent stages and publishes docs/.
 # The schedule: GitHub's cron cannot say "every other Monday", so the workflow still starts every Monday and its first job ("gate")
-# lets the refresh run only on every second one, counted from FIRST_MONDAY below (21 Dec 2026; then 4 Jan, 18 Jan, ...). On the Mondays
+# lets the refresh run only on every second one, counted from FIRST_MONDAY below (4 Jan 2027; then 18 Jan, ...). On the Mondays
 # between, the run shows as skipped and publishes nothing. Decided by Neha on 9 Dec 2026: each new pull has to be validated before it
 # is used, and the pull of 7 Dec 2026 stays on the site through the talks of mid-December. A run by hand is never held back.
 # To go back to weekly: set EVERY_WEEKS to 1. To move the two-week rhythm by a week: move FIRST_MONDAY by seven days.
