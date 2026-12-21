@@ -39,7 +39,7 @@ jobs:
       - id: when
         env:
           EVENT: ${{ github.event_name }}
-          FIRST_MONDAY: "2026-12-21"   # the first scheduled refresh under this rhythm (a Monday, UTC)
+          FIRST_MONDAY: "2027-01-04"   # the first scheduled refresh under this rhythm (a Monday, UTC)
           EVERY_WEEKS: "2"
         run: |
           if [ "$EVENT" != "schedule" ]; then
